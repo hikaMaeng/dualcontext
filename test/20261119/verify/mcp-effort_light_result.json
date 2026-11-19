@@ -2,72 +2,126 @@
   "effort": "light",
   "query": "근로계약서 없이 일했을 때 퇴직금 청구 요건과 미지급 시 진정 절차를 알려줘",
   "isError": false,
-  "elapsedMs": 18374,
-  "responseChars": 4065,
-  "header": "[dualcontext] effort=light coverage=ok sources=2 elapsed=18s\nnext: -",
-  "progressCount": 1,
-  "run": {
-    "id": 327,
-    "source": "mcp",
-    "effort": "light",
-    "status": "ok",
-    "error": null,
-    "durationMs": 18281,
-    "planMode": "classic",
-    "maxRounds": 2,
-    "planStop": null,
-    "items": null,
-    "rounds": null,
-    "steps": null,
-    "score": null,
-    "answersKeys": [],
-    "contextChars": 3992
-  },
-  "maxInFlight": 4,
-  "peakInFlight": 1,
+  "elapsedMs": 54566,
+  "responseChars": 4037,
+  "header": "[dualcontext] effort=light coverage=ok sources=2 elapsed=53s\nnext: -",
+  "progressCount": 3,
+  "run": null,
+  "maxInFlight": 3,
+  "peakInFlight": 3,
   "peakQueued": 0,
-  "eventLoopP99Max": 10.9,
-  "eventLoopMax": 34.4,
+  "eventLoopP99Max": 10.8,
+  "eventLoopMax": 10.9,
   "samples": [
     {
       "t": 0,
       "inFlight": 0,
       "queued": 0,
       "delayed": 0,
-      "maxInFlight": 4,
-      "retried": 32,
-      "eventLoopP99": 10.2,
-      "eventLoopMax": 10.2
+      "maxInFlight": 0,
+      "retried": 0,
+      "eventLoopP99": 0,
+      "eventLoopMax": 0
     },
     {
       "t": 5,
-      "inFlight": 1,
+      "inFlight": 3,
       "queued": 0,
       "delayed": 0,
-      "maxInFlight": 4,
-      "retried": 32,
-      "eventLoopP99": 10.9,
-      "eventLoopMax": 34.4
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.2,
+      "eventLoopMax": 10.6
     },
     {
       "t": 10,
-      "inFlight": 1,
+      "inFlight": 3,
       "queued": 0,
       "delayed": 0,
-      "maxInFlight": 4,
-      "retried": 32,
+      "maxInFlight": 3,
+      "retried": 0,
       "eventLoopP99": 10.7,
-      "eventLoopMax": 12.3
+      "eventLoopMax": 10.8
     },
     {
       "t": 15,
-      "inFlight": 1,
+      "inFlight": 3,
       "queued": 0,
       "delayed": 0,
-      "maxInFlight": 4,
-      "retried": 32,
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.6,
+      "eventLoopMax": 10.8
+    },
+    {
+      "t": 20,
+      "inFlight": 3,
+      "queued": 0,
+      "delayed": 0,
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.6,
+      "eventLoopMax": 10.9
+    },
+    {
+      "t": 25,
+      "inFlight": 3,
+      "queued": 0,
+      "delayed": 0,
+      "maxInFlight": 3,
+      "retried": 0,
       "eventLoopP99": 10.7,
-      "eventLoopMax": 11
+      "eventLoopMax": 10.9
+    },
+    {
+      "t": 30,
+      "inFlight": 3,
+      "queued": 0,
+      "delayed": 0,
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.5,
+      "eventLoopMax": 10.6
+    },
+    {
+      "t": 35,
+      "inFlight": 3,
+      "queued": 0,
+      "delayed": 0,
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.7,
+      "eventLoopMax": 10.7
+    },
+    {
+      "t": 40,
+      "inFlight": 3,
+      "queued": 0,
+      "delayed": 0,
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.7,
+      "eventLoopMax": 10.7
+    },
+    {
+      "t": 45,
+      "inFlight": 3,
+      "queued": 0,
+      "delayed": 0,
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.3,
+      "eventLoopMax": 10.8
+    },
+    {
+      "t": 50,
+      "inFlight": 3,
+      "queued": 0,
+      "delayed": 0,
+      "maxInFlight": 3,
+      "retried": 0,
+      "eventLoopP99": 10.8,
+      "eventLoopMax": 10.8
     }
   ]
 }
