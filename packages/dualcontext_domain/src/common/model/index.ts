@@ -21,9 +21,11 @@ export type Researcher = {
    * 이 조사원에 연결된(procedureIds) 프로시저여야 한다. 프로시저가 삭제되면 DB 가 null 로 되돌린다.
    */
   defaultProcedureId: number | null;
+  /** 소속 그룹 id. 조사원은 정확히 한 그룹에 속하고, 그룹이 할당받은 라우터가 그 그룹 조사원들 중 무엇을 쓸지 고른다(기본 그룹은 1번). */
+  groupId: number;
   /**
-   * 개별 라우터. 없으면(null) 전역 라우터가 고른다. 있으면 이 조사원은 전역 라우터의 후보 목록에서 빠지고,
-   * 이 단계(stage) 파이프라인이 「이 조사원 하나를 쓸지」만 따로 판정한다(남으면 포함, 비면 제외). 포함된 뒤에는 전역 선택과 같은 경로(수집 → 프로시저 매칭)로 합류한다.
+   * 개별 라우터. 없으면(null) 그룹의 라우터가 고른다. 있으면 이 조사원은 그룹 라우터의 후보 목록에서 빠지고,
+   * 이 단계(stage) 파이프라인이 「이 조사원 하나를 쓸지」만 따로 판정한다(남으면 포함, 비면 제외). 포함된 뒤에는 그룹 선택과 같은 경로(수집 → 프로시저 매칭)로 합류한다.
    */
   router?: StageConfig | null;
 };
@@ -64,6 +66,18 @@ export type RouterStep =
 
 export type StageConfig = { steps: RouterStep[] };
 
+/**
+ * 라우터 인스턴스: 이름 붙은 라우팅 단계 파이프라인 하나. 조사원처럼 여러 개를 만들 수 있고, 조사원 그룹에 할당해 쓴다.
+ * 한 라우터를 여러 그룹이 함께 쓸 수 있다. 그룹이 쓰는 라우터는 지울 수 없다.
+ */
+export type RouterInstance = { id: number; name: string; stage: StageConfig };
+
+/**
+ * 조사원 그룹: 조사원이 속하는 묶음이자 라우터가 할당되는 단위. 그룹마다 자기 라우터로 자기 조사원들 안에서만 고른다(그룹 사이는 경쟁하지 않는다).
+ * 1번 그룹이 기본 그룹(옛 「전역 라우터」)이며 지울 수 없다. 코드처럼 임베딩 유사도만으로 고르면 안 되는 조사원은 별도 그룹에 모아 그 그룹에 맞는 라우터를 할당한다.
+ */
+export type ResearcherGroup = { id: number; name: string; description: string; routerId: number };
+
 /** 복합 질의(여러 분야를 한 번에 묻는 질의)를 하위 질문으로 나누는 방법. */
 export type SplitMethod = "none" | "heuristic" | "llm";
 
@@ -78,10 +92,12 @@ export type SplitConfig = {
   prompt: string;
 };
 
-/** 라우터 설정. 질의 분해 → 1단계(조사원) → 2단계(선택된 조사원에 연결된 프로시저). 단계마다 라우팅 단계들의 파이프라인이다. */
+/**
+ * 라우터 공통 설정: 질의 분해와 2단계(선택된 조사원에 연결된 프로시저)의 파이프라인.
+ * 1단계(조사원 선택)의 파이프라인은 여기 없고, 라우터 인스턴스(RouterInstance)로 만들어 조사원 그룹에 할당한다.
+ */
 export type RouterConfig = {
   split: SplitConfig;
-  researcher: StageConfig;
   procedure: StageConfig;
 };
 
@@ -90,6 +106,9 @@ export type StepTrace = { type: RouterStep["type"]; input: number; output: numbe
 
 /** 개별 라우터를 가진 조사원 하나의 판정 기록: 포함 여부, 파이프라인 모드, 단계별 기록. */
 export type IndividualTrace = { researcher: string; selected: boolean; mode: string; steps: StepTrace[] };
+
+/** 그룹 하나의 판정 기록: 그룹과 그 그룹에 할당된 라우터 이름, 파이프라인 모드, 단계별 기록, 이 그룹 라우터가 고른 조사원(개별 라우터 조사원 제외). */
+export type GroupTrace = { groupId: number; group: string; router: string; mode: string; steps: StepTrace[]; selected: string[] };
 
 export type WriterEngine = "template" | "llm";
 /** batch: 라이터 한 번에 모든 쌍을 준다. per_pair: 쌍마다 한 번씩 호출하고 결과를 이어 붙인다. */
@@ -163,6 +182,8 @@ export type RoutingTrace = {
   researcherSteps?: { asked: string; steps: StepTrace[] }[];
   /** 개별 라우터를 가진 조사원의 판정(통째 질의와 하위 질문별). */
   individual?: { asked: string; results: IndividualTrace[] }[];
+  /** 조사원 그룹별 라우터가 한 일(통째 질의와 하위 질문별). 그룹이 하나뿐이면 researcherSteps 와 같아 생략한다. */
+  groups?: { asked: string; results: GroupTrace[] }[];
   researchers: RoutingScore[];
   procedures: {
     researcher: string;

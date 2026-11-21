@@ -4,7 +4,7 @@ import type { Pair, Researcher } from "dualcontext_domain/common";
 import { writeContext } from "dualcontext_domain/server";
 import { clipProvided, prepareProvided, stripProvidedSections } from "./index.js";
 
-const researcher = (id: number, name: string): Researcher => ({ id, name, description: "", keywords: [], enabled: true, type: "folder", config: {}, procedureIds: [], defaultProcedureId: null });
+const researcher = (id: number, name: string): Researcher => ({ id, name, description: "", keywords: [], enabled: true, type: "folder", config: {}, procedureIds: [], defaultProcedureId: null, groupId: 1 });
 const pair = (id: number, name: string, text: string): Pair => ({ researcher: researcher(id, name), procedure: null, materials: [{ title: `${name} 문서`, text }] });
 
 test("중첩 제거: 템플릿 라이터 컨텍스트에서 「사전 제공된 컨텍스트」 섹션만 빠지고 아이템 자체 자료는 남는다", () => {

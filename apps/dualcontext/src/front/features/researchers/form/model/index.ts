@@ -32,11 +32,13 @@ export type Form = {
   crawler: CrawlerForm;
   /** 개별 라우터. null 이면 전역 라우터가 고른다. */
   router: StageConfig | null;
+  /** 소속 그룹 id(문자열). 그룹이 할당받은 라우터가 이 조사원을 고른다. */
+  groupId: string;
 };
 
 export const blank: Form = {
   id: null, name: "", description: "", keywords: "", enabled: true, type: "pgvector", procedureIds: [], defaultProcedureId: "", topK: "3",
-  table: "", vectorColumn: "embedding", reducedColumn: "", reducedDim: "", textColumn: "body", titleColumn: "title", path: "", cbSource: "git", cbUrl: "", cbRef: "", cbSubPath: "", cbTokenEnv: "", cbRefresh: "24", cbProjects: false, cbLimits: {}, crawler: blankCrawler, router: null
+  table: "", vectorColumn: "embedding", reducedColumn: "", reducedDim: "", textColumn: "body", titleColumn: "title", path: "", cbSource: "git", cbUrl: "", cbRef: "", cbSubPath: "", cbTokenEnv: "", cbRefresh: "24", cbProjects: false, cbLimits: {}, crawler: blankCrawler, router: null, groupId: "1"
 };
 
 export function toForm(item: Researcher): Form {
@@ -45,7 +47,7 @@ export function toForm(item: Researcher): Form {
     id: item.id, name: item.name, description: item.description, keywords: item.keywords.join(", "), enabled: item.enabled,
     type: item.type, procedureIds: item.procedureIds, defaultProcedureId: item.defaultProcedureId == null ? "" : String(item.defaultProcedureId), topK: String(c.topK ?? 3),
     table: String(c.table ?? ""), vectorColumn: String(c.vectorColumn ?? ""), reducedColumn: String(c.reducedColumn ?? ""),
-    reducedDim: String(c.reducedDim ?? ""), textColumn: String(c.textColumn ?? ""), titleColumn: String(c.titleColumn ?? ""), path: String(c.path ?? ""), router: item.router ?? null,
+    reducedDim: String(c.reducedDim ?? ""), textColumn: String(c.textColumn ?? ""), titleColumn: String(c.titleColumn ?? ""), path: String(c.path ?? ""), router: item.router ?? null, groupId: String(item.groupId),
     cbSource: c.source === "directory" ? "directory" : "git", cbUrl: String(c.url ?? ""), cbRef: String(c.ref ?? ""), cbSubPath: String(c.subPath ?? ""),
     cbTokenEnv: String(c.tokenEnv ?? ""), cbRefresh: String(c.refreshHours ?? 24), cbProjects: Boolean(c.projects),
     cbLimits: Object.fromEntries(["maxFiles", "maxRepoMB", "maxIndexSeconds"].filter((key) => c[key] !== undefined).map((key) => [key, c[key]])),
@@ -75,6 +77,6 @@ export function toBody(form: Form) {
           };
   return {
     name: form.name, description: form.description, keywords: splitList(form.keywords, /,/), enabled: form.enabled,
-    type: form.type, config, procedureIds: form.procedureIds, defaultProcedureId: form.defaultProcedureId === "" || !form.procedureIds.includes(Number(form.defaultProcedureId)) ? null : Number(form.defaultProcedureId), router: form.router
+    type: form.type, config, procedureIds: form.procedureIds, defaultProcedureId: form.defaultProcedureId === "" || !form.procedureIds.includes(Number(form.defaultProcedureId)) ? null : Number(form.defaultProcedureId), router: form.router, groupId: Number(form.groupId)
   };
 }

@@ -5,6 +5,7 @@ export enum RSC {
   ROUTER_PREVIEW_RUN_BUTTON = "router.preview.run.button",
   ROUTER_PREVIEW_RUNNING_STATUS = "router.preview.running.status",
   ROUTER_PREVIEW_FAILED_ALERT = "router.preview.failed.alert",
+  ROUTER_PREVIEW_GROUPS_LABEL = "router.preview.groups.label",
   ROUTER_PREVIEW_PARTS_LABEL = "router.preview.parts.label",
   ROUTER_PREVIEW_SELECTED_LABEL = "router.preview.selected.label",
   ROUTER_PREVIEW_NONE_MESSAGE = "router.preview.none.message",

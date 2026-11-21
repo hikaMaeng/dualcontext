@@ -7,7 +7,7 @@ import type { Provided } from "../plan/ports.js";
 import { augmentQuery, type AugmentPorts } from "./index.js";
 
 const researcher = (id: number, name: string, keywords: string[], procedureIds: number[], defaultProcedureId: number | null = null): Researcher => ({
-  id, name, description: "", keywords, enabled: true, type: "folder", config: {}, procedureIds, defaultProcedureId
+  id, name, description: "", keywords, enabled: true, type: "folder", config: {}, procedureIds, defaultProcedureId, groupId: 1
 });
 const procedure = (id: number, name: string, appliesWhen: string[]): Procedure => ({
   id, name, appliesWhen, steps: ["a"], impacts: ["b"], outputFormat: "c", enabled: true

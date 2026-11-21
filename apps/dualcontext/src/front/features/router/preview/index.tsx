@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import type { IndividualTrace, RouterConfig, StepTrace } from "dualcontext_domain/common";
+import type { GroupTrace, IndividualTrace, RouterConfig, StageConfig, StepTrace } from "dualcontext_domain/common";
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Input } from "../../../components/ui/input";
@@ -9,7 +9,7 @@ import type { Texts } from "../../../i18n";
 import { RSC as SHARED } from "../../../resource";
 import { RSC } from "./resource";
 
-type Asked = { asked: string; mode: string; selected: string[]; steps: StepTrace[]; individual: IndividualTrace[] };
+type Asked = { asked: string; mode: string; selected: string[]; steps: StepTrace[]; groups: GroupTrace[]; individual: IndividualTrace[] };
 type Preview = {
   parts: string[];
   mode: string;
@@ -36,7 +36,7 @@ function Steps({ steps, t }: { steps: StepTrace[]; t: Texts }) {
  * 질의 하나로 라우팅만 돌려 본다. 저장하지 않은 현재 편집 중인 설정으로 돌리므로, 저장 전에 단계 구성의 효과를 볼 수 있다.
  * 자료 수집과 라이터는 부르지 않아 빠르다.
  */
-export function PreviewPanel({ config, t }: { config: RouterConfig; t: Texts }) {
+export function PreviewPanel({ config, routers, t }: { config: RouterConfig; /** 저장하지 않은 라우터 단계(있으면 저장된 그 라우터 대신 쓴다). */ routers: { id: number; stage: StageConfig }[]; t: Texts }) {
   const [query, setQuery] = useState("");
   const [state, setState] = useState<"idle" | "running" | "failed">("idle");
   const [result, setResult] = useState<Preview | null>(null);
@@ -45,7 +45,7 @@ export function PreviewPanel({ config, t }: { config: RouterConfig; t: Texts }) 
     event.preventDefault();
     setState("running");
     try {
-      setResult(await api<Preview>("/router/preview", { method: "POST", body: { query, config } }));
+      setResult(await api<Preview>("/router/preview", { method: "POST", body: { query, config, routers } }));
       setState("idle");
     } catch {
       setState("failed");
@@ -84,6 +84,15 @@ export function PreviewPanel({ config, t }: { config: RouterConfig; t: Texts }) 
                 <li key={entry.asked} className="grid gap-0.5 text-sm">
                   <span className="truncate">{entry.asked} → {entry.selected.length > 0 ? entry.selected.join(", ") : t[RSC.ROUTER_PREVIEW_NONE_MESSAGE]}</span>
                   <Steps steps={entry.steps} t={t} />
+                  {entry.groups.length > 1 && (
+                    <ul aria-label={t[RSC.ROUTER_PREVIEW_GROUPS_LABEL]} className="grid gap-0.5 text-sm text-muted">
+                      {entry.groups.map((group) => (
+                        <li key={group.groupId} data-testid="preview-group" data-group={group.group}>
+                          {group.group} ({group.router}) → {group.selected.length > 0 ? group.selected.join(", ") : t[RSC.ROUTER_PREVIEW_NONE_MESSAGE]} · {group.mode}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {entry.individual.length > 0 && (
                     <ul aria-label={t[RSC.ROUTER_PREVIEW_INDIVIDUAL_LABEL]} className="grid gap-0.5 text-sm text-muted">
                       {entry.individual.map((verdict) => (

@@ -6,6 +6,7 @@ import { answerPrompts, generateAnswers } from "../../../answer/index.js";
 import { runAugment, type Deps, type RunAugmentEngine } from "../../../augment/index.js";
 import { applyPlanOverride, readPlanConfig, type PlanOverride } from "../../../plan/config/index.js";
 import { readRouterConfig } from "../../../routing/config/index.js";
+import { readRouting } from "../../../routing/groups/index.js";
 import { budgetMs, createRunContext, type RunContext } from "../../../run/index.js";
 import { loadWriter } from "../../../writer/index.js";
 import { recordModel } from "../../../plan/calls/index.js";
@@ -115,10 +116,12 @@ async function publish(pool: pg.Pool, runId: number, fallback?: Record<string, u
  * plan 은 이번 실행에 실제로 쓴 계획 설정(모드 · override 적용 후, 프롬프트 포함)이다. classic 실행에도 모드를 알 수 있게 남긴다.
  */
 async function snapshot(deps: Deps, plan: ContextPlanConfig, writerId?: number) {
-  const [router, writer, ai] = await Promise.all([readRouterConfig(deps.pool), loadWriter(deps.pool, writerId), deps.model.settings()]);
+  const [router, routing, writer, ai] = await Promise.all([readRouterConfig(deps.pool), readRouting(deps.pool), loadWriter(deps.pool, writerId), deps.model.settings()]);
   return {
     plan,
     router,
+    // 조사원 선택 파이프라인은 그룹이 할당받은 라우터 인스턴스가 가진다. 나중에 라우터를 고쳐도 이 실행을 이해할 수 있도록 함께 남긴다.
+    routing,
     writer: writer && { id: writer.id, name: writer.name, engine: writer.engine, mode: writer.mode, prompt: writer.prompt },
     embedding: { baseUrl: ai.embedding.baseUrl, model: ai.embedding.model },
     chat: { baseUrl: ai.chat.baseUrl, model: ai.chat.model },

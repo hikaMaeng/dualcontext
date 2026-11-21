@@ -48,6 +48,7 @@ export async function augmentQuery(query: string, ports: AugmentPorts, provided?
     parts: parts.length > 0 ? parts : undefined,
     researcherSteps: selections.map((entry) => ({ asked: entry.asked, steps: entry.selection.steps ?? [] })),
     individual: selections.some((entry) => entry.selection.individual?.length) ? selections.map((entry) => ({ asked: entry.asked, results: entry.selection.individual ?? [] })) : undefined,
+    groups: selections.some((entry) => (entry.selection.groups?.length ?? 0) > 1) ? selections.map((entry) => ({ asked: entry.asked, results: entry.selection.groups ?? [] })) : undefined,
     researchers: trace(allResearchers, researcherSelection.scores),
     procedures: []
   };

@@ -128,7 +128,11 @@ UI 는 shadcn/ui 스타일 컴포넌트, Tailwind, Radix 를 쓴다(셀렉트는
 | `data-testid="run-execution-plan"`(`data-mode`), `"run-execution-mode"`, `"run-execution-badge-<키>"`(maxlevels · maxitems · maxrounds · passscore · writer), `"run-execution-details"`, `"run-execution-mode-message"`, `"run-execution-nolimits"`, `"run-execution-limits"`, `"run-execution-row-<키>"` | 실행 상세 상단 「실행 계획」 줄. 모드 배지 · 한도 배지 · 펼치면 모드 설명과 한도 표(모드가 쓰는 한도만 행이 된다: classic 은 라이터뿐) |
 | `data-testid="answer-before"`, `"answer-after"`, `"busy-state"` | 증강 전 · 후 최종 답변(시험 실행과 로그 상세 공통), 실행 중 표시. 답변 본문은 마크다운으로 렌더한다(`components/markdown`, react-markdown + GFM, 원문 HTML 은 렌더하지 않음) |
 | `data-testid="split-method"`, `"split-maxparts"`, `"split-minchars"`, `"split-parttopk"`, `"split-prompt"` | 라우터 질의 분해 설정 |
-| `data-testid="researcher-steps"`, `"procedure-steps"`, `"researcher-addtype"`, `"researcher-addstep"` (procedure 도 같음) | 라우터 단계 목록과 단계 추가 |
+| `data-testid="researcher-steps"`, `"procedure-steps"`, `"researcher-addtype"`, `"researcher-addstep"` (procedure 도 같음) | 라우터 단계 목록과 단계 추가. `researcher-*` 는 라우터 인스턴스 편집기(한 번에 한 라우터)의 것이다 |
+| `data-testid="router-instance-select"`, `"router-instance-name"`, `"router-instance-usedby"`, `"router-instance-save"`, `"router-instance-delete"` | 라우터 인스턴스 편집기(선택 `<select>` 의 마지막 옵션이 「+ 새 라우터」) |
+| `data-testid="group-<id>"` / `"group-new"` 와 `…-name`, `-description`, `-router`, `-save`, `-delete`, `-count` | 조사원 그룹 줄(`group-new` 는 새 그룹 줄). `-count` 는 소속 조사원 수 · 기본 그룹 표시. 삭제는 기본 그룹과 소속 조사원이 있는 그룹에는 나오지 않는다 |
+| `data-testid="researcher-group-select"` | 조사원 폼의 「소속 그룹」 `<select>` |
+| `data-testid="routing-group"`(`data-group`) | 시험 실행 · 실행 로그의 그룹별 라우터 기록(그룹이 둘 이상이고 단계가 돈 그룹만) |
 | `data-testid="<stage>-step-<n>"` 와 `…-type`, `-topk`, `-onerror`, `-minscore`, `-margin`, `-showscores`, `-allownone`, `-prompt`, `-parts` | 라우터 단계 하나(`stage` 는 `researcher`/`procedure`/`individual`, `n` 은 0부터; `individual` 은 조사원 편집 폼의 개별 라우터) |
-| `data-testid="preview-query"`, `"preview-result"`, `"preview-selected"`, `"preview-step"`, `"preview-individual"` | 라우팅 미리보기(`preview-individual` 은 개별 라우터 판정, `data-selected` 가 포함 여부) |
+| `data-testid="preview-query"`, `"preview-result"`, `"preview-selected"`, `"preview-step"`, `"preview-individual"`, `"preview-group"` | 라우팅 미리보기(`preview-individual` 은 개별 라우터 판정, `data-selected` 가 포함 여부, `preview-group` 은 그룹별 판정으로 그룹이 둘 이상일 때) |
 | `data-testid="embedding-url"`, `"embedding-model"`, `"chat-url"`, `"chat-model"` | AI 서버 입력 |

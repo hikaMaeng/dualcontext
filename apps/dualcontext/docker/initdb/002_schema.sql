@@ -87,6 +87,24 @@ ALTER TABLE router_config ALTER COLUMN procedure_method DROP NOT NULL;
 ALTER TABLE router_config ALTER COLUMN procedure_top_k DROP NOT NULL;
 ALTER TABLE router_config ALTER COLUMN procedure_prompt DROP NOT NULL;
 
+-- Router instances (named stage pipelines for picking researchers) and researcher groups. A group is the unit a router
+-- is assigned to; a researcher belongs to exactly one group. Group 1 / router 1 (the former "global router") are
+-- inserted by the server at start (see src/server/routing/groups), which also fills researchers.group_id.
+CREATE TABLE IF NOT EXISTS routers (
+  id         serial PRIMARY KEY,
+  name       text NOT NULL UNIQUE,
+  stage      jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS researcher_groups (
+  id          serial PRIMARY KEY,
+  name        text NOT NULL UNIQUE,
+  description text NOT NULL DEFAULT '',
+  router_id   integer NOT NULL REFERENCES routers(id) ON DELETE RESTRICT,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE researchers ADD COLUMN IF NOT EXISTS group_id integer REFERENCES researcher_groups(id) ON DELETE RESTRICT;
+
 -- Writer: how the final context is made. At most one is active.
 CREATE TABLE IF NOT EXISTS writers (
   id         serial PRIMARY KEY,

@@ -44,5 +44,6 @@ export enum RSC {
   COMMON_ROUTING_NONE_MESSAGE = "common.routing.none.message",
   COMMON_ROUTING_STEPS_LABEL = "common.routing.steps.label",
   COMMON_ROUTING_PARTS_LABEL = "common.routing.parts.label",
-  COMMON_ROUTING_INDIVIDUAL_LABEL = "common.routing.individual.label"
+  COMMON_ROUTING_INDIVIDUAL_LABEL = "common.routing.individual.label",
+  COMMON_ROUTING_GROUPS_LABEL = "common.routing.groups.label"
 }

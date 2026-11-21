@@ -43,11 +43,13 @@
 
 | 테이블 | 내용 |
 | --- | --- |
-| `researchers` | 조사원. `type` + `config(jsonb)`, 키워드, 라우팅 임베딩 캐시, `default_procedure_id`(기본 프로시저, `procedures(id)` `ON DELETE SET NULL`) |
+| `researchers` | 조사원. `type` + `config(jsonb)`, 키워드, 라우팅 임베딩 캐시, `default_procedure_id`(기본 프로시저, `procedures(id)` `ON DELETE SET NULL`), `group_id`(소속 그룹, `researcher_groups(id)` `ON DELETE RESTRICT`, NOT NULL 기본 1) |
 | `procedures` | 프로시저(독립). 이름 유일 |
 | `researcher_procedures` | 조사원이 소유하는 프로시저 연결(순서 포함) |
 | `plan_config` | 1행(`id=1`). `config` jsonb 에 계획 설정(`ContextPlanConfig`: 모드 · 한도 · 통과조건 · 프롬프트 4종). 기본 행은 서버 시작 시 코드가 넣는다(`ensurePlanConfig`, 기본 `classic`) |
-| `router_config` | 1행. `pipeline` jsonb 에 질의 분해와 1단계(조사원) · 2단계(프로시저)의 라우팅 단계 목록 전체(옛 단일 방법 열은 변환용으로만 남음) |
+| `router_config` | 1행. `pipeline` jsonb 에 질의 분해와 2단계(프로시저)의 라우팅 단계 목록(옛 단일 방법 열은 변환용으로만 남음. 옛 배포의 `researcher` 키는 첫 시작에 `routers` 로 옮기고 이후 읽지 않음) |
+| `routers` | 라우터 인스턴스(조사원 선택 파이프라인). `name` 유일, `stage` jsonb(`{ steps[] }`). 기본 행(id 1 「전역 라우터」)은 서버 시작 때 코드가 넣는다(`ensureRoutingDefaults`, `src/server/routing/groups`) |
+| `researcher_groups` | 조사원 그룹. `name` 유일, `router_id` → `routers(id)` `ON DELETE RESTRICT`(NOT NULL). 기본 행(id 1 「전역」) |
 | `writers` | 라이터. 엔진 · 호출 방식 · 프롬프트, 활성은 최대 1개 |
 | `ai_server` | 1행. 임베딩/LLM 서버 주소 · 모델 · (쓰기 전용) API 키 |
 | `augment_runs` | 시험 실행 로그. 질의 · 상태 · 소요 시간 · 라우팅 방법 · 설정 스냅샷(jsonb) · 쌍과 자료(jsonb) · 컨텍스트. 최근 500건만 보관. 목록용 파생 열(트리거가 채움): `researcher_names` · `procedure_names`(text[], GIN), `search_tsv`(tsvector, GIN), `query_embedding`(double precision[]) + `embedding_key`(임베딩 모델 이름). 계획 모드 실행은 `plan`(jsonb, `PlanTrace`)과 진행 중 `plan_progress`(jsonb `{stage, detail?, at}`)를 더 남긴다 |

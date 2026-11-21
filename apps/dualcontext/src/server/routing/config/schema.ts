@@ -15,7 +15,7 @@ const stage = z.object({ steps: z.array(step).min(1).max(6) });
 /** 단계(stage) 하나의 검증 스키마. 조사원의 개별 라우터도 같은 모양이다. */
 export const stageSchema = stage;
 
-/** 라우터 설정의 검증 스키마. 저장할 때와 읽을 때 같은 것을 쓴다. */
+/** 라우터 공통 설정(질의 분해 + 프로시저 단계)의 검증 스키마. 저장할 때와 읽을 때 같은 것을 쓴다. 조사원 선택 파이프라인은 라우터 인스턴스(routers 테이블)가 따로 가진다. */
 export const routerConfigSchema = z.object({
   split: z.object({
     method: z.enum(["none", "heuristic", "llm"]),
@@ -24,6 +24,5 @@ export const routerConfigSchema = z.object({
     partTopK: z.number().int().min(1).max(5),
     prompt: z.string().min(1)
   }),
-  researcher: stage,
   procedure: stage
 });

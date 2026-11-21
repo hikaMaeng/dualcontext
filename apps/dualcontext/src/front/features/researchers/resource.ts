@@ -6,6 +6,8 @@ export enum RSC {
   RESEARCHERS_TYPE_FOLDER_TEXT = "researchers.type.folder.text",
   RESEARCHERS_TYPE_CRAWLER_TEXT = "researchers.type.crawler.text",
   RESEARCHERS_KEYWORDS_LABEL = "researchers.keywords.label",
+  RESEARCHERS_GROUP_LABEL = "researchers.group.label",
+  RESEARCHERS_GROUP_HINT_MESSAGE = "researchers.group.hint.message",
   RESEARCHERS_PROCEDURES_LABEL = "researchers.procedures.label",
   RESEARCHERS_DEFAULT_PROCEDURE_LABEL = "researchers.default.procedure.label",
   RESEARCHERS_DEFAULT_PROCEDURE_NONE_TEXT = "researchers.default.procedure.none.text",

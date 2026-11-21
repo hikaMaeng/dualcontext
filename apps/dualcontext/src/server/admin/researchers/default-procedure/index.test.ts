@@ -19,7 +19,7 @@ test("연결되지 않은 프로시저를 기본으로 두면 이유를 돌려�
 
 function app(current: number | null = null) {
   const queries: { text: string; values: unknown[] }[] = [];
-  const row = { id: 1, name: "A", description: "", keywords: [], enabled: true, type: "folder", config: {}, router: null, defaultProcedureId: 2, procedureIds: [1, 2] };
+  const row = { id: 1, name: "A", description: "", keywords: [], enabled: true, type: "folder", config: {}, router: null, groupId: 1, defaultProcedureId: 2, procedureIds: [1, 2] };
   const client = {
     query: async (text: string, values: unknown[] = []) => {
       queries.push({ text, values });

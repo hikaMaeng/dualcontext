@@ -5,7 +5,7 @@ import type { Researcher } from "dualcontext_domain/common";
 import { changeFilter, clampPage, filterResearchers, initialQuery, isFiltering, pageCount, pageOf } from "./index";
 
 const r = (id: number, over: Partial<Researcher> = {}): Researcher => ({
-  id, name: `조사원${id}`, description: "", keywords: [], enabled: true, type: "pgvector", config: {}, procedureIds: [], defaultProcedureId: null, router: null, ...over
+  id, name: `조사원${id}`, description: "", keywords: [], enabled: true, type: "pgvector", config: {}, procedureIds: [], defaultProcedureId: null, groupId: 1, router: null, ...over
 });
 const ids = (items: Researcher[]) => items.map((item) => item.id);
 

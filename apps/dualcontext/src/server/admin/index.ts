@@ -10,7 +10,9 @@ import { crawlRouter } from "./crawl/index.js";
 import { planRouter } from "./plan/index.js";
 import { proceduresRouter } from "./procedures/index.js";
 import { researchersRouter } from "./researchers/index.js";
+import { researcherGroupsRouter } from "./researcher-groups/index.js";
 import { routerRouter } from "./router/index.js";
+import { routersRouter } from "./routers/index.js";
 import { runsRouter, startRun } from "./runs/index.js";
 import { writersRouter } from "./writers/index.js";
 
@@ -22,6 +24,8 @@ export function adminRouter(deps: Deps) {
   router.use(crawlRouter(deps));
   router.use(proceduresRouter(deps.pool));
   router.use(routerRouter(deps));
+  router.use(routersRouter(deps.pool));
+  router.use(researcherGroupsRouter(deps.pool));
   router.use(planRouter(deps.pool));
   router.use(writersRouter(deps.pool));
   router.use(aiServerRouter(deps.pool, deps.model));

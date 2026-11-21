@@ -47,7 +47,7 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 | --- | --- |
 | `GET /health`, `GET /api/health` | DB 왕복이 되면 `200 { status:"ok", service, database:"ok" }`, 안 되면 `503` |
 | `GET /api/admin/status` | PostgreSQL · pgvector · textsearch_ko 버전, 한국어 설정 유무, 분석 예시 + 실행 계측: `queues.{chat,embed}`(`workers` 소비자 수 · `inFlight` · `maxInFlight` · `queued` 대기 · `delayed` 재시도 대기 · `dispatched` 발행 · `retried` 재시도 · `cancelled`), `collect.{web,store,crawl,codebase}`(조사원 수집 큐, 같은 지표, 큐가 없는 시험 구성이면 `null`), `activeRuns`(진행 중 실행 수), `eventLoop`(`p50` · `p99` · `max` ms · `samples`, **읽으면 비워진다**) |
-| `GET/POST /api/admin/researchers`, `PUT/DELETE /api/admin/researchers/:id` | 조사원. 본문 `{ name, description, keywords, enabled, type, config, procedureIds, defaultProcedureId?, router? }`. `defaultProcedureId`(정수 또는 `null`. 생략하면 생성은 `null`, **`PUT` 은 기존 값을 유지**하되 새 `procedureIds` 에서 빠졌으면 `null`; 명시한 `null` 은 해제)는 **기본 프로시저**로, 프로시저 라우팅이 하나도 고르지 못했을 때 대신 붙는다(폴백, `internals.md`). **`procedureIds` 안의 id 여야 한다**: 아니면 `400 { error }`(연결을 해제하면서 그것을 기본으로 남기는 요청도 같다. 자동으로 해제하지 않으니 호출자가 `null` 로 바꾸거나 연결을 유지한다). 응답과 목록(`GET`)에도 `defaultProcedureId` 가 담긴다. 프로시저를 삭제하면 DB 가 `null` 로 되돌린다. `router` 는 **개별 라우터**(`{ steps[] }`, 전역 라우터의 조사원 단계와 같은 모양, 1~6단계)이고 `null`(기본)이면 전역 라우터가 고른다. 응답에도 `router` 가 담긴다 |
+| `GET/POST /api/admin/researchers`, `PUT/DELETE /api/admin/researchers/:id` | 조사원. 본문 `{ name, description, keywords, enabled, type, config, procedureIds, defaultProcedureId?, groupId?, router? }`. `groupId`(소속 **조사원 그룹** id, 아래 「조사원 그룹」)는 생략하면 생성은 기본 그룹(1), **`PUT` 은 기존 소속을 유지**한다(없는 그룹이면 `500`: 외래 키). 응답과 목록에도 `groupId` 가 담긴다. `defaultProcedureId`(정수 또는 `null`. 생략하면 생성은 `null`, **`PUT` 은 기존 값을 유지**하되 새 `procedureIds` 에서 빠졌으면 `null`; 명시한 `null` 은 해제)는 **기본 프로시저**로, 프로시저 라우팅이 하나도 고르지 못했을 때 대신 붙는다(폴백, `internals.md`). **`procedureIds` 안의 id 여야 한다**: 아니면 `400 { error }`(연결을 해제하면서 그것을 기본으로 남기는 요청도 같다. 자동으로 해제하지 않으니 호출자가 `null` 로 바꾸거나 연결을 유지한다). 응답과 목록(`GET`)에도 `defaultProcedureId` 가 담긴다. 프로시저를 삭제하면 DB 가 `null` 로 되돌린다. `router` 는 **개별 라우터**(`{ steps[] }`, 라우터 인스턴스의 `stage` 와 같은 모양, 1~6단계)이고 `null`(기본)이면 소속 그룹의 라우터가 고른다. 응답에도 `router` 가 담긴다 |
 | `GET/POST/DELETE /api/admin/researchers/:id/crawl` | 크롤러 조사원 전용(다른 타입이면 `404`). `GET`: 캐시 상태 `{ status(idle/running/ok/error), running, pages, chunks, finishedAt, error }`. `POST`: 지금 백그라운드로 크롤을 시작하고 `202`(이미 돌고 있으면 그 크롤에 합류). `DELETE`: 크롤한 페이지·조각과 상태를 지운다(크롤 중이면 `409`) |
 | `GET/POST /api/admin/procedures`, `PUT/DELETE /api/admin/procedures/:id` | 프로시저 |
 | `GET/PUT /api/admin/router` | 라우터 설정(질의 분해 + 단계별 라우팅 단계 파이프라인). `PUT` 본문은 아래 형태 그대로이며 zod 로 검증한다 |
@@ -94,14 +94,28 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 
 아이템 하나는 기존 경로(라우팅 · 수집 · 프로시저 · 라이터)로 질의 `이름: 설명` 을 증강하고, 사전 아이템 컨텍스트를 라이터에 함께 준다. 응답 해석 규칙은 `plan/parse`(코드펜스 · 잡설 허용, 파서마다 기대 모양의 첫 JSON 후보, 아이템 목록은 잘못된 항목 버림, 평가는 `score` 숫자와 `missing` 배열(빈 배열 가능)이 필수이고 항목이 하나라도 틀리면 실패, 이름 80 · 설명 600 · 이유 400자 상한, 부족 항목 보존 100개, 점수 0~100 정수 클램프). 바깥 텍스트는 `<<<이름 … 이름>>>` 구분자 안에 들어가며 값 속 `<<<`/`>>>` 는 `‹‹‹`/`›››` 로 바뀐다. 시작 시 저장된 프롬프트가 옛 기본값과 글자까지 같으면 새 기본값으로 바뀐다(고친 프롬프트는 유지).
 
+## 라우터 인스턴스와 조사원 그룹(`/routers`, `/researcher-groups`)
+
+조사원 선택 라우터는 전역 설정이 아니라 **조사원 · 라이터처럼 여러 개를 만드는 인스턴스**다. 조사원은 정확히 한 **그룹**에 속하고, 라우터는 **그룹에 할당**된다(개별 라우터는 여전히 조사원 자체에 둔다). 기본 그룹(id 1, 「전역」)과 그 라우터(id 1, 「전역 라우터」)는 서버 시작 때 만들어지며 옛 「전역 라우터」의 조사원 선택 단계가 그대로 첫 라우터가 된다.
+
+| 호출 | 설명 |
+| --- | --- |
+| `GET /api/admin/routers` | `[{ id, name, stage: { steps[] }, groups: ["이 라우터를 쓰는 그룹 이름"…] }]` |
+| `POST /api/admin/routers`, `PUT /api/admin/routers/:id` | 본문 `{ name, stage }`(`stage` 는 1~6단계, 개별 라우터와 같은 검증). 이름이 겹치면 `409`, 없는 id 는 `404`(PUT) |
+| `DELETE /api/admin/routers/:id` | 그룹이 쓰는 라우터는 `409`(외래 키는 `ON DELETE RESTRICT`) |
+| `GET /api/admin/researcher-groups` | `[{ id, name, description, routerId, researcherCount }]` |
+| `POST /api/admin/researcher-groups`, `PUT /api/admin/researcher-groups/:id` | 본문 `{ name, description?, routerId }`. 없는 `routerId` 는 `400`, 이름 중복은 `409` |
+| `DELETE /api/admin/researcher-groups/:id` | 기본 그룹(1)과 소속 조사원이 있는 그룹은 `409`(조사원을 다른 그룹으로 옮긴 뒤 지운다) |
+
+그룹은 후보 풀이다. 그룹마다 자기 라우터가 **자기 소속 조사원들 안에서만** 고르고, 그룹 사이는 경쟁하지 않는다(`internals.md` 「그룹 라우터 결정」).
+
 ## 라우터 설정(`/router`)
 
-설정 하나는 문서(`router_config.pipeline` jsonb)다: **질의 분해 → 1단계(`researcher`) → 2단계(`procedure`)**. 각 단계(stage)는 라우팅 단계(step)의 **파이프라인**이다. 후보 전체에서 시작해 단계가 위에서 아래로 후보를 더 좁히며, 마지막 단계가 남긴 것이 선택이다. 단계가 후보를 비우면 남은 단계는 돌지 않는다(선택 없음).
+공통 설정 하나는 문서(`router_config.pipeline` jsonb)다: **질의 분해(`split`) + 2단계(`procedure`)**. 1단계(조사원 선택)의 파이프라인은 여기 없고 **라우터 인스턴스**(`/routers`)가 가지며 **조사원 그룹**(`/researcher-groups`)에 할당된다(아래). 각 단계(stage)는 라우팅 단계(step)의 **파이프라인**이다. 후보 전체에서 시작해 단계가 위에서 아래로 후보를 더 좁히며, 마지막 단계가 남긴 것이 선택이다. 단계가 후보를 비우면 남은 단계는 돌지 않는다(선택 없음).
 
 ```json
 {
   "split": { "method": "heuristic", "maxParts": 4, "minChars": 12, "partTopK": 1, "prompt": "…" },
-  "researcher": { "steps": [ { "type": "embedding", "topK": 3, "minScore": 0.67, "margin": 0.05, "parts": true, "onError": "keyword" } ] },
   "procedure":  { "steps": [ { "type": "embedding", "topK": 1, "minScore": 0, "margin": 1, "parts": true, "onError": "keyword" } ] }
 }
 ```
@@ -120,6 +134,10 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 | `embedding` | `topK`, `minScore`(0~1), `margin`(0~1) | 질의와 후보 글의 코사인. `minScore` 미만, 최고 점수에서 `margin` 넘게 뒤처진 후보, 상위 `topK` 밖을 제외한다. `minScore` 0 · `margin` 1 이면 각 기준을 쓰지 않는다 |
 | `keyword` | `topK` | 후보 키워드(프로시저는 적용 조건)가 질의에 들어 있는 정도의 상위 `topK`. 맞는 것이 없으면 **비운다**(`keyword-none`). 임의의 후보를 붙이지 않는다 |
 | `llm` | `topK`, `prompt`, `showScores`, `allowNone` | 입력 후보 목록을 LLM 에 주고 id 배열로 고르게 한다. 프롬프트 변수 `{{query}}` `{{topK}}` `{{candidates}}`. `showScores` 면 앞 임베딩 단계의 유사도를 목록에 곁들인다. `allowNone` 이면 빈 배열(「없음」)을 존중하고, 아니면 빈 답은 무시하고 입력을 `topK` 개로 줄여 유지한다. 답에 id 배열이 없으면 실패다 |
+
+`GET /api/admin/router` 는 위 문서를, `PUT` 은 같은 모양을 검증해 저장한다(옛 배포가 문서에 남긴 `researcher` 키는 읽을 때 무시하고, 첫 시작에 첫 라우터 인스턴스로 옮겨 간다). `GET /router/defaults` 는 `{ config, stage, prompts }`(공통 설정 기본값, 새 라우터 인스턴스의 시작 `stage`, 프롬프트 기본값)이다.
+
+`POST /api/admin/router/preview` 본문 `{ query, config?, routers?, procedures? }`: `config` 는 저장하지 않은 공통 설정, `routers` 는 저장하지 않은 라우터 단계 `[{ id, stage }]`(그 id 의 저장된 `stage` 대신 쓴다). 응답 `asked[]` 의 각 항목에 `groups`(그룹별 라우터 판정)와 `individual` 이 있다.
 
 `mode`(실행 로그의 「조사원 라우팅」)는 실제로 돈 단계들을 `>` 로 잇는다(예: `embedding>llm`). 실패한 단계는 `llm-failed(사유)->skip` 처럼 남는다. 각 단계의 입력 · 출력 후보 수와 걸린 시간(ms)은 `steps[]` 와 실행 로그 `routing.researcherSteps` 에 있다.
 

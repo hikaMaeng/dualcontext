@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import type { Procedure, Researcher, ResearcherType } from "dualcontext_domain/common";
+import type { Procedure, Researcher, ResearcherGroup, ResearcherType } from "dualcontext_domain/common";
 import { Button } from "../../../components/ui/button";
 import { Checkbox, Input, Select } from "../../../components/ui/input";
 import { Field } from "../../../components/layout";
@@ -15,6 +15,7 @@ type Props = {
   /** 고친 조사원. null 이면 새로 만든다. */
   item: Researcher | null;
   procedures: Procedure[];
+  groups: ResearcherGroup[];
   /** 개별 라우터를 처음 켤 때 채울 LLM 단계의 기본 프롬프트(서버가 준다). */
   individualPrompt: string;
   /** 저장된 조사원을 알린다(목록을 다시 읽고, 새로 만든 것이면 그 뷰로 옮긴다). */
@@ -24,7 +25,7 @@ type Props = {
 };
 
 /** 조사원 하나의 편집 폼. 조사원이 바뀌면 부모가 key 로 새로 만든다(입력 상태가 이어지지 않게). */
-export function ResearcherForm({ item, procedures, individualPrompt, onSaved, onDeleted, t }: Props) {
+export function ResearcherForm({ item, procedures, groups, individualPrompt, onSaved, onDeleted, t }: Props) {
   const [form, setForm] = useState<Form>(item ? toForm(item) : blank);
   const [state, setState] = useState<"idle" | "saved" | "failed">("idle");
 
@@ -131,6 +132,12 @@ export function ResearcherForm({ item, procedures, individualPrompt, onSaved, on
         </Select>
       </Field>
       <p className="max-w-3xl text-sm text-muted">{t[RSC.RESEARCHERS_DEFAULT_PROCEDURE_HINT_MESSAGE]}</p>
+      <Field label={t[RSC.RESEARCHERS_GROUP_LABEL]}>
+        <Select data-testid="researcher-group-select" value={form.groupId} onChange={(e) => set("groupId", e.target.value)}>
+          {groups.map((group) => <option key={group.id} value={String(group.id)}>{group.name}</option>)}
+        </Select>
+      </Field>
+      <p className="max-w-3xl text-sm text-muted">{t[RSC.RESEARCHERS_GROUP_HINT_MESSAGE]}</p>
       <fieldset className="grid gap-3 rounded-md border border-line p-3">
         <legend className="px-1 text-sm text-muted">{t[RSC.RESEARCHERS_ROUTER_LEGEND_LABEL]}</legend>
         <label className="flex items-center gap-2 text-sm">

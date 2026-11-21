@@ -18,7 +18,9 @@ const common = {
   procedureIds: z.array(z.number().int()).default([]),
   /** 기본 프로시저: 프로시저 라우팅이 하나도 고르지 못했을 때 대신 붙는다. procedureIds 안의 것이어야 한다. 생략하면 생성은 null, 수정은 기존 값을 유지한다(연결이 풀렸으면 null). */
   defaultProcedureId: z.number().int().nullable().optional(),
-  /** 개별 라우터(조사원 하나를 쓸지 판정하는 단계 파이프라인). null 이면 전역 라우터가 고른다. */
+  /** 소속 그룹. 생략하면 생성은 기본 그룹(1), 수정은 기존 소속을 유지한다(그룹을 모르는 옛 클라이언트가 PUT 해도 소속이 바뀌지 않는다). */
+  groupId: z.number().int().optional(),
+  /** 개별 라우터(조사원 하나를 쓸지 판정하는 단계 파이프라인). null 이면 소속 그룹의 라우터가 고른다. */
   router: stageSchema.nullable().default(null)
 };
 
@@ -52,7 +54,7 @@ const body = z.discriminatedUnion("type", [
   if (problem) context.addIssue({ code: "custom", path: ["defaultProcedureId"], message: problem });
 });
 
-const select = `select r.id, r.name, r.description, r.keywords, r.enabled, r.type, r.config, r.router, r.default_procedure_id as "defaultProcedureId",
+const select = `select r.id, r.name, r.description, r.keywords, r.enabled, r.type, r.config, r.router, r.group_id as "groupId", r.default_procedure_id as "defaultProcedureId",
   coalesce((select array_agg(rp.procedure_id order by rp.position, rp.procedure_id)
               from researcher_procedures rp where rp.researcher_id = r.id), '{}') as "procedureIds"
   from researchers r`;
@@ -77,10 +79,10 @@ async function save(pool: pg.Pool, id: number | null, data: z.infer<typeof body>
     const defaultProcedureId = data.defaultProcedureId !== undefined ? data.defaultProcedureId : id === null ? null : await keptDefault(client, id, data.procedureIds);
     const { rows } = await client.query<{ id: number }>(
       id === null
-        ? `insert into researchers (name, description, keywords, enabled, type, config, router, default_procedure_id) values ($1, $2, $3, $4, $5, $6, $7, $8) returning id`
-        : `update researchers set name = $1, description = $2, keywords = $3, enabled = $4, type = $5, config = $6, router = $7, default_procedure_id = $8, embedding_key = null
-            where id = $9 returning id`,
-      [data.name, data.description, data.keywords, data.enabled, data.type, data.config, data.router === null ? null : JSON.stringify(data.router), defaultProcedureId, ...(id === null ? [] : [id])]
+        ? `insert into researchers (name, description, keywords, enabled, type, config, router, default_procedure_id, group_id) values ($1, $2, $3, $4, $5, $6, $7, $8, coalesce($9, 1)) returning id`
+        : `update researchers set name = $1, description = $2, keywords = $3, enabled = $4, type = $5, config = $6, router = $7, default_procedure_id = $8, group_id = coalesce($9, group_id), embedding_key = null
+            where id = $10 returning id`,
+      [data.name, data.description, data.keywords, data.enabled, data.type, data.config, data.router === null ? null : JSON.stringify(data.router), defaultProcedureId, data.groupId ?? null, ...(id === null ? [] : [id])]
     );
     if (rows.length === 0) throw new Error("not found");
     await client.query("delete from researcher_procedures where researcher_id = $1", [rows[0].id]);

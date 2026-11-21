@@ -1,5 +1,6 @@
 import type pg from "pg";
 import { ensureRouterConfig } from "../routing/config/index.js";
+import { ensureRoutingDefaults } from "../routing/groups/index.js";
 import { procedurePresets } from "./presets/procedures.js";
 import { researcherPresets } from "./presets/researchers.js";
 
@@ -64,6 +65,7 @@ async function ensurePresets(pool: pg.Pool) {
 
 export async function ensureDefaults(pool: pg.Pool) {
   await ensureRouterConfig(pool);
+  await ensureRoutingDefaults(pool);
   // 컨테이너에서 호스트의 로컬 모델 서버에 닿는 주소. 관리자가 AI 서버 설정에서 바꾼다.
   await pool.query(
     `insert into ai_server (id, embedding_base_url, embedding_model, chat_base_url, chat_model)
