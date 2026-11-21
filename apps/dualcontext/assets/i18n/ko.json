@@ -547,7 +547,7 @@
   "router.instances.usedby.none.text": "없음",
   "router.instances.failed.alert": "라우터를 저장하거나 지우지 못했습니다. 이름이 겹치거나 그룹이 쓰는 라우터는 지울 수 없습니다.",
   "router.groups.heading.text": "조사원 그룹",
-  "router.groups.hint.message": "그룹은 조사원이 속하는 묶음이자 라우터가 할당되는 단위입니다. 그룹마다 할당된 라우터가 그 그룹 조사원들 안에서만 고르며, 그룹 사이는 경쟁하지 않습니다. 1번 그룹(전역)이 기본 그룹이고 지울 수 없습니다. 코드 조사원처럼 임베딩 유사도만으로 고르면 안 되는 조사원은 별도 그룹에 모아 그 그룹에 맞는 라우터를 할당하세요. 조사원의 소속은 조사원 화면에서 고릅니다.",
+  "router.groups.hint.message": "그룹은 조사원이 속하는 묶음이자 라우터가 할당되는 단위입니다. 그룹마다 할당된 라우터가 그 그룹 조사원들 안에서만 고르며, 그룹 사이는 경쟁하지 않습니다. 1번 그룹(전역)이 기본 그룹이고 지울 수 없습니다. 코드 조사원처럼 임베딩 유사도만으로 고르면 안 되는 조사원은 별도 그룹에 모아 그 그룹에 맞는 라우터를 할당하세요. 조사원의 소속은 조사원 화면에서 고릅니다. 이 그룹 조사원의 프로시저 선택도 그룹에 할당한 「프로시저 선택 라우터」로 할 수 있고, 「공통 설정 사용」이면 위 공통 설정의 프로시저 단계로 고릅니다.",
   "router.groups.list.label": "조사원 그룹 목록",
   "router.groups.new.heading.text": "새 그룹",
   "router.groups.row.name.label": "그룹 이름",
@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "그룹 삭제",
   "router.groups.row.failed.alert": "그룹을 저장하거나 지우지 못했습니다. 이름이 겹치거나 소속 조사원이 있는 그룹은 지울 수 없습니다.",
   "router.preview.groups.label": "그룹별 라우터 판정",
-  "common.routing.groups.label": "그룹별 라우터"
+  "common.routing.groups.label": "그룹별 라우터",
+  "router.groups.row.procedurerouter.label": "프로시저 선택 라우터",
+  "router.groups.row.procedurerouter.common.text": "공통 설정 사용"
 }

@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "حذف المجموعة",
   "router.groups.row.failed.alert": "تعذّر حفظ المجموعة أو حذفها. يجب أن تكون الأسماء فريدة، ولا يمكن حذف مجموعة ما زال فيها باحثون.",
   "router.preview.groups.label": "نتائج الموجّه لكل مجموعة",
-  "common.routing.groups.label": "الموجّهات لكل مجموعة"
+  "common.routing.groups.label": "الموجّهات لكل مجموعة",
+  "router.groups.row.procedurerouter.label": "موجّه الإجراءات",
+  "router.groups.row.procedurerouter.common.text": "استخدام الإعداد المشترك"
 }

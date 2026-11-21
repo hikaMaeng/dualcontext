@@ -103,6 +103,8 @@ CREATE TABLE IF NOT EXISTS researcher_groups (
   router_id   integer NOT NULL REFERENCES routers(id) ON DELETE RESTRICT,
   created_at  timestamptz NOT NULL DEFAULT now()
 );
+-- Optional router for picking the procedures of this group's researchers; NULL = the common procedure stage (router_config).
+ALTER TABLE researcher_groups ADD COLUMN IF NOT EXISTS procedure_router_id integer REFERENCES routers(id) ON DELETE RESTRICT;
 ALTER TABLE researchers ADD COLUMN IF NOT EXISTS group_id integer REFERENCES researcher_groups(id) ON DELETE RESTRICT;
 
 -- Writer: how the final context is made. At most one is active.

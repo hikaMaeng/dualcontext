@@ -105,10 +105,14 @@ ${r.keywords.join(", ")}`),
     },
 
     async selectProcedures(query: string, researcher: Researcher, linked: Procedure[]): Promise<Selection<Procedure>> {
-      const config = await readConfig();
+      const [config, routing] = await Promise.all([readConfig(), readGroups()]);
+      // 그룹이 프로시저 라우터를 할당받았으면 그 라우터의 단계로, 아니면 공통 설정의 프로시저 단계로 고른다.
+      const group = routing.groups.find((entry) => entry.id === researcher.groupId) ?? routing.groups[0];
+      const assigned = group?.procedureRouterId == null ? undefined : routing.routers.find((entry) => entry.id === group.procedureRouterId);
+      if (group?.procedureRouterId != null && !assigned) throw new Error(`researcher group ${group.name} has no procedure router (id ${group.procedureRouterId})`);
       // 기본 프로시저는 후보가 아니다(폴백으로만 붙는다). 범용 문구가 구체적 프로시저보다 앞서는 것을 막는다.
       const candidates = linked.filter((procedure) => procedure.enabled && procedure.id !== researcher.defaultProcedureId);
-      return runPipeline(config.procedure, candidates, {
+      return runPipeline(assigned?.stage ?? config.procedure, candidates, {
         query,
         embedQuery: queryEmbedder(query),
         vectorsOf: (items) => embeddingsFor("procedures", items, (p) => `${p.name}\n${p.appliesWhen.join(", ")}\n${p.impacts.join(" ")}\n${p.steps.join(" ")}`),

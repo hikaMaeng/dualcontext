@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "Supprimer le groupe",
   "router.groups.row.failed.alert": "Le groupe n'a pas pu être enregistré ou supprimé. Les noms doivent être uniques et un groupe qui contient encore des chercheurs ne peut pas être supprimé.",
   "router.preview.groups.label": "Résultats du routeur par groupe",
-  "common.routing.groups.label": "Routeurs par groupe"
+  "common.routing.groups.label": "Routeurs par groupe",
+  "router.groups.row.procedurerouter.label": "Routeur de procédures",
+  "router.groups.row.procedurerouter.common.text": "Utiliser le réglage commun"
 }

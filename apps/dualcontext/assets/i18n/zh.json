@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "删除分组",
   "router.groups.row.failed.alert": "无法保存或删除分组。名称不能重复,仍有调查员的分组不能删除。",
   "router.preview.groups.label": "各分组路由器结果",
-  "common.routing.groups.label": "各分组路由器"
+  "common.routing.groups.label": "各分组路由器",
+  "router.groups.row.procedurerouter.label": "流程路由器",
+  "router.groups.row.procedurerouter.common.text": "使用公共设置"
 }

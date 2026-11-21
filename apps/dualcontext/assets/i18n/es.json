@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "Eliminar grupo",
   "router.groups.row.failed.alert": "No se pudo guardar o eliminar el grupo. Los nombres deben ser únicos y un grupo con investigadores no se puede eliminar.",
   "router.preview.groups.label": "Resultados del enrutador por grupo",
-  "common.routing.groups.label": "Enrutadores por grupo"
+  "common.routing.groups.label": "Enrutadores por grupo",
+  "router.groups.row.procedurerouter.label": "Enrutador de procedimientos",
+  "router.groups.row.procedurerouter.common.text": "Usar la configuración común"
 }

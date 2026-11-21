@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { Researcher, ResearcherGroup, RouterInstance, StageConfig } from "dualcontext_domain/common";
+import type { Procedure, Researcher, ResearcherGroup, RouterInstance, StageConfig } from "dualcontext_domain/common";
 import type { ModelClient } from "../model/index.js";
 import { defaultRouterConfig } from "./config/index.js";
 import type { Routing } from "./groups/index.js";
@@ -11,7 +11,7 @@ const researcher = (id: number, name: string, description: string, router: Resea
   id, name, description, keywords: [], enabled: true, type: "folder", config: {}, procedureIds: [], defaultProcedureId: null, groupId, router
 });
 
-const group = (id: number, name: string, routerId: number): ResearcherGroup => ({ id, name, description: "", routerId });
+const group = (id: number, name: string, routerId: number): ResearcherGroup => ({ id, name, description: "", routerId, procedureRouterId: null });
 const instance = (id: number, name: string, stage: StageConfig): RouterInstance => ({ id, name, stage });
 
 /** 글에 「날씨」가 있으면 [1,0], 아니면 [0,1]. 코사인은 같은 방향이면 1, 직교면 0 이다. */
@@ -121,4 +121,21 @@ test("그룹의 라우터를 찾을 수 없거나 그룹이 하나도 없으면 
   const dangling: Routing = { groups: [group(1, "전역", 9)], routers: [] };
   await assert.rejects(() => setup(dangling).selectors.selectResearchers("질의", [researcher(1, "a", "b")]), /has no router/);
   await assert.rejects(() => setup({ groups: [], routers: [] }).selectors.selectResearchers("질의", [researcher(1, "a", "b")]), /no researcher groups/);
+});
+
+const procedure = (id: number, name: string): Procedure => ({ id, name, appliesWhen: [name], steps: [], impacts: [], outputFormat: "", enabled: true });
+
+test("프로시저 선택: 그룹에 프로시저 라우터가 있으면 그 단계로, 없으면 공통 설정의 단계로 고른다", async () => {
+  const llm: StageConfig = { steps: [{ type: "llm", topK: 1, prompt: "{{candidates}}", showScores: false, allowNone: true, parts: false, onError: "none" }] };
+  const routing = routingOf(globalStage(), { groups: [{ ...group(2, "코드", 1), procedureRouterId: 2 }], routers: [instance(2, "코드 프로시저 LLM", llm)] });
+  const candidates = [procedure(10, "버그 분석"), procedure(11, "리팩터링")];
+  const code = researcher(8, "저장소", "코드", null, 2);
+  const withLlm = setup(routing, () => "[11]");
+  const picked = await withLlm.selectors.selectProcedures("구조 개선", code, candidates);
+  assert.deepEqual(picked.selected.map((p) => p.name), ["리팩터링"], "그룹 라우터(LLM)가 골랐다");
+  assert.equal(withLlm.prompts.length, 1);
+  // 전역 그룹의 조사원은 공통 설정(임베딩 상위 1개)을 쓰므로 LLM 을 부르지 않는다.
+  const common = setup(routing, () => "[11]");
+  await common.selectors.selectProcedures("구조 개선", researcher(1, "문서", "x"), candidates);
+  assert.equal(common.prompts.length, 0);
 });

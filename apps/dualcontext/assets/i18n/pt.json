@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "Excluir grupo",
   "router.groups.row.failed.alert": "Não foi possível salvar ou excluir o grupo. Os nomes devem ser únicos e um grupo que ainda tem pesquisadores não pode ser excluído.",
   "router.preview.groups.label": "Resultados do roteador por grupo",
-  "common.routing.groups.label": "Roteadores por grupo"
+  "common.routing.groups.label": "Roteadores por grupo",
+  "router.groups.row.procedurerouter.label": "Roteador de procedimentos",
+  "router.groups.row.procedurerouter.common.text": "Usar a configuração comum"
 }

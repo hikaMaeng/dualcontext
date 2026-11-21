@@ -547,7 +547,7 @@
   "router.instances.usedby.none.text": "None",
   "router.instances.failed.alert": "The router could not be saved or deleted. Names must be unique, and a router used by a group cannot be deleted.",
   "router.groups.heading.text": "Researcher groups",
-  "router.groups.hint.message": "A group is the set a researcher belongs to and the unit a router is assigned to. The router assigned to a group chooses only among that group's researchers, and groups do not compete with each other. Group 1 (global) is the default group and cannot be deleted. Researchers that must not be chosen by embedding similarity alone, such as code researchers, belong in a separate group with a suitable router. A researcher's group is chosen on the Researchers page.",
+  "router.groups.hint.message": "A group is the set a researcher belongs to and the unit a router is assigned to. The router assigned to a group chooses only among that group's researchers, and groups do not compete with each other. Group 1 (global) is the default group and cannot be deleted. Researchers that must not be chosen by embedding similarity alone, such as code researchers, belong in a separate group with a suitable router. A researcher's group is chosen on the Researchers page. The procedures of this group's researchers can also be chosen by a \"Procedure router\" assigned to the group; \"Use the common setting\" uses the procedure step of the common settings above.",
   "router.groups.list.label": "Researcher group list",
   "router.groups.new.heading.text": "New group",
   "router.groups.row.name.label": "Group name",
@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "Delete group",
   "router.groups.row.failed.alert": "The group could not be saved or deleted. Names must be unique, and a group that still has researchers cannot be deleted.",
   "router.preview.groups.label": "Per-group router results",
-  "common.routing.groups.label": "Per-group routers"
+  "common.routing.groups.label": "Per-group routers",
+  "router.groups.row.procedurerouter.label": "Procedure router",
+  "router.groups.row.procedurerouter.common.text": "Use the common setting"
 }

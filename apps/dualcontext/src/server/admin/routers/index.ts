@@ -11,7 +11,7 @@ type Row = { id: number; name: string; stage: StageConfig; groups: string[] };
 /** 라우터 인스턴스와 그것을 쓰는 그룹 이름들. */
 async function list(pool: pg.Pool): Promise<(RouterInstance & { groups: string[] })[]> {
   const { rows } = await pool.query<Row>(
-    `select r.id, r.name, r.stage, coalesce((select array_agg(g.name order by g.id) from researcher_groups g where g.router_id = r.id), '{}') as groups from routers r order by r.id`
+    `select r.id, r.name, r.stage, coalesce((select array_agg(g.name order by g.id) from researcher_groups g where g.router_id = r.id or g.procedure_router_id = r.id), '{}') as groups from routers r order by r.id`
   );
   return rows;
 }
@@ -57,7 +57,7 @@ export function routersRouter(pool: pg.Pool) {
 
   router.delete("/routers/:id", async (request, response) => {
     const id = Number(request.params.id);
-    const { rows } = await pool.query<{ used: number }>(`select count(*)::int as used from researcher_groups where router_id = $1`, [id]);
+    const { rows } = await pool.query<{ used: number }>(`select count(*)::int as used from researcher_groups where router_id = $1 or procedure_router_id = $1`, [id]);
     if (rows[0].used > 0) return void response.status(409).json({ error: "router is assigned to a researcher group" });
     await pool.query(`delete from routers where id = $1`, [id]);
     response.status(204).end();

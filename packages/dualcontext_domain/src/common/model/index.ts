@@ -76,7 +76,18 @@ export type RouterInstance = { id: number; name: string; stage: StageConfig };
  * 조사원 그룹: 조사원이 속하는 묶음이자 라우터가 할당되는 단위. 그룹마다 자기 라우터로 자기 조사원들 안에서만 고른다(그룹 사이는 경쟁하지 않는다).
  * 1번 그룹이 기본 그룹(옛 「전역 라우터」)이며 지울 수 없다. 코드처럼 임베딩 유사도만으로 고르면 안 되는 조사원은 별도 그룹에 모아 그 그룹에 맞는 라우터를 할당한다.
  */
-export type ResearcherGroup = { id: number; name: string; description: string; routerId: number };
+export type ResearcherGroup = {
+  id: number;
+  name: string;
+  description: string;
+  /** 이 그룹의 조사원 선택 라우터(라우터 인스턴스 id). */
+  routerId: number;
+  /**
+   * 이 그룹 조사원의 프로시저 선택 라우터(라우터 인스턴스 id). null 이면 라우터 공통 설정의 프로시저 단계를 쓴다.
+   * 같은 라우터 인스턴스(단계 파이프라인)를 쓰되, 후보가 조사원이 아니라 프로시저다.
+   */
+  procedureRouterId: number | null;
+};
 
 /** 복합 질의(여러 분야를 한 번에 묻는 질의)를 하위 질문으로 나누는 방법. */
 export type SplitMethod = "none" | "heuristic" | "llm";

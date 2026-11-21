@@ -11,7 +11,7 @@ export type Routing = { groups: ResearcherGroup[]; routers: RouterInstance[] };
 
 export async function readRouting(pool: pg.Pool): Promise<Routing> {
   const [groups, routers] = await Promise.all([
-    pool.query<ResearcherGroup>(`select id, name, description, router_id as "routerId" from researcher_groups order by id`),
+    pool.query<ResearcherGroup>(`select id, name, description, router_id as "routerId", procedure_router_id as "procedureRouterId" from researcher_groups order by id`),
     pool.query<{ id: number; name: string; stage: unknown }>(`select id, name, stage from routers order by id`)
   ]);
   return { groups: groups.rows, routers: routers.rows.map((row) => ({ id: row.id, name: row.name, stage: stageSchema.parse(row.stage) })) };

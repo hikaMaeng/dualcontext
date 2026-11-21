@@ -102,9 +102,9 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 | --- | --- |
 | `GET /api/admin/routers` | `[{ id, name, stage: { steps[] }, groups: ["이 라우터를 쓰는 그룹 이름"…] }]` |
 | `POST /api/admin/routers`, `PUT /api/admin/routers/:id` | 본문 `{ name, stage }`(`stage` 는 1~6단계, 개별 라우터와 같은 검증). 이름이 겹치면 `409`, 없는 id 는 `404`(PUT) |
-| `DELETE /api/admin/routers/:id` | 그룹이 쓰는 라우터는 `409`(외래 키는 `ON DELETE RESTRICT`) |
-| `GET /api/admin/researcher-groups` | `[{ id, name, description, routerId, researcherCount }]` |
-| `POST /api/admin/researcher-groups`, `PUT /api/admin/researcher-groups/:id` | 본문 `{ name, description?, routerId }`. 없는 `routerId` 는 `400`, 이름 중복은 `409` |
+| `DELETE /api/admin/routers/:id` | 그룹이 쓰는(조사원 선택 · 프로시저 선택 어느 쪽이든) 라우터는 `409`(외래 키는 `ON DELETE RESTRICT`) |
+| `GET /api/admin/researcher-groups` | `[{ id, name, description, routerId, procedureRouterId, researcherCount }]` |
+| `POST /api/admin/researcher-groups`, `PUT /api/admin/researcher-groups/:id` | 본문 `{ name, description?, routerId, procedureRouterId? }`. `routerId` 는 조사원 선택 라우터, `procedureRouterId`(`null`/생략 = 공통 설정의 프로시저 단계)는 이 그룹 조사원의 **프로시저 선택** 라우터(같은 라우터 인스턴스를 후보만 프로시저로 돌린다). 없는 라우터 id 는 `400`, 이름 중복은 `409` |
 | `DELETE /api/admin/researcher-groups/:id` | 기본 그룹(1)과 소속 조사원이 있는 그룹은 `409`(조사원을 다른 그룹으로 옮긴 뒤 지운다) |
 
 그룹은 후보 풀이다. 그룹마다 자기 라우터가 **자기 소속 조사원들 안에서만** 고르고, 그룹 사이는 경쟁하지 않는다(`internals.md` 「그룹 라우터 결정」).

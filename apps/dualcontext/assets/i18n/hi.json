@@ -558,5 +558,7 @@
   "router.groups.row.delete.button": "समूह हटाएँ",
   "router.groups.row.failed.alert": "समूह सहेजा या हटाया नहीं जा सका। नाम अद्वितीय होने चाहिए, और जिस समूह में अभी शोधकर्ता हैं उसे हटाया नहीं जा सकता।",
   "router.preview.groups.label": "समूह के अनुसार राउटर परिणाम",
-  "common.routing.groups.label": "समूह के अनुसार राउटर"
+  "common.routing.groups.label": "समूह के अनुसार राउटर",
+  "router.groups.row.procedurerouter.label": "प्रक्रिया राउटर",
+  "router.groups.row.procedurerouter.common.text": "सामान्य सेटिंग का उपयोग करें"
 }
