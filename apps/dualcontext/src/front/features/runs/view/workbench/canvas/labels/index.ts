@@ -1,6 +1,7 @@
 import type { Texts } from "../../../../../../i18n";
 import { RSC as ROOT } from "../../../../../../resource";
 import { itemStatusText } from "../../../../../../components/plan-labels";
+import { flow } from "../../../../../../components/token-usage/format";
 import { formatSeconds } from "../../../../format";
 import type { NodeKind, NodeState, RunGraphGroup, RunGraphNode } from "../../model";
 import { RSC } from "../resource";
@@ -37,6 +38,12 @@ const seconds = (ms: number, t: Texts) => `${formatSeconds(ms)}${t[ROOT.COMMON_S
  * 전체 이름은 호출하는 쪽이 title · aria-label 로 따로 둔다.
  */
 export function nodeText(node: RunGraphNode, t: Texts, query: string): { title: string; sub: string; meta: string } {
+  const text = baseText(node.tokens ? { ...node, chars: undefined } : node, t, query);
+  // 토큰 장부가 있으면 글자 수 자리에 입력 · 출력 토큰을 적는다.
+  return node.tokens ? { ...text, meta: [text.meta, flow(node.tokens.input, node.tokens.output)].filter((part) => part !== "").join(" · ") } : text;
+}
+
+function baseText(node: RunGraphNode, t: Texts, query: string): { title: string; sub: string; meta: string } {
   const round = node.round !== undefined ? `${t[RSC.RUNS_CANVAS_ROUND_TEXT]} ${node.round}` : "";
   const final = node.final ? t[RSC.RUNS_CANVAS_FINAL_TEXT] : "";
   const parts = (list: (string | false | undefined)[]) => list.filter((entry): entry is string => Boolean(entry)).join(" · ");

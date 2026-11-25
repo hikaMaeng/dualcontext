@@ -48,7 +48,9 @@ test("일시 오류(503)는 큐에 지연 재투입되어 성공하고, 시도 �
     answer(res);
   }, async ({ pool, hits }) => {
     const model = createModelClient(pool, "", control());
-    assert.deepEqual(await model.chatDetailed("q"), { text: "답", attempts: 2 });
+    const { tokens, ...outcome } = await model.chatDetailed("q");
+    assert.deepEqual(outcome, { text: "답", attempts: 2 });
+    assert.equal(tokens?.source, "estimate");
     assert.equal(hits.length, 2);
     await model.close();
   });

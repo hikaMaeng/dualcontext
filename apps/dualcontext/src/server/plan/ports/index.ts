@@ -1,10 +1,11 @@
-import { isRunAborted, runNodeKey, type Answer, type AugmentResult, type ContextPlanConfig, type ItemDraft, type LlmCall, type NodeProvided } from "dualcontext_domain/common";
+import { isRunAborted, runNodeKey, type Answer, type AugmentResult, type ContextPlanConfig, type ItemDraft, type LlmCall, type NodeProvided, type UsageStage } from "dualcontext_domain/common";
 import type { ItemBuild, PlanPorts, Provided } from "dualcontext_domain/server";
 import { answerPrompts } from "../../answer/index.js";
 import { augment, type Deps } from "../../augment/base/index.js";
 import { recordModel, type NodeSink } from "../calls/index.js";
 import { parseAnalyze, parseAssess, parseDedupe, parseEvaluate, parsePrerequisites, parseSynthesis } from "../parse/index.js";
 import { prepareProvided } from "../provided/index.js";
+import { usageScope, withUsage } from "../../tokens/scope/index.js";
 
 const failure = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -24,6 +25,9 @@ export const buildKey = (item: ItemDraft) => `${item.name}\u0000${item.descripti
 
 /** 아이템 하나를 조사할 때 쓰는 질의. 설명이 자기완결적이므로 원래 질의 없이도 라우팅 · 수집이 된다. */
 export const itemQuery = (item: ItemDraft) => `${item.name}: ${item.description}`;
+
+/** 아이템 노드의 계측 꼬리표. 위치(id)가 없는 호출은 노드를 붙이지 않는다. */
+const itemTags = (stage: UsageStage, item: string | undefined) => ({ ...(item ? { node: runNodeKey.item(item) } : {}), stage });
 
 /** 빈틈이 있을 때 라우팅 · 수집에 쓰는 문장. 아이템 질의를 대체하지 않고 덧붙인다(빈틈 목록이 빠뜨린 것이 있어도 원래 주제는 조사한다). */
 export const searchQuery = (item: ItemDraft, gaps: string[]) => `${itemQuery(item)}\n더 찾을 것: ${gaps.join("; ")}`;
@@ -100,7 +104,7 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       const rec = recordModel(deps.model, "assess");
       const prompt = fillPlanPrompt(prompts.assess, { query, item: itemQuery(item), provided: numbered(prepared) });
       try {
-        return await generate(() => rec.model.chat(prompt), parseAssess);
+        return await withUsage(itemTags("assess", ref?.item), () => generate(() => rec.model.chat(prompt), parseAssess));
       } finally {
         if (ref?.item) {
           attempts.set(ref.item, { assess: rec.calls(), synthesize: [] });
@@ -113,7 +117,14 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       const rec = recordModel(deps.model, "synthesize");
       const prompt = fillPlanPrompt(prompts.synthesize, { query, item: itemQuery(item), provided: numbered(prepared) });
       try {
-        return await generate(() => rec.model.chat(prompt), parseSynthesis);
+        const context = await withUsage(itemTags("synthesize", ref?.item), () => generate(() => rec.model.chat(prompt), parseSynthesis));
+        // 조사를 생략한 아이템의 컨텍스트는 이 글이다(자료 없음).
+        if (ref?.item && context.trim() !== "") {
+          const { ledger } = usageScope();
+          ledger?.materials(runNodeKey.item(ref.item), []);
+          ledger?.context(runNodeKey.item(ref.item), context);
+        }
+        return context;
       } finally {
         if (ref?.item) {
           const attempt = { ...attemptOf(ref.item), synthesize: rec.calls() };
@@ -128,7 +139,7 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       const rec = recordModel(deps.model, "analyze");
       try {
         const prompt = fillPlanPrompt(prompts.analyze, { query, max: String(config.maxItems) });
-        return await generate(() => rec.model.chat(prompt), (text) => parseAnalyze(text, config.maxItems));
+        return await withUsage({ node: runNodeKey.analyze, stage: "analyze" }, () => generate(() => rec.model.chat(prompt), (text) => parseAnalyze(text, config.maxItems)));
       } finally {
         if (ref) onNode?.(runNodeKey.analyze, { calls: rec.calls() });
       }
@@ -142,7 +153,7 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       });
       const rec = recordModel(deps.model, "prerequisites");
       try {
-        return await generate(() => rec.model.chat(prompt), (text) => parsePrerequisites(text, config.maxNeedsPerItem));
+        return await withUsage(itemTags("prerequisites", ref?.item), () => generate(() => rec.model.chat(prompt), (text) => parsePrerequisites(text, config.maxNeedsPerItem)));
       } finally {
         if (ref?.item) onNode?.(runNodeKey.item(ref.item), { prerequisitesCalls: rec.calls() });
       }
@@ -156,7 +167,7 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       });
       const rec = recordModel(deps.model, "dedupe");
       try {
-        return await generate(() => rec.model.chat(prompt), (text) => parseDedupe(text, candidates.length, existing.map((entry) => entry.id)));
+        return await withUsage({ ...(ref ? { node: runNodeKey.dedupe(ref.round, ref.level) } : {}), stage: "dedupe" }, () => generate(() => rec.model.chat(prompt), (text) => parseDedupe(text, candidates.length, existing.map((entry) => entry.id))));
       } finally {
         if (ref) onNode?.(runNodeKey.dedupe(ref.round, ref.level), { calls: rec.calls() });
       }
@@ -173,7 +184,7 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       let result: AugmentResult;
       try {
         const tools = { ...deps, model: rec.model };
-        result = gaps && gaps.length > 0 ? await base(tools, itemQuery(item), writerId, sent, searchQuery(item, gaps)) : await base(tools, itemQuery(item), writerId, sent);
+        result = await withUsage(itemTags("other", ref?.item), () => (gaps && gaps.length > 0 ? base(tools, itemQuery(item), writerId, sent, searchQuery(item, gaps)) : base(tools, itemQuery(item), writerId, sent)));
       } catch (error) {
         if (ref?.item) onNode?.(runNodeKey.item(ref.item), { ...patch, calls: rec.calls(), augment: null, error: failure(error) });
         throw error;
@@ -203,7 +214,7 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       const prompt = context.trim() === "" ? fill(answerPrompts.before, { query }) : fill(answerPrompts.after, { query, context });
       const rec = recordModel(deps.model, "answer");
       try {
-        const text = await rec.model.chat(prompt);
+        const text = await withUsage({ ...(ref ? { node: runNodeKey.answer(ref.round) } : {}), stage: "answer" }, () => rec.model.chat(prompt));
         record.lastAnswer = { context, answer: { text, error: null, ms: Date.now() - started } };
         return text;
       } finally {
@@ -215,7 +226,7 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       // 부족 항목은 자르지 않고 전부 돌려준다: 통과 판정(maxMissing)은 전체 개수로, 보강 수(maxNewItems)는 플래너가 자른다.
       const rec = recordModel(deps.model, "evaluate");
       try {
-        return await generate(() => rec.model.chat(prompt), parseEvaluate);
+        return await withUsage({ ...(ref ? { node: runNodeKey.evaluate(ref.round) } : {}), stage: "evaluate" }, () => generate(() => rec.model.chat(prompt), parseEvaluate));
       } finally {
         if (ref) onNode?.(runNodeKey.evaluate(ref.round), { calls: rec.calls() });
       }

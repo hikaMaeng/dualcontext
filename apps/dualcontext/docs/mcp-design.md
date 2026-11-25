@@ -57,7 +57,7 @@
 본문 앞에 고정 머리를 붙인다(텍스트 content 하나).
 
 ```
-[dualcontext] effort=high coverage=ok sources=3 reflections=2 elapsed=94s
+[dualcontext] effort=high coverage=ok sources=3 reflections=2 elapsed=94s context_tokens=1820 input_tokens=45210 output_tokens=9130
 next: -
 ---
 <컨텍스트 본문. 조사원별 섹션, 웹 결과는 「검증되지 않은 보조 자료」 섹션>

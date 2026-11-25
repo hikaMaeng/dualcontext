@@ -6,6 +6,7 @@ import { collect } from "../../collect/index.js";
 import type { CollectQueues } from "../../collect/queues/index.js";
 import type { ModelClient } from "../../model/index.js";
 import { createSelectors } from "../../routing/index.js";
+import { usageScope, withUsage } from "../../tokens/scope/index.js";
 import { createWriter, loadWriter } from "../../writer/index.js";
 
 /** 서버가 가진 의존성 묶음. MCP 도구와 관리자 API 가 같은 것을 쓴다. */
@@ -28,20 +29,32 @@ export type Deps = {
  */
 export async function augment(deps: Deps, query: string, writerId?: number, provided?: Provided[], search?: string) {
   const selectors = createSelectors(deps.pool, deps.model);
+  const writer = createWriter(deps.model, await loadWriter(deps.pool, writerId));
   const ports: AugmentPorts = {
     listResearchers: () => listResearchers(deps.pool),
     listProceduresOf: (researcher) => listProceduresOf(deps.pool, researcher.id),
-    split: selectors.split,
-    selectResearchers: selectors.selectResearchers,
-    selectProcedures: selectors.selectProcedures,
+    // 단계마다 계측 꼬리표를 단다: 그 안의 모델 요청이 어느 일에 쓰였는지 장부에 남는다.
+    split: (text) => withUsage({ stage: "split" }, () => selectors.split(text)),
+    selectResearchers: (text, researchers, options) => withUsage({ stage: "researcher-routing" }, () => selectors.selectResearchers(text, researchers, options)),
+    selectProcedures: (text, researcher, linked) => withUsage({ stage: "procedure-routing", researcher: researcher.name }, () => selectors.selectProcedures(text, researcher, linked)),
     collect: (researcher, text) =>
-      collect(deps.pool, deps.model, deps.dataDir, researcher, text, {
-        ...(deps.signal ? { signal: deps.signal } : {}),
-        ...(deps.collectors ? { queues: deps.collectors } : {}),
-        ...(deps.runKey !== undefined ? { runKey: deps.runKey } : {})
-      }),
-    writer: createWriter(deps.model, await loadWriter(deps.pool, writerId))
+      withUsage({ stage: "collect", researcher: researcher.name }, () =>
+        collect(deps.pool, deps.model, deps.dataDir, researcher, text, {
+          ...(deps.signal ? { signal: deps.signal } : {}),
+          ...(deps.collectors ? { queues: deps.collectors } : {}),
+          ...(deps.runKey !== undefined ? { runKey: deps.runKey } : {})
+        })
+      ),
+    writer: {
+      mode: writer.mode,
+      // 쌍 하나만 받는 호출(per_pair)은 그 조사원의 몫이다.
+      write: (text, pairs, given) => withUsage({ stage: "writer", ...(pairs.length === 1 ? { researcher: pairs[0].researcher.name } : {}) }, () => writer.write(text, pairs, given))
+    }
   };
   const given = provided && provided.length > 0 ? provided : undefined;
-  return search === undefined ? augmentQuery(query, ports, given) : augmentQuery(query, ports, given, { search });
+  const result = await (search === undefined ? augmentQuery(query, ports, given) : augmentQuery(query, ports, given, { search }));
+  const { ledger, node = "query" } = usageScope();
+  ledger?.materials(node, result.pairs);
+  ledger?.context(node, result.context);
+  return result;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Answers, AugmentPair, PlanTrace, RoutingTrace, RunSource, McpEffort } from "dualcontext_domain/common";
+import type { Answers, AugmentPair, PlanTrace, RoutingTrace, RunSource, McpEffort, RunUsage } from "dualcontext_domain/common";
 import { api } from "./api";
 
 export type RunStatus = "running" | "ok" | "error";
@@ -47,6 +47,8 @@ export type RunDetail = {
    * 상세 본문은 크므로 여기 없고 `GET /runs/:id/nodes/:key` 로 노드를 고를 때 읽는다. 옛 실행은 없다(또는 빈 배열).
    */
   nodes?: string[];
+  /** 토큰 장부. 진행 중에는 그때까지의 값이고, 계측 전의 실행은 null(또는 없음). */
+  usage?: RunUsage | null;
 };
 
 const pollMs = 3000;

@@ -30,7 +30,7 @@ export function createLocalRunner(deps: Deps, engine?: RunAugmentEngine): ToolRu
     try {
       const outcome = await done;
       if (outcome.error !== null || outcome.result === null) return { isError: true, text: buildError(outcome.error ?? "no result") };
-      return { isError: false, text: buildReply({ effort, result: outcome.result, plan: outcome.plan, elapsedMs: Date.now() - started }) };
+      return { isError: false, text: buildReply({ effort, result: outcome.result, plan: outcome.plan, elapsedMs: Date.now() - started, usage: outcome.usage }) };
     } finally {
       progressBus.off(String(runId), onProgress);
       signal.removeEventListener("abort", cancel);

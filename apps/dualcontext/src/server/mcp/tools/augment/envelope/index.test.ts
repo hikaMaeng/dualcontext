@@ -50,6 +50,13 @@ test("평가 실패로 멈춘 high 도 충분함을 확인하지 못했으므로
   assert.equal(coverageOf({ effort: "high", result: result("본문"), plan: trace("evaluation-failed") }), "partial");
 });
 
+test("토큰 장부가 있으면 머리에 컨텍스트 크기와 만드느라 쓴 입력 · 출력 토큰이 붙고, 컨텍스트가 없으면 크기는 0", () => {
+  const tally = { calls: 1, failed: 0, measured: 1, input: 100, output: 20, reasoning: 0, estimatedInput: 90, estimatedOutput: 18, ms: 1 };
+  const usage = { tokenizer: "t", entries: [{ ...tally, node: "classic", stage: "writer" as const, kind: "chat" as const, model: "m" }, { ...tally, node: "classic", stage: "split" as const, kind: "chat" as const, model: "m" }], materials: [], contexts: {}, context: { tokens: 7, chars: 12 } };
+  assert.match(buildReply({ effort: "light", result: result("본문"), plan: null, elapsedMs: 0, usage }), /elapsed=0s context_tokens=7 input_tokens=200 output_tokens=40\n/);
+  assert.match(buildReply({ effort: "light", result: result(""), plan: null, elapsedMs: 0, usage }), /context_tokens=0 input_tokens=200/);
+});
+
 test("오류 한 줄", () => {
   assert.equal(buildError("라우팅\n실패"), "error: 라우팅 실패. next: effort=light, or answer without context.");
 });

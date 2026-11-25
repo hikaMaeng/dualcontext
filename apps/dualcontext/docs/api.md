@@ -24,7 +24,7 @@
 응답 형식:
 
 ```
-[dualcontext] effort=high coverage=ok sources=3 reflections=2 elapsed=94s
+[dualcontext] effort=high coverage=ok sources=3 reflections=2 elapsed=94s context_tokens=1820 input_tokens=45210 output_tokens=9130
 next: -
 missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때만, 여러 줄)
 ---
@@ -52,7 +52,7 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 | `GET/POST /api/admin/procedures`, `PUT/DELETE /api/admin/procedures/:id` | 프로시저 |
 | `GET/PUT /api/admin/router` | 라우터 설정(질의 분해 + 단계별 라우팅 단계 파이프라인). `PUT` 본문은 아래 형태 그대로이며 zod 로 검증한다 |
 | `GET /api/admin/router/defaults` | 기본 설정과 기본 프롬프트(`{ config, prompts: { researcher, procedure, split, individual } }`). 화면이 새 LLM 단계를 채울 때 쓴다 |
-| `POST /api/admin/router/preview` | `{ query, config?, procedures? }`. 질의 하나의 라우팅만 돌린다(수집 · 라이터 없음). `config` 를 주면 **저장하지 않은 그 설정으로** 돌린다(저장된 설정은 그대로). `procedures: false` 면 2단계를 돌리지 않는다. 응답: `parts`(하위 질문), `selected`, `asked[]`(통째 질의와 하위 질문별 `selected · mode · steps[] · individual[]`; `individual` 은 개별 라우터를 가진 조사원마다 `{ researcher, selected, mode, steps[] }`), `scores`, `procedures[]`, `ms` |
+| `POST /api/admin/router/preview` | `{ query, config?, procedures? }`. 질의 하나의 라우팅만 돌린다(수집 · 라이터 없음). `config` 를 주면 **저장하지 않은 그 설정으로** 돌린다(저장된 설정은 그대로). `procedures: false` 면 2단계를 돌리지 않는다. 응답: `parts`(하위 질문), `selected`, `asked[]`(통째 질의와 하위 질문별 `selected · mode · steps[] · individual[]`; `individual` 은 개별 라우터를 가진 조사원마다 `{ researcher, selected, mode, steps[] }`), `scores`, `procedures[]`, `ms`, `usage`(이 미리보기의 토큰 장부 `RunUsage`, 저장하지 않는다) |
 | `GET/POST /api/admin/writers`, `PUT/DELETE /api/admin/writers/:id`, `POST /api/admin/writers/:id/activate` | 라이터 |
 | `GET/PUT /api/admin/ai-server` | AI 서버 설정. 응답에 API 키는 없고 `hasApiKey` 만 있다 |
 | `GET /api/admin/ai-server/models?kind=embedding\|chat` | 저장된 설정으로 서버의 모델 목록을 불러온다(연결 시험 겸용). 실패 시 `502` |
@@ -69,6 +69,10 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 | `GET /*` | 빌드된 프런트(SPA 폴백) |
 
 요청 본문 검증은 zod 로 하고, 실패하면 `400`.
+
+## 토큰 사용량
+
+실행 상세(`GET /runs/:id` · SSE)의 `usage`(`RunUsage` 또는 `null`), 실행 목록 항목의 `tokens`(`{ input, output, context }`, 계측 전 실행에는 없다), 노드 상세 호출의 `tokens`. 뜻은 [token-usage](token-usage.md).
 
 ## MCP 응답
 

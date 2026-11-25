@@ -133,6 +133,7 @@ apps/
     docs/             이 서비스의 문서(개요 · 구조 · API · 내부 동작 · 설계 · MCP 가이드)
   crawler/            사이트 크롤러 조사원용 헤드리스 브라우저 컨테이너(Docker 전용)
 packages/
+  tokenizer/          토큰 수 계산 라이브러리(바이트 수준 BPE, 런타임 의존성 없음)
   dualcontext_domain/ 도메인 타입과 순수 로직(계획기 · 증강 · 라우팅 규칙)
 scripts/              deploy 등
 test/                 실서버 검증 스크립트와 결과

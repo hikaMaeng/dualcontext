@@ -1,6 +1,7 @@
-import type { Answers, PlanItem, PlanStep, PlanTrace, RunSource } from "dualcontext_domain/common";
-import { runNodeKey } from "dualcontext_domain/common";
+import type { Answers, PlanItem, PlanStep, PlanTrace, RunSource, RunUsage } from "dualcontext_domain/common";
+import { runNodeKey, sumTally } from "dualcontext_domain/common";
 import type { RunStatus } from "../../../../../lib/run";
+import { entriesOf } from "./usage";
 
 /**
  * 실행 로그를 한 장의 그래프로 본다. 이 모듈은 실행 상세(질의 · 계획 trace · 답변)에서 노드 · 간선 · 분류 그래프(그룹)를 만드는 순수 함수다.
@@ -45,6 +46,8 @@ export type RunGraphNode = {
   missing?: number;
   /** 최종 답변 노드인가(answer:after 이거나 최종으로 쓰인 라운드 답변). */
   final?: boolean;
+  /** 이 노드가 쓴 입력 · 출력 토큰(채팅 · 임베딩 합). 장부에 항목이 없으면 없다. */
+  tokens?: { input: number; output: number };
   /** 서버에 이 노드의 상세 문서가 저장돼 있는가(detail.nodes 에 키가 있다). */
   hasDoc: boolean;
 };
@@ -73,6 +76,7 @@ export type GraphInput = {
   plan?: PlanTrace | null;
   answers: Partial<Answers> | null;
   nodes?: string[];
+  usage?: RunUsage | null;
 };
 
 type Step<K extends PlanStep["kind"]> = Extract<PlanStep, { kind: K }>;
@@ -224,6 +228,12 @@ export function buildRunGraph(run: GraphInput): RunGraph {
   // 최종 답변 노드가 없는 실행(MCP): 답변 라운드가 있으면 그 마지막, classic 이면 증강 노드, 그 밖에는 질의 분해(없으면 질의).
   const noFinal = lastRound >= 0 ? runNodeKey.answer(lastRound) : run.source !== "mcp" ? "query" : !plan ? runNodeKey.classic : ids.has(runNodeKey.analyze) ? runNodeKey.analyze : "query";
   const finalId = nodes.find((node) => node.final)?.id ?? noFinal;
+  for (const node of nodes) {
+    const own = entriesOf(run.usage, node.id);
+    if (own.length === 0) continue;
+    const { input, output } = sumTally(own);
+    node.tokens = { input, output };
+  }
   return { nodes, edges, groups, finalId };
 }
 

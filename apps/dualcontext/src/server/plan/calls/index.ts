@@ -39,7 +39,8 @@ export function recordModel(model: ModelClient, purpose?: LlmCall["purpose"]): {
         ms: Date.now() - started,
         at,
         ...(sent.truncated || out.truncated ? { truncated: true } : {}),
-        ...(outcome.attempts > 0 ? { attempts: outcome.attempts } : {})
+        ...(outcome.attempts > 0 ? { attempts: outcome.attempts } : {}),
+        ...(outcome.tokens ? { tokens: outcome.tokens } : {})
       });
       return outcome;
     } catch (error) {

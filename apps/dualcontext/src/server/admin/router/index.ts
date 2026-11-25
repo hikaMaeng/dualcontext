@@ -8,6 +8,8 @@ import { stageSchema } from "../../routing/config/schema.js";
 import { readRouting } from "../../routing/groups/index.js";
 import { individualPrompt, procedurePrompt, researcherPrompt, splitPrompt } from "../../routing/config/prompts.js";
 import { createSelectors } from "../../routing/index.js";
+import { createLedger } from "../../tokens/ledger/index.js";
+import { withUsage } from "../../tokens/scope/index.js";
 import { listProceduresOf } from "../procedures/index.js";
 import { listResearchers } from "../researchers/index.js";
 
@@ -49,13 +51,16 @@ export function routerRouter(deps: Deps) {
     };
     const selectors = createSelectors(deps.pool, deps.model, { config: async () => config, routing });
     const started = Date.now();
+    // 미리보기 한 번의 토큰 장부(저장하지 않고 응답에 싣는다).
+    const ledger = createLedger();
     try {
       const researchers = await listResearchers(pool);
-      const picked = await selectForQuery(parsed.data.query, researchers, selectors);
+      const picked = await withUsage({ ledger, stage: "researcher-routing" }, () => selectForQuery(parsed.data.query, researchers, selectors));
       const researcherMs = Date.now() - started;
       const procedures = [];
       for (const researcher of parsed.data.procedures ? picked.merged.selected : []) {
-        const selection = await selectors.selectProcedures(parsed.data.query, researcher, await listProceduresOf(pool, researcher.id));
+        const linked = await listProceduresOf(pool, researcher.id);
+        const selection = await withUsage({ ledger, stage: "procedure-routing", researcher: researcher.name }, () => selectors.selectProcedures(parsed.data.query, researcher, linked));
         procedures.push({ researcher: researcher.name, mode: selection.mode, selected: selection.selected.map((procedure) => procedure.name), steps: selection.steps ?? [] });
       }
       response.json({
@@ -66,6 +71,7 @@ export function routerRouter(deps: Deps) {
         scores: (picked.merged.scores ?? []).map((entry) => ({ name: researchers.find((researcher) => researcher.id === entry.id)?.name ?? String(entry.id), score: Number(entry.score.toFixed(4)), selected: entry.selected })),
         procedures,
         researcherMs,
+        usage: ledger.snapshot(),
         ms: Date.now() - started
       });
     } catch (error) {

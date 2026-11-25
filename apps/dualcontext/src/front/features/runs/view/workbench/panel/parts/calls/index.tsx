@@ -5,6 +5,10 @@ import { formatSeconds } from "../../../../../format";
 import { Section } from "../section";
 import { TextBox } from "../text-box";
 import { RSC } from "./resource";
+import { flow } from "../../../../../../../components/token-usage/format";
+import { RSC as TOKENS } from "../../../../../../../components/token-usage/resource";
+
+const sourceText = { server: TOKENS.TOKENS_SOURCE_SERVER_TEXT, estimate: TOKENS.TOKENS_SOURCE_ESTIMATE_TEXT, mixed: TOKENS.TOKENS_SOURCE_MIXED_TEXT } as const;
 
 const purposeText: Record<NonNullable<LlmCall["purpose"]>, RSC> = {
   analyze: RSC.RUNS_CALLS_ANALYZE_TEXT,
@@ -36,6 +40,11 @@ export function CallList({ calls, testId, title, t }: Props) {
                   <strong className={call.error ? "text-danger" : "text-fg"}>{t[RSC.RUNS_CALLS_CALL_TEXT]} {call.seq}</strong>
                   <span className="text-xs text-muted">{call.purpose ? t[purposeText[call.purpose]] : t[RSC.RUNS_CALLS_OTHER_TEXT]}</span>
                   <span className="text-xs text-muted">{formatSeconds(call.ms)}{t[ROOT.COMMON_SECONDS_TEXT]}</span>
+                  {call.tokens && (
+                    <span data-testid="run-call-tokens" data-input={call.tokens.input} data-output={call.tokens.output} data-source={call.tokens.source} className="text-xs tabular-nums text-muted">
+                      {flow(call.tokens.input, call.tokens.output)} {t[TOKENS.TOKENS_SIZE_LABEL]} · {t[sourceText[call.tokens.source]]}
+                    </span>
+                  )}
                   {call.truncated && <span className="rounded border border-line px-1.5 text-xs text-muted">{t[RSC.RUNS_CALLS_TRUNCATED_TEXT]}</span>}
                 </summary>
                 <div className="grid gap-2 border-t border-line p-3">

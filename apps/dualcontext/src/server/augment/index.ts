@@ -4,6 +4,7 @@ import { runNodeKey } from "dualcontext_domain/common";
 import { recordModel, type NodeSink } from "../plan/calls/index.js";
 import { readPlanConfig } from "../plan/config/index.js";
 import { buildKey, createPlanPorts, type BaseAugment } from "../plan/ports/index.js";
+import { withUsage } from "../tokens/scope/index.js";
 import { augment, type Deps } from "./base/index.js";
 
 export { augment, type Deps } from "./base/index.js";
@@ -71,7 +72,7 @@ export async function runAugment(deps: Deps, query: string, options: RunAugmentO
     // classic: 증강 한 번의 모델 호출(라우팅 · 프로시저 · 라이터)을 classic 노드로 남긴다. 라우팅 · 쌍 · 컨텍스트는 실행 행에 있다.
     const rec = recordModel(deps.model);
     try {
-      return { result: await engine.augment({ ...deps, model: rec.model }, query, options.writerId), plan: null };
+      return { result: await withUsage({ node: runNodeKey.classic }, () => engine.augment({ ...deps, model: rec.model }, query, options.writerId)), plan: null };
     } finally {
       options.onNode?.(runNodeKey.classic, { calls: rec.calls() });
     }

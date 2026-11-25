@@ -1,4 +1,4 @@
-import type { AugmentResult, McpEffort, PlanTrace } from "dualcontext_domain/common";
+import { sumTally, type AugmentResult, type McpEffort, type PlanTrace, type RunUsage } from "dualcontext_domain/common";
 
 /**
  * MCP 응답의 고정 머리 + 본문. 호스트가 본문을 읽지 않고도 수행 단계와 충분 여부를 알게 한다.
@@ -9,7 +9,7 @@ import type { AugmentResult, McpEffort, PlanTrace } from "dualcontext_domain/com
  */
 export type Coverage = "ok" | "partial" | "none";
 
-export type ReplyInput = { effort: McpEffort; result: AugmentResult; plan: PlanTrace | null; elapsedMs: number };
+export type ReplyInput = { effort: McpEffort; result: AugmentResult; plan: PlanTrace | null; elapsedMs: number; /** 이 호출의 토큰 장부. 없으면 토큰 항목을 싣지 않는다. */ usage?: RunUsage };
 
 const evaluated = (effort: McpEffort) => effort === "high" || effort === "xhigh";
 
@@ -31,12 +31,17 @@ function missingOf(plan: PlanTrace | null): { name: string; description: string 
 const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
 
 export function buildReply(input: ReplyInput): string {
-  const { effort, result, plan, elapsedMs } = input;
+  const { effort, result, plan, elapsedMs, usage } = input;
   const coverage = coverageOf(input);
   const sources = new Set(result.pairs.map((pair) => pair.researcher)).size;
   const head = [`[dualcontext] effort=${effort}`, `coverage=${coverage}`, `sources=${sources}`];
   if (evaluated(effort) && plan !== null) head.push(`reflections=${plan.rounds.length}`);
   head.push(`elapsed=${Math.round(elapsedMs / 1000)}s`);
+  // 돌려주는 컨텍스트의 크기(토크나이저로 센 값)와 이것을 만드느라 서버 안에서 쓴 입력 · 출력 토큰.
+  if (usage) {
+    const spent = sumTally(usage.entries);
+    head.push(`context_tokens=${coverage === "none" ? 0 : (usage.context?.tokens ?? 0)}`, `input_tokens=${spent.input}`, `output_tokens=${spent.output}`);
+  }
   // 올림 안내는 high 가 partial 일 때만 한다. 그 밖(none · xhigh · 평가 없는 단계)은 항상 「-」.
   const next = effort === "high" && coverage === "partial" ? "effort=xhigh" : "-";
   const lines = [head.join(" "), `next: ${next}`];

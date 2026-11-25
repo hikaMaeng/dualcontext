@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { RunAborted, isRunAborted } from "dualcontext_domain/common";
 import { DelayedSet } from "./delayed.js";
 import { RunRing } from "./ring.js";
@@ -56,6 +57,8 @@ type Task<I, O> = {
   resolve: (value: O) => void;
   reject: (error: unknown) => void;
   detach: (() => void) | undefined;
+  /** 접수한 쪽의 비동기 문맥에서 일을 돌린다(소비자 루프의 문맥이 아니라). 계측 꼬리표가 실행 사이에 섞이지 않게 한다. */
+  inContext: <R>(work: () => R) => R;
 };
 
 /**
@@ -137,7 +140,7 @@ export function createTaskQueue<I, O>(options: TaskQueueOptions<I, O>) {
     stats.dispatched += 1;
     stats.maxInFlight = Math.max(stats.maxInFlight, running.size);
     try {
-      const value = await options.attempt(task.input, { attempt: task.attempts, signal: controller.signal });
+      const value = await task.inContext(() => options.attempt(task.input, { attempt: task.attempts, signal: controller.signal }));
       // 늦게 도착한 옛 시도의 완료나 취소 뒤의 완료는 거부한다.
       if (task.cancelled || task.attemptId !== attemptId) return;
       settle(task, { ok: true, value });
@@ -205,7 +208,8 @@ export function createTaskQueue<I, O>(options: TaskQueueOptions<I, O>) {
           controller: undefined,
           resolve,
           reject,
-          detach: undefined
+          detach: undefined,
+          inContext: AsyncLocalStorage.snapshot()
         };
         if (signal) {
           const onAbort = () => cancel(task, signal.reason);

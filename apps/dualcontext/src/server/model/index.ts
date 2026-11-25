@@ -1,7 +1,10 @@
 import type pg from "pg";
+import type { CallTokens } from "dualcontext_domain/common";
 import { Agent, fetch } from "undici";
 import { createTaskQueue, RetryLater, type Priority, type QueueStats } from "../queue/index.js";
-import { AiServerError, EmptyContentError, maxJsonBytes, readBodyLimited, readErrorDetail, streamChat } from "./chat/index.js";
+import { chatTokens, embeddingTokens, recordAttempt, type ServerUsage } from "../tokens/measure/index.js";
+import { usageScope, type UsageScope } from "../tokens/scope/index.js";
+import { AiServerError, EmptyContentError, maxJsonBytes, newProgress, readBodyLimited, readErrorDetail, streamChat } from "./chat/index.js";
 import { backoffMs, isTransient } from "./retry/index.js";
 
 // 임베딩·모델 목록 호출용. 채팅은 chat/ 이 스트리밍으로 따로 다룬다(총 시간이 아니라 유휴 시간으로 끊는다).
@@ -33,8 +36,8 @@ export type AiServer = { embedding: Endpoint; chat: Endpoint };
 
 export class ModelNotConfigured extends Error {}
 
-/** 한 번의 논리 호출 결과. attempts = 네트워크 시도 수(일시 오류 재시도 포함). */
-export type ChatOutcome = { text: string; attempts: number };
+/** 한 번의 논리 호출 결과. attempts = 네트워크 시도 수(일시 오류 재시도 포함). tokens = 성공한 시도의 토큰(실패한 시도는 장부에만 남는다). */
+export type ChatOutcome = { text: string; attempts: number; tokens?: CallTokens };
 
 export type RunBinding = { runKey: string; signal: AbortSignal; priority?: Priority };
 
@@ -43,6 +46,7 @@ export type RunBinding = { runKey: string; signal: AbortSignal; priority?: Prior
  * - `forRun` 은 실행에 바인딩된 façade 를 돌려준다: runKey(공정성 단위)와 취소 신호가 모든 호출에 자동으로 붙는다.
  * - `background` 는 갱신 · 백필용(당기는 순서가 뒤, aging 으로 기아 방지). `pinned` 는 설정을 고정한다(DB 를 다시 읽지 않는다).
  * - 취소 · 일시 오류 재시도는 큐가 처리한다(RunAborted 는 재시도하지 않는다).
+ * - **토큰 계측의 단일 관문**: HTTP 시도 하나마다 접수 때의 꼬리표(tokens/scope)로 장부에 적는다(성공 · 실패 · 재시도 모두).
  */
 export interface ModelClient {
   settings(): Promise<AiServer>;
@@ -60,8 +64,8 @@ export interface ModelClient {
 }
 
 type Bound = { runKey?: string; signal?: AbortSignal; priority?: Priority; pinned?: AiServer };
-type ChatJob = { endpoint: Endpoint; prompt: string };
-type EmbedJob = { endpoint: Endpoint; model: string; texts: string[] };
+type ChatJob = { endpoint: Endpoint; prompt: string; scope: UsageScope };
+type EmbedJob = { endpoint: Endpoint; model: string; texts: string[]; scope: UsageScope };
 
 export function createModelClient(pool: pg.Pool, envApiKey: string, control: ChatControl = defaultChatControl): ModelClient {
   async function settings(): Promise<AiServer> {
@@ -99,11 +103,19 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
   const chatQueue = createTaskQueue<ChatJob, ChatOutcome>({
     workers: control.chatWorkers,
     attempt: async (job, { attempt, signal }) => {
+      const started = Date.now();
+      const progress = newProgress();
+      const measure = () => chatTokens(job.prompt, progress.content, progress.reasoning ?? "", progress.usage);
+      const record = (ok: boolean, tokens?: CallTokens) => recordAttempt(job.scope, { kind: "chat", model: job.endpoint.model, ok, ms: Date.now() - started, ...(tokens ? { tokens } : {}) });
       try {
-        const text = await streamChat(job.endpoint, job.prompt, control, signal);
+        const text = await streamChat(job.endpoint, job.prompt, control, signal, progress);
         if (text === "") throw new EmptyContentError("chat model returned empty content");
-        return { text, attempts: attempt };
+        const tokens = measure();
+        record(true, tokens);
+        return { text, attempts: attempt, tokens };
       } catch (error) {
+        // 서버가 받은 요청만 토큰을 쓴다. 장부가 없으면 실패한 시도를 셀 이유가 없다.
+        if (job.scope.ledger) record(false, progress.accepted ? measure() : undefined);
         return retryOrThrow(error, attempt, signal);
       }
     }
@@ -112,10 +124,18 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
   const embedQueue = createTaskQueue<EmbedJob, number[][]>({
     workers: control.embedWorkers,
     attempt: async (job, { attempt, signal }) => {
+      const started = Date.now();
+      // 장부가 없는 호출(실행 밖 백필 등)은 세지 않는다.
+      const record = (ok: boolean, usage?: ServerUsage) => {
+        if (job.scope.ledger) recordAttempt(job.scope, { kind: "embedding", model: job.model, ok, ms: Date.now() - started, ...(ok ? { tokens: embeddingTokens(job.texts, usage) } : {}) });
+      };
       try {
         const json = await call(job.endpoint, "/embeddings", { model: job.model, input: job.texts }, signal);
-        return (json.data as { index: number; embedding: number[] }[]).sort((a, b) => a.index - b.index).map((entry) => entry.embedding);
+        const vectors = (json.data as { index: number; embedding: number[] }[]).sort((a, b) => a.index - b.index).map((entry) => entry.embedding);
+        record(true, json.usage as ServerUsage | undefined);
+        return vectors;
       } catch (error) {
+        record(false);
         return retryOrThrow(error, attempt, signal);
       }
     }
@@ -131,14 +151,16 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
         return ((await call(endpoint, "/models", undefined, bound.signal)).data as { id: string }[]).map((model) => model.id);
       },
       async embed(texts) {
+        const scope = usageScope();
         const { embedding } = await resolve();
         if (!embedding.model) throw new ModelNotConfigured("embedding model is not configured");
-        return embedQueue.submit({ endpoint: embedding, model: embedding.model, texts }, submitOptions());
+        return embedQueue.submit({ endpoint: embedding, model: embedding.model, texts, scope }, submitOptions());
       },
       async chatDetailed(prompt) {
+        const scope = usageScope();
         const { chat } = await resolve();
         if (!chat.model) throw new ModelNotConfigured("chat model is not configured");
-        return chatQueue.submit({ endpoint: chat, prompt }, submitOptions());
+        return chatQueue.submit({ endpoint: chat, prompt, scope }, submitOptions());
       },
       async chat(prompt) {
         return (await client.chatDetailed(prompt)).text;

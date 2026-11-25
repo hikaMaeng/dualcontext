@@ -94,3 +94,7 @@ docker compose -p dualcrawltest down
 ## 조사원 수집 큐 · 질의분해 관측
 
 계획과 기대 결과는 `tests/plans/collect-queues-20261119.md`, 실행 기록은 `tests/reports/collect-queues/` 에 있다. 단위 시험: `collect/queues/index.test.ts`(동시 처리 수 상한 · 종류 간 격리 · 취소 · `collect` 연결 · 종료). 관측: `test/20261119/host-monitor.ps1`(호스트 · 컨테이너 · 큐 지표를 2초 간격으로 디스크에 남기고 임계치를 넘으면 실행을 자동 취소) + `test/20261119/decompose-run.mjs`(저장된 한도 그대로 질의분해). 큐 효과의 전후 비교와 코드베이스 · 크롤러 조사원이 고르는 질의의 부하는 아직 측정하지 않았다(보고서 「Failures」).
+
+## 토큰 계측
+
+`server/tokens/ledger/index.test.ts`: 가짜 추론 서버로 서버 `usage` · 어림 · 재시도 · `stream_options` 거절 · 실행 간 장부 분리 · 큐의 문맥을 확인한다. 토크나이저의 외부 기준 시험은 `packages/tokenizer`.

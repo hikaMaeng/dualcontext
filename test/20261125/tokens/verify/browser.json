@@ -1,0 +1,152 @@
+{
+  "at": "2026-11-25T09:17:45.519Z",
+  "origin": "http://127.0.0.1:18199",
+  "runId": 2,
+  "deployed": "http://127.0.0.1:18081",
+  "passed": 21,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "요약: 최종 컨텍스트",
+      "ok": true,
+      "actual": 82,
+      "expected": 82
+    },
+    {
+      "name": "요약: 채팅 입력",
+      "ok": true,
+      "actual": 13207,
+      "expected": 13207
+    },
+    {
+      "name": "요약: 채팅 출력",
+      "ok": true,
+      "actual": 1145,
+      "expected": 1145
+    },
+    {
+      "name": "요약: 추론",
+      "ok": true,
+      "actual": 255,
+      "expected": 255
+    },
+    {
+      "name": "요약: 임베딩 입력",
+      "ok": true,
+      "actual": 43,
+      "expected": 43
+    },
+    {
+      "name": "요약: 요청 수",
+      "ok": true,
+      "actual": 26,
+      "expected": 26
+    },
+    {
+      "name": "노드별 입력의 합 = 전체",
+      "ok": true,
+      "actual": 13250,
+      "expected": 13250
+    },
+    {
+      "name": "노드별 출력의 합 = 전체",
+      "ok": true,
+      "actual": 1145,
+      "expected": 1145
+    },
+    {
+      "name": "노드별 구조에 중복 정리 키가 따로 없음",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "단계 표에 줄이 있음",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "그래프 노드에 ↑↓ 표기",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "노드 패널: 채팅 입력",
+      "ok": true,
+      "actual": 2450,
+      "expected": 2450
+    },
+    {
+      "name": "노드 패널과 요약의 노드 값이 같음",
+      "ok": true,
+      "actual": 2450,
+      "expected": 2450
+    },
+    {
+      "name": "노드 패널: 컨텍스트 토큰",
+      "ok": true,
+      "actual": 17,
+      "expected": 17
+    },
+    {
+      "name": "노드 패널: 호출별 토큰",
+      "ok": true,
+      "actual": [
+        "552/41",
+        "690/40",
+        "909/66",
+        "989/99"
+      ],
+      "expected": [
+        "552/41",
+        "690/40",
+        "909/66",
+        "989/99"
+      ]
+    },
+    {
+      "name": "목록: 합계",
+      "ok": true,
+      "actual": [
+        13250,
+        1145,
+        82
+      ],
+      "expected": [
+        13250,
+        1145,
+        82
+      ]
+    },
+    {
+      "name": "라우팅 미리보기: 토큰 합계가 보임",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "격리 인스턴스: 브라우저 오류 없음",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "배포 서버: 옛 실행의 토큰 안내",
+      "ok": true,
+      "actual": "기록된 토큰 사용량이 없습니다.",
+      "expected": "기록된 토큰 사용량이 없습니다."
+    },
+    {
+      "name": "배포 서버: 옛 실행 목록에는 토큰 항목 없음",
+      "ok": true
+    },
+    {
+      "name": "배포 서버: 브라우저 오류 없음",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    }
+  ]
+}

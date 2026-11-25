@@ -234,6 +234,8 @@ export type RunListItem = {
   procedures: string[];
   /** 검색어(q)가 있을 때만: 질의가 맞은 방식과 점수(키워드는 fts 순위, 의미는 코사인 유사도). */
   match?: { by: "keyword" | "semantic"; score: number };
+  /** 토큰 합계(계측 전의 실행에는 없다). */
+  tokens?: import("./usage/index.js").RunTokenSummary;
 };
 
 /** GET /runs 의 응답. 쪽번호는 1부터. */
@@ -249,5 +251,6 @@ export const serviceDomain = Object.freeze({
 
 export * from "./plan/index.js";
 export * from "./run-node/index.js";
+export * from "./usage/index.js";
 
 export * from "./abort/index.js";

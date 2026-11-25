@@ -11,7 +11,7 @@ const sse = (delta: object, finish: string | null = null) => `data: ${JSON.strin
 
 test("본문과 추론 길이를 모으고 [DONE]에서 정상 종료로 본다", async () => {
   const result = await readChatStream(text([sse({ reasoning_content: "abc" }), sse({ content: "안녕" }), sse({ content: "하세요" }, "stop"), "data: [DONE]\n\n"]));
-  assert.deepEqual(result, { content: "안녕하세요", reasoningChars: 3, finished: true });
+  assert.deepEqual(result, { content: "안녕하세요", reasoningChars: 3, reasoning: "abc", finished: true });
 });
 
 test("청크 경계가 줄·멀티바이트 문자 중간에 걸려도 이어 붙인다", async () => {

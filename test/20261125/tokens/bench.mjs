@@ -1,0 +1,17 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+import { homedir, cpus } from "node:os";
+const root = "F:/dev/dualcontext/";
+const { loadCounter } = await import(pathToFileURL(root + "packages/tokenizer/dist/index.js"));
+const { Tokenizer } = createRequire(root + "packages/tokenizer/package.json")("@huggingface/tokenizers");
+const snaps = homedir() + "/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/";
+const json = snaps + readdirSync(snaps)[0] + "/tokenizer.json";
+let t = performance.now(); const counter = loadCounter(); const loadMine = performance.now() - t;
+t = performance.now(); const oracle = new Tokenizer(JSON.parse(readFileSync(json, "utf8")), {}); const loadOracle = performance.now() - t;
+const base = ["apps/dualcontext/docs/constraints.md","apps/dualcontext/docs/execution-design.md","apps/dualcontext/src/server/model/index.ts","apps/dualcontext/seed-data/domains/software-dev/domain.json"].map(p => readFileSync(root + p, "utf8")).join("\n");
+const text = base.repeat(Math.ceil(1_000_000 / base.length));
+const run = (name, f) => { const times = []; let n; for (let i = 0; i < 4; i++) { const s = performance.now(); n = f(text); times.push(performance.now() - s); } console.log(JSON.stringify({ name, chars: text.length, bytes: Buffer.byteLength(text), tokens: n, firstMs: +times[0].toFixed(1), bestMs: +Math.min(...times).toFixed(1) })); };
+console.log(JSON.stringify({ cpu: cpus()[0].model, node: process.version, loadMineMs: +loadMine.toFixed(0), loadOracleMs: +loadOracle.toFixed(0) }));
+run("tokenizer", (x) => counter.count(x));
+run("@huggingface/tokenizers", (x) => oracle.encode(x, { add_special_tokens: false }).ids.length);

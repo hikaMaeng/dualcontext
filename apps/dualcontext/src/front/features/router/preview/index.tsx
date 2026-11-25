@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import type { GroupTrace, IndividualTrace, RouterConfig, StageConfig, StepTrace } from "dualcontext_domain/common";
+import type { GroupTrace, IndividualTrace, RouterConfig, RunUsage, StageConfig, StepTrace } from "dualcontext_domain/common";
+import { UsageTotals } from "../../../components/token-usage/totals";
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Input } from "../../../components/ui/input";
@@ -18,6 +19,7 @@ type Preview = {
   scores: { name: string; score: number; selected: boolean }[];
   procedures: { researcher: string; mode: string; selected: string[]; steps: StepTrace[] }[];
   ms: number;
+  usage?: RunUsage;
 };
 
 function Steps({ steps, t }: { steps: StepTrace[]; t: Texts }) {
@@ -74,6 +76,7 @@ export function PreviewPanel({ config, routers, t }: { config: RouterConfig; /**
               <span data-testid="preview-selected">{result.selected.length > 0 ? result.selected.join(", ") : t[RSC.ROUTER_PREVIEW_NONE_MESSAGE]}</span>
               <span className="text-muted"> · {result.mode} · {(result.ms / 1000).toFixed(1)}{t[SHARED.COMMON_SECONDS_TEXT]}</span>
             </p>
+            {result.usage && <UsageTotals entries={result.usage.entries} testId="preview-tokens" t={t} />}
             {result.parts.length > 0 && (
               <ul aria-label={t[RSC.ROUTER_PREVIEW_PARTS_LABEL]} className="grid gap-0.5 text-sm text-muted">
                 {result.parts.map((part) => <li key={part}>{part}</li>)}

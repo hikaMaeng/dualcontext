@@ -1,6 +1,7 @@
-import { isRunAborted, type Answer, type Answers } from "dualcontext_domain/common";
+import { isRunAborted, runNodeKey, type Answer, type Answers } from "dualcontext_domain/common";
 import { settleAll } from "dualcontext_domain/server";
 import type { ModelClient } from "../model/index.js";
+import { withUsage } from "../tokens/scope/index.js";
 
 /**
  * 최종 답변 프롬프트. 증강의 효과를 보려면 두 답변이 같은 모델 · 같은 조건이어야 하므로
@@ -55,13 +56,14 @@ export async function generateAnswers(
     await Promise.resolve(onAnswer?.(which, answer)).catch(() => undefined);
     return answer;
   };
+  const measured = (which: keyof Answers, prompt: string) => withUsage({ node: runNodeKey.finalAnswer(which), stage: "answer" }, () => ask(models?.[which] ?? model, prompt));
   const [before, after] = await settleAll([
-    ask(models?.before ?? model, fill(answerPrompts.before, { query })).then((answer) => record("before", answer)),
+    measured("before", fill(answerPrompts.before, { query })).then((answer) => record("before", answer)),
     (skipAfter
       ? Promise.resolve<Answer>({ text: null, error: null, ms: 0, skipped: true })
       : preparedAfter
         ? Promise.resolve<Answer>(preparedAfter)
-        : ask(models?.after ?? model, fill(answerPrompts.after, { query, context }))
+        : measured("after", fill(answerPrompts.after, { query, context }))
     ).then((answer) => record("after", answer))
   ]);
   return { before, after };

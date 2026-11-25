@@ -33,3 +33,7 @@
 `parseSplitAnswer(text, maxParts): string[] | null` — LLM 이 답한 하위 질문 JSON 배열(마지막 `[...]`)을 읽는다. 읽을 수 없으면 `null`, 상한을 넘으면 뒤쪽을 합친다.
 
 `Material.match: "identifier"` 는 질의 속 표기와 문자열로 일치해 가져온 자료를 뜻하며, 라이터는 유사도 대신 「질의에 적힌 표기와 일치」를 적는다.
+
+## 토큰 사용량(`common`)
+
+`RunUsage` · `UsageEntry` · `TokenTally` · `CallTokens` · `TextSize` · `MaterialUsage` · `RunTokenSummary`, 순수 함수 `sumTally` · `addTally` · `groupUsage`. 값의 뜻은 `apps/dualcontext/docs/token-usage.md`.

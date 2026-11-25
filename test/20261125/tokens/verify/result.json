@@ -1,0 +1,984 @@
+{
+  "at": "2026-11-25T09:17:14.895Z",
+  "origin": "http://127.0.0.1:18199",
+  "image": "sha256:17652c7ffd20c444198253f0f40723dda8861e91a2d9bbd21e05c7134eef49a8",
+  "bundle": [
+    "f79dfd84f952428bb2b6ac2922a49049692cfc5179a292027e44c6b42db054d6  /app/dist/server/index.js",
+    "32593d408040e7d5048cb84e1f18155e59ada5e01eee64005d97fad6f057d12a  /app/dist/server/tokenizer/qwen35.merges.gz"
+  ],
+  "query": "장비 보증 기간과 연장 비용은 어떻게 판단하나?",
+  "passed": 52,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "classic: 실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "classic: chat input 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 1173,
+      "expected": 1173
+    },
+    {
+      "name": "classic: chat output 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 116,
+      "expected": 116
+    },
+    {
+      "name": "classic: chat reasoning 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 40,
+      "expected": 40
+    },
+    {
+      "name": "classic: chat 요청 수",
+      "ok": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "classic: chat 실패 수",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: chat 서버 보고 수",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "classic: embedding input 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 41,
+      "expected": 41
+    },
+    {
+      "name": "classic: embedding output 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: embedding reasoning 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: embedding 요청 수",
+      "ok": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "classic: embedding 실패 수",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: embedding 서버 보고 수",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: 모든 채팅 요청이 include_usage 를 요청",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: 최종 컨텍스트 토큰 = 원본 토크나이저",
+      "ok": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "classic: 컨텍스트가 비지 않음",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "classic: 응답 받은 모든 노드 호출에 tokens",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: 노드 호출의 입력/출력 = 가짜 서버 채팅 원장",
+      "ok": true,
+      "actual": [
+        "184/19",
+        "20/19",
+        "358/16",
+        "611/62"
+      ],
+      "expected": [
+        "184/19",
+        "20/19",
+        "358/16",
+        "611/62"
+      ]
+    },
+    {
+      "name": "classic: 목록 합계",
+      "ok": true,
+      "actual": {
+        "input": 1214,
+        "output": 116,
+        "context": 24
+      },
+      "expected": {
+        "input": 1214,
+        "output": 116,
+        "context": 24
+      }
+    },
+    {
+      "name": "reevaluate: 실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "reevaluate: chat input 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 13207,
+      "expected": 13207
+    },
+    {
+      "name": "reevaluate: chat output 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 1145,
+      "expected": 1145
+    },
+    {
+      "name": "reevaluate: chat reasoning 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 255,
+      "expected": 255
+    },
+    {
+      "name": "reevaluate: chat 요청 수",
+      "ok": true,
+      "actual": 22,
+      "expected": 22
+    },
+    {
+      "name": "reevaluate: chat 실패 수",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "reevaluate: chat 서버 보고 수",
+      "ok": true,
+      "actual": 18,
+      "expected": 18
+    },
+    {
+      "name": "reevaluate: embedding input 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 43,
+      "expected": 43
+    },
+    {
+      "name": "reevaluate: embedding output 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "reevaluate: embedding reasoning 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "reevaluate: embedding 요청 수",
+      "ok": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "reevaluate: embedding 실패 수",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "reevaluate: embedding 서버 보고 수",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "reevaluate: 모든 채팅 요청이 include_usage 를 요청",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "reevaluate: 최종 컨텍스트 토큰 = 원본 토크나이저",
+      "ok": true,
+      "actual": 82,
+      "expected": 82
+    },
+    {
+      "name": "reevaluate: 컨텍스트가 비지 않음",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 응답 받은 모든 노드 호출에 tokens",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "reevaluate: 노드 호출의 입력/출력 = 가짜 서버 채팅 원장",
+      "ok": true,
+      "actual": [
+        "20/19",
+        "212/19",
+        "242/19",
+        "347/16",
+        "353/16",
+        "373/16",
+        "552/41",
+        "555/123",
+        "586/62",
+        "599/62",
+        "653/40",
+        "690/40",
+        "697/40",
+        "755/62",
+        "878/99",
+        "909/66",
+        "912/66",
+        "942/52",
+        "951/25",
+        "989/99",
+        "992/163"
+      ],
+      "expected": [
+        "20/19",
+        "212/19",
+        "242/19",
+        "347/16",
+        "353/16",
+        "373/16",
+        "552/41",
+        "555/123",
+        "586/62",
+        "599/62",
+        "653/40",
+        "690/40",
+        "697/40",
+        "755/62",
+        "878/99",
+        "909/66",
+        "912/66",
+        "942/52",
+        "951/25",
+        "989/99",
+        "992/163"
+      ]
+    },
+    {
+      "name": "reevaluate: 목록 합계",
+      "ok": true,
+      "actual": {
+        "input": 13250,
+        "output": 1145,
+        "context": 82
+      },
+      "expected": {
+        "input": 13250,
+        "output": 1145,
+        "context": 82
+      }
+    },
+    {
+      "name": "reevaluate: 단계 analyze 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 prerequisites 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 assess 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 synthesize 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 researcher-routing 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 writer 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 answer 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 evaluate 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 단계 run-search 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "reevaluate: 노드를 모르는 항목(other 단계) 없음",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "MCP: context_tokens = 돌려받은 본문의 원본 토크나이저 값",
+      "ok": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "MCP: input_tokens = 가짜 서버 원장",
+      "ok": true,
+      "actual": 993,
+      "expected": 993
+    },
+    {
+      "name": "MCP: output_tokens = 가짜 서버 원장",
+      "ok": true,
+      "actual": 78,
+      "expected": 78
+    },
+    {
+      "name": "미리보기: 입력 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 343,
+      "expected": 343
+    }
+  ],
+  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s context_tokens=24 input_tokens=993 output_tokens=78",
+  "runs": {
+    "classic": {
+      "runId": 1,
+      "plan": "classic",
+      "stop": null,
+      "nodes": [
+        "answer:after",
+        "answer:before",
+        "classic"
+      ],
+      "usage": {
+        "context": {
+          "chars": 49,
+          "tokens": 24
+        },
+        "entries": [
+          {
+            "ms": 39,
+            "kind": "embedding",
+            "node": "query",
+            "calls": 1,
+            "input": 12,
+            "model": "stub",
+            "stage": "run-search",
+            "failed": 0,
+            "output": 0,
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 12,
+            "estimatedOutput": 0
+          },
+          {
+            "ms": 45,
+            "kind": "embedding",
+            "node": "classic",
+            "calls": 2,
+            "input": 29,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 0,
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 29,
+            "estimatedOutput": 0
+          },
+          {
+            "ms": 13,
+            "kind": "chat",
+            "node": "classic",
+            "calls": 1,
+            "input": 358,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 16,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 190,
+            "estimatedOutput": 10
+          },
+          {
+            "ms": 6,
+            "kind": "chat",
+            "node": "classic",
+            "calls": 1,
+            "input": 611,
+            "model": "stub",
+            "stage": "writer",
+            "failed": 0,
+            "output": 62,
+            "measured": 1,
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 337,
+            "estimatedOutput": 31
+          },
+          {
+            "ms": 5,
+            "kind": "chat",
+            "node": "answer:before",
+            "calls": 1,
+            "input": 20,
+            "model": "stub",
+            "stage": "answer",
+            "failed": 0,
+            "output": 19,
+            "measured": 0,
+            "reasoning": 7,
+            "estimatedInput": 20,
+            "estimatedOutput": 19
+          },
+          {
+            "ms": 13,
+            "kind": "chat",
+            "node": "answer:after",
+            "calls": 1,
+            "input": 184,
+            "model": "stub",
+            "stage": "answer",
+            "failed": 0,
+            "output": 19,
+            "measured": 0,
+            "reasoning": 7,
+            "estimatedInput": 184,
+            "estimatedOutput": 19
+          }
+        ],
+        "contexts": {
+          "classic": {
+            "chars": 49,
+            "tokens": 24
+          }
+        },
+        "materials": [
+          {
+            "node": "classic",
+            "chars": 104,
+            "count": 1,
+            "tokens": 63,
+            "researcher": "시험 보증 문서"
+          }
+        ],
+        "tokenizer": "qwen3.5"
+      }
+    },
+    "planned": {
+      "runId": 2,
+      "plan": "reevaluate",
+      "stop": "passed",
+      "nodes": [
+        "analyze",
+        "answer:0",
+        "answer:1",
+        "answer:before",
+        "dedupe:0:2",
+        "dedupe:0:seed",
+        "dedupe:1:seed",
+        "evaluate:0",
+        "evaluate:1",
+        "item:i1",
+        "item:i2",
+        "item:i3",
+        "item:i4"
+      ],
+      "usage": {
+        "context": {
+          "chars": 169,
+          "tokens": 82
+        },
+        "entries": [
+          {
+            "ms": 7,
+            "kind": "embedding",
+            "node": "query",
+            "calls": 1,
+            "input": 12,
+            "model": "stub",
+            "stage": "run-search",
+            "failed": 0,
+            "output": 0,
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 12,
+            "estimatedOutput": 0
+          },
+          {
+            "ms": 10,
+            "kind": "chat",
+            "node": "analyze",
+            "calls": 2,
+            "input": 555,
+            "model": "stub",
+            "stage": "analyze",
+            "failed": 1,
+            "output": 123,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 277,
+            "estimatedOutput": 40
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "dedupe:0:seed",
+            "calls": 1,
+            "input": 653,
+            "model": "stub",
+            "stage": "dedupe",
+            "failed": 0,
+            "output": 40,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 302,
+            "estimatedOutput": 15
+          },
+          {
+            "ms": 5,
+            "kind": "chat",
+            "node": "item:i1",
+            "calls": 1,
+            "input": 909,
+            "model": "stub",
+            "stage": "prerequisites",
+            "failed": 0,
+            "output": 66,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 443,
+            "estimatedOutput": 23
+          },
+          {
+            "ms": 7,
+            "kind": "chat",
+            "node": "item:i2",
+            "calls": 1,
+            "input": 912,
+            "model": "stub",
+            "stage": "prerequisites",
+            "failed": 0,
+            "output": 66,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 444,
+            "estimatedOutput": 23
+          },
+          {
+            "ms": 3,
+            "kind": "chat",
+            "node": "dedupe:0:2",
+            "calls": 1,
+            "input": 690,
+            "model": "stub",
+            "stage": "dedupe",
+            "failed": 0,
+            "output": 40,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 317,
+            "estimatedOutput": 15
+          },
+          {
+            "ms": 4,
+            "kind": "embedding",
+            "node": "item:i3",
+            "calls": 1,
+            "input": 6,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 0,
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 6,
+            "estimatedOutput": 0
+          },
+          {
+            "ms": 3,
+            "kind": "chat",
+            "node": "item:i3",
+            "calls": 1,
+            "input": 347,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 16,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 185,
+            "estimatedOutput": 10
+          },
+          {
+            "ms": 3,
+            "kind": "chat",
+            "node": "item:i3",
+            "calls": 1,
+            "input": 586,
+            "model": "stub",
+            "stage": "writer",
+            "failed": 0,
+            "output": 62,
+            "measured": 1,
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 319,
+            "estimatedOutput": 31
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "item:i1",
+            "calls": 1,
+            "input": 989,
+            "model": "stub",
+            "stage": "assess",
+            "failed": 0,
+            "output": 99,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 452,
+            "estimatedOutput": 37
+          },
+          {
+            "ms": 8,
+            "kind": "chat",
+            "node": "item:i2",
+            "calls": 1,
+            "input": 992,
+            "model": "stub",
+            "stage": "assess",
+            "failed": 0,
+            "output": 163,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 453,
+            "estimatedOutput": 55
+          },
+          {
+            "ms": 5,
+            "kind": "chat",
+            "node": "item:i1",
+            "calls": 1,
+            "input": 552,
+            "model": "stub",
+            "stage": "synthesize",
+            "failed": 0,
+            "output": 41,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 269,
+            "estimatedOutput": 24
+          },
+          {
+            "ms": 4,
+            "kind": "embedding",
+            "node": "item:i2",
+            "calls": 1,
+            "input": 17,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 0,
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 17,
+            "estimatedOutput": 0
+          },
+          {
+            "ms": 2,
+            "kind": "chat",
+            "node": "item:i2",
+            "calls": 1,
+            "input": 373,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 16,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 196,
+            "estimatedOutput": 10
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "item:i2",
+            "calls": 1,
+            "input": 755,
+            "model": "stub",
+            "stage": "writer",
+            "failed": 0,
+            "output": 62,
+            "measured": 1,
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 402,
+            "estimatedOutput": 31
+          },
+          {
+            "ms": 5,
+            "kind": "chat",
+            "node": "answer:0",
+            "calls": 1,
+            "input": 212,
+            "model": "stub",
+            "stage": "answer",
+            "failed": 0,
+            "output": 19,
+            "measured": 0,
+            "reasoning": 7,
+            "estimatedInput": 212,
+            "estimatedOutput": 19
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "evaluate:0",
+            "calls": 1,
+            "input": 878,
+            "model": "stub",
+            "stage": "evaluate",
+            "failed": 0,
+            "output": 99,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 424,
+            "estimatedOutput": 35
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "dedupe:1:seed",
+            "calls": 1,
+            "input": 697,
+            "model": "stub",
+            "stage": "dedupe",
+            "failed": 0,
+            "output": 40,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 320,
+            "estimatedOutput": 15
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "item:i4",
+            "calls": 1,
+            "input": 951,
+            "model": "stub",
+            "stage": "prerequisites",
+            "failed": 0,
+            "output": 25,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 461,
+            "estimatedOutput": 11
+          },
+          {
+            "ms": 4,
+            "kind": "embedding",
+            "node": "item:i4",
+            "calls": 1,
+            "input": 8,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 0,
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 8,
+            "estimatedOutput": 0
+          },
+          {
+            "ms": 3,
+            "kind": "chat",
+            "node": "item:i4",
+            "calls": 1,
+            "input": 353,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "failed": 0,
+            "output": 16,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 187,
+            "estimatedOutput": 10
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "item:i4",
+            "calls": 1,
+            "input": 599,
+            "model": "stub",
+            "stage": "writer",
+            "failed": 0,
+            "output": 62,
+            "measured": 1,
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 328,
+            "estimatedOutput": 31
+          },
+          {
+            "ms": 5,
+            "kind": "chat",
+            "node": "answer:1",
+            "calls": 1,
+            "input": 242,
+            "model": "stub",
+            "stage": "answer",
+            "failed": 0,
+            "output": 19,
+            "measured": 0,
+            "reasoning": 7,
+            "estimatedInput": 242,
+            "estimatedOutput": 19
+          },
+          {
+            "ms": 3,
+            "kind": "chat",
+            "node": "evaluate:1",
+            "calls": 1,
+            "input": 942,
+            "model": "stub",
+            "stage": "evaluate",
+            "failed": 0,
+            "output": 52,
+            "measured": 1,
+            "reasoning": 13,
+            "estimatedInput": 454,
+            "estimatedOutput": 21
+          },
+          {
+            "ms": 4,
+            "kind": "chat",
+            "node": "answer:before",
+            "calls": 1,
+            "input": 20,
+            "model": "stub",
+            "stage": "answer",
+            "failed": 0,
+            "output": 19,
+            "measured": 0,
+            "reasoning": 7,
+            "estimatedInput": 20,
+            "estimatedOutput": 19
+          }
+        ],
+        "contexts": {
+          "item:i1": {
+            "chars": 28,
+            "tokens": 17
+          },
+          "item:i2": {
+            "chars": 49,
+            "tokens": 24
+          },
+          "item:i3": {
+            "chars": 49,
+            "tokens": 24
+          },
+          "item:i4": {
+            "chars": 49,
+            "tokens": 24
+          }
+        },
+        "materials": [
+          {
+            "node": "item:i3",
+            "chars": 90,
+            "count": 1,
+            "tokens": 50,
+            "researcher": "시험 보증 문서"
+          },
+          {
+            "node": "item:i2",
+            "chars": 97,
+            "count": 1,
+            "tokens": 57,
+            "researcher": "시험 보증 문서"
+          },
+          {
+            "node": "item:i4",
+            "chars": 97,
+            "count": 1,
+            "tokens": 57,
+            "researcher": "시험 보증 문서"
+          }
+        ],
+        "tokenizer": "qwen3.5"
+      }
+    }
+  }
+}

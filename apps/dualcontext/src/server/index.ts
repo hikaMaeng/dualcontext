@@ -14,6 +14,7 @@ import { createModelClient } from "./model/index.js";
 import { ensurePlanConfig } from "./plan/config/index.js";
 import { runRegistry } from "./run/index.js";
 import { ensureDefaults } from "./seed/index.js";
+import { tokenCounter } from "./tokens/counter/index.js";
 
 // `--stdio` runs the MCP server over stdin/stdout and nothing else. Stdout is
 // the protocol channel there, so every log line goes to stderr.
@@ -39,6 +40,8 @@ if (stdio) {
   // 조사원 수집의 종류별 작업 큐: 아이템 · 조사원이 아무리 많이 동시에 발동해도 수집 부하는 종류별 소비자 수로 묶인다.
   const collectors = createCollectQueues();
   const deps = { pool, model, dataDir: env.dataDir, collectors };
+  // 토크나이저를 미리 만들어 첫 모델 호출이 그 시간만큼 막히지 않게 한다(자산이 없으면 여기서 드러난다).
+  tokenCounter();
   await ensureDefaults(pool);
   // 계획 설정 단일 행(기본 classic). 이미 있으면 건드리지 않는다.
   await ensurePlanConfig(pool);

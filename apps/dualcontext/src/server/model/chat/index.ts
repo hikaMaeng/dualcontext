@@ -26,6 +26,10 @@ const errorBodyBytes = 4096;
 /** 스트리밍이 아닌 JSON 응답의 상한. */
 export const maxJsonBytes = 8 * 1024 * 1024;
 
+/** 요청 하나가 받은 것. */
+export type ChatProgress = StreamResult & { accepted?: boolean };
+export const newProgress = (): ChatProgress => ({ content: "", reasoningChars: 0, finished: false });
+
 /** 중단·종료 시점까지 받은 양. 「계속 생각만 했나 · 아무것도 안 왔나」를 오류 문구만으로 가리려고 남긴다. */
 const progressText = (progress: StreamResult) => `(reasoningChars=${progress.reasoningChars} contentChars=${progress.content.length})`;
 
@@ -65,11 +69,12 @@ export async function readErrorDetail(response: Response): Promise<string> {
  * reasoning_content 를 길게 내보낸다. 총 시간으로 자르면 「멈춤」과 「줄 서서 기다림 · 오래 생각함」을 구분할 수 없으므로,
  * 토큰이 계속 오는 한 기다리고 유휴 시간만큼 조용하면 끊는다(실행 98: 901초 타임아웃 프롬프트가 혼자 돌리면 365초에 끝났다).
  * max_tokens 는 제한하지 않는다(제한하면 content 가 비어 온다). signal 이 abort 되면 즉시 끊고 그 reason 을 던진다.
+ * progress 를 넘기면 받은 본문 · 추론 · 서버 usage 가 실패해도 거기 남는다(accepted = 서버가 요청을 받아 응답을 시작했다). 토큰 계측이 읽는다.
+ * `stream_options.include_usage` 를 모르는 서버(400)에는 그 항목 없이 한 번 다시 보낸다.
  */
-export async function streamChat(endpoint: ChatEndpoint, prompt: string, timeouts: ChatTimeouts, signal?: AbortSignal): Promise<string> {
+export async function streamChat(endpoint: ChatEndpoint, prompt: string, timeouts: ChatTimeouts, signal?: AbortSignal, progress: ChatProgress = newProgress()): Promise<string> {
   const path = "/chat/completions";
   const controller = new AbortController();
-  const progress: StreamResult = { content: "", reasoningChars: 0, finished: false };
   const total = setTimeout(() => controller.abort(new ChatStalledError(`chat exceeded total time limit of ${Math.round(timeouts.totalMs / 1000)}s ${progressText(progress)}`)), timeouts.totalMs);
   let idle: ReturnType<typeof setTimeout> | undefined;
   const armIdle = () => {
@@ -82,19 +87,30 @@ export async function streamChat(endpoint: ChatEndpoint, prompt: string, timeout
     else signal.addEventListener("abort", onParentAbort, { once: true });
   }
   try {
-    const response = await fetch(`${endpoint.baseUrl.replace(/\/$/, "")}${path}`, {
-      method: "POST",
-      headers: { "content-type": "application/json", ...(endpoint.apiKey ? { authorization: `Bearer ${endpoint.apiKey}` } : {}) },
-      body: JSON.stringify({ model: endpoint.model, temperature: 0, stream: true, messages: [{ role: "user", content: prompt }] }),
-      signal: controller.signal,
-      dispatcher: unlimited
-    });
+    const request = (usage: boolean) =>
+      fetch(`${endpoint.baseUrl.replace(/\/$/, "")}${path}`, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...(endpoint.apiKey ? { authorization: `Bearer ${endpoint.apiKey}` } : {}) },
+        body: JSON.stringify({ model: endpoint.model, temperature: 0, stream: true, ...(usage ? { stream_options: { include_usage: true } } : {}), messages: [{ role: "user", content: prompt }] }),
+        signal: controller.signal,
+        dispatcher: unlimited
+      });
+    let response = await request(true);
+    if (response.status === 400) {
+      const detail = await readErrorDetail(response);
+      if (!/stream_options|include_usage/.test(detail)) throw new AiServerError(400, path, detail);
+      response = await request(false);
+    }
     if (!response.ok) throw new AiServerError(response.status, path, await readErrorDetail(response));
+    progress.accepted = true;
     armIdle();
     if (!(response.headers.get("content-type") ?? "").includes("text/event-stream")) {
       // 스트리밍을 지원하지 않는 서버는 한 번에 JSON 으로 답한다(수신 상한 안에서만 읽는다).
-      const json = JSON.parse(await readBodyLimited(response, maxJsonBytes)) as { choices?: { message?: { content?: string } }[] };
-      return String(json.choices?.[0]?.message?.content ?? "").trim();
+      const json = JSON.parse(await readBodyLimited(response, maxJsonBytes)) as { choices?: { message?: { content?: string; reasoning_content?: string } }[]; usage?: ChatProgress["usage"] };
+      progress.content = String(json.choices?.[0]?.message?.content ?? "");
+      progress.reasoning = json.choices?.[0]?.message?.reasoning_content;
+      progress.usage = json.usage;
+      return progress.content.trim();
     }
     const result = await readChatStream(response.body as unknown as AsyncIterable<Uint8Array>, armIdle, progress);
     if (!result.finished) throw new ChatStalledError(`chat stream ended before completion ${progressText(result)}`);
@@ -108,5 +124,7 @@ export async function streamChat(endpoint: ChatEndpoint, prompt: string, timeout
     clearTimeout(total);
     clearTimeout(idle);
     signal?.removeEventListener("abort", onParentAbort);
+    // usage 를 기다리다 그만 읽은 연결이 남지 않게 끊는다(이미 끝난 요청에는 영향이 없다).
+    controller.abort();
   }
 }

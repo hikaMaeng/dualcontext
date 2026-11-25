@@ -1,4 +1,5 @@
 import type { AugmentPair, AugmentResult, RoutingTrace } from "../index.js";
+import type { CallTokens } from "../usage/index.js";
 
 /**
  * 실행 로그 그래프의 노드 상세. 무거운 내용(프롬프트 · 응답 · 조사원 자료 · 라우팅)은 실행 행이나 계획 trace 에 넣지 않고
@@ -40,6 +41,8 @@ export type LlmCall = {
   truncated?: boolean;
   /** 이 논리 호출의 네트워크 시도 수(일시 오류 재시도 포함, 성공했을 때만 알 수 있다). 1 이면 재시도가 없었다. */
   attempts?: number;
+  /** 성공한 시도의 토큰(자르기 전 글 기준). 실패한 시도의 토큰은 실행 usage 에만 있다. 계측 전의 실행에는 없다. */
+  tokens?: CallTokens;
 };
 
 /** 아이템이 사전 컨텍스트로 건네받은 것. chars = 원문 길이, sent = 실제로 라이터에 넘긴 글자 수(maxProvidedChars 로 자른 뒤). */

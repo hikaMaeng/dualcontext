@@ -15,3 +15,4 @@ MCP 서버(`augment_context`) + 관리자 사이트. 질의에 답할 때 쓸 �
 | MCP design (proposal) | docs/mcp-design.md |
 | Execution model design (cancellation, concurrency, CPU isolation) | docs/execution-design.md |
 | Gap research design (per-node fact check before research) | docs/gap-design.md |
+| Token usage measurement | docs/token-usage.md |

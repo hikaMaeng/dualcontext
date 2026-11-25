@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 import type pg from "pg";
-import { isRunAborted, runNodeKey, type Answers, AugmentResult, ContextMode, ContextPlanConfig, PlanTrace, type McpEffort, type RunSource } from "dualcontext_domain/common";
+import { isRunAborted, runNodeKey, type Answers, AugmentResult, ContextMode, ContextPlanConfig, PlanTrace, type McpEffort, type RunSource, type RunUsage } from "dualcontext_domain/common";
 import type { PlanProgress } from "dualcontext_domain/server";
 import { answerPrompts, generateAnswers } from "../../../answer/index.js";
 import { runAugment, type Deps, type RunAugmentEngine } from "../../../augment/index.js";
@@ -9,8 +9,11 @@ import { readRouterConfig } from "../../../routing/config/index.js";
 import { readRouting } from "../../../routing/groups/index.js";
 import { budgetMs, createRunContext, type RunContext } from "../../../run/index.js";
 import { loadWriter } from "../../../writer/index.js";
+import { createLedger, type Ledger } from "../../../tokens/ledger/index.js";
+import { withUsage } from "../../../tokens/scope/index.js";
 import { recordModel } from "../../../plan/calls/index.js";
 import { createNodeSaver } from "../nodes/index.js";
+import { createUsageSaver } from "../usage/index.js";
 import { embedRunQuery } from "../embedding/index.js";
 import { createRunWriter, type RunWriter } from "../writer/index.js";
 
@@ -29,7 +32,7 @@ export const progressBus = new EventEmitter();
 progressBus.setMaxListeners(0);
 
 const detailColumns = `id, created_at as "createdAt", query, source, effort, status, stage, error, duration_ms as "durationMs",
-  researcher_routing as "researcherRouting", routing, settings, pairs, context, answers, plan, plan_progress as "planProgress",
+  researcher_routing as "researcherRouting", routing, settings, pairs, context, answers, plan, plan_progress as "planProgress", usage,
   coalesce((select array_agg(n.key order by n.key) from augment_run_nodes n where n.run_id = augment_runs.id), '{}') as "nodes"`;
 
 export async function readRun(pool: pg.Pool, id: number) {
@@ -134,6 +137,8 @@ type Outcome = {
   plan: PlanTrace | null;
   answers: Answers | null;
   error: string | null;
+  /** 이 실행의 토큰 장부(종료 시점). */
+  usage: RunUsage;
   /** 취소 · 종료로 끝난 경우의 사유(결과를 돌려줄 수 없다). 시한 만료의 부분 결과는 error 가 null 이고 plan.stop 이 "deadline" 이다. */
   aborted?: "cancelled" | "shutdown";
 };
@@ -216,7 +221,10 @@ async function within<T>(promise: Promise<T>, ms: number): Promise<T | "timeout"
 }
 
 /** 백그라운드 작업 본체. 단계마다 행을 고치고 방송한다. 절대 거부(reject)되지 않는다. */
-async function execute(deps: Deps, runId: number, query: string, config: ContextPlanConfig, ctx: RunContext, writerId?: number, engine?: RunAugmentEngine, source: RunSource = "test"): Promise<Outcome> {
+/** 실행 하나의 토큰 계측: 장부와 그것을 usage 열에 적는 저장기. */
+type Metering = { ledger: Ledger; saver: ReturnType<typeof createUsageSaver> };
+
+async function execute(deps: Deps, runId: number, query: string, config: ContextPlanConfig, ctx: RunContext, writer: RunWriter, metering: Metering, writerId?: number, engine?: RunAugmentEngine, source: RunSource = "test"): Promise<Outcome> {
   const started = Date.now();
   let result: AugmentResult | null = null;
   let plan: PlanTrace | null = null;
@@ -225,7 +233,6 @@ async function execute(deps: Deps, runId: number, query: string, config: Context
   let aborted: Outcome["aborted"];
   // 이 실행의 모델 호출은 모두 실행에 바인딩된 façade 로 간다: runKey(공정성 단위)와 취소 신호가 자동으로 붙는다.
   const runDeps: Deps = { ...deps, model: deps.model.forRun({ runKey: String(runId), signal: ctx.signal }), signal: ctx.signal, runKey: String(runId) };
-  const writer = createRunWriter(deps.pool);
   const publishRun = () => publish(deps.pool, runId);
   const saver = createTraceSaver(writer, runId, publishRun);
   const nodes = createNodeSaver(writer, runId, publishRun);
@@ -233,6 +240,7 @@ async function execute(deps: Deps, runId: number, query: string, config: Context
     const outcome = await runAugment(runDeps, query, { writerId, config, signal: ctx.signal, onProgress: (event) => recordProgress(writer, publishRun, runId, event), onTrace: (trace) => saver.push(trace), onNode: nodes.push }, engine);
     result = outcome.result;
     plan = outcome.plan;
+    metering.ledger.final(result.context);
     await saver.settle();
     await nodes.settle();
     await writer.query(
@@ -262,7 +270,8 @@ async function execute(deps: Deps, runId: number, query: string, config: Context
 
   // 종료 순서: 생산자는 이미 정착했다 → 저장기 close/flush → 종료 상태 확정 → 종료 publish.
   // 정리는 취소된 신호가 아니라 유한한 예산으로 돈다. 예산을 넘기면 남은 쓰기를 버린다(writer 를 닫아 늦은 쓰기가 종료 상태를 덮지 못하게 한다).
-  const flushed = await within(Promise.all([saver.settle(), nodes.settle()]), cleanupBudgetMs);
+  const flushed = await within(Promise.all([saver.settle(), nodes.settle(), metering.saver.settle()]), cleanupBudgetMs);
+  metering.ledger.close();
   writer.close();
   if (flushed === "timeout") console.error(`run ${runId}: cleanup budget exceeded, dropped pending writes`);
   const status = error ? "error" : "ok";
@@ -279,7 +288,7 @@ async function execute(deps: Deps, runId: number, query: string, config: Context
   } finally {
     ctx.dispose();
   }
-  return { result, plan, answers, error, ...(aborted ? { aborted } : {}) };
+  return { result, plan, answers, error, usage: metering.ledger.snapshot(), ...(aborted ? { aborted } : {}) };
 }
 
 /** 실행의 출처. effort 는 MCP 호출이 고른 단계(시험 실행은 없음). */
@@ -303,11 +312,16 @@ export async function startRun(deps: Deps, query: string, writerId?: number, cho
   const runId = rows[0].id;
   const budget = budgetMs(origin.effort);
   const ctx = createRunContext(runId, budget !== undefined ? { budgetMs: budget } : {});
+  const writer = createRunWriter(deps.pool);
+  // 이 실행의 토큰 장부. withUsage 안에서 시작한 모델 요청이 모두 여기에 적힌다.
+  const usageSaver = createUsageSaver(writer, runId, () => ledger.snapshot(), () => publish(deps.pool, runId));
+  const ledger: Ledger = createLedger(usageSaver.touch);
   // 질의 임베딩(의미 검색용)은 기다리지 않고 따로 계산한다. 실패해도 실행에는 영향이 없다. 실행의 신호를 따른다(취소되면 큐에서 빠진다).
-  void embedRunQuery(deps.pool, deps.model.forRun({ runKey: String(runId), signal: ctx.signal }), runId, query);
+  void withUsage({ ledger, node: "query", stage: "run-search" }, () => embedRunQuery(deps.pool, deps.model.forRun({ runKey: String(runId), signal: ctx.signal }), runId, query));
   // 종료된 로그만 지운다: 오래 걸리는 실행(running)이 신규 실행 500건 뒤에 지워지면 상태 · 노드 저장과 취소 조회가 깨진다.
   await deps.pool.query(`delete from augment_runs where status <> 'running' and id not in (select id from augment_runs where status <> 'running' order by id desc limit $1)`, [keepLatest]);
-  return { runId, done: execute(deps, runId, query, plan, ctx, writerId, engine, source), cancel: () => ctx.cancel("cancelled") };
+  const done = withUsage({ ledger }, () => execute(deps, runId, query, plan, ctx, writer, { ledger, saver: usageSaver }, writerId, engine, source));
+  return { runId, done, cancel: () => ctx.cancel("cancelled") };
 }
 
 /**
