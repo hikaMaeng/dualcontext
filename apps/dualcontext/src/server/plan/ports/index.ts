@@ -1,10 +1,12 @@
 import { isRunAborted, runNodeKey, type Answer, type AugmentResult, type ContextPlanConfig, type ItemDraft, type LlmCall, type NodeProvided, type UsageStage } from "dualcontext_domain/common";
-import type { ItemBuild, PlanPorts, Provided } from "dualcontext_domain/server";
+import type { ItemBuild, PlanCallRef, PlanPorts, Provided } from "dualcontext_domain/server";
 import { answerPrompts } from "../../answer/index.js";
 import { augment, type Deps } from "../../augment/base/index.js";
 import { recordModel, type NodeSink } from "../calls/index.js";
 import { parseAnalyze, parseAssess, parseDedupe, parseEvaluate, parsePrerequisites, parseSynthesis } from "../parse/index.js";
-import { prepareProvided } from "../provided/index.js";
+import { stripProvidedSections } from "../provided/index.js";
+import { prepareProvided, type ProvidedLimit } from "../provided/index.js";
+import { fitOutput } from "../../fit/index.js";
 import { usageScope, withUsage } from "../../tokens/scope/index.js";
 
 const failure = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -87,16 +89,29 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
    */
   const attempts = new Map<string, { assess: LlmCall[]; synthesize: LlmCall[] }>();
   const attemptOf = (id: string) => attempts.get(id) ?? { assess: [], synthesize: [] };
-  const sentProvided = (provided: Provided[], ids: string[] | undefined): NodeProvided[] =>
+  /** 사전 컨텍스트 하나의 상한: 예산을 쓰는 실행은 토큰(그 아이템의 몫), 아니면 글자 수. */
+  const limitOf = (ref: PlanCallRef | undefined): ProvidedLimit => (ref?.share !== undefined ? { tokens: ref.share, query: ref.ask ?? "" } : config.maxProvidedChars);
+  /**
+   * 아이템이 만든 컨텍스트를 상한(ref.cap)에 맞춘다(예산을 쓰는 실행만). 최종에 실리지 않는 아이템은 상한을 넘을 때만 중첩된 사전 컨텍스트 섹션을 먼저 뺀다
+   * (의존하는 쪽은 어차피 그 섹션을 받지 않는다). 상한 안이면 그대로다.
+   */
+  const fitItem = async (text: string, item: ItemDraft, ref: PlanCallRef | undefined): Promise<string> => {
+    const budget = deps.budget;
+    if (!budget?.limits || ref?.cap === undefined || ref.item === undefined || text.trim() === "") return text;
+    const node = runNodeKey.item(ref.item);
+    budget.cap(node, ref.cap);
+    return fitOutput({ model: deps.model, budget, ...(onNode ? { onNode } : {}) }, { node, kind: "output", text, cap: ref.cap, query: itemQuery(item), ...(ref.top === false ? { reduce: stripProvidedSections } : {}) });
+  };
+  const sentProvided = (provided: Provided[], ids: string[] | undefined, ref?: PlanCallRef): NodeProvided[] =>
     provided.map((entry, index) => {
-      const sent = prepareProvided([entry], config.maxProvidedChars)[0]?.context ?? "";
+      const sent = prepareProvided([entry], limitOf(ref))[0]?.context ?? "";
       return { item: ids?.[index] ?? "", name: entry.name, chars: entry.context.length, sent: sent.length, text: sent };
     });
   return {
     record,
-    prepare(provided) {
+    prepare(provided, ref) {
       // 판정 · 작성 · 조사가 같은 글을 보게 build 와 같은 함수로 다듬되, 번호가 어긋나지 않게 개수를 바꾸지 않는다.
-      return provided.map((entry) => ({ name: entry.name, context: prepareProvided([entry], config.maxProvidedChars)[0]?.context ?? "" }));
+      return provided.map((entry) => ({ name: entry.name, context: prepareProvided([entry], limitOf(ref))[0]?.context ?? "" }));
     },
     async assess(query, item, prepared, ref) {
       // 시도의 시작: 같은 아이템의 이전 결과와 노드 기록을 비운다.
@@ -117,7 +132,8 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       const rec = recordModel(deps.model, "synthesize");
       const prompt = fillPlanPrompt(prompts.synthesize, { query, item: itemQuery(item), provided: numbered(prepared) });
       try {
-        const context = await withUsage(itemTags("synthesize", ref?.item), () => generate(() => rec.model.chat(prompt), parseSynthesis));
+        let context = await withUsage(itemTags("synthesize", ref?.item), () => generate(() => rec.model.chat(prompt), parseSynthesis));
+        context = await fitItem(context, item, ref);
         // 조사를 생략한 아이템의 컨텍스트는 이 글이다(자료 없음).
         if (ref?.item && context.trim() !== "") {
           const { ledger } = usageScope();
@@ -176,15 +192,20 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       // 중첩된 사전 컨텍스트 섹션을 빼고 하나당 maxProvidedChars 로 잘라 넘긴다(깊은 의존성의 누적 방지).
       record.builds.delete(buildKey(item));
       const rec = recordModel(deps.model);
-      const given = sentProvided(provided, ref?.provided);
+      const given = sentProvided(provided, ref?.provided, ref);
       const attempt = ref?.item ? attemptOf(ref.item) : { assess: [], synthesize: [] };
       if (ref?.item) attempts.delete(ref.item);
       const patch = { assessCalls: attempt.assess, synthesizeCalls: attempt.synthesize, provided: given };
-      const sent = prepareProvided(provided, config.maxProvidedChars);
+      const sent = prepareProvided(provided, limitOf(ref));
       let result: AugmentResult;
       try {
         const tools = { ...deps, model: rec.model };
         result = await withUsage(itemTags("other", ref?.item), () => (gaps && gaps.length > 0 ? base(tools, itemQuery(item), writerId, sent, searchQuery(item, gaps)) : base(tools, itemQuery(item), writerId, sent)));
+        const fitted = await fitItem(result.context, item, ref);
+        if (fitted !== result.context) {
+          result = { ...result, context: fitted };
+          if (ref?.item) usageScope().ledger?.context(runNodeKey.item(ref.item), fitted);
+        }
       } catch (error) {
         if (ref?.item) onNode?.(runNodeKey.item(ref.item), { ...patch, calls: rec.calls(), augment: null, error: failure(error) });
         throw error;

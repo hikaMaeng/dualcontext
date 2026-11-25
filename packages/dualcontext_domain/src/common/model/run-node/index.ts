@@ -7,6 +7,7 @@ import type { CallTokens } from "../usage/index.js";
  *
  * 노드 키 규칙(runNodeKey):
  * - `classic`        classic 모드의 증강 한 번(조사원 라우팅 → 수집 → 프로시저 → 라이터)
+ * - `fit`            크기 인자에 따른 최종 축약
  * - `analyze`        질의 분해(질의 분석 호출 + 처음 후보 중복 정리)
  * - `item:<id>`      컨텍스트 아이템(PlanItem.id). 사전 요구 분석 호출과 컨텍스트 생성이 한 문서에 합쳐진다
  * - `dedupe:<round>:<level|seed>`  중복 정리 모델 호출(dedupe=llm 일 때만 있다). level 이 없는 것은 top 후보 정리(seed)
@@ -20,7 +21,9 @@ export const runNodeKey = {
   dedupe: (round: number, level?: number) => `dedupe:${round}:${level ?? "seed"}`,
   finalAnswer: (which: "before" | "after") => `answer:${which}`,
   answer: (round: number) => `answer:${round}`,
-  evaluate: (round: number) => `evaluate:${round}`
+  evaluate: (round: number) => `evaluate:${round}`,
+  /** 크기 인자에 따른 최종 축약. */
+  fit: "fit"
 } as const;
 
 /** 모델 호출 한 건. 프롬프트는 템플릿이 아니라 실제로 보낸 글이다(값이 채워진 것). */
@@ -28,7 +31,7 @@ export type LlmCall = {
   /** 노드 안에서 호출 순서(1부터). */
   seq: number;
   /** 무슨 호출인지 아는 경우(어댑터가 붙인다): analyze · prerequisites · dedupe · answer · evaluate. 라우터 · 프로시저 · 라이터 호출은 비어 있다. */
-  purpose?: "analyze" | "prerequisites" | "dedupe" | "answer" | "evaluate" | "assess" | "synthesize";
+  purpose?: "analyze" | "prerequisites" | "dedupe" | "answer" | "evaluate" | "assess" | "synthesize" | "fit";
   prompt: string;
   /** 응답 본문. 실패하면 null. */
   response: string | null;
@@ -65,6 +68,8 @@ export type RunNodeDetail = {
   /** item 노드: 빈틈 점검 호출 · 조사 없이 작성한 호출. 아이템 노드의 시도별 필드(calls · augment · error · 이 둘)는 시도마다 통째로 바뀐다. */
   assessCalls?: LlmCall[];
   synthesizeCalls?: LlmCall[];
+  /** 상한에 맞추려고 부른 축약 호출(item · classic 노드의 출력, fit 노드의 최종 축약). */
+  fitCalls?: LlmCall[];
   /** 노드를 만들다 모델 호출이 아닌 곳에서 난 오류(조사원 수집 · DB 등). 모델 호출 오류는 calls[].error 에 있다. */
   error?: string | null;
   /** 마지막으로 쓴 시각(ISO). */

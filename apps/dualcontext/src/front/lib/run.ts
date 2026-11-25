@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Answers, AugmentPair, PlanTrace, RoutingTrace, RunSource, McpEffort, RunUsage } from "dualcontext_domain/common";
+import type { Answers, AugmentPair, PlanTrace, RoutingTrace, RunBudgetRecord, RunSource, McpEffort, RunUsage } from "dualcontext_domain/common";
 import { api } from "./api";
 
 export type RunStatus = "running" | "ok" | "error";
@@ -49,6 +49,8 @@ export type RunDetail = {
   nodes?: string[];
   /** 토큰 장부. 진행 중에는 그때까지의 값이고, 계측 전의 실행은 null(또는 없음). */
   usage?: RunUsage | null;
+  /** 컨텍스트 예산 기록(상한 · 맞춘 기록). 예산 기능 전의 실행은 null(또는 없음). */
+  budget?: RunBudgetRecord | null;
 };
 
 const pollMs = 3000;

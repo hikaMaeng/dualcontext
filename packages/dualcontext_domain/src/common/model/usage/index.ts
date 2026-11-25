@@ -7,7 +7,7 @@
 export type UsageStage =
   | "analyze" | "prerequisites" | "dedupe" | "assess" | "synthesize"
   | "split" | "researcher-routing" | "collect" | "procedure-routing" | "writer"
-  | "answer" | "evaluate" | "run-search" | "other";
+  | "answer" | "evaluate" | "run-search" | "fit" | "other";
 
 export type UsageKind = "chat" | "embedding";
 

@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { WriterConfig } from "dualcontext_domain/common";
+import { contextSizes, type ContextSize, type WriterConfig } from "dualcontext_domain/common";
 import { AnswerCompare } from "../../components/answers";
+import { sizeText } from "../../components/budget";
+import { RSC as BUDGET } from "../../components/budget/resource";
 import { PlanProgressLine } from "../../components/plan-progress";
 import { RoutingScores } from "../../components/routing-scores";
 import { RoutingSteps } from "../../components/routing-steps";
@@ -24,6 +26,7 @@ export function TryView({ t }: { t: Texts }) {
   const [writers, setWriters] = useState<WriterConfig[]>([]);
   const [writerId, setWriterId] = useState("");
   const [mode, setMode] = useState<ModeOverride>("");
+  const [size, setSize] = useState<ContextSize | "">("");
   const [runId, setRunId] = useState<number | null>(null);
   const [starting, setStarting] = useState(false);
   const [startFailed, setStartFailed] = useState(false);
@@ -38,7 +41,7 @@ export function TryView({ t }: { t: Texts }) {
     setStarting(true);
     setStartFailed(false);
     try {
-      const started = await api<{ runId: number }>("/augment", { method: "POST", body: { query, ...(writerId ? { writerId: Number(writerId) } : {}), ...(mode ? { mode } : {}) } });
+      const started = await api<{ runId: number }>("/augment", { method: "POST", body: { query, ...(writerId ? { writerId: Number(writerId) } : {}), ...(mode ? { mode } : {}), ...(size ? { size } : {}) } });
       setRunId(started.runId);
     } catch {
       setStartFailed(true);
@@ -63,6 +66,15 @@ export function TryView({ t }: { t: Texts }) {
           </Select>
         </Field>
         <ModeSelect value={mode} t={t} onChange={setMode} />
+        <div className="grid gap-1">
+          <Field label={t[BUDGET.BUDGET_SIZE_LABEL]}>
+            <Select data-testid="try-size" value={size} aria-describedby="try-size-hint" onChange={(e) => setSize(e.target.value as ContextSize | "")}>
+              <option value="">{sizeText(null, t)}</option>
+              {contextSizes.map((option) => <option key={option} value={option}>{sizeText(option, t)}</option>)}
+            </Select>
+          </Field>
+          <p id="try-size-hint" className="text-xs text-muted">{t[RSC.TRY_SIZE_HINT_MESSAGE]}</p>
+        </div>
         <Button type="submit" disabled={starting} className="justify-self-start">{t[RSC.TRY_RUN_BUTTON]}</Button>
       </form>
       {startFailed && <p role="alert" className="text-sm text-danger">{t[SHARED.COMMON_ERROR_ALERT]}</p>}

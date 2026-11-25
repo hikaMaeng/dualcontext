@@ -8,6 +8,7 @@ import { RSC as SHARED } from "../../resource";
 import { statusText } from "../../status";
 import type { RunPhase } from "../phase";
 import { RunExecutionPlan } from "./execution";
+import { RunBudget } from "./budget";
 import { RunTokens } from "./tokens";
 import { RSC } from "./resource";
 
@@ -48,6 +49,7 @@ export function RunSummary({ detail, phase, onRemove, t }: Props) {
         <span>{t[SHARED.RUNS_DURATION_LABEL]}: {phase.running ? "-" : formatSeconds(detail.durationMs)}</span>
       </p>
       <RunTokens detail={detail} t={t} />
+      <RunBudget detail={detail} t={t} />
       {detail.error && (
         <p role="alert" data-testid="run-error" className="rounded-md border border-line p-3 text-sm text-danger">{t[RSC.RUNS_FAILURE_LABEL]}: {detail.error}</p>
       )}

@@ -53,7 +53,7 @@
 ## 호출과 응답
 
 ```
-augment_context(query: string, effort?: "light" | "middle" | "high" | "xhigh")   // effort 기본 light
+augment_context(query: string, effort?: "light" | "middle" | "high" | "xhigh", size?: "small" | "medium" | "large")   // effort 기본 light, size 기본 없음(줄이지 않음)
 → content: [{ type:"text", text:"<고정 머리>
 ---
 <컨텍스트>" }]
@@ -62,7 +62,9 @@ augment_context(query: string, effort?: "light" | "middle" | "high" | "xhigh")  
 * `query` 는 **정보 필요**를 사용자의 말 그대로 쓴다. 이름 · 숫자 · 전문 용어는 원문 그대로 두고, 키워드만 늘어놓지 않는다(한국어 질문에 든 영문 이름으로 영문 자료가 검색된 사례가 있다: F1 보고서).
 * 한 번의 호출은 **정보 필요 하나**를 맡는다. 한 질문이 여러 필요를 가지면 필요마다 부를 수 있다. 같은 필요를 같은 `effort` 에서 질의만 바꿔 되풀이하지 않는다 — 컨텍스트가 얇으면 `effort` 를 올려 다시 부르거나, 가진 것으로 답하고 부족한 점을 밝힌다.
 
-응답 머리: `[dualcontext] effort=… coverage=ok|partial|none sources=N [reflections=N] elapsed=Ns context_tokens=N input_tokens=N output_tokens=N embedding_tokens=N`, 다음 줄 `next: …`. `context_tokens` 는 돌려주는 컨텍스트의 크기(토크나이저 어림), `input_tokens` · `output_tokens`(채팅)와 `embedding_tokens`(임베딩)는 그것을 만드느라 서버 안에서 쓴 토큰이다([계측](token-usage.md)).
+* `size` 는 **돌려받을 양**이다(조사의 철저함은 `effort`). 주면 서버가 최종 컨텍스트를 그 크기로 줄이되 질의에 닿는 수치 · 이름 · 출처 번호를 먼저 남긴다. 줄이면 머리에 `size=…` 가, 단락을 덜어냈으면 `note: trimmed …`, 모델이 줄였으면 `note: condensed …` 가 붙는다. 세부가 모자라면 더 큰 `size` 로 다시 부른다([예산](context-budget.md)).
+
+응답 머리: `[dualcontext] effort=… coverage=ok|partial|none sources=N [reflections=N] elapsed=Ns [size=…] context_tokens=N input_tokens=N output_tokens=N embedding_tokens=N`, 다음 줄 `next: …`. `context_tokens` 는 돌려주는 컨텍스트의 크기(토크나이저 어림), `input_tokens` · `output_tokens`(채팅)와 `embedding_tokens`(임베딩)는 그것을 만드느라 서버 안에서 쓴 토큰이다([계측](token-usage.md)).
 
 | 응답 | 뜻 | 할 일 |
 | --- | --- | --- |

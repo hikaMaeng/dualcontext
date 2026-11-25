@@ -1,9 +1,13 @@
-import { isRunAborted, throwIfAborted, type GapCheck, type PlanItem } from "../../../common/index.js";
+import { isRunAborted, throwIfAborted, type GapCheck, type PlanItem, type BudgetLimits } from "../../../common/index.js";
+import { planCaps } from "../../budget/index.js";
 import { gapsOf, judgeFacts, research } from "../assess/index.js";
 import { computeWaves, type PlanGraph } from "../graph/index.js";
 import type { ItemBuild, PlanCallRef, PlanPorts, Provided } from "../ports.js";
 import { settleAll } from "../settle/index.js";
 import type { StepRecorder } from "../steps/index.js";
+
+/** 예산을 쓰는 실행의 상한 계산 재료. pendingTops = 앞으로 보강으로 늘 수 있는 최상위 아이템 수. */
+export type BuildBudget = { limits: BudgetLimits; pendingTops: number };
 
 type BuildPorts = Pick<PlanPorts, "build" | "prepare" | "assess" | "synthesize">;
 
@@ -40,7 +44,7 @@ async function buildOne(query: string, graph: PlanGraph, item: PlanItem, ports: 
     item.assessment = research("need-unbuilt");
   } else {
     // 준비는 개수 · 순서를 바꾸지 않으므로 번호가 사전 아이템 id 와 계속 맞는다.
-    const prepared = ports.prepare(provided);
+    const prepared = ports.prepare(provided, ref);
     if (prepared.length !== provided.length || prepared.some((entry) => entry.context.trim() === "")) {
       item.assessment = research("need-unbuilt");
     } else {
@@ -87,9 +91,16 @@ export async function buildItems(
   ports: BuildPorts,
   now: () => number,
   onWave?: (wave: string[], index: number) => Promise<void>,
-  record?: { rec: StepRecorder; round: number; gapCheck?: GapCheck; signal?: AbortSignal }
+  record?: { rec: StepRecorder; round: number; gapCheck?: GapCheck; signal?: AbortSignal; budget?: BuildBudget }
 ): Promise<string[][]> {
   const waves = computeWaves(graph, ids);
+  // 그래프를 다 펼친 뒤에 만들기 시작하므로, 이번에 만들 아이템의 상한을 만들기 전에 위에서 아래로 한 번에 정한다.
+  const caps = record?.budget ? planCaps(graph.items, record.budget.limits, record.budget.pendingTops) : undefined;
+  for (const id of ids) {
+    const item = graph.byId.get(id);
+    const entry = caps?.get(id);
+    if (item && entry) item.cap = entry.cap;
+  }
   for (const [index, wave] of waves.entries()) {
     if (onWave) await onWave(wave, index);
     await settleAll(
@@ -97,7 +108,8 @@ export async function buildItems(
         const item = graph.byId.get(id) as PlanItem;
         const started = now();
         const provided = providedItems(graph, item);
-        const ref = { round: record?.round ?? 0, item: item.id, provided: provided.map((need) => need.id) };
+        const entry = caps?.get(id);
+        const ref = { round: record?.round ?? 0, item: item.id, provided: provided.map((need) => need.id), ...(entry ? { cap: entry.cap, share: entry.share, top: item.top, ask: `${item.name}: ${item.description}` } : {}) };
         try {
           const built = await buildOne(query, graph, item, ports, ref, record?.gapCheck ?? "off", record?.signal);
           item.context = typeof built?.context === "string" ? built.context : "";

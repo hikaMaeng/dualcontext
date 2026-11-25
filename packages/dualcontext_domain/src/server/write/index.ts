@@ -15,6 +15,9 @@ const materialNote = "조사원들이 질의와 관련해 모은 자료다. 답�
 const procedureNote = "자료를 읽을 때 쓸 수 있는 분석 관점";
 const gapsTitle = "찾지 못한 것";
 
+/** 크기를 맞출 때 지워도 되는 틀 문구(단락이 이 글로 시작한다). */
+export const frameTexts = (): string[] => [materialNote, procedureNote, webSectionNote, providedSectionNote];
+
 export const providedSectionTitle = "사전 제공된 컨텍스트";
 /** 사전 컨텍스트를 읽는 법. 앞 아이템에서 이미 만든 것이므로 다시 조사하지 않고 이 질의의 배경으로 쓴다. */
 export const providedSectionNote = "이 질의보다 먼저 만들어진 선행 아이템의 컨텍스트다. 아래 자료를 읽기 위한 배경 지식으로 쓰고, 질의와 관련된 부분만 반영한다.";
@@ -130,7 +133,7 @@ export function quotableText(context: string): string {
     }
     const text = line.trim();
     const frame = text === materialNote || text === webSectionNote || text === providedSectionNote;
-    if (frame || text.startsWith("질의:") || text.startsWith("[라이터 LLM 호출 실패") || /^…\(이하 \d+자 생략\)$/.test(text)) continue;
+    if (frame || text.startsWith("질의:") || text.startsWith("[라이터 LLM 호출 실패") || /^…\((?:이하 \d+자|\d+개 단락) 생략\)$/.test(text)) continue;
     kept.push(line);
   }
   return kept.join("\n");

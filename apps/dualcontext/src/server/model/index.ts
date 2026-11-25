@@ -3,6 +3,7 @@ import type { CallTokens } from "dualcontext_domain/common";
 import { Agent, fetch } from "undici";
 import { createTaskQueue, RetryLater, type Priority, type QueueStats } from "../queue/index.js";
 import { chatTokens, embeddingTokens, recordAttempt, serverOf, type ServerUsage } from "../tokens/measure/index.js";
+import { countTokens } from "../tokens/counter/index.js";
 import { usageScope, type UsageScope } from "../tokens/scope/index.js";
 import { AiServerError, EmptyContentError, maxJsonBytes, newProgress, readBodyLimited, readErrorDetail, streamChat } from "./chat/index.js";
 import { backoffMs, isTransient } from "./retry/index.js";
@@ -31,10 +32,17 @@ export const defaultChatControl = {
 };
 export type ChatControl = typeof defaultChatControl;
 
-export type Endpoint = { baseUrl: string; model: string; apiKey: string };
+export type Endpoint = { baseUrl: string; model: string; apiKey: string; /** 채팅 모델의 컨텍스트 창(토큰). 없거나 0 이면 모른다. */ contextTokens?: number };
 export type AiServer = { embedding: Endpoint; chat: Endpoint };
 
 export class ModelNotConfigured extends Error {}
+
+/** 프롬프트가 모델의 컨텍스트 창보다 크다. 서버가 조용히 잘라 받는 일이 없게 보내기 전에 막는다(재시도하지 않는다). */
+export class ContextOverflowError extends Error {
+  constructor(readonly tokens: number, readonly window: number) {
+    super(`prompt is ${tokens} tokens, over the context window of ${window}`);
+  }
+}
 
 /** 호출을 보낸 곳: 그때의 서버 주소(계정 정보 · 쿼리 제외)와 모델. 실패한 호출의 오류에도 `sentTo` 로 붙는다. */
 export type SentTo = { server: string; model: string };
@@ -73,12 +81,12 @@ type EmbedJob = { endpoint: Endpoint; model: string; texts: string[]; scope: Usa
 export function createModelClient(pool: pg.Pool, envApiKey: string, control: ChatControl = defaultChatControl): ModelClient {
   async function settings(): Promise<AiServer> {
     const { rows } = await pool.query(
-      `select embedding_base_url, embedding_model, embedding_api_key, chat_base_url, chat_model, chat_api_key from ai_server where id = 1`
+      `select embedding_base_url, embedding_model, embedding_api_key, chat_base_url, chat_model, chat_api_key, chat_context_tokens from ai_server where id = 1`
     );
     const row = rows[0];
     return {
       embedding: { baseUrl: row.embedding_base_url, model: row.embedding_model, apiKey: row.embedding_api_key || envApiKey },
-      chat: { baseUrl: row.chat_base_url, model: row.chat_model, apiKey: row.chat_api_key || envApiKey }
+      chat: { baseUrl: row.chat_base_url, model: row.chat_model, apiKey: row.chat_api_key || envApiKey, contextTokens: Number(row.chat_context_tokens) || 0 }
     };
   }
 
@@ -164,6 +172,10 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
         const scope = usageScope();
         const { chat } = await resolve();
         if (!chat.model) throw new ModelNotConfigured("chat model is not configured");
+        if (chat.contextTokens) {
+          const tokens = countTokens(prompt);
+          if (tokens > chat.contextTokens) throw Object.assign(new ContextOverflowError(tokens, chat.contextTokens), { sentTo: { server: serverOf(chat.baseUrl), model: chat.model } });
+        }
         return chatQueue.submit({ endpoint: chat, prompt, scope }, submitOptions()).catch((error: unknown) => {
           throw error instanceof Error ? Object.assign(error, { sentTo: { server: serverOf(chat.baseUrl), model: chat.model } }) : error;
         });

@@ -16,6 +16,7 @@ const stageKey: Record<UsageStage, RSC> = {
   answer: RSC.TOKENS_STAGE_ANSWER_TEXT,
   evaluate: RSC.TOKENS_STAGE_EVALUATE_TEXT,
   "run-search": RSC.TOKENS_STAGE_RUN_SEARCH_TEXT,
+  fit: RSC.TOKENS_STAGE_FIT_TEXT,
   other: RSC.TOKENS_STAGE_OTHER_TEXT
 };
 

@@ -34,6 +34,19 @@
 
 `Material.match: "identifier"` 는 질의 속 표기와 문자열로 일치해 가져온 자료를 뜻하며, 라이터는 유사도 대신 「질의에 적힌 표기와 일치」를 적는다.
 
+## 컨텍스트 예산과 맞추기
+
+계약(`common`): `ContextSize` · `contextSizes` · `sizeTokens`(small 1,500 · medium 4,000 · large 12,000) · `BudgetLimits` · `NodeCap` · `FitReport`(`FitKind` · `FitMethod`) · `RunBudgetRecord` · `defaultContextTokens`(150,000) · `minContextTokens` · `maxContextTokens`.
+
+| 이름 | 하는 일 | 폴더 |
+| --- | --- | --- |
+| `budgetLimits(창)` | 창에서 노드 몫 · 의존 글 몫 · 노드 출력 상한 · 자료 몫을 정한다. 0 이하면 `null`(예산 안 씀). | `src/server/budget` |
+| `planCaps(items, limits, pendingTops?)` | 의존 그래프의 노드마다 출력 상한(`cap`)과 의존 글 하나의 몫(`share`)을 위에서 아래로 정한다. 부모가 여럿이면 가장 작은 몫, 바닥 `minCap`(300). | `src/server/budget` |
+| `fitText(request, { count, compress? })` | 글을 토큰 상한에 맞춘다: 그대로 → 중복 · 틀 제거(`reduce` 가 있으면 먼저) → 모델 축약(최대 2번, 상한 · 질의 표기 80% · 새 수 없음을 코드로 대조) → 단락 덜어내기. 결과는 항상 상한 안이고 방법 · 지킨 표기 수 · 새 수치 수 · 실패 이유를 돌려준다. 순수 함수이고 모델 · 토크나이저는 포트로 받는다. | `src/server/fit` |
+| `cutToFit(text, cap, query, count)` | 원문의 부분집합으로 상한에 맞춘다(질의에 닿는 단락 우선, 머리글 동반, 원래 순서, 생략 표지). | `src/server/fit/cut` |
+| `trimMaterials(pairs, cap, query, count)` | 라이터에 건넬 조사 자료를 조사원 순환으로 상한에 맞춘다. | `src/server/fit/materials` |
+| `keysOf` · `sourceKeys` | 지켜야 할 표기(출처 번호 · 수치 · 식별자)와 그중 질의에 닿는 것. | `src/server/fit/keys` |
+
 ## 토큰 사용량(`common`)
 
 `RunUsage` · `UsageEntry` · `TokenTally` · `CallTokens` · `TextSize` · `MaterialUsage` · `RunTokenSummary`, `UsageRequest` · `ModelTally`, 순수 함수 `sumTally` · `addTally` · `groupUsage` · `splitUsage`. 값의 뜻은 `apps/dualcontext/docs/token-usage.md`.

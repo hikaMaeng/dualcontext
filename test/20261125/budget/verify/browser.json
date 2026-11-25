@@ -1,0 +1,217 @@
+{
+  "at": "2026-11-25T15:34:02.768Z",
+  "origin": "http://127.0.0.1:18199",
+  "deployed": "http://127.0.0.1:18081",
+  "passed": 28,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "AI 서버 설정: 입력의 값 = API 의 컨텍스트 창",
+      "ok": true,
+      "actual": 150000,
+      "expected": 150000
+    },
+    {
+      "name": "AI 서버 설정: 입력은 채팅 서버에만(1개)",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "AI 서버 설정: 접근 가능한 이름",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "AI 서버 설정: 저장하면 API 값이 바뀜",
+      "ok": true,
+      "actual": 120000,
+      "expected": 120000
+    },
+    {
+      "name": "AI 서버 설정: 되돌림",
+      "ok": true,
+      "actual": 150000,
+      "expected": 150000
+    },
+    {
+      "name": "시험 실행: 크기 선택지",
+      "ok": true,
+      "actual": [
+        "줄이지 않음",
+        "적게",
+        "보통",
+        "많이"
+      ],
+      "expected": [
+        "줄이지 않음",
+        "적게",
+        "보통",
+        "많이"
+      ]
+    },
+    {
+      "name": "시험 실행: 본문에 size",
+      "ok": true,
+      "actual": "small",
+      "expected": "small"
+    },
+    {
+      "name": "시험 실행: 선택하지 않으면 본문에 size 없음",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "요약: 크기와 맞춘 건수",
+      "ok": true,
+      "actual": [
+        "small",
+        1
+      ],
+      "expected": [
+        "small",
+        1
+      ]
+    },
+    {
+      "name": "요약: 창이 보임",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "요약: 크기 이름",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "요약: 맞춘 기록 수 = API",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "요약: 최종 기록의 이전 · 이후 · 상한",
+      "ok": true,
+      "actual": [
+        3901,
+        1492,
+        1500
+      ],
+      "expected": [
+        3901,
+        1492,
+        1500
+      ]
+    },
+    {
+      "name": "요약: 최종 기록의 노드 이름은 「최종 축약」",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "요약: 줄이기 전 컨텍스트가 보임",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "토큰 노드별에 「최종 축약」",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "토큰 단계 이름에 「크기 맞춤」",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "계획 요약: 맞춘 건수",
+      "ok": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "계획 요약: 크기 없음",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "노드 패널: 출력 상한 = 계획 기록의 cap",
+      "ok": true,
+      "actual": 889,
+      "expected": 889
+    },
+    {
+      "name": "노드 패널: 이 노드의 맞춘 기록 수",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "노드 패널: 축약 호출 수",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "노드 패널: 축약 호출의 목적",
+      "ok": true,
+      "actual": [
+        "fit"
+      ],
+      "expected": [
+        "fit"
+      ]
+    },
+    {
+      "name": "창 0: 예산 미사용 안내와 크기",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "격리 인스턴스: 브라우저 오류 없음",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "배포 서버: 예산 기록 없는 실행은 예산 구역이 없다",
+      "ok": true,
+      "actual": [
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "배포 서버: AI 서버 설정에 컨텍스트 창이 보인다",
+      "ok": true,
+      "actual": 150000,
+      "expected": 150000
+    },
+    {
+      "name": "배포 서버: 브라우저 오류 없음",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    }
+  ]
+}

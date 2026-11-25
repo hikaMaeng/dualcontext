@@ -7,6 +7,7 @@ import { BuildRow } from "../../rows/build";
 import { DedupeRow } from "../../rows/dedupe";
 import { PrerequisitesRow } from "../../rows/prerequisites";
 import { Assessment } from "../../parts/assessment";
+import { NodeFit } from "../../parts/fit";
 import { AugmentDetail } from "../../parts/augment-detail";
 import { CallList } from "../../parts/calls";
 import { ContextBox } from "../../parts/context";
@@ -112,6 +113,7 @@ export function ItemBody({ run, graph, node, doc, onSelect, t }: KindProps) {
           <CallList calls={doc.doc?.calls ?? []} testId="run-node-item-calls" t={t} />
         </>
       )}
+      <NodeFit run={run} nodeKey={node.id} calls={doc.doc?.fitCalls} testId="run-node-item-budget" t={t} />
       <Section title={t[CONTEXT.RUNS_CONTEXT_LABEL]} testId="run-node-item-context">
         <ContextBox text={item.context || augment?.context} t={t} />
       </Section>

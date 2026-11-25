@@ -1,4 +1,4 @@
-import { isRunAborted, throwIfAborted, type ContextPlanConfig, type PlanEvaluation, type PlanRound, type PlanStop } from "../../../common/index.js";
+import { isRunAborted, throwIfAborted, type ContextPlanConfig, type PlanEvaluation, type PlanRound, type PlanStop, type BudgetLimits } from "../../../common/index.js";
 import { assembleContext } from "../assemble/index.js";
 import { buildItems } from "../build/index.js";
 import { expandDependencies, type LevelLog } from "../dependencies/index.js";
@@ -21,6 +21,8 @@ export type RunState = {
   rec: StepRecorder;
   /** 실행 취소 신호. 라운드 경계에서 확인한다. */
   signal?: AbortSignal;
+  /** 컨텍스트 예산(없으면 상한 없음). */
+  budget?: BudgetLimits;
 };
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -124,7 +126,10 @@ export async function reevaluateLoop(query: string, state: RunState): Promise<{ 
     if (toBuild.length > 0) {
       const waves = await buildItems(query, graph, toBuild, ports, now, (wave, i) =>
         progress("build", `round ${round + 1} wave ${i + 1}: ${wave.join(",")}`),
-        { rec, round: round + 1, gapCheck: config.gapCheck, ...(state.signal ? { signal: state.signal } : {}) }
+        {
+          rec, round: round + 1, gapCheck: config.gapCheck, ...(state.signal ? { signal: state.signal } : {}),
+          ...(state.budget ? { budget: { limits: state.budget, pendingTops: limits.maxNewItems * Math.max(0, limits.maxRounds - round - 1) } } : {})
+        }
       );
       state.waves.push(...waves);
     }

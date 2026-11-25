@@ -1,4 +1,4 @@
-import { groupUsage } from "dualcontext_domain/common";
+import { groupUsage, runNodeKey } from "dualcontext_domain/common";
 import { TokenBadges } from "../../../../../components/token-usage/badge";
 import { RSC } from "../../../../../components/token-usage/resource";
 import type { Texts } from "../../../../../i18n";
@@ -16,6 +16,7 @@ export function RunTokens({ detail, t }: { detail: RunDetail; t: Texts }) {
   if (!usage) return <p data-testid="run-tokens-empty" className="text-sm text-muted">{t[RSC.TOKENS_EMPTY_MESSAGE]}</p>;
   const graph = buildRunGraph(detail);
   const nodeName = (id: string) => {
+    if (id === runNodeKey.fit) return t[RSC.TOKENS_FITNODE_TEXT];
     const node = nodeOf(graph, id);
     if (!node) return id;
     const text = nodeText(node, t, detail.query);

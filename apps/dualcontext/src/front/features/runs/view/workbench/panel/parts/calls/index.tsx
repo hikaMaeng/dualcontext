@@ -16,7 +16,8 @@ const purposeText: Record<NonNullable<LlmCall["purpose"]>, RSC> = {
   answer: RSC.RUNS_CALLS_ANSWER_TEXT,
   evaluate: RSC.RUNS_CALLS_EVALUATE_TEXT,
   assess: RSC.RUNS_CALLS_ASSESS_TEXT,
-  synthesize: RSC.RUNS_CALLS_SYNTHESIZE_TEXT
+  synthesize: RSC.RUNS_CALLS_SYNTHESIZE_TEXT,
+  fit: RSC.RUNS_CALLS_FIT_TEXT
 };
 
 type Props = { calls: LlmCall[]; testId: string; title?: string; t: Texts };

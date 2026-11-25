@@ -85,6 +85,10 @@
 
 같은 웨이브 build 와 같은 단계 prerequisites 는 `Promise.all`. 모델 동시성 제한은 앱 어댑터가 한다.
 
+## 컨텍스트 예산(`PlanOptions.budget`)
+
+`budget`(`BudgetLimits`, `budgetLimits(창)` 이 만든다)이 있으면 `buildItems` 가 **웨이브를 시작하기 전에** `planCaps` 로 이번에 만들 아이템의 상한을 위에서 아래로 한 번에 정한다(그래프는 이미 다 펼쳐져 있다). 아이템의 `cap` 에 남기고 포트 호출의 `ref` 에 `cap`(만드는 컨텍스트의 토큰 상한) · `share`(받는 사전 컨텍스트 하나의 상한) · `top` · `ask`(`이름: 설명`)를 싣는다. 최상위 수에는 `reevaluate` 의 보강 몫(`maxNewItems × 남은 라운드`)을 더한다. 포트가 상한을 지키는 일은 앱의 몫이다(플래너는 계산만 한다). `budget` 이 없으면 위 값은 모두 없다. 계산식 · 몫은 `apps/dualcontext/docs/context-budget.md`.
+
 ## 포트 호출 위치(ref)
 
-모든 포트는 마지막 인자로 선택적 `ref: PlanCallRef`(`{ round, item?, level?, provided? }`)를 받는다: 어느 라운드 · 아이템(id) · 사전 요구 단계의 호출인지, build 는 건넨 사전 컨텍스트가 어느 아이템(id)의 것인지(`provided`, 인자와 같은 순서). 플래너의 동작에는 영향이 없고 앱 어댑터가 모델 호출 기록(실행 로그 노드)의 키를 정하는 데 쓴다.
+모든 포트는 마지막 인자로 선택적 `ref: PlanCallRef`(`{ round, item?, level?, provided?, cap?, share?, top?, ask? }`)를 받는다: 어느 라운드 · 아이템(id) · 사전 요구 단계의 호출인지, build 는 건넨 사전 컨텍스트가 어느 아이템(id)의 것인지(`provided`, 인자와 같은 순서). 플래너의 동작에는 영향이 없고 앱 어댑터가 모델 호출 기록(실행 로그 노드)의 키를 정하는 데 쓴다.

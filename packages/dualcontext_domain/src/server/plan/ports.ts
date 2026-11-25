@@ -1,4 +1,4 @@
-import type { ContextPlanConfig, ItemDraft, PlanEvaluation, PlanItem, PlanTrace } from "../../common/index.js";
+import type { BudgetLimits, ContextPlanConfig, ItemDraft, PlanEvaluation, PlanItem, PlanTrace } from "../../common/index.js";
 
 /** 아이템 컨텍스트 생성 결과. context 가 빈 문자열이면 조사원이 없거나 자료가 없어 비었다는 뜻이다. */
 export type ItemBuild = {
@@ -22,6 +22,14 @@ export type PlanCallRef = {
   level?: number;
   /** build 만: provided 인자의 각 항목이 어느 아이템(id)의 컨텍스트인지(같은 순서). */
   provided?: string[];
+  /** 예산을 쓰는 실행의 build · synthesize 만: 만드는 컨텍스트의 토큰 상한. */
+  cap?: number;
+  /** 예산을 쓰는 실행의 assess · synthesize · build · prepare: 받는 사전 컨텍스트 하나의 토큰 상한. */
+  share?: number;
+  /** 예산을 쓰는 실행의 build · synthesize 만: 최종 컨텍스트에 실리는 아이템인가. */
+  top?: boolean;
+  /** 예산을 쓰는 실행의 아이템 호출: 이 아이템이 답할 질의(이름: 설명). 줄일 때 질의에 닿는 글을 먼저 남기는 기준이다. */
+  ask?: string;
 };
 
 /** 바깥 세계(모델 · 기존 증강 경로)와의 경계. 앱이 채운다. 플래너는 순수하다. 마지막 인자 ref 는 호출 위치다(없어도 된다). */
@@ -39,7 +47,7 @@ export type PlanPorts = {
   /** 9. 아이템 하나의 컨텍스트를 기존 경로(조사원 · 프로시저 · 라이터)로 만든다. 사전 컨텍스트를 함께 받는다. */
   build: (query: string, item: ItemDraft, provided: Provided[], ref?: PlanCallRef, gaps?: string[]) => Promise<ItemBuild>;
   /** 사전 컨텍스트를 판정 · 작성이 볼 글로 다듬는다(순수). **개수와 순서를 바꾸지 않는다**(비게 된 것은 빈 문자열). */
-  prepare: (provided: Provided[]) => Provided[];
+  prepare: (provided: Provided[], ref?: PlanCallRef) => Provided[];
   /** 아이템에 필요한 사실과 prepared 안의 근거를 낸다. 해석 실패는 던진다. gapCheck 가 off 가 아닐 때만 부른다. */
   assess: (query: string, item: ItemDraft, prepared: Provided[], ref?: PlanCallRef) => Promise<FactClaim[]>;
   /** 조사 없이 prepared 만으로 아이템 컨텍스트를 만든다. 실패하면 던진다(플래너가 조사로 되돌린다). */
@@ -52,6 +60,8 @@ export type PlanPorts = {
 
 export type PlanOptions = {
   config: ContextPlanConfig;
+  /** 컨텍스트 예산. 없으면 상한을 정하지 않는다. */
+  budget?: BudgetLimits;
   ports: PlanPorts;
   now?: () => number;
   /**

@@ -176,3 +176,19 @@ test("stats: 큐 계측(소비자 수 · 발행 수 · 재시도 수)을 돌려�
     await model.close();
   });
 });
+
+test("컨텍스트 창이 있으면 창보다 큰 프롬프트는 서버로 보내기 전에 막는다(재시도 없음). 창이 0 이면 검사하지 않는다", async () => {
+  await withInference((_req, res) => answer(res), async ({ pool, hits }) => {
+    const withWindow = (contextTokens: number) =>
+      ({ query: async (...args: unknown[]) => ({ rows: [{ ...(await (pool.query as (...a: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>)(...args)).rows[0], chat_context_tokens: contextTokens }] }) }) as unknown as pg.Pool;
+    const big = "가나다라마바사 ".repeat(400);
+    const guarded = createModelClient(withWindow(1000), "", control());
+    await assert.rejects(guarded.chat(big), (error: Error) => /over the context window of 1000/.test(error.message) && (error as { sentTo?: { model: string } }).sentTo?.model === "cm");
+    assert.equal(hits.length, 0);
+    assert.equal(await guarded.chat("짧은 질문"), "답");
+    const open = createModelClient(withWindow(0), "", control());
+    assert.equal(await open.chat(big), "답");
+    await guarded.close();
+    await open.close();
+  });
+});

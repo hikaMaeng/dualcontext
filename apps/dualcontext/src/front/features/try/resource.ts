@@ -11,5 +11,6 @@ export enum RSC {
   TRY_BUSY_STATUS = "try.busy.status",
   TRY_STAGE_AUGMENT_STATUS = "try.stage.augment.status",
   TRY_STAGE_ANSWERING_STATUS = "try.stage.answering.status",
-  TRY_FAILED_ALERT = "try.failed.alert"
+  TRY_FAILED_ALERT = "try.failed.alert",
+  TRY_SIZE_HINT_MESSAGE = "try.size.hint.message"
 }

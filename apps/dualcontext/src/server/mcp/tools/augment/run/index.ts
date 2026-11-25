@@ -1,10 +1,10 @@
-import type { McpEffort } from "dualcontext_domain/common";
+import type { ContextSize, McpEffort } from "dualcontext_domain/common";
 import { progressBus, startRun } from "../../../../admin/runs/lifecycle/index.js";
 import type { Deps, RunAugmentEngine } from "../../../../augment/index.js";
 import { effortChoice } from "../effort/index.js";
 import { buildError, buildReply } from "../envelope/index.js";
 
-export type ToolArgs = { query: string; effort: McpEffort };
+export type ToolArgs = { query: string; effort: McpEffort; /** 최종 컨텍스트의 크기. 없으면 줄이지 않는다. */ size?: ContextSize };
 
 /** 도구 실행에 딸린 것: 취소 신호(클라이언트 이탈 · 취소 알림)와 진행 알림 통로. */
 export type ToolContext = { signal: AbortSignal; progress: (message: string) => void };
@@ -20,9 +20,9 @@ export type ToolRunner = (args: ToolArgs, context: ToolContext) => Promise<ToolR
  * 계획 모드에서 질의 분석이 실패하면 빈 결과로 숨기지 않고 오류로 낸다(실행 로그에도 error 로 남는다).
  */
 export function createLocalRunner(deps: Deps, engine?: RunAugmentEngine): ToolRunner {
-  return async ({ query, effort }, { signal, progress }) => {
+  return async ({ query, effort, size }, { signal, progress }) => {
     const started = Date.now();
-    const { runId, done, cancel } = await startRun(deps, query, undefined, effortChoice(effort), engine, { source: "mcp", effort });
+    const { runId, done, cancel } = await startRun(deps, query, undefined, { ...effortChoice(effort), ...(size ? { size } : {}) }, engine, { source: "mcp", effort });
     const onProgress = (event: { stage: string; detail?: string }) => progress(event.detail ? `${event.stage}: ${event.detail}` : event.stage);
     progressBus.on(String(runId), onProgress);
     if (signal.aborted) cancel();
@@ -30,7 +30,7 @@ export function createLocalRunner(deps: Deps, engine?: RunAugmentEngine): ToolRu
     try {
       const outcome = await done;
       if (outcome.error !== null || outcome.result === null) return { isError: true, text: buildError(outcome.error ?? "no result") };
-      return { isError: false, text: buildReply({ effort, result: outcome.result, plan: outcome.plan, elapsedMs: Date.now() - started, usage: outcome.usage }) };
+      return { isError: false, text: buildReply({ effort, result: outcome.result, plan: outcome.plan, elapsedMs: Date.now() - started, usage: outcome.usage, budget: outcome.budget }) };
     } finally {
       progressBus.off(String(runId), onProgress);
       signal.removeEventListener("abort", cancel);

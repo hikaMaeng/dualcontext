@@ -9,7 +9,7 @@ import { RSC as SHARED } from "../../resource";
 import { RSC } from "./resource";
 
 type Kind = "embedding" | "chat";
-type Endpoint = { baseUrl: string; model: string; hasApiKey: boolean };
+type Endpoint = { baseUrl: string; model: string; hasApiKey: boolean; /** 채팅 서버만: 컨텍스트 창(토큰). 0 = 알 수 없음. */ contextTokens?: number };
 type Server = Record<Kind, Endpoint>;
 type Secrets = Record<Kind, { apiKey: string; clearApiKey: boolean }>;
 
@@ -32,7 +32,7 @@ export function AiServerView({ t }: { t: Texts }) {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    const part = (kind: Kind) => ({ baseUrl: server[kind].baseUrl, model: server[kind].model, ...secrets[kind] });
+    const part = (kind: Kind) => ({ baseUrl: server[kind].baseUrl, model: server[kind].model, ...secrets[kind], ...(kind === "chat" && server.chat.contextTokens !== undefined ? { contextTokens: server.chat.contextTokens } : {}) });
     try {
       setServer(await api<Server>("/ai-server", { method: "PUT", body: { embedding: part("embedding"), chat: part("chat") } }));
       setSecrets(noSecrets);
@@ -75,6 +75,14 @@ export function AiServerView({ t }: { t: Texts }) {
               <datalist id={`${kind}-models`}>
                 {models[kind].map((id) => <option key={id} value={id} />)}
               </datalist>
+              {kind === "chat" && server.chat.contextTokens !== undefined && (
+                <div className="grid gap-1">
+                  <Field label={t[RSC.AISERVER_CONTEXT_LABEL]}>
+                    <Input data-testid="chat-context" type="number" min={0} step={1000} aria-describedby="chat-context-hint" value={server.chat.contextTokens} onChange={(e) => setServer({ ...server, chat: { ...server.chat, contextTokens: Number(e.target.value) } })} />
+                  </Field>
+                  <p id="chat-context-hint" className="text-xs text-muted">{t[RSC.AISERVER_CONTEXT_HINT_MESSAGE]}</p>
+                </div>
+              )}
               <Field label={t[RSC.AISERVER_KEY_LABEL]}>
                 <Input type="password" autoComplete="off" value={secrets[kind].apiKey} onChange={(e) => editSecret(kind, { apiKey: e.target.value })} />
               </Field>

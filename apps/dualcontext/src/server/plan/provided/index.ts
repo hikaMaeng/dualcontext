@@ -1,5 +1,6 @@
 import type { Provided } from "dualcontext_domain/server";
-import { providedSectionTitle } from "dualcontext_domain/server";
+import { cutToFit, providedSectionTitle } from "dualcontext_domain/server";
+import { countTokens } from "../../tokens/counter/index.js";
 
 /**
  * 사전 컨텍스트를 의존하는 아이템의 라이터에 넘기기 전에 다듬는다. see docs/internals.md#컨텍스트-계획기-결정
@@ -43,9 +44,16 @@ export function clipProvided(text: string, max: number): string {
   return `${kept}\n…(이하 ${text.length - kept.length}자 생략)`;
 }
 
-/** 라이터에 넘길 사전 컨텍스트: 중첩 섹션을 빼고 하나당 maxChars 로 자른다. 비게 된 것은 뺀다. */
-export function prepareProvided(provided: Provided[], maxChars: number): Provided[] {
+/**
+ * 사전 컨텍스트 하나의 상한. 숫자 = 글자 수(예산을 쓰지 않는 실행: 앞부분만 남긴다).
+ * tokens = 토큰 수(예산을 쓰는 실행: query 에 닿는 단락부터 원문 그대로 담는다. 모델을 부르지 않는다).
+ */
+export type ProvidedLimit = number | { tokens: number; query: string };
+
+/** 라이터에 넘길 사전 컨텍스트: 중첩 섹션을 빼고 하나당 limit 로 줄인다. 비게 된 것은 뺀다. */
+export function prepareProvided(provided: Provided[], limit: ProvidedLimit): Provided[] {
+  const fit = (text: string) => (typeof limit === "number" ? clipProvided(text, limit) : cutToFit(text, limit.tokens, limit.query, countTokens));
   return provided
-    .map((entry) => ({ name: entry.name, context: clipProvided(stripProvidedSections(entry.context), maxChars) }))
+    .map((entry) => ({ name: entry.name, context: fit(stripProvidedSections(entry.context)) }))
     .filter((entry) => entry.context.trim() !== "");
 }

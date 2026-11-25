@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { RequestTracker } from "../../transport/index.js";
+import { contextSizes } from "dualcontext_domain/common";
 import { defaultEffort, efforts } from "./effort/index.js";
 import type { ToolRunner } from "./run/index.js";
 
@@ -30,8 +31,15 @@ const effortDescription = [
   "Pick the level of information your answer needs; when unsure, use light. A high reply that says next: effort=xhigh could not be fully verified."
 ].join(" ");
 
+const sizeDescription = [
+  "Optional. How much context to return: small, medium or large. Omit it to get everything gathered, as is.",
+  "With a size the server condenses the final context to that size, keeping the numbers, names and source labels that matter to the query.",
+  "It changes how much comes back, not how thoroughly it is researched; use effort for that.",
+  "When a reply says it was trimmed, call again with a larger size if details are missing."
+].join(" ");
+
 /**
- * 이 서버가 제공하는 유일한 도구. 입력은 질의(정보 필요)와 선택 effort 뿐이고, 출력은 증강된 컨텍스트다(답변은 돌려주지 않는다).
+ * 이 서버가 제공하는 유일한 도구. 입력은 질의(정보 필요)와 선택 effort · size 이고, 출력은 증강된 컨텍스트다(답변은 돌려주지 않는다).
  * 실행은 runner 가 맡는다: 엔진 소유자 프로세스는 로컬 실행기, MCP stdio 프로세스는 엔진 소유자로 중계하는 실행기를 쓴다(`run/`, `relay/`).
  * 취소: 요청의 취소 신호(SDK)와 transport 어댑터가 등록한 요청별 신호(`tracker`, 요청 ID 0 취소 포함)를 합쳐 runner 에 넘긴다.
  * 진행: 클라이언트가 진행 토큰을 보냈을 때만 `notifications/progress`(단조 증가 progress)를 보낸다. 클라이언트가 `resetTimeoutOnProgress` 를 쓸 때만 시간 제한이 연장된다.
@@ -43,10 +51,11 @@ export function registerAugmentTool(server: McpServer, runner: ToolRunner, track
       description,
       inputSchema: {
         query: z.string().min(1).describe(queryDescription),
-        effort: z.enum(efforts).optional().describe(effortDescription)
+        effort: z.enum(efforts).optional().describe(effortDescription),
+        size: z.enum(contextSizes).optional().describe(sizeDescription)
       }
     },
-    async ({ query, effort = defaultEffort }, extra) => {
+    async ({ query, effort = defaultEffort, size }, extra) => {
       const own = tracker?.signalFor(extra.requestId);
       const signal = own ? AbortSignal.any([extra.signal, own]) : extra.signal;
       const token = extra._meta?.progressToken;
@@ -56,7 +65,7 @@ export function registerAugmentTool(server: McpServer, runner: ToolRunner, track
         count += 1;
         void extra.sendNotification({ method: "notifications/progress", params: { progressToken: token, progress: count, message } }).catch(() => undefined);
       };
-      const reply = await runner({ query, effort }, { signal, progress });
+      const reply = await runner({ query, effort, ...(size ? { size } : {}) }, { signal, progress });
       return { ...(reply.isError ? { isError: true } : {}), content: [{ type: "text" as const, text: reply.text }] };
     }
   );

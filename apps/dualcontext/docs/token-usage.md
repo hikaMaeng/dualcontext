@@ -28,6 +28,7 @@
 | `split` `researcher-routing` `collect` `procedure-routing` `writer` | `augment/base` |
 | `answer`(증강 전 · 후) | `answer` |
 | `run-search` | 실행 질의의 의미 검색 임베딩(`admin/runs/lifecycle`) |
+| `fit` | 상한에 맞추려는 모델 축약 호출(`fit/`, 노드는 그 아이템 · classic, 최종 축약은 노드 `fit`). [예산](context-budget.md) |
 | `other` | 아이템 컨텍스트 생성 중 위 단계 밖의 호출 |
 
 ## 저장과 노출

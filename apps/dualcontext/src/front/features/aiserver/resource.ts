@@ -8,5 +8,7 @@ export enum RSC {
   AISERVER_KEYSET_STATUS = "aiserver.keyset.status",
   AISERVER_KEYCLEAR_LABEL = "aiserver.keyclear.label",
   AISERVER_MODELS_BUTTON = "aiserver.models.button",
-  AISERVER_HINT_MESSAGE = "aiserver.hint.message"
+  AISERVER_HINT_MESSAGE = "aiserver.hint.message",
+  AISERVER_CONTEXT_LABEL = "aiserver.context.label",
+  AISERVER_CONTEXT_HINT_MESSAGE = "aiserver.context.hint.message"
 }

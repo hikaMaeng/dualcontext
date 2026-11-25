@@ -142,3 +142,65 @@ test("onNode: classic 은 증강 한 번의 모델 호출을 classic 노드로, 
   assert.ok(item.prerequisitesCalls.length === 1);
   assert.equal(item.augment.context, "[환불 처리: 절차]");
 });
+
+// ── 컨텍스트 예산: 단일 노드와 크기 인자 ─────────────────────────────────────
+import { budgetLimits } from "dualcontext_domain/server";
+import { createBudget } from "../budget/index.js";
+
+const longContext = ["# 참고 자료", "[R1-1] 사양\n컨텍스트 창은 150000 토큰이다.", ...Array.from({ length: 40 }, (_unused, index) => `메모 ${index}\n` + "배경 설명이 길게 이어진다. ".repeat(30))].join("\n\n");
+const longResult: AugmentResult = { ...classic, context: longContext };
+const summarizing = (summary: string) => {
+  const prompts: string[] = [];
+  const pool = { query: async () => ({ rows: [] }) };
+  const model = { chat: async (prompt: string) => (prompts.push(prompt), summary) };
+  return { prompts, deps: { pool, model, dataDir: "" } as unknown as Deps };
+};
+
+test("크기 인자가 없으면 최종 컨텍스트를 줄이지 않는다(예산이 있어도 창 안이면 그대로)", async () => {
+  const { deps, prompts } = summarizing("x");
+  const budget = createBudget(budgetLimits(150_000), null);
+  const engine: RunAugmentEngine = { augment: async () => longResult, planContext: neverPlan };
+  const outcome = await runAugment({ ...deps, budget }, "질의", {}, engine);
+  assert.equal(outcome.result.context, longContext);
+  assert.equal(prompts.length, 0);
+  assert.equal(budget.snapshot().fits.length, 0);
+});
+
+test("크기 인자: 최종 컨텍스트를 그 크기(small = 1500 토큰)로 줄이고 원문과 보고를 예산 기록에 남긴다", async () => {
+  const summary = "[R1-1] 컨텍스트 창은 150000 토큰이다.";
+  const { deps, prompts } = summarizing(summary);
+  const budget = createBudget(budgetLimits(150_000), "small");
+  const engine: RunAugmentEngine = { augment: async () => longResult, planContext: neverPlan };
+  const outcome = await runAugment({ ...deps, budget }, "컨텍스트 창은 몇 토큰", {}, engine);
+  assert.equal(outcome.result.context, summary);
+  assert.equal(prompts.length, 1);
+  const record = budget.snapshot();
+  assert.equal(record.original, longContext);
+  assert.equal(record.caps.fit, 1500);
+  assert.deepEqual(record.fits.map((entry) => [entry.kind, entry.method]), [["final", "compressed"]]);
+});
+
+test("크기 인자: 이미 그 크기 안이면 모델을 부르지 않고 그대로, 컨텍스트가 비면 아무것도 하지 않는다", async () => {
+  const { deps, prompts } = summarizing("x");
+  const small = createBudget(null, "medium");
+  const fits: RunAugmentEngine = { augment: async () => classic, planContext: neverPlan };
+  assert.equal((await runAugment({ ...deps, budget: small }, "질의", {}, fits)).result.context, "기본 컨텍스트");
+  const empty = createBudget(null, "small");
+  const none: RunAugmentEngine = { augment: async () => ({ ...classic, context: "" }), planContext: neverPlan };
+  await runAugment({ ...deps, budget: empty }, "질의", {}, none);
+  assert.equal(prompts.length, 0);
+  assert.deepEqual(empty.snapshot().fits, []);
+});
+
+test("classic 의 단일 노드는 창에서 노드 몫을 뺀 나머지(root)가 상한이다. 그 안이면 건드리지 않는다", async () => {
+  const { deps, prompts } = summarizing("x");
+  const budget = createBudget(budgetLimits(150_000), null);
+  const engine: RunAugmentEngine = { augment: async () => longResult, planContext: neverPlan };
+  await runAugment({ ...deps, budget }, "질의", {}, engine);
+  assert.equal(budget.snapshot().caps.classic, 100_000);
+  assert.equal(prompts.length, 0);
+  const tight = createBudget({ ...budgetLimits(150_000)!, root: 300 }, null);
+  const outcome = await runAugment({ ...deps, budget: tight }, "컨텍스트 창", {}, engine);
+  assert.ok(outcome.result.context.length < longContext.length);
+  assert.equal(tight.snapshot().fits[0].kind, "output");
+});

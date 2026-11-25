@@ -1,0 +1,125 @@
+{
+  "at": "2026-11-25T15:19:04.231Z",
+  "origin": "http://127.0.0.1:18081",
+  "runId": 352,
+  "durationMs": 329834,
+  "window": 150000,
+  "size": "small",
+  "original": {
+    "tokens": 5522,
+    "chars": 10743
+  },
+  "final": {
+    "tokens": 921,
+    "chars": 1644,
+    "method": "compressed",
+    "attempts": 2,
+    "priority": {
+      "kept": 11,
+      "total": 78
+    },
+    "added": 0,
+    "error": null
+  },
+  "fitRequests": [
+    {
+      "ok": true,
+      "input": 4407,
+      "output": 1405,
+      "reasoning": 1010,
+      "estimatedInput": 4397,
+      "estimatedOutput": 1401,
+      "ms": 85631,
+      "source": "server"
+    },
+    {
+      "ok": true,
+      "input": 4617,
+      "output": 1948,
+      "reasoning": 1010,
+      "estimatedInput": 4607,
+      "estimatedOutput": 1944,
+      "ms": 91772,
+      "source": "server"
+    }
+  ],
+  "serverMinusTokenizer": [
+    {
+      "input": 10,
+      "output": 4
+    },
+    {
+      "input": 10,
+      "output": 4
+    }
+  ],
+  "chatTotals": {
+    "calls": 12,
+    "input": 17283,
+    "output": 9437
+  },
+  "fitTotals": {
+    "calls": 2,
+    "input": 9024,
+    "output": 3353,
+    "ms": 177403
+  },
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "크기 인자 기록",
+      "ok": true,
+      "actual": "small",
+      "expected": "small"
+    },
+    {
+      "name": "최종 컨텍스트 ≤ 크기 상한(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "최종 컨텍스트 토큰 기록 = 원본 토크나이저",
+      "ok": true,
+      "actual": 921,
+      "expected": 921
+    },
+    {
+      "name": "최종 맞춤 기록이 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기록의 이후 = 원본 토크나이저로 센 값",
+      "ok": true,
+      "actual": 921,
+      "expected": 921
+    },
+    {
+      "name": "기록의 이전 = 줄이기 전 글",
+      "ok": true,
+      "actual": 5522,
+      "expected": 5522
+    },
+    {
+      "name": "줄였으면 원문이 기록에 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ]
+}

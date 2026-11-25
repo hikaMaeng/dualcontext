@@ -60,3 +60,13 @@ test("토큰 장부가 있으면 머리에 컨텍스트 크기와 만드느라 �
 test("오류 한 줄", () => {
   assert.equal(buildError("라우팅\n실패"), "error: 라우팅 실패. next: effort=light, or answer without context.");
 });
+
+test("크기 인자가 있으면 머리에 size 가 붙고, 덜어냈거나 줄였을 때만 note 가 붙는다", () => {
+  const fit = (method: string) => ({ limits: null, size: "small", caps: {}, fits: [{ node: "fit", kind: "final", cap: 1500, before: 9000, after: 1400, method, attempts: 1, keys: { total: 0, kept: 0 }, priority: { total: 0, kept: 0 }, added: 0 }], droppedFits: 0 }) as never;
+  const base = { effort: "light" as const, result: result("본문"), plan: null, elapsedMs: 1000 };
+  assert.equal(buildReply({ ...base, budget: { limits: null, size: null, caps: {}, fits: [], droppedFits: 0 } }), "[dualcontext] effort=light coverage=ok sources=2 elapsed=1s\nnext: -\n---\n본문");
+  const cut = buildReply({ ...base, budget: fit("cut") });
+  assert.match(cut, /^\[dualcontext\] effort=light coverage=ok sources=2 elapsed=1s size=small\nnext: -\nnote: trimmed to size=small; some paragraphs were left out/);
+  assert.match(buildReply({ ...base, budget: fit("compressed") }), /note: condensed to size=small; wording is shortened, numbers and names were kept/);
+  assert.doesNotMatch(buildReply({ ...base, budget: fit("as-is") }), /note:/);
+});

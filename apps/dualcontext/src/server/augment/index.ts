@@ -1,9 +1,10 @@
-import type { Answer, AugmentPair, AugmentResult, ContextMode, ContextPlanConfig, PlanTrace, WriterMode } from "dualcontext_domain/common";
+import { sizeTokens, type Answer, type AugmentPair, type AugmentResult, type ContextMode, type ContextPlanConfig, type PlanTrace, type WriterMode } from "dualcontext_domain/common";
 import { planContext, type PlanOptions, type PlanProgress } from "dualcontext_domain/server";
 import { runNodeKey } from "dualcontext_domain/common";
 import { recordModel, type NodeSink } from "../plan/calls/index.js";
 import { readPlanConfig } from "../plan/config/index.js";
 import { buildKey, createPlanPorts, type BaseAugment } from "../plan/ports/index.js";
+import { finalNode, fitOutput } from "../fit/index.js";
 import { withUsage } from "../tokens/scope/index.js";
 import { augment, type Deps } from "./base/index.js";
 
@@ -66,13 +67,44 @@ export function planResult(context: string, trace: PlanTrace, builds: Map<string
  * 아이템마다 기본 증강을 부르고 1차 아이템 컨텍스트를 합친다. 계획 모드에서 analyze 가 실패하면 오류를 숨기지 않고 던진다.
  */
 export async function runAugment(deps: Deps, query: string, options: RunAugmentOptions = {}, engine: RunAugmentEngine = realEngine): Promise<RunAugmentOutcome> {
+  return fitFinal(deps, query, await augmentOnce(deps, query, options, engine), options.onNode);
+}
+
+/**
+ * 크기 인자(small · medium · large)가 있으면 최종 컨텍스트를 그 크기(토큰)에 맞춘다. 없으면 그대로 내보낸다.
+ * 줄이는 일은 보강 루프가 모두 끝난 뒤 한 번이다(평가는 줄이기 전의 전체를 본다). 이미 작으면 모델을 부르지 않는다.
+ * 줄였으면 원문은 예산 기록에 남기고, 계획의 마지막 답변 재사용은 포기한다(컨텍스트가 달라졌다).
+ */
+async function fitFinal(deps: Deps, query: string, outcome: RunAugmentOutcome, onNode?: NodeSink): Promise<RunAugmentOutcome> {
+  const budget = deps.budget;
+  const size = budget?.size;
+  const context = outcome.result.context;
+  if (!budget || !size || context.trim() === "") return outcome;
+  const cap = Math.min(sizeTokens[size], budget.limits?.root ?? Number.POSITIVE_INFINITY);
+  budget.cap(finalNode, cap);
+  const fitted = await fitOutput({ model: deps.model, budget, ...(onNode ? { onNode } : {}) }, { node: finalNode, kind: "final", text: context, cap, query });
+  if (fitted === context) return outcome;
+  budget.original(context);
+  const { answerAfter: _reused, ...rest } = outcome;
+  return { ...rest, result: { ...outcome.result, context: fitted } };
+}
+
+async function augmentOnce(deps: Deps, query: string, options: RunAugmentOptions, engine: RunAugmentEngine): Promise<RunAugmentOutcome> {
   const stored = options.config ?? (options.mode === "classic" ? null : await readPlanConfig(deps.pool));
   const mode = options.mode ?? stored?.mode ?? "classic";
   if (mode === "classic" || !stored) {
     // classic: 증강 한 번의 모델 호출(라우팅 · 프로시저 · 라이터)을 classic 노드로 남긴다. 라우팅 · 쌍 · 컨텍스트는 실행 행에 있다.
     const rec = recordModel(deps.model);
     try {
-      return { result: await withUsage({ node: runNodeKey.classic }, () => engine.augment({ ...deps, model: rec.model }, query, options.writerId)), plan: null };
+      const result = await withUsage({ node: runNodeKey.classic }, () => engine.augment({ ...deps, model: rec.model }, query, options.writerId));
+      // 단일 노드는 의존하는 쪽이 없으므로 의존 글을 받는 몫(root)이 상한이다.
+      const limits = deps.budget?.limits;
+      if (deps.budget && limits && result.context.trim() !== "") {
+        deps.budget.cap(runNodeKey.classic, limits.root);
+        const fitted = await fitOutput({ model: deps.model, budget: deps.budget, ...(options.onNode ? { onNode: options.onNode } : {}) }, { node: runNodeKey.classic, kind: "output", text: result.context, cap: limits.root, query });
+        if (fitted !== result.context) return { result: { ...result, context: fitted }, plan: null };
+      }
+      return { result, plan: null };
     } finally {
       options.onNode?.(runNodeKey.classic, { calls: rec.calls() });
     }
@@ -80,7 +112,7 @@ export async function runAugment(deps: Deps, query: string, options: RunAugmentO
 
   const config: ContextPlanConfig = { ...stored, mode };
   const ports = createPlanPorts(deps, options.writerId, config, engine.augment, options.onNode);
-  const { context, trace } = await engine.planContext(query, { config, ports, ...(options.signal ? { signal: options.signal } : {}), ...(options.onProgress ? { onProgress: options.onProgress } : {}), ...(options.onTrace ? { onTrace: options.onTrace } : {}) });
+  const { context, trace } = await engine.planContext(query, { config, ports, ...(deps.budget?.limits ? { budget: deps.budget.limits } : {}), ...(options.signal ? { signal: options.signal } : {}), ...(options.onProgress ? { onProgress: options.onProgress } : {}), ...(options.onTrace ? { onTrace: options.onTrace } : {}) });
   const result = planResult(context, trace, ports.record.builds);
   const last = ports.record.lastAnswer;
   // 마지막 라운드 답변이 정확히 최종 컨텍스트로 만든 것일 때만 넘긴다(같은 프롬프트 · 같은 입력이므로 다시 부를 이유가 없다).

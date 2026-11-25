@@ -1,0 +1,95 @@
+{
+  "at": "2026-11-25T15:13:17.263Z",
+  "origin": "http://127.0.0.1:18081",
+  "runId": 351,
+  "durationMs": 124466,
+  "window": 150000,
+  "size": "small",
+  "original": {
+    "tokens": 1245,
+    "chars": 2372
+  },
+  "final": {
+    "tokens": 1245,
+    "chars": 2372,
+    "method": "as-is",
+    "attempts": 0,
+    "priority": {
+      "kept": 16,
+      "total": 16
+    },
+    "added": 0,
+    "error": null
+  },
+  "fitRequests": [],
+  "serverMinusTokenizer": [],
+  "chatTotals": {
+    "calls": 5,
+    "input": 4569,
+    "output": 4848
+  },
+  "fitTotals": {
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "ms": 0
+  },
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "크기 인자 기록",
+      "ok": true,
+      "actual": "small",
+      "expected": "small"
+    },
+    {
+      "name": "최종 컨텍스트 ≤ 크기 상한(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "최종 컨텍스트 토큰 기록 = 원본 토크나이저",
+      "ok": true,
+      "actual": 1245,
+      "expected": 1245
+    },
+    {
+      "name": "최종 맞춤 기록이 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기록의 이후 = 원본 토크나이저로 센 값",
+      "ok": true,
+      "actual": 1245,
+      "expected": 1245
+    },
+    {
+      "name": "기록의 이전 = 줄이기 전 글",
+      "ok": true,
+      "actual": 1245,
+      "expected": 1245
+    },
+    {
+      "name": "줄였으면 원문이 기록에 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ]
+}

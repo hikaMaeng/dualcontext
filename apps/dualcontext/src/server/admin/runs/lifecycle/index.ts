@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 import type pg from "pg";
-import { isRunAborted, runNodeKey, type Answers, AugmentResult, ContextMode, ContextPlanConfig, PlanTrace, type McpEffort, type RunSource, type RunUsage } from "dualcontext_domain/common";
+import { isRunAborted, runNodeKey, sizeTokens, type Answers, AugmentResult, ContextMode, ContextPlanConfig, PlanTrace, type ContextSize, type McpEffort, type RunBudgetRecord, type RunSource, type RunUsage } from "dualcontext_domain/common";
+import { budgetLimits } from "dualcontext_domain/server";
 import type { PlanProgress } from "dualcontext_domain/server";
 import { answerPrompts, generateAnswers } from "../../../answer/index.js";
 import { runAugment, type Deps, type RunAugmentEngine } from "../../../augment/index.js";
@@ -9,6 +10,7 @@ import { readRouterConfig } from "../../../routing/config/index.js";
 import { readRouting } from "../../../routing/groups/index.js";
 import { budgetMs, createRunContext, type RunContext } from "../../../run/index.js";
 import { loadWriter } from "../../../writer/index.js";
+import { createBudget, type RunBudget } from "../../../budget/index.js";
 import { createLedger, type Ledger } from "../../../tokens/ledger/index.js";
 import { withUsage } from "../../../tokens/scope/index.js";
 import { recordModel } from "../../../plan/calls/index.js";
@@ -32,7 +34,7 @@ export const progressBus = new EventEmitter();
 progressBus.setMaxListeners(0);
 
 const detailColumns = `id, created_at as "createdAt", query, source, effort, status, stage, error, duration_ms as "durationMs",
-  researcher_routing as "researcherRouting", routing, settings, pairs, context, answers, plan, plan_progress as "planProgress", usage,
+  researcher_routing as "researcherRouting", routing, settings, pairs, context, answers, plan, plan_progress as "planProgress", usage, budget,
   coalesce((select array_agg(n.key order by n.key) from augment_run_nodes n where n.run_id = augment_runs.id), '{}') as "nodes"`;
 
 export async function readRun(pool: pg.Pool, id: number) {
@@ -118,7 +120,7 @@ async function publish(pool: pg.Pool, runId: number, fallback?: Record<string, u
  * 라우터 · 라이터 · 모델이 나중에 바뀌어도 이 실행을 이해할 수 있어야 한다.
  * plan 은 이번 실행에 실제로 쓴 계획 설정(모드 · override 적용 후, 프롬프트 포함)이다. classic 실행에도 모드를 알 수 있게 남긴다.
  */
-async function snapshot(deps: Deps, plan: ContextPlanConfig, writerId?: number) {
+async function snapshot(deps: Deps, plan: ContextPlanConfig, budget: RunBudget, writerId?: number) {
   const [router, routing, writer, ai] = await Promise.all([readRouterConfig(deps.pool), readRouting(deps.pool), loadWriter(deps.pool, writerId), deps.model.settings()]);
   return {
     plan,
@@ -127,7 +129,9 @@ async function snapshot(deps: Deps, plan: ContextPlanConfig, writerId?: number) 
     routing,
     writer: writer && { id: writer.id, name: writer.name, engine: writer.engine, mode: writer.mode, prompt: writer.prompt },
     embedding: { baseUrl: ai.embedding.baseUrl, model: ai.embedding.model },
-    chat: { baseUrl: ai.chat.baseUrl, model: ai.chat.model },
+    chat: { baseUrl: ai.chat.baseUrl, model: ai.chat.model, contextTokens: ai.chat.contextTokens ?? 0 },
+    // 예산에 쓴 값 전부: 창에서 나온 몫(limits)과 크기 인자(size)와 그 등급의 정의(sizeTokens).
+    budget: { limits: budget.limits, size: budget.size, sizeTokens },
     answer: answerPrompts
   };
 }
@@ -139,12 +143,14 @@ type Outcome = {
   error: string | null;
   /** 이 실행의 토큰 장부(종료 시점). */
   usage: RunUsage;
+  /** 이 실행의 컨텍스트 예산 기록(종료 시점). */
+  budget: RunBudgetRecord;
   /** 취소 · 종료로 끝난 경우의 사유(결과를 돌려줄 수 없다). 시한 만료의 부분 결과는 error 가 null 이고 plan.stop 이 "deadline" 이다. */
   aborted?: "cancelled" | "shutdown";
 };
 
 /** 시험 실행 한 번의 계획 선택: 모드와 숫자 한도 override(POST /augment 본문). 저장된 설정은 바꾸지 않는다. */
-export type RunPlanChoice = { mode?: ContextMode; override?: PlanOverride };
+export type RunPlanChoice = { mode?: ContextMode; override?: PlanOverride; /** 최종 컨텍스트의 크기. 없으면 줄이지 않는다. */ size?: ContextSize };
 
 /**
  * 계획 진행 기록(plan_progress). 플래너의 진행 알림에는 단계 이름만 있다. 부분 trace 는 createTraceSaver 가 plan 열에 따로 쓰고, 끝나면 trace 전체가 실린다.
@@ -244,8 +250,8 @@ async function execute(deps: Deps, runId: number, query: string, config: Context
     await saver.settle();
     await nodes.settle();
     await writer.query(
-      `update augment_runs set researcher_routing = $2, pairs = $3, context = $4, routing = $5, plan = $6, stage = 'answering', answers = '{}'::jsonb where id = $1 and status = 'running'`,
-      [runId, result.researcherRouting, JSON.stringify(result.pairs), result.context, JSON.stringify(result.routing), plan === null ? null : JSON.stringify(plan)]
+      `update augment_runs set researcher_routing = $2, pairs = $3, context = $4, routing = $5, plan = $6, budget = $7, stage = 'answering', answers = '{}'::jsonb where id = $1 and status = 'running'`,
+      [runId, result.researcherRouting, JSON.stringify(result.pairs), result.context, JSON.stringify(result.routing), plan === null ? null : JSON.stringify(plan), JSON.stringify(deps.budget?.snapshot() ?? null)]
     );
     await publishRun();
     // 증강한 컨텍스트로 최종 답변까지 받는다. 비교를 위해 증강 전(질의만) 답변도 함께 만들고, 끝나는 대로 기록한다.
@@ -277,7 +283,7 @@ async function execute(deps: Deps, runId: number, query: string, config: Context
   const status = error ? "error" : "ok";
   const duration = Date.now() - started;
   try {
-    await deps.pool.query(`update augment_runs set status = $2, stage = 'done', error = $3, duration_ms = $4 where id = $1 and status = 'running'`, [runId, status, error, duration]);
+    await deps.pool.query(`update augment_runs set status = $2, stage = 'done', error = $3, duration_ms = $4, budget = coalesce($5::jsonb, budget) where id = $1 and status = 'running'`, [runId, status, error, duration, JSON.stringify(deps.budget?.snapshot() ?? null)]);
     await publish(deps.pool, runId, { id: runId, status, stage: "done", error, durationMs: duration, persisted: true }, true);
   } catch (caught) {
     // 종료 기록을 DB 에 확정하지 못했다: 성공처럼 publish 하지 않는다. 구독자에게는 메모리 상태(persisted:false)로 종료를 알리고, 다음 기동의 abandonRunningRuns 가 행을 닫는다.
@@ -288,7 +294,7 @@ async function execute(deps: Deps, runId: number, query: string, config: Context
   } finally {
     ctx.dispose();
   }
-  return { result, plan, answers, error, usage: metering.ledger.snapshot(), ...(aborted ? { aborted } : {}) };
+  return { result, plan, answers, error, usage: metering.ledger.snapshot(), budget: deps.budget?.snapshot() ?? createBudget(null, null).snapshot(), ...(aborted ? { aborted } : {}) };
 }
 
 /** 실행의 출처. effort 는 MCP 호출이 고른 단계(시험 실행은 없음). */
@@ -304,7 +310,10 @@ export type RunOrigin = { source: RunSource; effort?: McpEffort };
 export async function startRun(deps: Deps, query: string, writerId?: number, choice: RunPlanChoice = {}, engine?: RunAugmentEngine, origin: RunOrigin = { source: "test" }) {
   const { source } = origin;
   const plan = applyPlanOverride(await readPlanConfig(deps.pool), choice.mode, choice.override);
-  const settings = await snapshot(deps, plan, writerId);
+  // 이 실행의 컨텍스트 예산: AI 서버 설정의 컨텍스트 창에서 정한다(0 이면 예산을 쓰지 않는다).
+  const ai = await deps.model.settings();
+  const contextBudget = createBudget(budgetLimits(ai.chat.contextTokens), choice.size ?? null);
+  const settings = await snapshot(deps, plan, contextBudget, writerId);
   const { rows } = await deps.pool.query<{ id: number }>(
     `insert into augment_runs (query, status, stage, duration_ms, settings, pairs, source, effort) values ($1, 'running', 'augment', 0, $2, '[]', $3, $4) returning id`,
     [query, settings, source, origin.effort ?? null]
@@ -320,7 +329,7 @@ export async function startRun(deps: Deps, query: string, writerId?: number, cho
   void withUsage({ ledger, node: "query", stage: "run-search" }, () => embedRunQuery(deps.pool, deps.model.forRun({ runKey: String(runId), signal: ctx.signal }), runId, query));
   // 종료된 로그만 지운다: 오래 걸리는 실행(running)이 신규 실행 500건 뒤에 지워지면 상태 · 노드 저장과 취소 조회가 깨진다.
   await deps.pool.query(`delete from augment_runs where status <> 'running' and id not in (select id from augment_runs where status <> 'running' order by id desc limit $1)`, [keepLatest]);
-  const done = withUsage({ ledger }, () => execute(deps, runId, query, plan, ctx, writer, { ledger, saver: usageSaver }, writerId, engine, source));
+  const done = withUsage({ ledger }, () => execute({ ...deps, budget: contextBudget }, runId, query, plan, ctx, writer, { ledger, saver: usageSaver }, writerId, engine, source));
   return { runId, done, cancel: () => ctx.cancel("cancelled") };
 }
 

@@ -1,5 +1,6 @@
 import express from "express";
 import { z } from "zod";
+import { contextSizes } from "dualcontext_domain/common";
 import { type Deps } from "../augment/index.js";
 import { readDatabaseStatus } from "../db/index.js";
 import { eventLoopSnapshot } from "../metrics/index.js";
@@ -44,10 +45,10 @@ export function adminRouter(deps: Deps) {
   // mode · plan(숫자 한도만)은 이번 실행에만 적용한다. 저장된 계획 설정은 바꾸지 않는다. 없으면 저장된 설정의 모드다.
   router.post("/augment", async (request, response) => {
     const parsed = z
-      .object({ query: z.string().trim().min(1), writerId: z.number().int().optional(), mode: contextModeSchema.optional(), plan: planOverrideSchema.optional() })
+      .object({ query: z.string().trim().min(1), writerId: z.number().int().optional(), mode: contextModeSchema.optional(), plan: planOverrideSchema.optional(), size: z.enum(contextSizes).optional() })
       .safeParse(request.body);
     if (!parsed.success) return void response.status(400).json({ error: parsed.error.message });
-    const { runId, done } = await startRun(deps, parsed.data.query, parsed.data.writerId, { mode: parsed.data.mode, override: parsed.data.plan });
+    const { runId, done } = await startRun(deps, parsed.data.query, parsed.data.writerId, { mode: parsed.data.mode, override: parsed.data.plan, ...(parsed.data.size ? { size: parsed.data.size } : {}) });
 
     if (request.query.wait !== "1" && request.query.wait !== "true") {
       return void response.status(202).location(`/api/admin/runs/${runId}`).json({ runId, status: "running" });

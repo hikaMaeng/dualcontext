@@ -311,3 +311,59 @@ test("answer: 채팅 오류는 이 층에서 재시도하지 않는다. evaluate
   await assert.rejects(createPlanPorts(failing.deps, undefined, defaultPlanConfig()).evaluate("q", "ctx", "a", { round: 0 }));
   assert.equal(failing.prompts.length, generationAttempts);
 });
+
+// ── 컨텍스트 예산 ────────────────────────────────────────────────────────────
+import { budgetLimits } from "dualcontext_domain/server";
+import { createBudget } from "../../budget/index.js";
+import { countTokens } from "../../tokens/counter/index.js";
+
+const bigText = ["[R1-1] 사양\n창은 150000 토큰이고 슬롯은 4개다.", ...Array.from({ length: 30 }, (_unused, index) => `운영 메모 ${index}\n` + "배경 설명이 길게 이어진다. ".repeat(30))].join("\n\n");
+
+test("예산: build 결과가 아이템 상한(ref.cap)을 넘으면 모델이 줄이고, 줄인 글이 컨텍스트 · 상한 표 · 보고에 남는다", async () => {
+  const summary = "[R1-1] 창은 150000 토큰, 슬롯 4개.";
+  const { deps } = fakeDeps([summary]);
+  const budget = createBudget(budgetLimits(150_000), null);
+  const nodes: Record<string, unknown>[] = [];
+  const ports = createPlanPorts({ ...deps, budget }, undefined, defaultPlanConfig(), async () => result(bigText), (key, patch) => nodes.push({ key, ...patch }));
+  const built = await ports.build("질의", { name: "사양", description: "서버 창 크기" }, [], { round: 0, item: "i1", cap: 400, share: 1000, top: true, ask: "사양: 서버 창 크기" });
+  assert.equal(built.context, summary);
+  const snapshot = budget.snapshot();
+  assert.equal(snapshot.caps["item:i1"], 400);
+  assert.equal(snapshot.fits[0].method, "compressed");
+  assert.ok(snapshot.fits[0].before > 400 && snapshot.fits[0].after <= 400);
+  const doc = nodes.find((entry) => entry.augment) as { augment: { context: string } } | undefined;
+  assert.equal(doc?.augment.context, summary);
+});
+
+test("예산: 상한이 없는 호출(ref.cap 없음)과 예산 없는 실행은 글을 그대로 둔다", async () => {
+  const { deps, prompts } = fakeDeps([]);
+  const budget = createBudget(budgetLimits(150_000), null);
+  const plain = createPlanPorts({ ...deps, budget }, undefined, defaultPlanConfig(), async () => result(bigText));
+  assert.equal((await plain.build("질의", { name: "a", description: "b" }, [], { round: 0, item: "i1" })).context, bigText);
+  const off = createPlanPorts(deps, undefined, defaultPlanConfig(), async () => result(bigText));
+  assert.equal((await off.build("질의", { name: "a", description: "b" }, [], { round: 0, item: "i1", cap: 100 })).context, bigText);
+  assert.equal(prompts.length, 0);
+});
+
+test("예산: 최종에 실리지 않는 아이템은 상한을 넘을 때 중첩된 사전 컨텍스트 섹션부터 뺀다", async () => {
+  const nested = `# 참고 자료\n\n질의: x\n\n## 사전 제공된 컨텍스트\n\n안내\n\n### 아래\n\n${"아래 단계 글. ".repeat(200)}\n\n## 조사원: 문서\n\n[R1-1] 자기 자료\n핵심 값은 4242 이다.`;
+  const { deps, prompts } = fakeDeps([]);
+  const budget = createBudget(budgetLimits(150_000), null);
+  const ports = createPlanPorts({ ...deps, budget }, undefined, defaultPlanConfig(), async () => result(nested));
+  const built = await ports.build("질의", { name: "a", description: "b" }, [], { round: 0, item: "i2", cap: 200, top: false });
+  assert.ok(!built.context.includes("아래 단계 글"));
+  assert.ok(built.context.includes("4242"));
+  assert.equal(prompts.length, 0);
+  assert.equal(budget.snapshot().fits[0].method, "cleaned");
+});
+
+test("예산: prepare 는 ref.share(토큰)로 질의에 닿는 단락부터 원문 그대로 담고, share 가 없으면 글자 수 상한을 쓴다", () => {
+  const { deps } = fakeDeps([]);
+  const ports = createPlanPorts(deps, undefined, { ...defaultPlanConfig(), maxProvidedChars: 500 });
+  const text = [...Array.from({ length: 30 }, (_unused, index) => `잡담 ${index} ` + "무관한 이야기. ".repeat(20)), "핵심: 비밀번호 정책은 90일마다 바꾼다."].join("\n\n");
+  const [byShare] = ports.prepare([{ name: "n", context: text }], { round: 0, share: 120, ask: "비밀번호 정책" });
+  assert.ok(countTokens(byShare.context) <= 120);
+  assert.ok(byShare.context.includes("비밀번호 정책은 90일마다"));
+  const [byChars] = ports.prepare([{ name: "n", context: text }]);
+  assert.match(byChars.context, /…\(이하 \d+자 생략\)$/);
+});

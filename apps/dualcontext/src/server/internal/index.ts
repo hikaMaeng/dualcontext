@@ -1,6 +1,6 @@
 import express from "express";
 import type { Server } from "node:http";
-import { RunAborted } from "dualcontext_domain/common";
+import { contextSizes, RunAborted, type ContextSize } from "dualcontext_domain/common";
 import { efforts } from "../mcp/tools/augment/effort/index.js";
 import { buildError } from "../mcp/tools/augment/envelope/index.js";
 import type { ToolRunner } from "../mcp/tools/augment/run/index.js";
@@ -33,14 +33,15 @@ export function createInternalApp(runner: ToolRunner, intervalMs = heartbeatMs) 
       const gone = response.locals.gone as AbortController;
       const query = typeof request.body?.query === "string" ? request.body.query : "";
       const effort = (request.body?.effort ?? "light") as McpEffort;
-      if (query.trim() === "" || !efforts.includes(effort)) return void response.status(400).json({ error: "query (non-empty string) and optional effort (light|middle|high|xhigh) are required" });
+      const size = request.body?.size as ContextSize | undefined;
+      if (query.trim() === "" || !efforts.includes(effort) || (size !== undefined && !contextSizes.includes(size))) return void response.status(400).json({ error: "query (non-empty string), optional effort (light|middle|high|xhigh) and optional size (small|medium|large) are required" });
       response.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-cache", "x-accel-buffering": "no" });
       const write = (line: object) => {
         if (!response.writableEnded && !response.destroyed) response.write(`${JSON.stringify(line)}\n`);
       };
       const beat = setInterval(() => write({ type: "progress", message: "working" }), intervalMs);
       try {
-        const reply = await runner({ query, effort }, { signal: gone.signal, progress: (message) => write({ type: "progress", message }) });
+        const reply = await runner({ query, effort, ...(size ? { size } : {}) }, { signal: gone.signal, progress: (message) => write({ type: "progress", message }) });
         write({ type: "result", ...reply });
       } catch (error) {
         write({ type: "result", isError: true, text: buildError(error instanceof Error ? error.message : String(error)) });

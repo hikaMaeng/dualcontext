@@ -1,12 +1,14 @@
 import type pg from "pg";
-import { augmentQuery, type AugmentPorts, type Provided } from "dualcontext_domain/server";
+import { augmentQuery, trimMaterials, type AugmentPorts, type Provided } from "dualcontext_domain/server";
 import { listProceduresOf } from "../../admin/procedures/index.js";
 import { listResearchers } from "../../admin/researchers/index.js";
 import { collect } from "../../collect/index.js";
 import type { CollectQueues } from "../../collect/queues/index.js";
 import type { ModelClient } from "../../model/index.js";
 import { createSelectors } from "../../routing/index.js";
+import { countTokens } from "../../tokens/counter/index.js";
 import { usageScope, withUsage } from "../../tokens/scope/index.js";
+import type { RunBudget } from "../../budget/index.js";
 import { createWriter, loadWriter } from "../../writer/index.js";
 
 /** 서버가 가진 의존성 묶음. MCP 도구와 관리자 API 가 같은 것을 쓴다. */
@@ -20,6 +22,8 @@ export type Deps = {
   collectors?: CollectQueues;
   /** 큐의 공정성 단위(실행 번호). `startRun` 이 채운다. */
   runKey?: string;
+  /** 이 실행의 컨텍스트 예산(`startRun` 이 채운다). 없으면 상한 없이 돈다. */
+  budget?: RunBudget;
 };
 
 /**
@@ -48,7 +52,15 @@ export async function augment(deps: Deps, query: string, writerId?: number, prov
     writer: {
       mode: writer.mode,
       // 쌍 하나만 받는 호출(per_pair)은 그 조사원의 몫이다.
-      write: (text, pairs, given) => withUsage({ stage: "writer", ...(pairs.length === 1 ? { researcher: pairs[0].researcher.name } : {}) }, () => writer.write(text, pairs, given))
+      write: (text, pairs, given) => {
+        // 라이터(모델)가 받는 자료가 몫을 넘지 않게 줄인다. 실행 로그의 자료(pairs)는 줄이지 않는다.
+        const limits = deps.budget?.limits;
+        const trimmed = limits ? trimMaterials(pairs, limits.materials, text, countTokens) : null;
+        if (limits && trimmed?.trimmed) {
+          deps.budget?.record({ node: usageScope().node ?? "query", kind: "materials", cap: limits.materials, before: trimmed.before, after: trimmed.after, method: "trimmed", attempts: 0, keys: { total: 0, kept: 0 }, priority: { total: 0, kept: 0 }, added: 0 });
+        }
+        return withUsage({ stage: "writer", ...(pairs.length === 1 ? { researcher: pairs[0].researcher.name } : {}) }, () => writer.write(text, trimmed?.pairs ?? pairs, given));
+      }
     }
   };
   const given = provided && provided.length > 0 ? provided : undefined;

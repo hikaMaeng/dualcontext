@@ -85,6 +85,8 @@ export type PlanItem = {
   /** 이 아이템을 위해 만든 컨텍스트(사전 컨텍스트를 반영한 것). */
   context: string;
   error?: string;
+  /** 이 아이템 컨텍스트의 토큰 상한(예산을 쓰는 실행만). */
+  cap?: number;
   /** 빈틈 판정(gapCheck 가 off 이거나 아직 만들지 않았으면 없다). */
   assessment?: ItemAssessment;
   /** 조사를 생략해 만든 아이템을 평가가 다시 요구한 이유(설명). 있으면 다음 build 는 판정 없이 이것을 빈틈으로 조사한다. */

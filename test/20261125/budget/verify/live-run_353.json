@@ -1,0 +1,111 @@
+{
+  "at": "2026-11-25T15:31:16.448Z",
+  "origin": "http://127.0.0.1:18081",
+  "runId": 353,
+  "durationMs": 542148,
+  "window": 150000,
+  "size": "small",
+  "original": {
+    "tokens": 5123,
+    "chars": 10016
+  },
+  "final": {
+    "tokens": 590,
+    "chars": 1074,
+    "method": "compressed",
+    "attempts": 1,
+    "priority": {
+      "kept": 0,
+      "total": 13
+    },
+    "added": 0,
+    "error": null
+  },
+  "fitRequests": [
+    {
+      "ok": true,
+      "input": 4102,
+      "output": 1617,
+      "reasoning": 1008,
+      "estimatedInput": 4092,
+      "estimatedOutput": 1613,
+      "ms": 90949,
+      "source": "server"
+    }
+  ],
+  "serverMinusTokenizer": [
+    {
+      "input": 10,
+      "output": 4
+    }
+  ],
+  "chatTotals": {
+    "calls": 11,
+    "input": 12014,
+    "output": 7730
+  },
+  "fitTotals": {
+    "calls": 1,
+    "input": 4102,
+    "output": 1617,
+    "ms": 90949
+  },
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "크기 인자 기록",
+      "ok": true,
+      "actual": "small",
+      "expected": "small"
+    },
+    {
+      "name": "최종 컨텍스트 ≤ 크기 상한(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "최종 컨텍스트 토큰 기록 = 원본 토크나이저",
+      "ok": true,
+      "actual": 590,
+      "expected": 590
+    },
+    {
+      "name": "최종 맞춤 기록이 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기록의 이후 = 원본 토크나이저로 센 값",
+      "ok": true,
+      "actual": 590,
+      "expected": 590
+    },
+    {
+      "name": "기록의 이전 = 줄이기 전 글",
+      "ok": true,
+      "actual": 5123,
+      "expected": 5123
+    },
+    {
+      "name": "줄였으면 원문이 기록에 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ]
+}
