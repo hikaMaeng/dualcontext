@@ -1,4 +1,4 @@
-import type { RunUsage, UsageEntry } from "dualcontext_domain/common";
+import type { RunUsage, TextSize, UsageEntry, UsageRequest } from "dualcontext_domain/common";
 import { runNodeKey } from "dualcontext_domain/common";
 
 /**
@@ -13,3 +13,15 @@ export function graphNodeKey(node: string): string {
 }
 
 export const entriesOf = (usage: RunUsage | null | undefined, nodeId: string): UsageEntry[] => (usage?.entries ?? []).filter((entry) => graphNodeKey(entry.node) === nodeId);
+
+export type NodeUsageOf = { entries: UsageEntry[]; requests: UsageRequest[]; context?: { usage: RunUsage; size: TextSize; materials: RunUsage["materials"] } };
+
+/** 그래프 노드 하나의 몫: 합계 항목 · 요청 · 만든 컨텍스트(와 건넨 자료). 토큰 표시(TokenBadges)의 입력이다. */
+export function usageOf(usage: RunUsage | null | undefined, nodeId: string): NodeUsageOf {
+  const size = usage?.contexts[nodeId];
+  return {
+    entries: entriesOf(usage, nodeId),
+    requests: (usage?.requests ?? []).filter((request) => graphNodeKey(request.node) === nodeId),
+    ...(usage && size ? { context: { usage, size, materials: usage.materials.filter((entry) => graphNodeKey(entry.node) === nodeId) } } : {})
+  };
+}

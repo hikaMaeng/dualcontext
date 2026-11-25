@@ -5,7 +5,7 @@ import type { Texts } from "../../../../../i18n";
 import { cn } from "../../../../../lib/utils";
 import { arrangeEdges, defaultOrientation, feedPaths, frameMetrics, groupFrames, layoutGraph, type Orientation } from "../layout";
 import { neighborsOf, type EdgeKind, type RunGraph } from "../model";
-import { groupTitle, nodeAriaLabel, nodeText, stateMark } from "./labels";
+import { groupTitle, nodeAriaLabel, nodeText, nodeTooltip, stateMark } from "./labels";
 import { CanvasNode } from "./node";
 import { RSC } from "./resource";
 
@@ -153,6 +153,7 @@ export function RunCanvas({ graph, query, selectedId, onSelect, t }: Props) {
                 meta={text.meta}
                 mark={stateMark[node.state]}
                 label={nodeAriaLabel(node, t, query)}
+                tooltip={nodeTooltip(node, t, query)}
                 selected={selectedId === box.id}
                 dimmed={selectedId !== null && !related.has(box.id)}
                 onSelect={onSelect}

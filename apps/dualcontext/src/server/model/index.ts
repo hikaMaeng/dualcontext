@@ -2,7 +2,7 @@ import type pg from "pg";
 import type { CallTokens } from "dualcontext_domain/common";
 import { Agent, fetch } from "undici";
 import { createTaskQueue, RetryLater, type Priority, type QueueStats } from "../queue/index.js";
-import { chatTokens, embeddingTokens, recordAttempt, type ServerUsage } from "../tokens/measure/index.js";
+import { chatTokens, embeddingTokens, recordAttempt, serverOf, type ServerUsage } from "../tokens/measure/index.js";
 import { usageScope, type UsageScope } from "../tokens/scope/index.js";
 import { AiServerError, EmptyContentError, maxJsonBytes, newProgress, readBodyLimited, readErrorDetail, streamChat } from "./chat/index.js";
 import { backoffMs, isTransient } from "./retry/index.js";
@@ -36,8 +36,11 @@ export type AiServer = { embedding: Endpoint; chat: Endpoint };
 
 export class ModelNotConfigured extends Error {}
 
+/** 호출을 보낸 곳: 그때의 서버 주소(계정 정보 · 쿼리 제외)와 모델. 실패한 호출의 오류에도 `sentTo` 로 붙는다. */
+export type SentTo = { server: string; model: string };
+
 /** 한 번의 논리 호출 결과. attempts = 네트워크 시도 수(일시 오류 재시도 포함). tokens = 성공한 시도의 토큰(실패한 시도는 장부에만 남는다). */
-export type ChatOutcome = { text: string; attempts: number; tokens?: CallTokens };
+export type ChatOutcome = { text: string; attempts: number; tokens?: CallTokens } & Partial<SentTo>;
 
 export type RunBinding = { runKey: string; signal: AbortSignal; priority?: Priority };
 
@@ -106,13 +109,14 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
       const started = Date.now();
       const progress = newProgress();
       const measure = () => chatTokens(job.prompt, progress.content, progress.reasoning ?? "", progress.usage);
-      const record = (ok: boolean, tokens?: CallTokens) => recordAttempt(job.scope, { kind: "chat", model: job.endpoint.model, ok, ms: Date.now() - started, ...(tokens ? { tokens } : {}) });
+      const sentTo: SentTo = { server: serverOf(job.endpoint.baseUrl), model: job.endpoint.model };
+      const record = (ok: boolean, tokens?: CallTokens) => recordAttempt(job.scope, { kind: "chat", ...sentTo, ok, ms: Date.now() - started, ...(tokens ? { tokens } : {}) });
       try {
         const text = await streamChat(job.endpoint, job.prompt, control, signal, progress);
         if (text === "") throw new EmptyContentError("chat model returned empty content");
         const tokens = measure();
         record(true, tokens);
-        return { text, attempts: attempt, tokens };
+        return { text, attempts: attempt, tokens, ...sentTo };
       } catch (error) {
         // 서버가 받은 요청만 토큰을 쓴다. 장부가 없으면 실패한 시도를 셀 이유가 없다.
         if (job.scope.ledger) record(false, progress.accepted ? measure() : undefined);
@@ -127,7 +131,7 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
       const started = Date.now();
       // 장부가 없는 호출(실행 밖 백필 등)은 세지 않는다.
       const record = (ok: boolean, usage?: ServerUsage) => {
-        if (job.scope.ledger) recordAttempt(job.scope, { kind: "embedding", model: job.model, ok, ms: Date.now() - started, ...(ok ? { tokens: embeddingTokens(job.texts, usage) } : {}) });
+        if (job.scope.ledger) recordAttempt(job.scope, { kind: "embedding", server: serverOf(job.endpoint.baseUrl), model: job.model, ok, ms: Date.now() - started, ...(ok ? { tokens: embeddingTokens(job.texts, usage) } : {}) });
       };
       try {
         const json = await call(job.endpoint, "/embeddings", { model: job.model, input: job.texts }, signal);
@@ -160,7 +164,9 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
         const scope = usageScope();
         const { chat } = await resolve();
         if (!chat.model) throw new ModelNotConfigured("chat model is not configured");
-        return chatQueue.submit({ endpoint: chat, prompt, scope }, submitOptions());
+        return chatQueue.submit({ endpoint: chat, prompt, scope }, submitOptions()).catch((error: unknown) => {
+          throw error instanceof Error ? Object.assign(error, { sentTo: { server: serverOf(chat.baseUrl), model: chat.model } }) : error;
+        });
       },
       async chat(prompt) {
         return (await client.chatDetailed(prompt)).text;

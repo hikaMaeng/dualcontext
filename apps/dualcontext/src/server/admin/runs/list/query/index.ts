@@ -44,9 +44,11 @@ export function buildListQueries(params: ListParams, semantic?: Semantic): { pag
       text: `select id, created_at as "createdAt", query, status, duration_ms as "durationMs", source, effort,
                     researcher_names as researchers, procedure_names as procedures, ${score} as score,
                     case when usage is not null then jsonb_build_object(
-                      'input', (select coalesce(sum((e->>'input')::bigint), 0) from jsonb_array_elements(usage->'entries') e),
-                      'output', (select coalesce(sum((e->>'output')::bigint), 0) from jsonb_array_elements(usage->'entries') e),
-                      'context', usage->'context'->'tokens') end as tokens
+                      'context', usage->'context'->'tokens',
+                      'models', (select coalesce(jsonb_agg(m), '[]'::jsonb) from (
+                        select e->>'kind' as kind, e->>'server' as server, e->>'model' as model, sum((e->>'input')::bigint) as input,
+                               sum((e->>'output')::bigint) as output, sum((e->>'calls')::bigint) as calls, sum((e->>'measured')::bigint) as measured
+                          from jsonb_array_elements(usage->'entries') e group by 1, 2, 3 order by 1, 2, 3) m)) end as tokens
                from augment_runs ${clause} order by ${order} limit ${limit} offset ${offset}`,
       values
     },

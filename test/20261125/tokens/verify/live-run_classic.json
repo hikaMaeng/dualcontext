@@ -1,0 +1,184 @@
+{
+  "at": "2026-11-25T10:04:31.842Z",
+  "runId": 349,
+  "mode": "classic",
+  "query": "임차권등기명령의 신청 요건과 절차를 알려줘",
+  "override": null,
+  "aiServer": {
+    "embedding": {
+      "baseUrl": "http://host.docker.internal:18180/v1",
+      "model": "embeddinggemma2:mp",
+      "hasApiKey": false
+    },
+    "chat": {
+      "baseUrl": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "hasApiKey": false
+    }
+  },
+  "status": "ok",
+  "error": null,
+  "elapsedMs": 258208,
+  "tokenizer": "qwen3.5",
+  "context": {
+    "chars": 2372,
+    "tokens": 1244
+  },
+  "contextRecount": 1244,
+  "droppedRequests": 0,
+  "stages": [
+    "embedding:run-search",
+    "embedding:researcher-routing",
+    "chat:researcher-routing",
+    "embedding:collect",
+    "embedding:procedure-routing",
+    "chat:collect",
+    "chat:answer"
+  ],
+  "byKind": {
+    "chat": {
+      "calls": 5,
+      "failed": 0,
+      "measured": 5,
+      "input": 4568,
+      "output": 4677,
+      "reasoning": 2601,
+      "estimatedInput": 4518,
+      "estimatedOutput": 4657,
+      "requestsMatchEntries": true,
+      "servers": [
+        "qwen36-35b @ http://host.docker.internal:18180/v1"
+      ],
+      "sources": {
+        "server": 5
+      },
+      "inputDiffs": [
+        10
+      ],
+      "outputDiffs": [
+        4
+      ]
+    },
+    "embedding": {
+      "calls": 6,
+      "failed": 0,
+      "measured": 0,
+      "input": 90,
+      "output": 0,
+      "reasoning": 0,
+      "estimatedInput": 90,
+      "estimatedOutput": 0,
+      "requestsMatchEntries": true,
+      "servers": [
+        "embeddinggemma2:mp @ http://host.docker.internal:18180/v1"
+      ],
+      "sources": {
+        "estimate": 6
+      },
+      "inputDiffs": [],
+      "outputDiffs": []
+    }
+  },
+  "calls": [
+    {
+      "node": "answer:after",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 208635,
+      "truncated": false,
+      "tokens": {
+        "input": 1418,
+        "output": 2010,
+        "source": "server",
+        "reasoning": 1001,
+        "estimatedInput": 1408,
+        "estimatedOutput": 2006
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "answer:before",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 64590,
+      "truncated": false,
+      "tokens": {
+        "input": 34,
+        "output": 2047,
+        "source": "server",
+        "reasoning": 1009,
+        "estimatedInput": 24,
+        "estimatedOutput": 2043
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "classic",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 26737,
+      "truncated": false,
+      "tokens": {
+        "input": 2520,
+        "output": 170,
+        "source": "server",
+        "reasoning": 165,
+        "estimatedInput": 2510,
+        "estimatedOutput": 166
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "classic",
+      "field": "calls",
+      "seq": 2,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 12175,
+      "truncated": false,
+      "tokens": {
+        "input": 408,
+        "output": 131,
+        "source": "server",
+        "reasoning": 124,
+        "estimatedInput": 398,
+        "estimatedOutput": 127
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "classic",
+      "field": "calls",
+      "seq": 3,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 11303,
+      "truncated": false,
+      "tokens": {
+        "input": 188,
+        "output": 319,
+        "source": "server",
+        "reasoning": 302,
+        "estimatedInput": 178,
+        "estimatedOutput": 315
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "at": "2026-11-25T10:16:34.939Z",
+  "origin": "http://127.0.0.1:18081",
+  "runId": 350,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "요약: 최종 컨텍스트 표기와 값",
+      "ok": true,
+      "actual": [
+        true,
+        5160
+      ],
+      "expected": [
+        true,
+        5160
+      ]
+    },
+    {
+      "name": "chat 상세: 보낸 서버 · 모델만",
+      "ok": true,
+      "actual": [
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "chat 상세: 창(700px) 안에 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "embedding 상세: 보낸 서버 · 모델만",
+      "ok": true,
+      "actual": [
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "embedding 상세: 창(700px) 안에 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "노드 줄: 「컨텍스트」(최종 아님)",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "브라우저 오류 없음",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    }
+  ]
+}

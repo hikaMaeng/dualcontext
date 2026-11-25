@@ -16,7 +16,8 @@ import { ItemBody } from "./kinds/item";
 import { QueryBody } from "./kinds/query";
 import { DocStatus } from "./parts/doc-status";
 import { NodeLink } from "./parts/node-link";
-import { NodeUsage } from "./parts/node-usage";
+import { TokenBadges } from "../../../../../components/token-usage/badge";
+import { usageOf } from "../model/usage";
 import { RSC } from "./resource";
 import type { KindProps } from "./types";
 
@@ -112,10 +113,10 @@ export function NodePanel({ run, graph, nodeId, running, expanded, onToggleExpan
         </div>
         <Neighbors label={t[RSC.RUNS_PANEL_INPUTS_LABEL]} nodes={inputs} onSelect={onSelect} t={t} testId="run-node-inputs" />
         <Neighbors label={t[RSC.RUNS_PANEL_OUTPUTS_LABEL]} nodes={outputs} onSelect={onSelect} t={t} testId="run-node-outputs" />
+        <p data-testid="run-node-usage" className="text-sm"><TokenBadges {...usageOf(run.usage, node.id)} testId="run-node-usage-badges" t={t} /></p>
         <DocStatus doc={doc} running={running} t={t} />
       </header>
       <div className="grid gap-3">
-        <NodeUsage usage={run.usage} nodeId={node.id} t={t} />
         <Body run={run} graph={graph} node={node} doc={doc} running={running} onSelect={onSelect} t={t} />
       </div>
     </aside>

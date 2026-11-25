@@ -24,7 +24,7 @@
 응답 형식:
 
 ```
-[dualcontext] effort=high coverage=ok sources=3 reflections=2 elapsed=94s context_tokens=1820 input_tokens=45210 output_tokens=9130
+[dualcontext] effort=high coverage=ok sources=3 reflections=2 elapsed=94s context_tokens=1820 input_tokens=45210 output_tokens=9130 embedding_tokens=640
 next: -
 missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때만, 여러 줄)
 ---
@@ -72,7 +72,7 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 
 ## 토큰 사용량
 
-실행 상세(`GET /runs/:id` · SSE)의 `usage`(`RunUsage` 또는 `null`), 실행 목록 항목의 `tokens`(`{ input, output, context }`, 계측 전 실행에는 없다), 노드 상세 호출의 `tokens`. 뜻은 [token-usage](token-usage.md).
+실행 상세(`GET /runs/:id` · SSE)의 `usage`(`RunUsage` 또는 `null`), 실행 목록 항목의 `tokens`(`{ context, models: [{ kind, server, model, input, output, calls, measured }] }`, 계측 전 실행에는 없다), 노드 상세 호출의 `tokens` · `server` · `model`. 뜻은 [token-usage](token-usage.md).
 
 ## MCP 응답
 

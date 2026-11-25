@@ -29,8 +29,27 @@ export type TokenTally = {
   ms: number;
 };
 
-/** 노드 · 단계 · 종류 · 모델 · 조사원이 같은 요청의 합계. node 는 runNodeKey 규칙(그 밖에 query = 실행 질의 자체의 일). */
-export type UsageEntry = TokenTally & { node: string; stage: UsageStage; kind: UsageKind; model: string; researcher?: string };
+/** 요청의 꼬리표. node 는 runNodeKey 규칙(그 밖에 query = 실행 질의 자체의 일). server · model 은 **그 요청을 보낼 때의** 주소(계정 정보 · 쿼리 제외)와 모델이다. */
+export type UsageTags = { node: string; stage: UsageStage; kind: UsageKind; server: string; model: string; researcher?: string };
+
+/** 꼬리표가 모두 같은 요청의 합계. 채팅과 임베딩은 kind 가 달라 섞이지 않는다. */
+export type UsageEntry = TokenTally & UsageTags;
+
+/** 추론 서버에 보낸 HTTP 요청 하나. source 의 none = 서버가 받지 않아 토큰이 없다. */
+export type UsageRequest = UsageTags & {
+  /** 실행 안에서 끝난 순서(1부터). */
+  seq: number;
+  /** 끝난 시각(ISO). */
+  at: string;
+  ok: boolean;
+  input: number;
+  output: number;
+  reasoning: number;
+  estimatedInput: number;
+  estimatedOutput: number;
+  source: CallTokens["source"] | "none";
+  ms: number;
+};
 
 /** 만들어진 글의 크기(토크나이저로 센 값). */
 export type TextSize = { tokens: number; chars: number };
@@ -42,6 +61,9 @@ export type RunUsage = {
   /** 어림에 쓴 토크나이저 이름. */
   tokenizer: string;
   entries: UsageEntry[];
+  /** 요청 기록(끝난 순서). 상한을 넘은 것은 담지 않고 droppedRequests 로 센다(합계 entries 에는 모두 들어 있다). */
+  requests: UsageRequest[];
+  droppedRequests: number;
   materials: MaterialUsage[];
   /** 키 = 노드 키. 그 노드가 만든 컨텍스트(classic 증강, 컨텍스트 아이템). */
   contexts: Record<string, TextSize>;
@@ -59,8 +81,11 @@ export type CallTokens = {
   estimatedOutput: number;
 };
 
-/** 실행 목록 한 줄에 싣는 합계. */
-export type RunTokenSummary = { input: number; output: number; context: number | null };
+/** 실행 목록 한 줄의 모델별 합계. */
+export type ModelTally = { kind: UsageKind; server: string; model: string; input: number; output: number; calls: number; measured: number };
+
+/** 실행 목록 한 줄에 싣는 토큰. 채팅과 임베딩은 models 의 kind 로 나뉜다. */
+export type RunTokenSummary = { context: number | null; models: ModelTally[] };
 
 export const emptyTally = (): TokenTally => ({ calls: 0, failed: 0, measured: 0, input: 0, output: 0, reasoning: 0, estimatedInput: 0, estimatedOutput: 0, ms: 0 });
 
@@ -72,6 +97,12 @@ export function addTally(into: TokenTally, part: TokenTally): TokenTally {
 }
 
 export const sumTally = (entries: TokenTally[]): TokenTally => entries.reduce(addTally, emptyTally());
+
+/** 채팅과 임베딩을 따로 합친다. 둘을 더한 수는 만들지 않는다(단가가 다르고 서버 · 모델이 다르다). */
+export const splitUsage = <T extends TokenTally & { kind: UsageKind }>(entries: T[]): Record<UsageKind, TokenTally> => ({
+  chat: sumTally(entries.filter((entry) => entry.kind === "chat")),
+  embedding: sumTally(entries.filter((entry) => entry.kind === "embedding"))
+});
 
 export type UsageGroup = TokenTally & { key: string };
 

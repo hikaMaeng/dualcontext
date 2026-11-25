@@ -7,6 +7,7 @@ import { sumTally } from "dualcontext_domain/common";
 import { createModelClient, defaultChatControl } from "../../model/index.js";
 import { createTaskQueue } from "../../queue/index.js";
 import { countTokens } from "../counter/index.js";
+import { chatTokens, embeddingTokens, serverOf } from "../measure/index.js";
 import { usageScope, withUsage } from "../scope/index.js";
 import { createLedger } from "./index.js";
 
@@ -76,6 +77,11 @@ test("서버 usage 가 있으면 그 값, 없으면 토크나이저 값이 장�
     const { entries } = ledger.snapshot();
     const find = (node: string, stage: string) => entries.find((entry) => entry.node === node && entry.stage === stage);
     assert.deepEqual([find("item:i1", "writer")?.input, find("item:i1", "writer")?.measured], [100, 1]);
+    // 요청마다 그때의 서버 · 모델이 남고 채팅과 임베딩은 따로다.
+    const { requests } = ledger.snapshot();
+    assert.deepEqual(requests.map((request) => [request.seq, request.kind, request.model, request.source]), [[1, "chat", "cm", "server"], [2, "chat", "cm", "estimate"], [3, "embedding", "em", "server"], [4, "embedding", "em", "estimate"]]);
+    assert.ok(requests.every((request) => /^http:\/\/127\.0\.0\.1:\d+\/v1$/.test(request.server)));
+    assert.equal(reported.model, "cm");
     assert.equal(find("analyze", "analyze")?.measured, 0);
     const embedding = find("query", "run-search");
     assert.deepEqual([embedding?.calls, embedding?.measured, embedding?.input], [2, 1, 77 + countTokens("어림") + countTokens("둘")]);
@@ -122,6 +128,30 @@ test("작업 큐는 접수한 쪽의 꼬리표로 일을 돌린다(소비자의 
   assert.deepEqual(nodes, ["a", "b", "c"]);
   assert.equal(await queue.submit(null), undefined);
   await queue.close();
+});
+
+test("글이 있는데 서버가 0 이라고 하면 보고가 아니라 어림으로 센다", () => {
+  const embedding = embeddingTokens(["장비 보증 기간"], { prompt_tokens: 0 });
+  assert.deepEqual([embedding.source, embedding.input], ["estimate", countTokens("장비 보증 기간")]);
+  const chat = chatTokens("질문", "답변", "", { prompt_tokens: 0, completion_tokens: 0 });
+  assert.deepEqual([chat.source, chat.input, chat.output], ["estimate", countTokens("질문"), countTokens("답변")]);
+  assert.equal(embeddingTokens([""], { prompt_tokens: 0 }).source, "server");
+});
+
+test("서버 주소는 계정 정보 · 쿼리를 버리고 남긴다", () => {
+  assert.equal(serverOf("https://user:secret@example.test:9000/v1/?key=abc"), "https://example.test:9000/v1");
+});
+
+test("바뀐 서버 · 모델은 다른 항목이 된다", async () => {
+  await withServer(async (pool) => {
+    const model = createModelClient(pool, "", control);
+    const ledger = createLedger();
+    const ai = await model.settings();
+    await withUsage({ ledger, stage: "writer" }, () => model.chat("a"));
+    await withUsage({ ledger, stage: "writer" }, () => model.pinned({ ...ai, chat: { ...ai.chat, model: "other" } }).chat("b"));
+    assert.deepEqual(ledger.snapshot().entries.map((entry) => entry.model), ["cm", "other"]);
+    await model.close();
+  });
 });
 
 test("자료는 조사원마다 한 번, 닫힌 장부의 기록은 버린다", () => {

@@ -1,11 +1,17 @@
 {
-  "at": "2026-11-25T09:17:45.519Z",
+  "at": "2026-11-25T10:16:32.262Z",
   "origin": "http://127.0.0.1:18199",
   "runId": 2,
   "deployed": "http://127.0.0.1:18081",
-  "passed": 21,
+  "passed": 27,
   "failed": 0,
   "checks": [
+    {
+      "name": "요약: 처음에는 상세가 없음",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
     {
       "name": "요약: 최종 컨텍스트",
       "ok": true,
@@ -13,61 +19,105 @@
       "expected": 82
     },
     {
-      "name": "요약: 채팅 입력",
+      "name": "요약: 채팅 입력 · 출력",
       "ok": true,
-      "actual": 13207,
-      "expected": 13207
+      "actual": [
+        13207,
+        1145
+      ],
+      "expected": [
+        13207,
+        1145
+      ]
     },
     {
-      "name": "요약: 채팅 출력",
-      "ok": true,
-      "actual": 1145,
-      "expected": 1145
-    },
-    {
-      "name": "요약: 추론",
-      "ok": true,
-      "actual": 255,
-      "expected": 255
-    },
-    {
-      "name": "요약: 임베딩 입력",
+      "name": "요약: 임베딩은 따로",
       "ok": true,
       "actual": 43,
       "expected": 43
     },
     {
-      "name": "요약: 요청 수",
+      "name": "요약: 화면에는 수만(서버 · 모델 글이 없음)",
       "ok": true,
-      "actual": 26,
-      "expected": 26
+      "actual": false,
+      "expected": false
     },
     {
-      "name": "노드별 입력의 합 = 전체",
-      "ok": true,
-      "actual": 13250,
-      "expected": 13250
-    },
-    {
-      "name": "노드별 출력의 합 = 전체",
-      "ok": true,
-      "actual": 1145,
-      "expected": 1145
-    },
-    {
-      "name": "노드별 구조에 중복 정리 키가 따로 없음",
-      "ok": true,
-      "actual": 0,
-      "expected": 0
-    },
-    {
-      "name": "단계 표에 줄이 있음",
+      "name": "채팅 상세: 서버 · 모델",
       "ok": true,
       "actual": true,
       "expected": true
     },
     {
-      "name": "그래프 노드에 ↑↓ 표기",
+      "name": "채팅 상세: 정확한 입력 수",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "채팅 상세: 단계와 요청",
+      "ok": true,
+      "actual": [
+        true,
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "임베딩 상세: 서버 · 모델과 입력",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "컨텍스트 상세: 토크나이저",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "키보드 포커스로도 상세가 열림",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "노드별 채팅 입력의 합 = 전체",
+      "ok": true,
+      "actual": 13207,
+      "expected": 13207
+    },
+    {
+      "name": "노드별 채팅 출력의 합 = 전체",
+      "ok": true,
+      "actual": 1145,
+      "expected": 1145
+    },
+    {
+      "name": "노드별 임베딩의 합 = 전체",
+      "ok": true,
+      "actual": 43,
+      "expected": 43
+    },
+    {
+      "name": "그래프 노드에 채팅 ↑↓ · 임베딩 ◇",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "그래프 노드 마우스오버(title)에 서버 · 모델",
       "ok": true,
       "actual": true,
       "expected": true
@@ -79,49 +129,65 @@
       "expected": 2450
     },
     {
-      "name": "노드 패널과 요약의 노드 값이 같음",
-      "ok": true,
-      "actual": 2450,
-      "expected": 2450
-    },
-    {
       "name": "노드 패널: 컨텍스트 토큰",
       "ok": true,
       "actual": 17,
       "expected": 17
     },
     {
-      "name": "노드 패널: 호출별 토큰",
+      "name": "노드 패널: 호출별 토큰 · 서버 · 모델",
       "ok": true,
       "actual": [
-        "552/41",
-        "690/40",
-        "909/66",
-        "989/99"
+        "552/41 stub @ http://host.docker.internal:18198/v1",
+        "690/40 stub @ http://host.docker.internal:18198/v1",
+        "909/66 stub @ http://host.docker.internal:18198/v1",
+        "989/99 stub @ http://host.docker.internal:18198/v1"
       ],
       "expected": [
-        "552/41",
-        "690/40",
-        "909/66",
-        "989/99"
+        "552/41 stub @ http://host.docker.internal:18198/v1",
+        "690/40 stub @ http://host.docker.internal:18198/v1",
+        "909/66 stub @ http://host.docker.internal:18198/v1",
+        "989/99 stub @ http://host.docker.internal:18198/v1"
       ]
     },
     {
-      "name": "목록: 합계",
+      "name": "호출 상세: 서버 · 모델 · 출처",
       "ok": true,
       "actual": [
-        13250,
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "목록: 채팅 · 임베딩 · 컨텍스트",
+      "ok": true,
+      "actual": [
+        13207,
         1145,
+        43,
         82
       ],
       "expected": [
-        13250,
+        13207,
         1145,
+        43,
         82
       ]
     },
     {
-      "name": "라우팅 미리보기: 토큰 합계가 보임",
+      "name": "목록 상세: 서버 · 모델",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "라우팅 미리보기: 토큰이 보임",
       "ok": true,
       "actual": true,
       "expected": true

@@ -41,6 +41,9 @@ export type LlmCall = {
   truncated?: boolean;
   /** 이 논리 호출의 네트워크 시도 수(일시 오류 재시도 포함, 성공했을 때만 알 수 있다). 1 이면 재시도가 없었다. */
   attempts?: number;
+  /** 이 호출을 보낼 때의 추론 서버 주소(계정 정보 · 쿼리 제외)와 모델. 계측 전의 실행에는 없다. */
+  server?: string;
+  model?: string;
   /** 성공한 시도의 토큰(자르기 전 글 기준). 실패한 시도의 토큰은 실행 usage 에만 있다. 계측 전의 실행에는 없다. */
   tokens?: CallTokens;
 };

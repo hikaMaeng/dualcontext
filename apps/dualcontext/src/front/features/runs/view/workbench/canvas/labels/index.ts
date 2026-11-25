@@ -1,7 +1,8 @@
 import type { Texts } from "../../../../../../i18n";
 import { RSC as ROOT } from "../../../../../../resource";
 import { itemStatusText } from "../../../../../../components/plan-labels";
-import { flow } from "../../../../../../components/token-usage/format";
+import { embedded, flow } from "../../../../../../components/token-usage/format";
+import { usageLines } from "../../../../../../components/token-usage/lines";
 import { formatSeconds } from "../../../../format";
 import type { NodeKind, NodeState, RunGraphGroup, RunGraphNode } from "../../model";
 import { RSC } from "../resource";
@@ -39,8 +40,11 @@ const seconds = (ms: number, t: Texts) => `${formatSeconds(ms)}${t[ROOT.COMMON_S
  */
 export function nodeText(node: RunGraphNode, t: Texts, query: string): { title: string; sub: string; meta: string } {
   const text = baseText(node.tokens ? { ...node, chars: undefined } : node, t, query);
-  // 토큰 장부가 있으면 글자 수 자리에 입력 · 출력 토큰을 적는다.
-  return node.tokens ? { ...text, meta: [text.meta, flow(node.tokens.input, node.tokens.output)].filter((part) => part !== "").join(" · ") } : text;
+  // 토큰 장부가 있으면 글자 수 자리에 채팅 입력 · 출력과 임베딩 입력을 따로 적는다.
+  if (!node.tokens) return text;
+  const { input, output, embedding, entries } = node.tokens;
+  const spent = [entries.some((entry) => entry.kind === "chat") ? flow(input, output) : "", entries.some((entry) => entry.kind === "embedding") ? embedded(embedding) : ""].filter((part) => part !== "").join(" ");
+  return { ...text, meta: [text.meta, spent].filter((part) => part !== "").join(" · ") };
 }
 
 function baseText(node: RunGraphNode, t: Texts, query: string): { title: string; sub: string; meta: string } {
@@ -71,6 +75,12 @@ function baseText(node: RunGraphNode, t: Texts, query: string): { title: string;
     default:
       return { title: kindLabel(node.kind, t), sub: "", meta: parts([time, node.chars ? String(node.chars) : ""]) };
   }
+}
+
+/** 노드에 마우스를 올렸을 때의 상세: 접근 가능한 이름 아래에 채팅 · 임베딩의 서버 · 모델 · 단계별 토큰. */
+export function nodeTooltip(node: RunGraphNode, t: Texts, query: string): string {
+  const entries = node.tokens?.entries ?? [];
+  return [nodeAriaLabel(node, t, query), ...usageLines("chat", entries, t), ...usageLines("embedding", entries, t)].join("\n");
 }
 
 /** 노드 하나의 접근 가능한 이름: `종류 · 제목 · 상태 · 측정값`. */

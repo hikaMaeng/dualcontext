@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { GroupTrace, IndividualTrace, RouterConfig, RunUsage, StageConfig, StepTrace } from "dualcontext_domain/common";
-import { UsageTotals } from "../../../components/token-usage/totals";
+import { TokenBadges } from "../../../components/token-usage/badge";
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Input } from "../../../components/ui/input";
@@ -76,7 +76,7 @@ export function PreviewPanel({ config, routers, t }: { config: RouterConfig; /**
               <span data-testid="preview-selected">{result.selected.length > 0 ? result.selected.join(", ") : t[RSC.ROUTER_PREVIEW_NONE_MESSAGE]}</span>
               <span className="text-muted"> · {result.mode} · {(result.ms / 1000).toFixed(1)}{t[SHARED.COMMON_SECONDS_TEXT]}</span>
             </p>
-            {result.usage && <UsageTotals entries={result.usage.entries} testId="preview-tokens" t={t} />}
+            {result.usage && <p className="text-sm"><TokenBadges entries={result.usage.entries} requests={result.usage.requests} testId="preview-tokens" t={t} /></p>}
             {result.parts.length > 0 && (
               <ul aria-label={t[RSC.ROUTER_PREVIEW_PARTS_LABEL]} className="grid gap-0.5 text-sm text-muted">
                 {result.parts.map((part) => <li key={part}>{part}</li>)}

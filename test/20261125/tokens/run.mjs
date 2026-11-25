@@ -146,7 +146,14 @@ try {
     check(`${name}: 노드 호출의 입력/출력 = 가짜 서버 채팅 원장`, pairs(calls.filter((entry) => entry.tokens).map((entry) => entry.tokens)), pairs(served.filter((entry) => entry.kind !== "embedding" && entry.status === 200)));
     const list = await call("GET", "/runs?pageSize=5");
     const item = list.items.find((entry) => entry.id === runId);
-    check(`${name}: 목록 합계`, item.tokens, { input: sum(usage.entries, "input"), output: sum(usage.entries, "output"), context: usage.context.tokens });
+    const listed = (kind, key) => sum(item.tokens.models.filter((model) => model.kind === kind), key);
+    for (const kind of ["chat", "embedding"])
+      for (const key of ["input", "output", "calls"]) check(`${name}: 목록의 ${kind} ${key}`, listed(kind, key), sum(usage.entries.filter((entry) => entry.kind === kind), key));
+    check(`${name}: 목록 컨텍스트`, item.tokens.context, usage.context.tokens);
+    // 요청 하나하나가 보낸 서버 · 모델을 가진다.
+    check(`${name}: 요청 기록 수 = 가짜 서버 요청 수`, usage.requests.length, served.length);
+    check(`${name}: 모든 요청의 서버 · 모델`, [...new Set(usage.requests.map((request) => `${request.model} @ ${request.server}`))], [`stub @ http://host.docker.internal:${stubPort}/v1`]);
+    check(`${name}: 모든 노드 호출의 서버 · 모델`, calls.filter((entry) => entry.model !== "stub" || entry.server !== `http://host.docker.internal:${stubPort}/v1`).length, 0);
     return { runId, plan: run.plan?.mode ?? "classic", stop: run.plan?.stop ?? null, nodes: run.nodes, usage };
   };
 
@@ -166,8 +173,10 @@ try {
   const field = (key) => Number(new RegExp(`${key}=(\\d+)`).exec(head)?.[1]);
   const body = reply2.text.slice(reply2.text.indexOf("\n---\n") + 5);
   check("MCP: context_tokens = 돌려받은 본문의 원본 토크나이저 값", field("context_tokens"), count(body));
-  check("MCP: input_tokens = 가짜 서버 원장", field("input_tokens"), sum(served, "input"));
-  check("MCP: output_tokens = 가짜 서버 원장", field("output_tokens"), sum(served, "output"));
+  const chatServed = served.filter((entry) => entry.kind !== "embedding");
+  check("MCP: input_tokens = 가짜 서버의 채팅 입력", field("input_tokens"), sum(chatServed, "input"));
+  check("MCP: output_tokens = 가짜 서버의 채팅 출력", field("output_tokens"), sum(chatServed, "output"));
+  check("MCP: embedding_tokens = 가짜 서버의 임베딩 입력", field("embedding_tokens"), sum(served.filter((entry) => entry.kind === "embedding"), "input"));
 
   // ── 라우팅 미리보기
   served.length = 0;

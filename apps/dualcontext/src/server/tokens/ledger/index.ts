@@ -1,13 +1,17 @@
-import { addTally, emptyTally, type AugmentPair, type MaterialUsage, type RunUsage, type TextSize, type TokenTally, type UsageEntry, type UsageKind, type UsageStage } from "dualcontext_domain/common";
+import { addTally, emptyTally, type AugmentPair, type MaterialUsage, type RunUsage, type TextSize, type UsageEntry, type UsageRequest } from "dualcontext_domain/common";
 import { tokenCounter } from "../counter/index.js";
 
-export type UsageRecord = { node: string; stage: UsageStage; kind: UsageKind; model: string; researcher?: string; tally: TokenTally };
+/** 장부에 적을 요청 하나. 순번과 시각은 장부가 붙인다. */
+export type UsageRecord = Omit<UsageRequest, "seq" | "at">;
+
+/** 장부 하나가 담는 요청 기록의 상한(합계에는 상한이 없다). */
+export const maxRequests = 2000;
 
 /**
  * 실행 하나의 토큰 장부.
- * - 키: 항목 = (node, stage, kind, model, researcher), 자료 = (node, researcher), 컨텍스트 = node.
+ * - 키: 항목 = (node, stage, kind, server, model, researcher), 요청 = 순번, 자료 = (node, researcher), 컨텍스트 = node.
  * - 범위 · 수명: 실행 하나(startRun) 또는 라우팅 미리보기 요청 하나.
- * - 상한: 노드 수 × 단계 수 × 조사원 수(플래너의 maxItems 가 묶는다). 요청 수에는 비례하지 않는다.
+ * - 상한: 항목은 노드 수 × 단계 수 × 조사원 수(플래너의 maxItems 가 묶는다), 요청 기록은 maxRequests 개(넘으면 세기만 한다).
  * - 비우는 쪽: close() 뒤의 기록은 버린다(실행이 끝난 뒤 끝난 공유 작업). 장부 자체는 참조가 사라지면 함께 사라진다.
  */
 export type Ledger = {
@@ -23,6 +27,8 @@ export type Ledger = {
 export function createLedger(onChange: () => void = () => undefined): Ledger {
   const counter = tokenCounter();
   const entries = new Map<string, UsageEntry>();
+  const requests: UsageRequest[] = [];
+  let seq = 0;
   const materials = new Map<string, MaterialUsage[]>();
   const contexts = new Map<string, TextSize>();
   let final: TextSize | null = null;
@@ -34,12 +40,25 @@ export function createLedger(onChange: () => void = () => undefined): Ledger {
     onChange();
   };
   return {
-    record: ({ tally, ...tags }) =>
+    record: (request) =>
       changed(() => {
-        const key = JSON.stringify([tags.node, tags.stage, tags.kind, tags.model, tags.researcher ?? null]);
+        const { node, stage, kind, server, model, researcher } = request;
+        const key = JSON.stringify([node, stage, kind, server, model, researcher ?? null]);
         let entry = entries.get(key);
-        if (!entry) entries.set(key, (entry = { ...tags, ...emptyTally() }));
-        addTally(entry, tally);
+        if (!entry) entries.set(key, (entry = { node, stage, kind, server, model, ...(researcher !== undefined ? { researcher } : {}), ...emptyTally() }));
+        addTally(entry, {
+          calls: 1,
+          failed: request.ok ? 0 : 1,
+          measured: request.source === "server" ? 1 : 0,
+          input: request.input,
+          output: request.output,
+          reasoning: request.reasoning,
+          estimatedInput: request.estimatedInput,
+          estimatedOutput: request.estimatedOutput,
+          ms: request.ms
+        });
+        seq += 1;
+        if (requests.length < maxRequests) requests.push({ ...request, seq, at: new Date().toISOString() });
       }),
     materials: (node, pairs) =>
       changed(() => {
@@ -54,6 +73,8 @@ export function createLedger(onChange: () => void = () => undefined): Ledger {
     snapshot: () => ({
       tokenizer: counter.name,
       entries: [...entries.values()].map((entry) => ({ ...entry })),
+      requests: [...requests],
+      droppedRequests: seq - requests.length,
       materials: [...materials.values()].flat(),
       contexts: Object.fromEntries(contexts),
       context: final

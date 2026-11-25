@@ -1,0 +1,292 @@
+{
+  "at": "2026-11-25T10:14:20.950Z",
+  "runId": 350,
+  "mode": "decompose",
+  "query": "전세 계약이 끝났는데 보증금을 못 받았을 때 이사 전에 해야 할 일은?",
+  "override": {
+    "maxLevels": 1,
+    "maxItems": 2,
+    "reevaluate": {
+      "maxRounds": 0
+    }
+  },
+  "aiServer": {
+    "embedding": {
+      "baseUrl": "http://host.docker.internal:18180/v1",
+      "model": "embeddinggemma2:mp",
+      "hasApiKey": false
+    },
+    "chat": {
+      "baseUrl": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "hasApiKey": false
+    }
+  },
+  "status": "ok",
+  "error": null,
+  "elapsedMs": 588257,
+  "tokenizer": "qwen3.5",
+  "context": {
+    "chars": 9925,
+    "tokens": 5160
+  },
+  "contextRecount": 5160,
+  "droppedRequests": 0,
+  "stages": [
+    "embedding:run-search",
+    "chat:analyze",
+    "chat:dedupe",
+    "embedding:researcher-routing",
+    "chat:researcher-routing",
+    "embedding:collect",
+    "embedding:procedure-routing",
+    "chat:collect",
+    "chat:answer"
+  ],
+  "byKind": {
+    "chat": {
+      "calls": 10,
+      "failed": 0,
+      "measured": 10,
+      "input": 12562,
+      "output": 6108,
+      "reasoning": 4040,
+      "estimatedInput": 12462,
+      "estimatedOutput": 6068,
+      "requestsMatchEntries": true,
+      "servers": [
+        "qwen36-35b @ http://host.docker.internal:18180/v1"
+      ],
+      "sources": {
+        "server": 10
+      },
+      "inputDiffs": [
+        10
+      ],
+      "outputDiffs": [
+        4
+      ]
+    },
+    "embedding": {
+      "calls": 11,
+      "failed": 0,
+      "measured": 0,
+      "input": 571,
+      "output": 0,
+      "reasoning": 0,
+      "estimatedInput": 571,
+      "estimatedOutput": 0,
+      "requestsMatchEntries": true,
+      "servers": [
+        "embeddinggemma2:mp @ http://host.docker.internal:18180/v1"
+      ],
+      "sources": {
+        "estimate": 11
+      },
+      "inputDiffs": [],
+      "outputDiffs": []
+    }
+  },
+  "calls": [
+    {
+      "node": "analyze",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 20041,
+      "truncated": false,
+      "tokens": {
+        "input": 294,
+        "output": 666,
+        "source": "server",
+        "reasoning": 526,
+        "estimatedInput": 284,
+        "estimatedOutput": 662
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "answer:after",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 424071,
+      "truncated": false,
+      "tokens": {
+        "input": 5338,
+        "output": 1928,
+        "source": "server",
+        "reasoning": 1007,
+        "estimatedInput": 5328,
+        "estimatedOutput": 1924
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "answer:before",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 58550,
+      "truncated": false,
+      "tokens": {
+        "input": 38,
+        "output": 1911,
+        "source": "server",
+        "reasoning": 1013,
+        "estimatedInput": 28,
+        "estimatedOutput": 1907
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "dedupe:0:seed",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 7604,
+      "truncated": false,
+      "tokens": {
+        "input": 414,
+        "output": 203,
+        "source": "server",
+        "reasoning": 189,
+        "estimatedInput": 404,
+        "estimatedOutput": 199
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "item:i1",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 35893,
+      "truncated": false,
+      "tokens": {
+        "input": 2565,
+        "output": 50,
+        "source": "server",
+        "reasoning": 45,
+        "estimatedInput": 2555,
+        "estimatedOutput": 46
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "item:i1",
+      "field": "calls",
+      "seq": 2,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 94982,
+      "truncated": false,
+      "tokens": {
+        "input": 453,
+        "output": 208,
+        "source": "server",
+        "reasoning": 201,
+        "estimatedInput": 443,
+        "estimatedOutput": 204
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "item:i1",
+      "field": "calls",
+      "seq": 3,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 27950,
+      "truncated": false,
+      "tokens": {
+        "input": 233,
+        "output": 431,
+        "source": "server",
+        "reasoning": 393,
+        "estimatedInput": 223,
+        "estimatedOutput": 427
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "item:i2",
+      "field": "calls",
+      "seq": 1,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 35377,
+      "truncated": false,
+      "tokens": {
+        "input": 2557,
+        "output": 39,
+        "source": "server",
+        "reasoning": 34,
+        "estimatedInput": 2547,
+        "estimatedOutput": 35
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "item:i2",
+      "field": "calls",
+      "seq": 2,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 93950,
+      "truncated": false,
+      "tokens": {
+        "input": 445,
+        "output": 193,
+        "source": "server",
+        "reasoning": 183,
+        "estimatedInput": 435,
+        "estimatedOutput": 189
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    },
+    {
+      "node": "item:i2",
+      "field": "calls",
+      "seq": 3,
+      "server": "http://host.docker.internal:18180/v1",
+      "model": "qwen36-35b",
+      "ms": 16189,
+      "truncated": false,
+      "tokens": {
+        "input": 225,
+        "output": 479,
+        "source": "server",
+        "reasoning": 449,
+        "estimatedInput": 215,
+        "estimatedOutput": 475
+      },
+      "inputDiff": 10,
+      "outputDiff": 4,
+      "recountDiff": 10
+    }
+  ]
+}

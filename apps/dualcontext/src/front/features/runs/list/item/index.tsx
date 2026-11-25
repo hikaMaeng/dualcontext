@@ -1,5 +1,4 @@
-import { compactCount, flow } from "../../../../components/token-usage/format";
-import { RSC as TOKENS } from "../../../../components/token-usage/resource";
+import { RunItemTokens } from "./tokens";
 import type { Texts } from "../../../../i18n";
 import type { RunListItem } from "../../api/types";
 import { effortText } from "../../effort";
@@ -42,12 +41,7 @@ export function RunItem({ item, t }: { item: RunListItem; t: Texts }) {
           <span data-testid="run-item-researchers" title={researchers} className="min-w-0 flex-1 truncate whitespace-nowrap">
             {researchers === "" ? t[RSC.RUNS_ITEM_NORESEARCHERS_TEXT] : researchers}
           </span>
-          {item.tokens && (
-            <span data-testid="run-item-tokens" data-input={item.tokens.input} data-output={item.tokens.output} data-context={item.tokens.context ?? ""} className="shrink-0 tabular-nums">
-              {flow(item.tokens.input, item.tokens.output)}
-              {item.tokens.context !== null && ` · ${t[TOKENS.TOKENS_CONTEXT_LABEL]} ${compactCount(item.tokens.context)}`}
-            </span>
-          )}
+          {item.tokens && <RunItemTokens tokens={item.tokens} t={t} />}
         </span>
       </a>
     </li>

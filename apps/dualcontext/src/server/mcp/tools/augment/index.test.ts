@@ -57,7 +57,7 @@ test("MCP 호출은 출처 mcp · 기본 effort light 로 실행 로그에 남�
   const { run, calls, chats } = register(ok);
   const result = await run({ query: "질의" });
   assert.equal(result.content.length, 1);
-  assert.match(result.content[0].text, /^\[dualcontext\] effort=light coverage=ok sources=0 elapsed=\d+s context_tokens=[1-9]\d* input_tokens=\d+ output_tokens=\d+\nnext: -\n---\n컨텍스트 본문$/);
+  assert.match(result.content[0].text, /^\[dualcontext\] effort=light coverage=ok sources=0 elapsed=\d+s context_tokens=[1-9]\d* input_tokens=\d+ output_tokens=\d+ embedding_tokens=\d+\nnext: -\n---\n컨텍스트 본문$/);
   const insert = calls.find((call) => /^insert into augment_runs/.test(call.text));
   assert.ok(insert, "실행 행이 만들어져야 한다");
   assert.equal(insert.values[0], "질의");

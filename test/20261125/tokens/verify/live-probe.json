@@ -1,0 +1,282 @@
+{
+  "at": "2026-11-25T09:54:01.831Z",
+  "base": "http://127.0.0.1:18180/v1",
+  "chatModel": "qwen36-35b",
+  "embeddingModel": "embeddinggemma2:mp",
+  "tokenizer": "qwen3.5",
+  "chat": [
+    {
+      "name": "짧은 한글",
+      "chars": 10,
+      "localInput": 6,
+      "status": 200,
+      "ms": 1158,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 23,
+        "total_tokens": 39,
+        "completion_tokens_details": {
+          "reasoning_tokens": 18
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 18,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to answer only with \"OK\". I'll respond with just that.",
+      "inputDiff": 10,
+      "outputDiff": 4
+    },
+    {
+      "name": "짧은 영문",
+      "chars": 19,
+      "localInput": 5,
+      "status": 200,
+      "ms": 1055,
+      "usage": {
+        "prompt_tokens": 15,
+        "completion_tokens": 26,
+        "total_tokens": 41,
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 21,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to reply with just \"OK\". Simple request, no need for any addit",
+      "inputDiff": 10,
+      "outputDiff": 4
+    },
+    {
+      "name": "한글 문서",
+      "chars": 2248,
+      "localInput": 1083,
+      "status": 200,
+      "ms": 8958,
+      "usage": {
+        "prompt_tokens": 1093,
+        "completion_tokens": 29,
+        "total_tokens": 1122,
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 24,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to read the document and just reply \"OK\" without any other wor",
+      "inputDiff": 10,
+      "outputDiff": 4
+    },
+    {
+      "name": "영문 위주",
+      "chars": 3030,
+      "localInput": 855,
+      "status": 200,
+      "ms": 8083,
+      "usage": {
+        "prompt_tokens": 865,
+        "completion_tokens": 39,
+        "total_tokens": 904,
+        "completion_tokens_details": {
+          "reasoning_tokens": 34
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 34,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to read the text and respond with only \"OK\". The text is a rep",
+      "inputDiff": 10,
+      "outputDiff": 4
+    },
+    {
+      "name": "TypeScript",
+      "chars": 9061,
+      "localInput": 2691,
+      "status": 200,
+      "ms": 41384,
+      "usage": {
+        "prompt_tokens": 2701,
+        "completion_tokens": 662,
+        "total_tokens": 3363,
+        "completion_tokens_details": {
+          "reasoning_tokens": 643
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 657,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to read the code and respond with only \"OK\" if I've understood",
+      "inputDiff": 10,
+      "outputDiff": 4
+    },
+    {
+      "name": "JSON · 숫자",
+      "chars": 7994,
+      "localInput": 4981,
+      "status": 200,
+      "ms": 46385,
+      "usage": {
+        "prompt_tokens": 4991,
+        "completion_tokens": 58,
+        "total_tokens": 5049,
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 53,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to read the provided JSON data and respond with only \"OK\" with",
+      "inputDiff": 10,
+      "outputDiff": 4
+    },
+    {
+      "name": "기호 · 이모지 · 한자",
+      "chars": 1560,
+      "localInput": 1183,
+      "status": 200,
+      "ms": 12323,
+      "usage": {
+        "prompt_tokens": 1193,
+        "completion_tokens": 60,
+        "total_tokens": 1253,
+        "completion_tokens_details": {
+          "reasoning_tokens": 55
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 55,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to respond with only \"OK\" after reading the text. The text is ",
+      "inputDiff": 10,
+      "outputDiff": 4
+    },
+    {
+      "name": "긴 한글",
+      "chars": 20153,
+      "localInput": 8786,
+      "status": 200,
+      "ms": 74252,
+      "usage": {
+        "prompt_tokens": 8796,
+        "completion_tokens": 25,
+        "total_tokens": 8821,
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "usageChunks": 1,
+      "deltaKeys": [
+        "role",
+        "reasoning_content",
+        "content"
+      ],
+      "content": 1,
+      "reasoning": 20,
+      "contentText": "OK",
+      "reasoningText": "The user wants me to read the document and reply with only \"OK\". I'll do that.",
+      "inputDiff": 10,
+      "outputDiff": 4
+    }
+  ],
+  "embeddings": [
+    {
+      "name": "짧은 한글",
+      "status": 200,
+      "texts": 1,
+      "localInput": 4,
+      "usage": {
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "dimensions": 768
+    },
+    {
+      "name": "짧은 영문",
+      "status": 200,
+      "texts": 1,
+      "localInput": 6,
+      "usage": {
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "dimensions": 768
+    },
+    {
+      "name": "두 건",
+      "status": 200,
+      "texts": 2,
+      "localInput": 10,
+      "usage": {
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "dimensions": 768
+    },
+    {
+      "name": "긴 한글",
+      "status": 200,
+      "texts": 1,
+      "localInput": 663,
+      "usage": {
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "dimensions": 768
+    },
+    {
+      "name": "TypeScript",
+      "status": 200,
+      "texts": 1,
+      "localInput": 552,
+      "usage": {
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "dimensions": 768
+    }
+  ]
+}

@@ -36,4 +36,4 @@
 
 ## 토큰 사용량(`common`)
 
-`RunUsage` · `UsageEntry` · `TokenTally` · `CallTokens` · `TextSize` · `MaterialUsage` · `RunTokenSummary`, 순수 함수 `sumTally` · `addTally` · `groupUsage`. 값의 뜻은 `apps/dualcontext/docs/token-usage.md`.
+`RunUsage` · `UsageEntry` · `TokenTally` · `CallTokens` · `TextSize` · `MaterialUsage` · `RunTokenSummary`, `UsageRequest` · `ModelTally`, 순수 함수 `sumTally` · `addTally` · `groupUsage` · `splitUsage`. 값의 뜻은 `apps/dualcontext/docs/token-usage.md`.

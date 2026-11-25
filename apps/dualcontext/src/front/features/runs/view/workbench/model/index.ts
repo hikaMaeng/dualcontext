@@ -1,5 +1,5 @@
-import type { Answers, PlanItem, PlanStep, PlanTrace, RunSource, RunUsage } from "dualcontext_domain/common";
-import { runNodeKey, sumTally } from "dualcontext_domain/common";
+import type { Answers, PlanItem, PlanStep, PlanTrace, RunSource, RunUsage, UsageEntry } from "dualcontext_domain/common";
+import { runNodeKey, splitUsage } from "dualcontext_domain/common";
 import type { RunStatus } from "../../../../../lib/run";
 import { entriesOf } from "./usage";
 
@@ -46,8 +46,8 @@ export type RunGraphNode = {
   missing?: number;
   /** 최종 답변 노드인가(answer:after 이거나 최종으로 쓰인 라운드 답변). */
   final?: boolean;
-  /** 이 노드가 쓴 입력 · 출력 토큰(채팅 · 임베딩 합). 장부에 항목이 없으면 없다. */
-  tokens?: { input: number; output: number };
+  /** 이 노드가 쓴 토큰: 채팅 입력 · 출력과 임베딩 입력(따로). entries 는 마우스오버 상세용이다. 장부에 항목이 없으면 없다. */
+  tokens?: { input: number; output: number; embedding: number; entries: UsageEntry[] };
   /** 서버에 이 노드의 상세 문서가 저장돼 있는가(detail.nodes 에 키가 있다). */
   hasDoc: boolean;
 };
@@ -231,8 +231,8 @@ export function buildRunGraph(run: GraphInput): RunGraph {
   for (const node of nodes) {
     const own = entriesOf(run.usage, node.id);
     if (own.length === 0) continue;
-    const { input, output } = sumTally(own);
-    node.tokens = { input, output };
+    const { chat, embedding } = splitUsage(own);
+    node.tokens = { input: chat.input, output: chat.output, embedding: embedding.input, entries: own };
   }
   return { nodes, edges, groups, finalId };
 }

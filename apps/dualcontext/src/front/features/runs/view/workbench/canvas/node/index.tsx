@@ -30,6 +30,8 @@ type Props = {
   meta: string;
   mark: string;
   label: string;
+  /** 마우스오버 상세(여러 줄). */
+  tooltip: string;
   selected: boolean;
   /** 다른 노드가 선택돼 있고 이 노드는 그 이웃이 아니다(흐리게). */
   dimmed: boolean;
@@ -40,7 +42,7 @@ type Props = {
  * 그래프 노드 하나(SVG). 맨 윗줄에 아이콘 + 제목(아이템은 이름 최대 2줄), 부제, 맨 아래에 상태 표식 + 측정값.
  * 포커스 가능한 버튼이라 Enter · Space 로도 고른다. 최종 노드(최종 답변 · 1차 아이템)는 테두리가 굵다.
  */
-export function CanvasNode({ node, box, title, sub, meta, mark, label, selected, dimmed, onSelect }: Props) {
+export function CanvasNode({ node, box, title, sub, meta, mark, label, tooltip, selected, dimmed, onSelect }: Props) {
   const shape = look[node.kind];
   const Icon = shape.icon;
   const titleLines = node.kind === "item" ? wrapName(title, 12.5, 2) : wrapName(title, 12.5, 1);
@@ -68,7 +70,7 @@ export function CanvasNode({ node, box, title, sub, meta, mark, label, selected,
         }
       }}
     >
-      <title>{label}</title>
+      <title>{tooltip}</title>
       <rect
         width={box.w}
         height={box.h}

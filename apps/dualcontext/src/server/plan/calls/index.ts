@@ -1,5 +1,5 @@
 import { NODE_TEXT_LIMIT, type LlmCall, type RunNodeDetail } from "dualcontext_domain/common";
-import type { ChatOutcome, ModelClient } from "../../model/index.js";
+import type { ChatOutcome, ModelClient, SentTo } from "../../model/index.js";
 
 /** 노드 문서 조각을 내보내는 곳. 같은 키가 여러 번 오면 받는 쪽이 필드별로 합친다(저장소가 jsonb 병합). */
 export type NodeSink = (key: string, patch: Partial<Omit<RunNodeDetail, "key" | "at">>) => void;
@@ -40,11 +40,13 @@ export function recordModel(model: ModelClient, purpose?: LlmCall["purpose"]): {
         at,
         ...(sent.truncated || out.truncated ? { truncated: true } : {}),
         ...(outcome.attempts > 0 ? { attempts: outcome.attempts } : {}),
-        ...(outcome.tokens ? { tokens: outcome.tokens } : {})
+        ...(outcome.tokens ? { tokens: outcome.tokens } : {}),
+        ...(outcome.server !== undefined ? { server: outcome.server, model: outcome.model } : {})
       });
       return outcome;
     } catch (error) {
-      done.push({ seq: mine, ...(purpose ? { purpose } : {}), prompt: sent.text, response: null, error: error instanceof Error ? error.message : String(error), ms: Date.now() - started, at, ...(sent.truncated ? { truncated: true } : {}) });
+      const sentTo = (error as { sentTo?: SentTo } | undefined)?.sentTo;
+      done.push({ ...sentTo, seq: mine, ...(purpose ? { purpose } : {}), prompt: sent.text, response: null, error: error instanceof Error ? error.message : String(error), ms: Date.now() - started, at, ...(sent.truncated ? { truncated: true } : {}) });
       throw error;
     }
   }

@@ -1,13 +1,13 @@
 {
-  "at": "2026-11-25T09:17:14.895Z",
+  "at": "2026-11-25T10:15:58.686Z",
   "origin": "http://127.0.0.1:18199",
-  "image": "sha256:17652c7ffd20c444198253f0f40723dda8861e91a2d9bbd21e05c7134eef49a8",
+  "image": "sha256:baebbe534f5f4231fe8c2a146670482fbee9662b26882217aa2014e0d35555f9",
   "bundle": [
-    "f79dfd84f952428bb2b6ac2922a49049692cfc5179a292027e44c6b42db054d6  /app/dist/server/index.js",
+    "2bb1b11c6d77a0a283dd628f1a83091d509e9a7616ed18d8dddda29fa44e0518  /app/dist/server/index.js",
     "32593d408040e7d5048cb84e1f18155e59ada5e01eee64005d97fad6f057d12a  /app/dist/server/tokenizer/qwen35.merges.gz"
   ],
   "query": "장비 보증 기간과 연장 비용은 어떻게 판단하나?",
-  "passed": 52,
+  "passed": 71,
   "failed": 0,
   "checks": [
     {
@@ -135,18 +135,68 @@
       ]
     },
     {
-      "name": "classic: 목록 합계",
+      "name": "classic: 목록의 chat input",
       "ok": true,
-      "actual": {
-        "input": 1214,
-        "output": 116,
-        "context": 24
-      },
-      "expected": {
-        "input": 1214,
-        "output": 116,
-        "context": 24
-      }
+      "actual": 1173,
+      "expected": 1173
+    },
+    {
+      "name": "classic: 목록의 chat output",
+      "ok": true,
+      "actual": 116,
+      "expected": 116
+    },
+    {
+      "name": "classic: 목록의 chat calls",
+      "ok": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "classic: 목록의 embedding input",
+      "ok": true,
+      "actual": 41,
+      "expected": 41
+    },
+    {
+      "name": "classic: 목록의 embedding output",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic: 목록의 embedding calls",
+      "ok": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "classic: 목록 컨텍스트",
+      "ok": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "classic: 요청 기록 수 = 가짜 서버 요청 수",
+      "ok": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "name": "classic: 모든 요청의 서버 · 모델",
+      "ok": true,
+      "actual": [
+        "stub @ http://host.docker.internal:18198/v1"
+      ],
+      "expected": [
+        "stub @ http://host.docker.internal:18198/v1"
+      ]
+    },
+    {
+      "name": "classic: 모든 노드 호출의 서버 · 모델",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
     },
     {
       "name": "reevaluate: 실행 성공",
@@ -307,18 +357,68 @@
       ]
     },
     {
-      "name": "reevaluate: 목록 합계",
+      "name": "reevaluate: 목록의 chat input",
       "ok": true,
-      "actual": {
-        "input": 13250,
-        "output": 1145,
-        "context": 82
-      },
-      "expected": {
-        "input": 13250,
-        "output": 1145,
-        "context": 82
-      }
+      "actual": 13207,
+      "expected": 13207
+    },
+    {
+      "name": "reevaluate: 목록의 chat output",
+      "ok": true,
+      "actual": 1145,
+      "expected": 1145
+    },
+    {
+      "name": "reevaluate: 목록의 chat calls",
+      "ok": true,
+      "actual": 22,
+      "expected": 22
+    },
+    {
+      "name": "reevaluate: 목록의 embedding input",
+      "ok": true,
+      "actual": 43,
+      "expected": 43
+    },
+    {
+      "name": "reevaluate: 목록의 embedding output",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "reevaluate: 목록의 embedding calls",
+      "ok": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "reevaluate: 목록 컨텍스트",
+      "ok": true,
+      "actual": 82,
+      "expected": 82
+    },
+    {
+      "name": "reevaluate: 요청 기록 수 = 가짜 서버 요청 수",
+      "ok": true,
+      "actual": 26,
+      "expected": 26
+    },
+    {
+      "name": "reevaluate: 모든 요청의 서버 · 모델",
+      "ok": true,
+      "actual": [
+        "stub @ http://host.docker.internal:18198/v1"
+      ],
+      "expected": [
+        "stub @ http://host.docker.internal:18198/v1"
+      ]
+    },
+    {
+      "name": "reevaluate: 모든 노드 호출의 서버 · 모델",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
     },
     {
       "name": "reevaluate: 단계 analyze 기록",
@@ -387,16 +487,22 @@
       "expected": 24
     },
     {
-      "name": "MCP: input_tokens = 가짜 서버 원장",
+      "name": "MCP: input_tokens = 가짜 서버의 채팅 입력",
       "ok": true,
-      "actual": 993,
-      "expected": 993
+      "actual": 969,
+      "expected": 969
     },
     {
-      "name": "MCP: output_tokens = 가짜 서버 원장",
+      "name": "MCP: output_tokens = 가짜 서버의 채팅 출력",
       "ok": true,
       "actual": 78,
       "expected": 78
+    },
+    {
+      "name": "MCP: embedding_tokens = 가짜 서버의 임베딩 입력",
+      "ok": true,
+      "actual": 24,
+      "expected": 24
     },
     {
       "name": "미리보기: 입력 합 = 가짜 서버 원장",
@@ -405,7 +511,7 @@
       "expected": 343
     }
   ],
-  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s context_tokens=24 input_tokens=993 output_tokens=78",
+  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s context_tokens=24 input_tokens=969 output_tokens=78 embedding_tokens=24",
   "runs": {
     "classic": {
       "runId": 1,
@@ -423,7 +529,7 @@
         },
         "entries": [
           {
-            "ms": 39,
+            "ms": 51,
             "kind": "embedding",
             "node": "query",
             "calls": 1,
@@ -432,13 +538,14 @@
             "stage": "run-search",
             "failed": 0,
             "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 0,
             "estimatedInput": 12,
             "estimatedOutput": 0
           },
           {
-            "ms": 45,
+            "ms": 80,
             "kind": "embedding",
             "node": "classic",
             "calls": 2,
@@ -447,13 +554,14 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 0,
             "estimatedInput": 29,
             "estimatedOutput": 0
           },
           {
-            "ms": 13,
+            "ms": 12,
             "kind": "chat",
             "node": "classic",
             "calls": 1,
@@ -462,13 +570,14 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 190,
             "estimatedOutput": 10
           },
           {
-            "ms": 6,
+            "ms": 5,
             "kind": "chat",
             "node": "classic",
             "calls": 1,
@@ -477,6 +586,7 @@
             "stage": "writer",
             "failed": 0,
             "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "researcher": "시험 보증 문서",
@@ -493,6 +603,7 @@
             "stage": "answer",
             "failed": 0,
             "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 7,
             "estimatedInput": 20,
@@ -508,6 +619,7 @@
             "stage": "answer",
             "failed": 0,
             "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 7,
             "estimatedInput": 184,
@@ -520,6 +632,128 @@
             "tokens": 24
           }
         },
+        "requests": [
+          {
+            "at": "2026-11-25T10:15:49.739Z",
+            "ms": 51,
+            "ok": true,
+            "seq": 1,
+            "kind": "embedding",
+            "node": "query",
+            "input": 12,
+            "model": "stub",
+            "stage": "run-search",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 12,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:49.742Z",
+            "ms": 41,
+            "ok": true,
+            "seq": 2,
+            "kind": "embedding",
+            "node": "classic",
+            "input": 12,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 12,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:49.742Z",
+            "ms": 39,
+            "ok": true,
+            "seq": 3,
+            "kind": "embedding",
+            "node": "classic",
+            "input": 17,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 17,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:49.976Z",
+            "ms": 12,
+            "ok": true,
+            "seq": 4,
+            "kind": "chat",
+            "node": "classic",
+            "input": 358,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 190,
+            "estimatedOutput": 10
+          },
+          {
+            "at": "2026-11-25T10:15:50.054Z",
+            "ms": 5,
+            "ok": true,
+            "seq": 5,
+            "kind": "chat",
+            "node": "classic",
+            "input": 611,
+            "model": "stub",
+            "stage": "writer",
+            "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 337,
+            "estimatedOutput": 31
+          },
+          {
+            "at": "2026-11-25T10:15:50.137Z",
+            "ms": 5,
+            "ok": true,
+            "seq": 6,
+            "kind": "chat",
+            "node": "answer:before",
+            "input": 20,
+            "model": "stub",
+            "stage": "answer",
+            "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 7,
+            "estimatedInput": 20,
+            "estimatedOutput": 19
+          },
+          {
+            "at": "2026-11-25T10:15:50.147Z",
+            "ms": 13,
+            "ok": true,
+            "seq": 7,
+            "kind": "chat",
+            "node": "answer:after",
+            "input": 184,
+            "model": "stub",
+            "stage": "answer",
+            "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 7,
+            "estimatedInput": 184,
+            "estimatedOutput": 19
+          }
+        ],
         "materials": [
           {
             "node": "classic",
@@ -529,7 +763,8 @@
             "researcher": "시험 보증 문서"
           }
         ],
-        "tokenizer": "qwen3.5"
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
       }
     },
     "planned": {
@@ -558,7 +793,7 @@
         },
         "entries": [
           {
-            "ms": 7,
+            "ms": 11,
             "kind": "embedding",
             "node": "query",
             "calls": 1,
@@ -567,6 +802,7 @@
             "stage": "run-search",
             "failed": 0,
             "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 0,
             "estimatedInput": 12,
@@ -582,13 +818,14 @@
             "stage": "analyze",
             "failed": 1,
             "output": 123,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 277,
             "estimatedOutput": 40
           },
           {
-            "ms": 4,
+            "ms": 5,
             "kind": "chat",
             "node": "dedupe:0:seed",
             "calls": 1,
@@ -597,6 +834,7 @@
             "stage": "dedupe",
             "failed": 0,
             "output": 40,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 302,
@@ -612,13 +850,14 @@
             "stage": "prerequisites",
             "failed": 0,
             "output": 66,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 443,
             "estimatedOutput": 23
           },
           {
-            "ms": 7,
+            "ms": 8,
             "kind": "chat",
             "node": "item:i2",
             "calls": 1,
@@ -627,6 +866,7 @@
             "stage": "prerequisites",
             "failed": 0,
             "output": 66,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 444,
@@ -642,6 +882,7 @@
             "stage": "dedupe",
             "failed": 0,
             "output": 40,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 317,
@@ -657,6 +898,7 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 0,
             "estimatedInput": 6,
@@ -672,6 +914,7 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 185,
@@ -687,6 +930,7 @@
             "stage": "writer",
             "failed": 0,
             "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "researcher": "시험 보증 문서",
@@ -694,7 +938,7 @@
             "estimatedOutput": 31
           },
           {
-            "ms": 4,
+            "ms": 5,
             "kind": "chat",
             "node": "item:i1",
             "calls": 1,
@@ -703,13 +947,14 @@
             "stage": "assess",
             "failed": 0,
             "output": 99,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 452,
             "estimatedOutput": 37
           },
           {
-            "ms": 8,
+            "ms": 6,
             "kind": "chat",
             "node": "item:i2",
             "calls": 1,
@@ -718,13 +963,14 @@
             "stage": "assess",
             "failed": 0,
             "output": 163,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 453,
             "estimatedOutput": 55
           },
           {
-            "ms": 5,
+            "ms": 3,
             "kind": "chat",
             "node": "item:i1",
             "calls": 1,
@@ -733,13 +979,14 @@
             "stage": "synthesize",
             "failed": 0,
             "output": 41,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 269,
             "estimatedOutput": 24
           },
           {
-            "ms": 4,
+            "ms": 3,
             "kind": "embedding",
             "node": "item:i2",
             "calls": 1,
@@ -748,13 +995,14 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 0,
             "estimatedInput": 17,
             "estimatedOutput": 0
           },
           {
-            "ms": 2,
+            "ms": 3,
             "kind": "chat",
             "node": "item:i2",
             "calls": 1,
@@ -763,13 +1011,14 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 196,
             "estimatedOutput": 10
           },
           {
-            "ms": 4,
+            "ms": 3,
             "kind": "chat",
             "node": "item:i2",
             "calls": 1,
@@ -778,6 +1027,7 @@
             "stage": "writer",
             "failed": 0,
             "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "researcher": "시험 보증 문서",
@@ -794,6 +1044,7 @@
             "stage": "answer",
             "failed": 0,
             "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 7,
             "estimatedInput": 212,
@@ -809,13 +1060,14 @@
             "stage": "evaluate",
             "failed": 0,
             "output": 99,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 424,
             "estimatedOutput": 35
           },
           {
-            "ms": 4,
+            "ms": 3,
             "kind": "chat",
             "node": "dedupe:1:seed",
             "calls": 1,
@@ -824,13 +1076,14 @@
             "stage": "dedupe",
             "failed": 0,
             "output": 40,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 320,
             "estimatedOutput": 15
           },
           {
-            "ms": 4,
+            "ms": 3,
             "kind": "chat",
             "node": "item:i4",
             "calls": 1,
@@ -839,13 +1092,14 @@
             "stage": "prerequisites",
             "failed": 0,
             "output": 25,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 461,
             "estimatedOutput": 11
           },
           {
-            "ms": 4,
+            "ms": 3,
             "kind": "embedding",
             "node": "item:i4",
             "calls": 1,
@@ -854,6 +1108,7 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 0,
             "estimatedInput": 8,
@@ -869,13 +1124,14 @@
             "stage": "researcher-routing",
             "failed": 0,
             "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 187,
             "estimatedOutput": 10
           },
           {
-            "ms": 4,
+            "ms": 3,
             "kind": "chat",
             "node": "item:i4",
             "calls": 1,
@@ -884,6 +1140,7 @@
             "stage": "writer",
             "failed": 0,
             "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "researcher": "시험 보증 문서",
@@ -900,13 +1157,14 @@
             "stage": "answer",
             "failed": 0,
             "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 7,
             "estimatedInput": 242,
             "estimatedOutput": 19
           },
           {
-            "ms": 3,
+            "ms": 4,
             "kind": "chat",
             "node": "evaluate:1",
             "calls": 1,
@@ -915,13 +1173,14 @@
             "stage": "evaluate",
             "failed": 0,
             "output": 52,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 1,
             "reasoning": 13,
             "estimatedInput": 454,
             "estimatedOutput": 21
           },
           {
-            "ms": 4,
+            "ms": 3,
             "kind": "chat",
             "node": "answer:before",
             "calls": 1,
@@ -930,6 +1189,7 @@
             "stage": "answer",
             "failed": 0,
             "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
             "measured": 0,
             "reasoning": 7,
             "estimatedInput": 20,
@@ -954,6 +1214,453 @@
             "tokens": 24
           }
         },
+        "requests": [
+          {
+            "at": "2026-11-25T10:15:52.893Z",
+            "ms": 11,
+            "ok": true,
+            "seq": 1,
+            "kind": "embedding",
+            "node": "query",
+            "input": 12,
+            "model": "stub",
+            "stage": "run-search",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 12,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:52.953Z",
+            "ms": 4,
+            "ok": false,
+            "seq": 2,
+            "kind": "chat",
+            "node": "analyze",
+            "input": 0,
+            "model": "stub",
+            "stage": "analyze",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "none",
+            "reasoning": 0,
+            "estimatedInput": 0,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:54.661Z",
+            "ms": 6,
+            "ok": true,
+            "seq": 3,
+            "kind": "chat",
+            "node": "analyze",
+            "input": 555,
+            "model": "stub",
+            "stage": "analyze",
+            "output": 123,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 277,
+            "estimatedOutput": 40
+          },
+          {
+            "at": "2026-11-25T10:15:54.670Z",
+            "ms": 5,
+            "ok": true,
+            "seq": 4,
+            "kind": "chat",
+            "node": "dedupe:0:seed",
+            "input": 653,
+            "model": "stub",
+            "stage": "dedupe",
+            "output": 40,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 302,
+            "estimatedOutput": 15
+          },
+          {
+            "at": "2026-11-25T10:15:54.763Z",
+            "ms": 5,
+            "ok": true,
+            "seq": 5,
+            "kind": "chat",
+            "node": "item:i1",
+            "input": 909,
+            "model": "stub",
+            "stage": "prerequisites",
+            "output": 66,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 443,
+            "estimatedOutput": 23
+          },
+          {
+            "at": "2026-11-25T10:15:54.766Z",
+            "ms": 8,
+            "ok": true,
+            "seq": 6,
+            "kind": "chat",
+            "node": "item:i2",
+            "input": 912,
+            "model": "stub",
+            "stage": "prerequisites",
+            "output": 66,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 444,
+            "estimatedOutput": 23
+          },
+          {
+            "at": "2026-11-25T10:15:54.771Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 7,
+            "kind": "chat",
+            "node": "dedupe:0:2",
+            "input": 690,
+            "model": "stub",
+            "stage": "dedupe",
+            "output": 40,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 317,
+            "estimatedOutput": 15
+          },
+          {
+            "at": "2026-11-25T10:15:54.797Z",
+            "ms": 4,
+            "ok": true,
+            "seq": 8,
+            "kind": "embedding",
+            "node": "item:i3",
+            "input": 6,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 6,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:54.801Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 9,
+            "kind": "chat",
+            "node": "item:i3",
+            "input": 347,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 185,
+            "estimatedOutput": 10
+          },
+          {
+            "at": "2026-11-25T10:15:54.814Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 10,
+            "kind": "chat",
+            "node": "item:i3",
+            "input": 586,
+            "model": "stub",
+            "stage": "writer",
+            "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 319,
+            "estimatedOutput": 31
+          },
+          {
+            "at": "2026-11-25T10:15:54.845Z",
+            "ms": 5,
+            "ok": true,
+            "seq": 11,
+            "kind": "chat",
+            "node": "item:i1",
+            "input": 989,
+            "model": "stub",
+            "stage": "assess",
+            "output": 99,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 452,
+            "estimatedOutput": 37
+          },
+          {
+            "at": "2026-11-25T10:15:54.847Z",
+            "ms": 6,
+            "ok": true,
+            "seq": 12,
+            "kind": "chat",
+            "node": "item:i2",
+            "input": 992,
+            "model": "stub",
+            "stage": "assess",
+            "output": 163,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 453,
+            "estimatedOutput": 55
+          },
+          {
+            "at": "2026-11-25T10:15:54.852Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 13,
+            "kind": "chat",
+            "node": "item:i1",
+            "input": 552,
+            "model": "stub",
+            "stage": "synthesize",
+            "output": 41,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 269,
+            "estimatedOutput": 24
+          },
+          {
+            "at": "2026-11-25T10:15:54.858Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 14,
+            "kind": "embedding",
+            "node": "item:i2",
+            "input": 17,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 17,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:54.863Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 15,
+            "kind": "chat",
+            "node": "item:i2",
+            "input": 373,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 196,
+            "estimatedOutput": 10
+          },
+          {
+            "at": "2026-11-25T10:15:54.878Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 16,
+            "kind": "chat",
+            "node": "item:i2",
+            "input": 755,
+            "model": "stub",
+            "stage": "writer",
+            "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 402,
+            "estimatedOutput": 31
+          },
+          {
+            "at": "2026-11-25T10:15:54.912Z",
+            "ms": 5,
+            "ok": true,
+            "seq": 17,
+            "kind": "chat",
+            "node": "answer:0",
+            "input": 212,
+            "model": "stub",
+            "stage": "answer",
+            "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 7,
+            "estimatedInput": 212,
+            "estimatedOutput": 19
+          },
+          {
+            "at": "2026-11-25T10:15:54.944Z",
+            "ms": 4,
+            "ok": true,
+            "seq": 18,
+            "kind": "chat",
+            "node": "evaluate:0",
+            "input": 878,
+            "model": "stub",
+            "stage": "evaluate",
+            "output": 99,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 424,
+            "estimatedOutput": 35
+          },
+          {
+            "at": "2026-11-25T10:15:54.976Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 19,
+            "kind": "chat",
+            "node": "dedupe:1:seed",
+            "input": 697,
+            "model": "stub",
+            "stage": "dedupe",
+            "output": 40,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 320,
+            "estimatedOutput": 15
+          },
+          {
+            "at": "2026-11-25T10:15:55.122Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 20,
+            "kind": "chat",
+            "node": "item:i4",
+            "input": 951,
+            "model": "stub",
+            "stage": "prerequisites",
+            "output": 25,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 461,
+            "estimatedOutput": 11
+          },
+          {
+            "at": "2026-11-25T10:15:55.171Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 21,
+            "kind": "embedding",
+            "node": "item:i4",
+            "input": 8,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 0,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 8,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-25T10:15:55.176Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 22,
+            "kind": "chat",
+            "node": "item:i4",
+            "input": 353,
+            "model": "stub",
+            "stage": "researcher-routing",
+            "output": 16,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 187,
+            "estimatedOutput": 10
+          },
+          {
+            "at": "2026-11-25T10:15:55.184Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 23,
+            "kind": "chat",
+            "node": "item:i4",
+            "input": 599,
+            "model": "stub",
+            "stage": "writer",
+            "output": 62,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "researcher": "시험 보증 문서",
+            "estimatedInput": 328,
+            "estimatedOutput": 31
+          },
+          {
+            "at": "2026-11-25T10:15:55.203Z",
+            "ms": 5,
+            "ok": true,
+            "seq": 24,
+            "kind": "chat",
+            "node": "answer:1",
+            "input": 242,
+            "model": "stub",
+            "stage": "answer",
+            "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 7,
+            "estimatedInput": 242,
+            "estimatedOutput": 19
+          },
+          {
+            "at": "2026-11-25T10:15:55.235Z",
+            "ms": 4,
+            "ok": true,
+            "seq": 25,
+            "kind": "chat",
+            "node": "evaluate:1",
+            "input": 942,
+            "model": "stub",
+            "stage": "evaluate",
+            "output": 52,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "server",
+            "reasoning": 13,
+            "estimatedInput": 454,
+            "estimatedOutput": 21
+          },
+          {
+            "at": "2026-11-25T10:15:55.468Z",
+            "ms": 3,
+            "ok": true,
+            "seq": 26,
+            "kind": "chat",
+            "node": "answer:before",
+            "input": 20,
+            "model": "stub",
+            "stage": "answer",
+            "output": 19,
+            "server": "http://host.docker.internal:18198/v1",
+            "source": "estimate",
+            "reasoning": 7,
+            "estimatedInput": 20,
+            "estimatedOutput": 19
+          }
+        ],
         "materials": [
           {
             "node": "item:i3",
@@ -977,7 +1684,8 @@
             "researcher": "시험 보증 문서"
           }
         ],
-        "tokenizer": "qwen3.5"
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
       }
     }
   }
