@@ -27,6 +27,7 @@ npm run test --workspaces
 * `src/front/features/plan/api/api.test.ts`: 저장 실패에서 서버 검증 문장 추출(400 + `{error}` 만, 그 밖은 null), 옛 설정에 없는 `maxProvidedChars` 를 기본값으로 채우기(`withPlanDefaults`).
 * `src/server/plan/parse/index.test.ts`: 응답 JSON 추출(코드펜스 · 잡설 · 문자열 속 괄호, 기대 스키마에 맞는 후보 선택), 항목 검증 · 이름 중복 · 길이 상한, 중복 정리 번호 · 기존 id 검증, 점수 클램프, 평가 형식 오류(missing 없음 · 배열 아님 · 항목 틀림)는 던짐.
 * `src/server/plan/config/index.test.ts`: 기본 설정(classic), 계약 범위, 옛 행 채우기, 실행 한 번 override(숫자 한도만, 저장 설정 불변), 옛 기본 프롬프트 승격(고친 키는 유지).
+* 빈틈 조사: 도메인 `plan/assess/index.test.ts`(인용 대조 · 틀 제외 · 상한, on/shadow/off 경로, 실패 되돌림, 취소, 재평가 강제 조사, `augmentQuery` search 분리), `src/server/plan/{parse,ports,config}` 시험(점검 응답의 엄격한 해석, 검색 문장 덧붙임, 노드 시도 필드 초기화, 옛 설정 채우기). 계획: `tests/plans/gap-research-20261125.md`.
 * `src/server/plan/provided/index.test.ts`: 사전 컨텍스트 중첩 제거(실제 `writeContext` 3단계 사슬에서 아래 단계 자료가 다시 실리지 않음, 섹션 경계 · 여러 섹션 · 머리글 없는 글), 길이 상한과 「(이하 N자 생략)」의 N.
 * `src/server/plan/ports/index.test.ts`: build 가 다듬은 사전 컨텍스트(중첩 제거 · 자르기)를 넘김. 가짜 모델로 포트 어댑터(프롬프트 자리표시자, 상한, 실패는 던짐, build 의 아이템 질의 · provided 전달 · 원본 기록, answer 프롬프트, 평가 부족 항목을 자르지 않음, 구분자 무력화 · 주입 문자열이 데이터 구간을 닫지 못함, 기본 프롬프트의 구분자 · 안내 · 편향 문구 없음).
 * `src/server/augment/index.test.ts`: `runAugment` 모드 분기(classic 은 기존 결과 그대로 · plan null, mode override, 실제 도메인 플래너 + 가짜 모델의 decompose, analyze 실패는 던짐, reevaluate 답변 재사용 조건), `planResult` 평탄화.

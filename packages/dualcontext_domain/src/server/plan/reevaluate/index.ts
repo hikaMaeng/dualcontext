@@ -117,13 +117,14 @@ export async function reevaluateLoop(query: string, state: RunState): Promise<{ 
       item.context = "";
       item.pairs = [];
       delete item.error;
+      delete item.assessment;
       delete item.ms;
       toBuild.push(item.id);
     }
     if (toBuild.length > 0) {
       const waves = await buildItems(query, graph, toBuild, ports, now, (wave, i) =>
         progress("build", `round ${round + 1} wave ${i + 1}: ${wave.join(",")}`),
-        { rec, round: round + 1 }
+        { rec, round: round + 1, gapCheck: config.gapCheck, ...(state.signal ? { signal: state.signal } : {}) }
       );
       state.waves.push(...waves);
     }

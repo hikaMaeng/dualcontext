@@ -36,6 +36,10 @@
 `src/server/plan/build/index.ts#buildItems`. `provided` = needs 순서의 사전 아이템 중 `status=built` 이고 컨텍스트가 비지 않은 것. 빈 컨텍스트 → `status=empty`.
 앱의 `ports.build` 가 쓰는 `augmentQuery(query, ports, provided)`(`src/server/augment/index.ts#augmentQuery`)는 비지 않은 `provided` 가 있으면 조사원 · 자료가 없어도 라이터를 부른다(batch: 쌍 전체로 1회 — 빈 배열이면 `writeContext` 는 사전 컨텍스트 섹션만 낸다, per_pair: 쓸모 있는 쌍이 없으면 빈 쌍 배열로 1회). 그래서 A→B 에서 B 에만 자료가 있어도 A 는 비지 않는다. `provided` 가 없거나 모두 비면 classic 과 같다. 실제 실행 웨이브를 `trace.waves` 에 이어 붙인다(첫 계획 + 보강 라운드).
 
+## 빈틈 조사(`assess/`)
+
+`config.gapCheck` 가 `off` 가 아니면 `build/` 가 아이템마다 전제 확인 → `ports.prepare` → `ports.assess` → `judgeFacts`(인용 대조) → `ports.synthesize`(조사 생략) 또는 `ports.build(…, gaps)` 순으로 만든다. 판정은 `PlanItem.assessment`, 요약은 build 단계의 `assessment` 에 남는다. 점검 · 작성 실패는 조사로 되돌아가고 취소는 다음 호출을 만들지 않는다. 재평가가 생략한 아이템을 다시 요구하면(`seed/`) 판정 없이 조사해 다시 만든다. 규칙 전문: `apps/dualcontext/docs/gap-design.md`.
+
 ## assemble
 
 `src/server/plan/assemble/index.ts#assembleContext`. 사전 아이템 컨텍스트는 의존하는 아이템에 녹아 있으므로 싣지 않는다.

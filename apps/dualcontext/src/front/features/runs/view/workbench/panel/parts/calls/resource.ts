@@ -10,6 +10,8 @@ export enum RSC {
   RUNS_CALLS_DEDUPE_TEXT = "runs.calls.dedupe.text",
   RUNS_CALLS_ANSWER_TEXT = "runs.calls.answer.text",
   RUNS_CALLS_EVALUATE_TEXT = "runs.calls.evaluate.text",
+  RUNS_CALLS_ASSESS_TEXT = "runs.calls.assess.text",
+  RUNS_CALLS_SYNTHESIZE_TEXT = "runs.calls.synthesize.text",
   RUNS_CALLS_TRUNCATED_TEXT = "runs.calls.truncated.text",
   RUNS_CALLS_CALL_TEXT = "runs.calls.call.text"
 }

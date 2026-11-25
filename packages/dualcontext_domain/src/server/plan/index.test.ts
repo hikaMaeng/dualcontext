@@ -11,7 +11,8 @@ const config = (over: Partial<ContextPlanConfig> = {}, re: Partial<ContextPlanCo
   maxItems: 40,
   maxProvidedChars: 4000,
   dedupe: "name",
-  prompts: { analyze: "", prerequisites: "", dedupe: "", evaluate: "" },
+  gapCheck: "off",
+  prompts: { analyze: "", prerequisites: "", dedupe: "", evaluate: "", assess: "", synthesize: "" },
   ...over,
   reevaluate: { maxRounds: 2, passScore: 80, maxMissing: 0, maxNewItems: 3, ...re }
 });
@@ -53,6 +54,9 @@ function fake(spec: {
       return (spec.prereq?.[item.name] ?? []).map((name) => ({ name, description: `${name} 설명` }));
     },
     dedupe: async () => { throw new Error("name 모드"); },
+    prepare: (provided) => provided,
+    assess: async () => { throw new Error("gapCheck off"); },
+    synthesize: async () => { throw new Error("gapCheck off"); },
     build: async (_q, item, provided) => {
       log.events.push(`start:${item.name}`);
       log.builds.push(item.name);
@@ -96,7 +100,7 @@ test("1차만(의존 없음): 한 웨이브로 병렬 build, top 컨텍스트를
   assert.equal(trace.items[0].pairs.length, 1);
   assert.equal(typeof trace.items[0].ms, "number");
   assert.deepEqual(trace.limits, {
-    maxLevels: 4, maxNeedsPerItem: 4, maxItems: 40, maxProvidedChars: 4000, dedupe: "name",
+    maxLevels: 4, maxNeedsPerItem: 4, maxItems: 40, maxProvidedChars: 4000, dedupe: "name", gapCheck: "off",
     reevaluate: { maxRounds: 2, passScore: 80, maxMissing: 0, maxNewItems: 3 }
   });
   assert.equal(typeof trace.ms, "number");

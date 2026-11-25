@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-25T08:52:45.154Z",
+  "runId": 348,
+  "query": "임차권등기명령의 신청 요건과 절차를 알려줘",
+  "override": {
+    "gapCheck": "on",
+    "maxLevels": 2,
+    "maxNeedsPerItem": 2,
+    "maxItems": 5
+  },
+  "status": "error",
+  "error": "fetch failed",
+  "elapsedMs": 31968,
+  "settingsGapCheck": "on",
+  "limits": {
+    "dedupe": "llm",
+    "gapCheck": "on",
+    "maxItems": 5,
+    "maxLevels": 2,
+    "reevaluate": {
+      "maxRounds": 2,
+      "passScore": 80,
+      "maxMissing": 0,
+      "maxNewItems": 4
+    },
+    "maxNeedsPerItem": 2,
+    "maxProvidedChars": 3000
+  },
+  "stop": null,
+  "runPairs": 0,
+  "buildSteps": [],
+  "items": []
+}

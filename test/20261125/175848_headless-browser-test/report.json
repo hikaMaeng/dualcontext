@@ -1,0 +1,62 @@
+{
+  "status": "failed",
+  "mode": "scenario",
+  "startedAt": "2026-11-25T08:58:49.729Z",
+  "inputUrl": "http://127.0.0.1:18199",
+  "testedUrl": "http://127.0.0.1:18199/",
+  "finalUrl": "http://127.0.0.1:18199/#runs/1",
+  "title": "dualcontext",
+  "mainPresent": true,
+  "documentStatus": 200,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "F:\\dev\\dualcontext\\test\\20261125\\175848_headless-browser-test\\screenshots\\item-skipped.png",
+    "F:\\dev\\dualcontext\\test\\20261125\\175848_headless-browser-test\\screenshots\\failure-10-assertText.png"
+  ],
+  "trace": "F:\\dev\\dualcontext\\test\\20261125\\175848_headless-browser-test\\trace.zip",
+  "steps": [
+    {
+      "action": "goto",
+      "status": "passed"
+    },
+    {
+      "action": "assertRole",
+      "status": "passed"
+    },
+    {
+      "action": "click",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "screenshot",
+      "status": "passed"
+    },
+    {
+      "action": "click",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "failed",
+      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('시험 보증 문서').first() to be visible\u001b[22m\n\u001b[2m    24 × locator resolved to hidden <pre class=\"max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-md border border-line bg-sidebar p-3 font-mono text-xs group-data-[expanded=true]/panel:max-h-[70vh]\"># 참고 자료↵↵질의: 보증 조건: 장비 보증 조건↵↵조사원들이 질의와 관련해 모은 자료…</pre>\u001b[22m\n"
+    }
+  ],
+  "finishedAt": "2026-11-25T08:59:01.702Z"
+}

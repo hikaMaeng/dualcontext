@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-25T08:52:30.200Z",
+  "runId": 347,
+  "query": "파이썬의 list 와 tuple 의 차이를 비교하고, 어떤 상황에서 무엇을 골라야 하는지 알려줘",
+  "override": {
+    "gapCheck": "on",
+    "maxLevels": 2,
+    "maxNeedsPerItem": 2,
+    "maxItems": 5
+  },
+  "status": "error",
+  "error": "fetch failed",
+  "elapsedMs": 17030,
+  "settingsGapCheck": "on",
+  "limits": {
+    "dedupe": "llm",
+    "gapCheck": "on",
+    "maxItems": 5,
+    "maxLevels": 2,
+    "reevaluate": {
+      "maxRounds": 2,
+      "passScore": 80,
+      "maxMissing": 0,
+      "maxNewItems": 4
+    },
+    "maxNeedsPerItem": 2,
+    "maxProvidedChars": 3000
+  },
+  "stop": null,
+  "runPairs": 0,
+  "buildSteps": [],
+  "items": []
+}

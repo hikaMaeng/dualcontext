@@ -11,6 +11,10 @@ export const webSectionNote = "공개 웹 검색에서 가져온 조각이다. �
 /** 컨텍스트를 만들 때 큐레이션 쌍이 앞, 웹 검색 쌍이 뒤에 오도록 순서를 정한다(각 쪽의 원래 순서는 유지). */
 export const webLast = (pairs: Pair[]): Pair[] => [...pairs.filter((pair) => !isWebSource(pair.researcher)), ...pairs.filter((pair) => isWebSource(pair.researcher))];
 
+const materialNote = "조사원들이 질의와 관련해 모은 자료다. 답을 정하는 근거가 아니라 참고용이다. 질문과 관련 없는 자료는 쓰지 않아도 된다.";
+const procedureNote = "자료를 읽을 때 쓸 수 있는 분석 관점";
+const gapsTitle = "찾지 못한 것";
+
 export const providedSectionTitle = "사전 제공된 컨텍스트";
 /** 사전 컨텍스트를 읽는 법. 앞 아이템에서 이미 만든 것이므로 다시 조사하지 않고 이 질의의 배경으로 쓴다. */
 export const providedSectionNote = "이 질의보다 먼저 만들어진 선행 아이템의 컨텍스트다. 아래 자료를 읽기 위한 배경 지식으로 쓰고, 질의와 관련된 부분만 반영한다.";
@@ -69,7 +73,7 @@ export function writeContext(query: string, pairs: Pair[], provided?: Provided[]
     "",
     `질의: ${query}`,
     "",
-    "조사원들이 질의와 관련해 모은 자료다. 답을 정하는 근거가 아니라 참고용이다. 질문과 관련 없는 자료는 쓰지 않아도 된다.",
+    materialNote,
     "",
     ...describeProvided(provided)
   ];
@@ -90,11 +94,46 @@ export function writeContext(query: string, pairs: Pair[], provided?: Provided[]
       lines.push(`## ${webSectionTitle}`, "", webSectionNote, "");
     }
     lines.push(`${isWebSource(researcher) ? "###" : "##"} 조사원: ${researcher.name}`, "", ...materials.flatMap((material, index) => [describeMaterial(researcher, material, index), ""]));
-    if (procedures.length > 0) lines.push("자료를 읽을 때 쓸 수 있는 분석 관점(질문에 맞지 않으면 쓰지 않는다):", ...procedures.map(describeProcedure), "");
+    if (procedures.length > 0) lines.push(`${procedureNote}(질문에 맞지 않으면 쓰지 않는다):`, ...procedures.map(describeProcedure), "");
   }
 
-  if (gaps.length > 0) lines.push("## 찾지 못한 것", "", ...gaps.map((gap) => `- ${gap}`));
+  if (gaps.length > 0) lines.push(`## ${gapsTitle}`, "", ...gaps.map((gap) => `- ${gap}`));
   return lines.join("\n").trimEnd();
+}
+
+/**
+ * 사전 컨텍스트 글에서 **근거로 인용할 수 있는 범위**만 남긴다. 머리글, 질의 줄, 자료 안내, 「찾지 못한 것」 섹션, 분석 관점 목록,
+ * 라이터 실패 표지, 절단 표지는 사실이 아니라 틀이다: 아이템 설명을 되받아 적은 질의 줄이 근거가 되면 자료 없이도 「확인됨」이 된다.
+ * 템플릿 라이터의 모양을 아는 이 폴더가 소유한다. LLM 이 쓴 자유 서술은 거의 그대로 남는다. see apps/dualcontext/docs/gap-design.md
+ */
+export function quotableText(context: string): string {
+  const kept: string[] = [];
+  let gapsDepth = 0;
+  let inProcedures = false;
+  for (const line of context.split("\n")) {
+    const heading = /^(#{1,6}) (.*)$/.exec(line);
+    if (heading) {
+      const depth = heading[1].length;
+      if (gapsDepth > 0 && depth <= gapsDepth) gapsDepth = 0;
+      if (heading[2].trim() === gapsTitle) gapsDepth = depth;
+      inProcedures = false;
+      continue;
+    }
+    if (gapsDepth > 0) continue;
+    if (line.startsWith(procedureNote)) {
+      inProcedures = true;
+      continue;
+    }
+    if (inProcedures) {
+      if (line.startsWith("- ") || line.trim() === "") continue;
+      inProcedures = false;
+    }
+    const text = line.trim();
+    const frame = text === materialNote || text === webSectionNote || text === providedSectionNote;
+    if (frame || text.startsWith("질의:") || text.startsWith("[라이터 LLM 호출 실패") || /^…\(이하 \d+자 생략\)$/.test(text)) continue;
+    kept.push(line);
+  }
+  return kept.join("\n");
 }
 
 /** 쌍마다 따로 만든 컨텍스트를 하나로 이어 붙인다. 쌍 사이의 모순은 해결하지 않는다. */

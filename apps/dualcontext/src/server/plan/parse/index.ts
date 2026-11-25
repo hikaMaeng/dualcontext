@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ItemDraft, PlanEvaluation } from "dualcontext_domain/common";
+import type { FactClaim } from "dualcontext_domain/server";
 
 /**
  * 계획기 모델 응답 해석. 모델은 JSON 만 내라고 지시받지만 코드펜스 · 앞뒤 잡설 · 추론 문장을 붙이기도 한다.
@@ -168,6 +169,43 @@ export function parseDedupe(text: string, candidateCount: number, existingIds: s
     }
   }
   return { groups, existing };
+}
+
+const factSchema = z.object({
+  fact: z.string().transform((value) => value.replace(/\s+/g, " ").trim()).pipe(z.string().min(1)),
+  source: z.number().int().nullable(),
+  quote: z.string().nullable(),
+  volatile: z.boolean()
+});
+
+/**
+ * assess 응답 {"facts":[{"fact","source","quote","volatile"}]}. 조사 생략 판정에 쓰이므로 엄격하다: 항목 하나라도 틀리면 던지고,
+ * facts 배열을 가진 후보가 둘 이상(초안 뒤 정정)이면 모호하므로 던진다. 항목을 버리거나 자르지 않는다(개수 상한은 플래너가 판정한다).
+ */
+export function parseAssess(text: string): FactClaim[] {
+  const found: unknown[][] = [];
+  try {
+    extractJson(text, (value) => {
+      if (isRecord(value) && Array.isArray(value.facts)) found.push(value.facts);
+      // 모든 후보를 보려고 항상 거절한다. 바깥 객체를 거절하면 안쪽 괄호도 보지만 안쪽에는 facts 배열이 없다.
+      return false;
+    });
+  } catch {
+    // 거절만 했으므로 항상 던진다. 아래에서 후보 수로 판단한다.
+  }
+  if (found.length !== 1) throw new PlanParseError(found.length === 0 ? "점검 응답에서 facts 배열을 찾지 못했다" : "점검 응답에 facts 후보가 둘 이상이다");
+  return found[0].map((entry, index) => {
+    const result = factSchema.safeParse(entry);
+    if (!result.success) throw new PlanParseError(`점검 응답의 facts[${index}] 형식이 틀렸다`);
+    return result.data;
+  });
+}
+
+/** synthesize 응답: 글 그대로(앞뒤 공백 제거). 비면 던진다. */
+export function parseSynthesis(text: string): string {
+  const context = text.trim();
+  if (context === "") throw new PlanParseError("작성 응답이 비었다");
+  return context;
 }
 
 /**

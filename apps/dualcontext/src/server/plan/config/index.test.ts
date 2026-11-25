@@ -48,6 +48,13 @@ test("readPlanConfig: 행이 없으면 기본값, 옛 행에 빠진 필드는 �
 
 test("override: 숫자 한도만 받고, 이번 실행 설정에만 얹는다", () => {
   assert.equal(planOverrideSchema.safeParse({ maxLevels: 2, reevaluate: { passScore: 90 } }).success, true);
+  assert.equal(planOverrideSchema.safeParse({ gapCheck: "shadow" }).success, true);
+  assert.equal(planOverrideSchema.safeParse({ gapCheck: "x" }).success, false);
+  assert.equal(defaultPlanConfig().gapCheck, "on");
+  const old: Record<string, unknown> = { ...defaultPlanConfig(), prompts: { analyze: "a", prerequisites: "b", dedupe: "c", evaluate: "d" } };
+  delete old.gapCheck;
+  const filled = planConfigSchema.parse(old);
+  assert.deepEqual([filled.gapCheck, filled.prompts.assess, filled.prompts.synthesize], ["on", defaultPlanConfig().prompts.assess, defaultPlanConfig().prompts.synthesize]);
   assert.equal(planOverrideSchema.safeParse({ prompts: { analyze: "x" } }).success, false);
   assert.equal(planOverrideSchema.safeParse({ dedupe: "name" }).success, false);
   assert.equal(planOverrideSchema.safeParse({ maxLevels: 9 }).success, false);

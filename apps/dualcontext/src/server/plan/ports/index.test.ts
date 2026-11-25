@@ -236,6 +236,48 @@ test("onNode: build 는 item 키에 그 아이템 증강이 부른 호출 · 건
   assert.deepEqual(two.calls.map((call: { prompt: string }) => call.prompt), ["라우팅:b: B"]);
 });
 
+const provided = [{ name: "B", context: "## 조사원: r\n\n장비 A 의 보증 기간은 3년이다." }];
+const ref = { round: 0, item: "i1", provided: ["i2"] };
+
+test("빈틈 조사: build 는 빈틈이 있을 때만 검색 문장을 덧붙여 넘기고 질의는 그대로다", async () => {
+  const { deps } = fakeDeps([]);
+  const seen: unknown[][] = [];
+  const base: BaseAugment = async (_d, query, _w, _p, search) => {
+    seen.push([query, search]);
+    return result("c");
+  };
+  const ports = createPlanPorts(deps, undefined, defaultPlanConfig(), base);
+  await ports.build("q", { name: "a", description: "A" }, provided, ref);
+  await ports.build("q", { name: "a", description: "A" }, provided, ref, ["가격", "일정"]);
+  assert.deepEqual(seen, [["a: A", undefined], ["a: A", "a: A\n더 찾을 것: 가격; 일정"]]);
+});
+
+test("빈틈 조사: assess · synthesize 는 번호 붙은 준비 글을 싣고, 노드의 이전 시도 필드를 비우며, 이전 build 기록을 지운다", async () => {
+  const { deps, prompts } = fakeDeps(['{"facts":[{"fact":"보증","source":0,"quote":"장비 A 의 보증 기간은 3년이다","volatile":false}]}', "  작성한 컨텍스트  "]);
+  const sent: Sent[] = [];
+  const ports = createPlanPorts(deps, undefined, defaultPlanConfig(), async () => result("c"), (key, patch) => sent.push({ key, patch }));
+  const item = { name: "a", description: "A" };
+  await ports.build("q", item, [], { round: 0, item: "i1", provided: [] });
+  assert.equal(ports.record.builds.has(buildKey(item)), true);
+  const prepared = ports.prepare(provided);
+  assert.equal(prepared.length, 1);
+  assert.equal((await ports.assess("원 질의", item, prepared, ref)).length, 1);
+  assert.equal(ports.record.builds.has(buildKey(item)), false);
+  assert.match(prompts[0], /\[0\] B\n## 조사원: r/);
+  assert.match(prompts[0], /원 질의/);
+  assert.deepEqual([sent[1].patch.augment, sent[1].patch.error, sent[1].patch.calls, sent[1].patch.synthesizeCalls], [null, null, [], []]);
+  assert.equal(sent[1].patch.assessCalls?.[0].purpose, "assess");
+  assert.equal(await ports.synthesize("원 질의", item, prepared, ref), "작성한 컨텍스트");
+  assert.equal(sent[2].patch.synthesizeCalls?.[0].purpose, "synthesize");
+  assert.equal(sent[2].patch.provided?.[0].item, "i2");
+});
+
+test("빈틈 조사: prepare 는 개수를 바꾸지 않는다(비게 된 것은 빈 문자열)", () => {
+  const ports = createPlanPorts(fakeDeps([]).deps, undefined, defaultPlanConfig());
+  const prepared = ports.prepare([{ name: "B", context: "## 사전 제공된 컨텍스트\n\n중첩" }, ...provided]);
+  assert.deepEqual(prepared.map((entry) => entry.context === ""), [true, false]);
+});
+
 test("onNode: build 가 던지면 그때까지의 호출 · 사전 컨텍스트 · 오류를 남기고 던진다", async () => {
   const { deps } = fakeDeps([]);
   const sent: Sent[] = [];
@@ -247,7 +289,7 @@ test("onNode: build 가 던지면 그때까지의 호출 · 사전 컨텍스트 
   await assert.rejects(ports.build("q", { name: "a", description: "" }, [], { round: 0, item: "i1", provided: [] }), /수집 실패/);
   assert.equal(sent[0].patch.error, "수집 실패");
   assert.equal(sent[0].patch.calls.length, 1);
-  assert.equal(sent[0].patch.augment, undefined);
+  assert.equal(sent[0].patch.augment, null);
 });
 
 test("answer: 채팅 오류는 이 층에서 재시도하지 않는다. evaluate: 해석 실패만 한 번 더 생성한다. 호출 기록은 논리 호출마다 한 건이다", async () => {

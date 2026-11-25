@@ -1,0 +1,179 @@
+{
+  "at": "2026-11-25T08:58:10.059Z",
+  "runId": 3,
+  "query": "장비 보증 기간과 연장 비용을 알려줘",
+  "override": {
+    "gapCheck": "off",
+    "maxLevels": 2,
+    "maxNeedsPerItem": 2,
+    "maxItems": 5
+  },
+  "status": "ok",
+  "error": null,
+  "elapsedMs": 15138,
+  "settingsGapCheck": "off",
+  "limits": {
+    "dedupe": "llm",
+    "gapCheck": "off",
+    "maxItems": 5,
+    "maxLevels": 2,
+    "reevaluate": {
+      "maxRounds": 2,
+      "passScore": 80,
+      "maxMissing": 0,
+      "maxNewItems": 4
+    },
+    "maxNeedsPerItem": 2,
+    "maxProvidedChars": 3000
+  },
+  "stop": "mode-decompose",
+  "contextChars": 1101,
+  "runPairs": 3,
+  "buildSteps": [
+    {
+      "at": 118,
+      "ms": 20,
+      "seq": 6,
+      "item": "i3",
+      "kind": "build",
+      "wave": 1,
+      "round": 0,
+      "status": "built",
+      "provided": [],
+      "contextChars": 210
+    },
+    {
+      "at": 166,
+      "ms": 18,
+      "seq": 7,
+      "item": "i1",
+      "kind": "build",
+      "wave": 2,
+      "round": 0,
+      "status": "built",
+      "provided": [
+        {
+          "item": "i3",
+          "chars": 210
+        }
+      ],
+      "contextChars": 535
+    },
+    {
+      "at": 173,
+      "ms": 25,
+      "seq": 8,
+      "item": "i2",
+      "kind": "build",
+      "wave": 2,
+      "round": 0,
+      "status": "built",
+      "provided": [
+        {
+          "item": "i3",
+          "chars": 210
+        }
+      ],
+      "contextChars": 538
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "name": "보증 기간 판단",
+      "needs": [
+        "i3"
+      ],
+      "top": true,
+      "status": "built",
+      "ms": 18,
+      "contextChars": 535,
+      "pairs": 1,
+      "assessment": null,
+      "node": {
+        "calls": [
+          {
+            "purpose": "route-collect-write",
+            "ms": 4
+          },
+          {
+            "purpose": "route-collect-write",
+            "ms": 2
+          }
+        ],
+        "assessCalls": [],
+        "synthesizeCalls": [],
+        "augment": {
+          "researchers": [
+            "시험 보증 문서"
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "i2",
+      "name": "보증 연장 비용",
+      "needs": [
+        "i3"
+      ],
+      "top": true,
+      "status": "built",
+      "ms": 25,
+      "contextChars": 538,
+      "pairs": 1,
+      "assessment": null,
+      "node": {
+        "calls": [
+          {
+            "purpose": "route-collect-write",
+            "ms": 3
+          },
+          {
+            "purpose": "route-collect-write",
+            "ms": 3
+          }
+        ],
+        "assessCalls": [],
+        "synthesizeCalls": [],
+        "augment": {
+          "researchers": [
+            "시험 보증 문서"
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "i3",
+      "name": "보증 조건",
+      "needs": [],
+      "top": false,
+      "status": "built",
+      "ms": 20,
+      "contextChars": 210,
+      "pairs": 1,
+      "assessment": null,
+      "node": {
+        "calls": [
+          {
+            "purpose": "route-collect-write",
+            "ms": 4
+          },
+          {
+            "purpose": "route-collect-write",
+            "ms": 2
+          }
+        ],
+        "assessCalls": [],
+        "synthesizeCalls": [],
+        "augment": {
+          "researchers": [
+            "시험 보증 문서"
+          ]
+        },
+        "error": null
+      }
+    }
+  ]
+}

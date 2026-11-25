@@ -8,6 +8,29 @@
  */
 export type ContextMode = "classic" | "decompose" | "reevaluate";
 
+/**
+ * 빈틈 조사 절차. on = 사전 컨텍스트에 필요한 사실이 다 있으면 조사원 조사를 생략하고, 모자라면 빈틈을 덧붙여 조사한다.
+ * shadow = 판정만 기록하고 조사는 이전과 같다. off = 판정하지 않는다.
+ */
+export type GapCheck = "on" | "shadow" | "off";
+
+/** 판정 이유. covered 만 조사 생략(skip)이고 나머지는 조사(research)다. */
+export type AssessReason = "covered" | "gaps" | "no-needs" | "need-unbuilt" | "assess-failed" | "no-facts" | "too-many-facts" | "synthesize-failed" | "reinforced";
+
+/** 필요한 사실 하나. source 는 인용한 사전 아이템 id. quoted = 인용 문자열이 그 글의 인용 가능 범위에 있다(의미상 뒷받침의 보증은 아니다). */
+export type AssessedFact = { fact: string; source: string | null; quote: string | null; quoted: boolean };
+
+/**
+ * 아이템 하나의 빈틈 판정(decision)과 실제로 한 일(outcome: pending 아직 · researched 조사원 조사 · synthesized 조사 생략).
+ * 범위 · 수명: PlanItem 에 붙어 계획 하나와 함께 산다(재빌드가 새로 쓴다). 상한: facts 12개, 사실 200자 · 인용 300자.
+ */
+export type ItemAssessment = {
+  decision: "skip" | "research";
+  reason: AssessReason;
+  outcome: "pending" | "researched" | "synthesized";
+  facts: AssessedFact[];
+};
+
 /** 계획 설정. DB 에 한 행(jsonb)으로 저장하고 실행 로그 스냅샷에 남는다. */
 export type ContextPlanConfig = {
   mode: ContextMode;
@@ -21,6 +44,8 @@ export type ContextPlanConfig = {
   maxProvidedChars: number;
   /** 중복 정리 방법: name = 정규화한 이름이 같으면 합침, llm = 모델이 같은 것을 묶고 기존 아이템과도 대조(실패하면 name). */
   dedupe: "name" | "llm";
+  /** 빈틈 조사 절차(아이템마다 필요 사실 점검 → 빈틈만 조사). */
+  gapCheck: GapCheck;
   /** 재평가 설정(reevaluate 모드에서만 쓴다). */
   reevaluate: {
     /** 답변 보강 반복 상한(최초 답변 이후 추가 라운드 수). 0~5. */
@@ -33,7 +58,7 @@ export type ContextPlanConfig = {
     maxNewItems: number;
   };
   /** 단계별 프롬프트. {{...}} 자리표시자는 앱 어댑터가 채운다(프롬프트마다 달라 prompts 모듈이 정의한다). */
-  prompts: { analyze: string; prerequisites: string; dedupe: string; evaluate: string };
+  prompts: { analyze: string; prerequisites: string; dedupe: string; evaluate: string; assess: string; synthesize: string };
 };
 
 /** 아이템 초안(이름 + 자기완결적 설명). 분석 · 보강 · 사전 요구 분석이 모두 이 모양을 낸다. */
@@ -60,6 +85,10 @@ export type PlanItem = {
   /** 이 아이템을 위해 만든 컨텍스트(사전 컨텍스트를 반영한 것). */
   context: string;
   error?: string;
+  /** 빈틈 판정(gapCheck 가 off 이거나 아직 만들지 않았으면 없다). */
+  assessment?: ItemAssessment;
+  /** 조사를 생략해 만든 아이템을 평가가 다시 요구한 이유(설명). 있으면 다음 build 는 판정 없이 이것을 빈틈으로 조사한다. */
+  reinforce?: string;
   /** 소요 ms. */
   ms?: number;
   /** 이 아이템이 쓴 조사원 · 프로시저 쌍 요약(실행 로그의 조사원 탭과 같은 모양). */
@@ -152,6 +181,8 @@ export type PlanStep =
       provided: { item: string; chars: number }[];
       contextChars: number;
       error?: string;
+      /** 빈틈 판정 요약(사실 전문은 PlanItem.assessment 에만 있다). */
+      assessment?: Pick<ItemAssessment, "decision" | "reason" | "outcome">;
     })
   /** top 아이템 컨텍스트를 조립했다(답변에 쓴 컨텍스트). */
   | (PlanStepBase & { kind: "assemble"; items: string[]; chars: number })
@@ -162,7 +193,7 @@ export type PlanStep =
 export type PlanTrace = {
   mode: Exclude<ContextMode, "classic">;
   /** 실행에 쓴 설정(프롬프트 제외 — 스냅샷에는 별도로 남는다). */
-  limits: Pick<ContextPlanConfig, "maxLevels" | "maxNeedsPerItem" | "maxItems" | "maxProvidedChars" | "dedupe" | "reevaluate">;
+  limits: Pick<ContextPlanConfig, "maxLevels" | "maxNeedsPerItem" | "maxItems" | "maxProvidedChars" | "dedupe" | "reevaluate" | "gapCheck">;
   items: PlanItem[];
   /** 의존성 분석 단계별 로그: 단계 n 에서 찾은 후보 수, 중복 정리 뒤 새 아이템 수. */
   levels: {

@@ -22,6 +22,8 @@
 | `isWebSource(researcher)` · `webLast(pairs)` · `webSectionTitle` · `webSectionNote` | 웹 검색 계열(`type: duckduckgo`) 판별과 순서 정렬(큐레이션 쌍 앞, 웹 쌍 뒤)과 웹 섹션의 제목 · 안내 문구. `writeContext` 는 웹 쌍을 큐레이션 조사원 섹션 뒤의 별도 섹션 「웹 검색 결과(검증되지 않은 보조 자료)」에 싣고, 조사원 자료와 어긋나면 조사원 자료를 우선하라고 밝힌다. LLM 라이터(앱)는 같은 문구를 쌍 머리에 붙인다. | `src/server/write` |
 | `mergeContexts(query, parts)` | 쌍별로 만든 조각을 이어 붙인다. 조각 사이 모순은 풀지 않는다. | `src/server/write` |
 | `planContext(query, { config, ports, now?, onProgress? })` | 질의 → 컨텍스트 아이템 DAG → 종단점부터 웨이브 build → top 아이템 `## 이름` 섹션 조립. `reevaluate` 모드는 답변 평가 · 보강 루프. `{ context, trace: PlanTrace }`. `classic` 은 던진다. 상세는 [plan.md](plan.md). | `src/server/plan` |
+| `quotableText(context)` | 컨텍스트 글에서 근거로 인용할 수 있는 범위(머리글 · 질의 줄 · 안내 · 「찾지 못한 것」 · 분석 관점 · 절단 표지 제외). 빈틈 판정이 쓴다. | `src/server/write` |
+| `augmentQuery(query, ports, provided?, { search? })` 의 `search` | 있으면 분할 · 조사원 선택 · 수집만 이 문장으로 한다. 프로시저 선택 · 라이터는 `query`. | `src/server/augment` |
 | `augmentQuery(query, ports, provided?)` | 조사원 선택 → 수집 → 프로시저 선택 → 라이터. `writer.mode` 가 `batch` 면 1회, `per_pair` 면 쌍 수만큼 호출. 결과에 라우팅 방법과 호출 수가 들어 있다. `provided`(계획기의 사전 컨텍스트)는 **라이터에만** `write(query, pairs, provided)` 세 번째 인자로 간다(쌍별이면 호출마다). 라우팅 · 수집은 질의로만 한다. 비었으면 세 번째 인자 없이 부른다(classic 과 같은 호출). 쓸 자료가 없어도 내용 있는 `provided` 가 있으면 라이터를 부른다(batch: 쌍 전체로 1회, per_pair: 빈 쌍 배열로 1회 — `writeContext` 는 사전 컨텍스트 섹션만 낸다). `provided` 가 없거나 모두 비면 기존처럼 라이터 없이 `context` 는 빈 문자열. | `src/server/augment` |
 
 ## splitQuery

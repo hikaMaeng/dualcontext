@@ -27,6 +27,7 @@ export enum RSC {
   RUNS_CANVAS_STATE_PENDING_TEXT = "runs.canvas.state.pending.text",
   RUNS_CANVAS_STATE_ERROR_TEXT = "runs.canvas.state.error.text",
   RUNS_CANVAS_STATE_EMPTY_TEXT = "runs.canvas.state.empty.text",
+  RUNS_CANVAS_SKIPPED_TEXT = "runs.canvas.skipped.text",
   RUNS_CANVAS_ROUND_TEXT = "runs.canvas.round.text",
   RUNS_CANVAS_FINAL_TEXT = "runs.canvas.final.text",
   RUNS_CANVAS_LEVEL_TEXT = "runs.canvas.level.text",

@@ -4,6 +4,7 @@ import { Button } from "../../components/ui/button";
 import type { Texts } from "../../i18n";
 import { RSC as SHARED } from "../../resource";
 import { loadPlanConfig, loadPlanDefaults, savePlanConfig, validationMessage, withPlanDefaults, type PlanDefaults } from "./api";
+import { GapChoice } from "./gap";
 import { LimitsEditor } from "./limits";
 import { ModeChoice } from "./mode";
 import { PromptsEditor } from "./prompts";
@@ -58,6 +59,7 @@ export function PlanView({ t }: { t: Texts }) {
       <form onSubmit={submit} className="grid gap-4" aria-labelledby="page-title" data-testid="plan-form">
         <ModeChoice mode={config.mode} t={t} onChange={(mode) => patch({ mode })} />
         <LimitsEditor config={config} t={t} onChange={patch} />
+        <GapChoice value={config.gapCheck} t={t} onChange={(gapCheck) => patch({ gapCheck })} />
         <ReevaluateEditor
           config={config.reevaluate}
           active={config.mode === "reevaluate"}

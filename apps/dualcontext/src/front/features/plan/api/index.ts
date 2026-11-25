@@ -6,7 +6,7 @@ export type PromptKey = keyof PlanPrompts;
 /** GET /plan/defaults: 기본 설정과 단계별 기본 프롬프트. */
 export type PlanDefaults = { config: ContextPlanConfig; prompts: PlanPrompts };
 
-export const PROMPT_KEYS: PromptKey[] = ["analyze", "prerequisites", "dedupe", "evaluate"];
+export const PROMPT_KEYS: PromptKey[] = ["analyze", "prerequisites", "dedupe", "evaluate", "assess", "synthesize"];
 
 export const loadPlanConfig = () => api<ContextPlanConfig>("/plan/config");
 export const loadPlanDefaults = () => api<PlanDefaults>("/plan/defaults");

@@ -1,0 +1,231 @@
+{
+  "at": "2026-11-25T08:57:39.457Z",
+  "runId": 1,
+  "query": "장비 보증 기간과 연장 비용을 알려줘",
+  "override": {
+    "gapCheck": "on",
+    "maxLevels": 2,
+    "maxNeedsPerItem": 2,
+    "maxItems": 5
+  },
+  "status": "ok",
+  "error": null,
+  "elapsedMs": 15170,
+  "settingsGapCheck": "on",
+  "limits": {
+    "dedupe": "llm",
+    "gapCheck": "on",
+    "maxItems": 5,
+    "maxLevels": 2,
+    "reevaluate": {
+      "maxRounds": 2,
+      "passScore": 80,
+      "maxMissing": 0,
+      "maxNewItems": 4
+    },
+    "maxNeedsPerItem": 2,
+    "maxProvidedChars": 3000
+  },
+  "stop": "mode-decompose",
+  "contextChars": 594,
+  "runPairs": 2,
+  "buildSteps": [
+    {
+      "at": 280,
+      "ms": 174,
+      "seq": 6,
+      "item": "i3",
+      "kind": "build",
+      "wave": 1,
+      "round": 0,
+      "status": "built",
+      "provided": [],
+      "assessment": {
+        "reason": "no-needs",
+        "outcome": "researched",
+        "decision": "research"
+      },
+      "contextChars": 210
+    },
+    {
+      "at": 307,
+      "ms": 10,
+      "seq": 7,
+      "item": "i1",
+      "kind": "build",
+      "wave": 2,
+      "round": 0,
+      "status": "built",
+      "provided": [
+        {
+          "item": "i3",
+          "chars": 210
+        }
+      ],
+      "assessment": {
+        "reason": "covered",
+        "outcome": "synthesized",
+        "decision": "skip"
+      },
+      "contextChars": 28
+    },
+    {
+      "at": 323,
+      "ms": 25,
+      "seq": 8,
+      "item": "i2",
+      "kind": "build",
+      "wave": 2,
+      "round": 0,
+      "status": "built",
+      "provided": [
+        {
+          "item": "i3",
+          "chars": 210
+        }
+      ],
+      "assessment": {
+        "reason": "gaps",
+        "outcome": "researched",
+        "decision": "research"
+      },
+      "contextChars": 538
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "name": "보증 기간 판단",
+      "needs": [
+        "i3"
+      ],
+      "top": true,
+      "status": "built",
+      "ms": 10,
+      "contextChars": 28,
+      "pairs": 0,
+      "assessment": {
+        "facts": [
+          {
+            "fact": "보증 기간",
+            "quote": "보증 기간은 구입일로부터 3 년이며",
+            "quoted": true,
+            "source": "i3"
+          }
+        ],
+        "reason": "covered",
+        "outcome": "synthesized",
+        "decision": "skip"
+      },
+      "node": {
+        "calls": [],
+        "assessCalls": [
+          {
+            "purpose": "assess",
+            "ms": 4
+          }
+        ],
+        "synthesizeCalls": [
+          {
+            "purpose": "synthesize",
+            "ms": 3
+          }
+        ],
+        "augment": null,
+        "error": null
+      }
+    },
+    {
+      "id": "i2",
+      "name": "보증 연장 비용",
+      "needs": [
+        "i3"
+      ],
+      "top": true,
+      "status": "built",
+      "ms": 25,
+      "contextChars": 538,
+      "pairs": 1,
+      "assessment": {
+        "facts": [
+          {
+            "fact": "보증 기간",
+            "quote": "보증 기간은 구입일로부터 3 년이며",
+            "quoted": true,
+            "source": "i3"
+          },
+          {
+            "fact": "보증 연장 비용",
+            "quote": null,
+            "quoted": false,
+            "source": null
+          }
+        ],
+        "reason": "gaps",
+        "outcome": "researched",
+        "decision": "research"
+      },
+      "node": {
+        "calls": [
+          {
+            "purpose": "route-collect-write",
+            "ms": 6
+          },
+          {
+            "purpose": "route-collect-write",
+            "ms": 3
+          }
+        ],
+        "assessCalls": [
+          {
+            "purpose": "assess",
+            "ms": 6
+          }
+        ],
+        "synthesizeCalls": [],
+        "augment": {
+          "researchers": [
+            "시험 보증 문서"
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "i3",
+      "name": "보증 조건",
+      "needs": [],
+      "top": false,
+      "status": "built",
+      "ms": 174,
+      "contextChars": 210,
+      "pairs": 1,
+      "assessment": {
+        "facts": [],
+        "reason": "no-needs",
+        "outcome": "researched",
+        "decision": "research"
+      },
+      "node": {
+        "calls": [
+          {
+            "purpose": "route-collect-write",
+            "ms": 5
+          },
+          {
+            "purpose": "route-collect-write",
+            "ms": 4
+          }
+        ],
+        "assessCalls": [],
+        "synthesizeCalls": [],
+        "augment": {
+          "researchers": [
+            "시험 보증 문서"
+          ]
+        },
+        "error": null
+      }
+    }
+  ]
+}

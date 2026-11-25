@@ -9,6 +9,9 @@ export type ItemBuild = {
 /** 사전 아이템이 이미 만든 컨텍스트. 의존하는 아이템의 컨텍스트를 만들 때 함께 제공된다. */
 export type Provided = { name: string; context: string };
 
+/** assess 응답의 사실 하나. source 는 받은 글의 번호(0부터), 근거가 없으면 null. volatile = 가격 · 버전 · 일정 같은 최신 값. */
+export type FactClaim = { fact: string; source: number | null; quote: string | null; volatile: boolean };
+
 /**
  * 포트 호출이 계획의 어디에서 일어났는지(실행 로그가 호출의 프롬프트 · 응답을 노드에 붙이는 데 쓴다. 플래너의 동작에는 영향이 없다).
  * round = 0 처음 계획, n = 재평가 n번째 보강. item = 대상 아이템 id(prerequisites · build). level = 사전 요구 분석 단계(dedupe, 질의 분석 결과 정리는 없다).
@@ -34,7 +37,13 @@ export type PlanPorts = {
    */
   dedupe: (query: string, candidates: ItemDraft[], existing: { id: string; name: string; description: string }[], ref?: PlanCallRef) => Promise<{ groups: number[][]; existing: Record<number, string> }>;
   /** 9. 아이템 하나의 컨텍스트를 기존 경로(조사원 · 프로시저 · 라이터)로 만든다. 사전 컨텍스트를 함께 받는다. */
-  build: (query: string, item: ItemDraft, provided: Provided[], ref?: PlanCallRef) => Promise<ItemBuild>;
+  build: (query: string, item: ItemDraft, provided: Provided[], ref?: PlanCallRef, gaps?: string[]) => Promise<ItemBuild>;
+  /** 사전 컨텍스트를 판정 · 작성이 볼 글로 다듬는다(순수). **개수와 순서를 바꾸지 않는다**(비게 된 것은 빈 문자열). */
+  prepare: (provided: Provided[]) => Provided[];
+  /** 아이템에 필요한 사실과 prepared 안의 근거를 낸다. 해석 실패는 던진다. gapCheck 가 off 가 아닐 때만 부른다. */
+  assess: (query: string, item: ItemDraft, prepared: Provided[], ref?: PlanCallRef) => Promise<FactClaim[]>;
+  /** 조사 없이 prepared 만으로 아이템 컨텍스트를 만든다. 실패하면 던진다(플래너가 조사로 되돌린다). */
+  synthesize: (query: string, item: ItemDraft, prepared: Provided[], ref?: PlanCallRef) => Promise<string>;
   /** 11. 질의와 컨텍스트로 답변을 만든다(reevaluate 에서만). */
   answer: (query: string, context: string, ref?: PlanCallRef) => Promise<string>;
   /** 12. 질의 · 컨텍스트 · 답변을 보고 평가한다(reevaluate 에서만). pass 는 플래너가 설정으로 다시 계산하므로 채우지 않아도 된다. */

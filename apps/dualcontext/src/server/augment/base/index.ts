@@ -26,7 +26,7 @@ export type Deps = {
  * 계획 모드는 아이템마다 이것을 부른다(질의 = 아이템, provided = 사전 아이템 컨텍스트).
  * 계획기 어댑터(plan/ports)가 이 폴더를 가져가므로 진입점(augment/index)과 나눠 순환 import 를 피한다.
  */
-export async function augment(deps: Deps, query: string, writerId?: number, provided?: Provided[]) {
+export async function augment(deps: Deps, query: string, writerId?: number, provided?: Provided[], search?: string) {
   const selectors = createSelectors(deps.pool, deps.model);
   const ports: AugmentPorts = {
     listResearchers: () => listResearchers(deps.pool),
@@ -42,5 +42,6 @@ export async function augment(deps: Deps, query: string, writerId?: number, prov
       }),
     writer: createWriter(deps.model, await loadWriter(deps.pool, writerId))
   };
-  return provided && provided.length > 0 ? augmentQuery(query, ports, provided) : augmentQuery(query, ports);
+  const given = provided && provided.length > 0 ? provided : undefined;
+  return search === undefined ? augmentQuery(query, ports, given) : augmentQuery(query, ports, given, { search });
 }

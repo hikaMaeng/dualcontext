@@ -1,0 +1,29 @@
+{
+  "status": "failed",
+  "mode": "scenario",
+  "startedAt": "2026-11-25T08:58:26.099Z",
+  "inputUrl": "http://127.0.0.1:18199",
+  "testedUrl": "http://127.0.0.1:18199/",
+  "finalUrl": "http://127.0.0.1:18199/#runs/1",
+  "title": "dualcontext",
+  "mainPresent": true,
+  "documentStatus": 200,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "F:\\dev\\dualcontext\\test\\20261125\\175824_headless-browser-test\\screenshots\\failure-2-assertText.png"
+  ],
+  "trace": "F:\\dev\\dualcontext\\test\\20261125\\175824_headless-browser-test\\trace.zip",
+  "steps": [
+    {
+      "action": "goto",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "failed",
+      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('조사 생략').first() to be visible\u001b[22m\n\u001b[2m    24 × locator resolved to hidden <title>컨텍스트 · 보증 기간 판단 · 조사 생략 · 단계 1 · 최종 · 생성됨 · 0.0초 …</title>\u001b[22m\n"
+    }
+  ],
+  "finishedAt": "2026-11-25T08:58:38.998Z"
+}

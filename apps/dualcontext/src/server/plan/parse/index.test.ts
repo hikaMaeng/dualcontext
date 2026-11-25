@@ -1,6 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { extractJson, limits, parseAnalyze, parseDedupe, parseEvaluate, parsePrerequisites, PlanParseError } from "./index.js";
+import { extractJson, limits, parseAnalyze, parseAssess, parseSynthesis, parseDedupe, parseEvaluate, parsePrerequisites, PlanParseError } from "./index.js";
+
+test("parseAssess: 엄격하다 — 틀린 항목 · 후보 둘 · facts 없음은 던지고, 항목을 버리거나 자르지 않는다", () => {
+  const ok = '{"fact":"a","source":0,"quote":"q","volatile":false}';
+  const gap = '{"fact":"b","source":null,"quote":null,"volatile":true}';
+  assert.equal(parseAssess(`생각 {x} \n\`\`\`json\n{"facts":[${ok},${gap}]}\n\`\`\``).length, 2);
+  assert.equal(parseAssess(`{"facts":[${Array.from({ length: 13 }, () => ok).join(",")}]}`).length, 13);
+  assert.deepEqual(parseAssess('{"facts":[]}'), []);
+  for (const bad of [
+    `{"facts":[${ok},{"fact":"b"}]}`,
+    '{"facts":[{"fact":" ","source":0,"quote":"q","volatile":false}]}',
+    '{"facts":[{"fact":"a","source":"0","quote":"q","volatile":false}]}',
+    '{"facts":[{"fact":"a","source":0,"quote":"q","volatile":"false"}]}',
+    `{"facts":[${ok}]} 정정: {"facts":[${gap}]}`,
+    '{"items":[]}',
+    "JSON 아님"
+  ]) assert.throws(() => parseAssess(bad), PlanParseError, bad);
+  assert.equal(parseSynthesis(" 글 "), "글");
+  assert.throws(() => parseSynthesis("  "), PlanParseError);
+});
 
 test("extractJson: 코드펜스 · 앞뒤 잡설 · 추론 문장 속 괄호를 건너뛰고 첫 해석 가능한 균형 구간을 꺼낸다", () => {
   assert.deepEqual(extractJson('```json\n{"items":[]}\n```'), { items: [] });

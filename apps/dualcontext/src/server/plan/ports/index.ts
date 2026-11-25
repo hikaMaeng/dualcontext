@@ -1,15 +1,15 @@
-import { isRunAborted, runNodeKey, type Answer, type AugmentResult, type ContextPlanConfig, type ItemDraft, type NodeProvided } from "dualcontext_domain/common";
+import { isRunAborted, runNodeKey, type Answer, type AugmentResult, type ContextPlanConfig, type ItemDraft, type LlmCall, type NodeProvided } from "dualcontext_domain/common";
 import type { ItemBuild, PlanPorts, Provided } from "dualcontext_domain/server";
 import { answerPrompts } from "../../answer/index.js";
 import { augment, type Deps } from "../../augment/base/index.js";
 import { recordModel, type NodeSink } from "../calls/index.js";
-import { parseAnalyze, parseDedupe, parseEvaluate, parsePrerequisites } from "../parse/index.js";
+import { parseAnalyze, parseAssess, parseDedupe, parseEvaluate, parsePrerequisites, parseSynthesis } from "../parse/index.js";
 import { prepareProvided } from "../provided/index.js";
 
 const failure = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 /** 한 번의 기본 증강. 테스트에서 가짜로 바꾼다. */
-export type BaseAugment = (deps: Deps, query: string, writerId?: number, provided?: Provided[]) => Promise<AugmentResult>;
+export type BaseAugment = (deps: Deps, query: string, writerId?: number, provided?: Provided[], search?: string) => Promise<AugmentResult>;
 
 /**
  * 한 번의 계획 실행 동안 어댑터가 남기는 기록. 계획 trace 에는 아이템별 쌍 요약만 있어(자료 없음),
@@ -24,6 +24,12 @@ export const buildKey = (item: ItemDraft) => `${item.name}\u0000${item.descripti
 
 /** 아이템 하나를 조사할 때 쓰는 질의. 설명이 자기완결적이므로 원래 질의 없이도 라우팅 · 수집이 된다. */
 export const itemQuery = (item: ItemDraft) => `${item.name}: ${item.description}`;
+
+/** 빈틈이 있을 때 라우팅 · 수집에 쓰는 문장. 아이템 질의를 대체하지 않고 덧붙인다(빈틈 목록이 빠뜨린 것이 있어도 원래 주제는 조사한다). */
+export const searchQuery = (item: ItemDraft, gaps: string[]) => `${itemQuery(item)}\n더 찾을 것: ${gaps.join("; ")}`;
+
+/** assess · synthesize 프롬프트에 싣는 사전 컨텍스트. 번호는 0부터이고 모델이 source 로 되돌려준다. */
+const numbered = (prepared: Provided[]) => prepared.map((entry, index) => `[${index}] ${entry.name}\n${entry.context}`).join("\n\n");
 
 /**
  * 프롬프트 구분자(`<<<이름` · `이름>>>`)를 무력화한다. 질의 · 아이템 · 컨텍스트 · 답변 안에 구분자가 있으면
@@ -71,8 +77,53 @@ const list = (lines: string[]) => (lines.length > 0 ? lines.join("\n") : "(없�
 export function createPlanPorts(deps: Deps, writerId: number | undefined, config: ContextPlanConfig, base: BaseAugment = augment, onNode?: NodeSink): PlanPorts & { record: PlanRecord } {
   const record: PlanRecord = { builds: new Map(), lastAnswer: null };
   const { prompts } = config;
+  /**
+   * 아이템의 진행 중인 시도가 남긴 점검 · 작성 호출. 키: 아이템 id. 범위 · 수명: 이 포트(실행 하나), 시도 시작(assess)이 새로 만들고
+   * build · synthesize 성공이 지운다. 상한: 아이템 수.
+   */
+  const attempts = new Map<string, { assess: LlmCall[]; synthesize: LlmCall[] }>();
+  const attemptOf = (id: string) => attempts.get(id) ?? { assess: [], synthesize: [] };
+  const sentProvided = (provided: Provided[], ids: string[] | undefined): NodeProvided[] =>
+    provided.map((entry, index) => {
+      const sent = prepareProvided([entry], config.maxProvidedChars)[0]?.context ?? "";
+      return { item: ids?.[index] ?? "", name: entry.name, chars: entry.context.length, sent: sent.length, text: sent };
+    });
   return {
     record,
+    prepare(provided) {
+      // 판정 · 작성 · 조사가 같은 글을 보게 build 와 같은 함수로 다듬되, 번호가 어긋나지 않게 개수를 바꾸지 않는다.
+      return provided.map((entry) => ({ name: entry.name, context: prepareProvided([entry], config.maxProvidedChars)[0]?.context ?? "" }));
+    },
+    async assess(query, item, prepared, ref) {
+      // 시도의 시작: 같은 아이템의 이전 결과와 노드 기록을 비운다.
+      record.builds.delete(buildKey(item));
+      const rec = recordModel(deps.model, "assess");
+      const prompt = fillPlanPrompt(prompts.assess, { query, item: itemQuery(item), provided: numbered(prepared) });
+      try {
+        return await generate(() => rec.model.chat(prompt), parseAssess);
+      } finally {
+        if (ref?.item) {
+          attempts.set(ref.item, { assess: rec.calls(), synthesize: [] });
+          onNode?.(runNodeKey.item(ref.item), { assessCalls: rec.calls(), synthesizeCalls: [], calls: [], augment: null, error: null });
+        }
+      }
+    },
+    async synthesize(query, item, prepared, ref) {
+      record.builds.delete(buildKey(item));
+      const rec = recordModel(deps.model, "synthesize");
+      const prompt = fillPlanPrompt(prompts.synthesize, { query, item: itemQuery(item), provided: numbered(prepared) });
+      try {
+        return await generate(() => rec.model.chat(prompt), parseSynthesis);
+      } finally {
+        if (ref?.item) {
+          const attempt = { ...attemptOf(ref.item), synthesize: rec.calls() };
+          attempts.set(ref.item, attempt);
+          // prepared 는 이미 다듬은 글이라 보낸 그대로 남긴다(원문 길이는 build 단계 기록의 provided 에 있다).
+          const given = prepared.map((entry, index) => ({ item: ref.provided?.[index] ?? "", name: entry.name, chars: entry.context.length, sent: entry.context.length, text: entry.context }));
+          onNode?.(runNodeKey.item(ref.item), { synthesizeCalls: attempt.synthesize, provided: given });
+        }
+      }
+    },
     async analyze(query, ref) {
       const rec = recordModel(deps.model, "analyze");
       try {
@@ -110,24 +161,28 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
         if (ref) onNode?.(runNodeKey.dedupe(ref.round, ref.level), { calls: rec.calls() });
       }
     },
-    async build(_query, item, provided, ref): Promise<ItemBuild> {
+    async build(_query, item, provided, ref, gaps): Promise<ItemBuild> {
       // 중첩된 사전 컨텍스트 섹션을 빼고 하나당 maxProvidedChars 로 잘라 넘긴다(깊은 의존성의 누적 방지).
+      record.builds.delete(buildKey(item));
       const rec = recordModel(deps.model);
-      const given: NodeProvided[] = provided.map((entry, index) => {
-        const sent = prepareProvided([entry], config.maxProvidedChars)[0]?.context ?? "";
-        return { item: ref?.provided?.[index] ?? "", name: entry.name, chars: entry.context.length, sent: sent.length, text: sent };
-      });
+      const given = sentProvided(provided, ref?.provided);
+      const attempt = ref?.item ? attemptOf(ref.item) : { assess: [], synthesize: [] };
+      if (ref?.item) attempts.delete(ref.item);
+      const patch = { assessCalls: attempt.assess, synthesizeCalls: attempt.synthesize, provided: given };
+      const sent = prepareProvided(provided, config.maxProvidedChars);
       let result: AugmentResult;
       try {
-        result = await base({ ...deps, model: rec.model }, itemQuery(item), writerId, prepareProvided(provided, config.maxProvidedChars));
+        const tools = { ...deps, model: rec.model };
+        result = gaps && gaps.length > 0 ? await base(tools, itemQuery(item), writerId, sent, searchQuery(item, gaps)) : await base(tools, itemQuery(item), writerId, sent);
       } catch (error) {
-        if (ref?.item) onNode?.(runNodeKey.item(ref.item), { calls: rec.calls(), provided: given, error: failure(error) });
+        if (ref?.item) onNode?.(runNodeKey.item(ref.item), { ...patch, calls: rec.calls(), augment: null, error: failure(error) });
         throw error;
       }
       if (ref?.item) {
         onNode?.(runNodeKey.item(ref.item), {
+          ...patch,
           calls: rec.calls(),
-          provided: given,
+          error: null,
           augment: { routing: result.routing, pairs: result.pairs, context: result.context, researcherRouting: result.researcherRouting, writer: result.writer }
         });
       }

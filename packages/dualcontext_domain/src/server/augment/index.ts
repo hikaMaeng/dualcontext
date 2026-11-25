@@ -35,15 +35,18 @@ export const defaultProcedureRouting = "default";
  * 비지 않은 provided 가 있으면 쌍이 쓸모없어도(선택 0개 · 자료 0개) 라이터를 부른다: 사전 컨텍스트만으로도 이 아이템의 컨텍스트가 된다
  * (A 가 B 를 필요로 하고 B 에만 자료가 있을 때 A 가 비지 않게). 이때 batch 는 쌍 전체(빈 배열일 수 있다)로 1회,
  * per_pair 는 쌍이 쓸모없으므로 빈 쌍 배열로 1회 부른다. provided 가 없거나 모두 비면 기존과 같다(라이터를 부르지 않고 "").
+ * options.search 가 있으면 분할 · 조사원 선택 · 수집은 그 문장으로 한다(계획기가 빈틈을 덧붙인 문장).
  * see docs/plan.md#build
  */
-export async function augmentQuery(query: string, ports: AugmentPorts, provided?: Provided[]): Promise<AugmentResult> {
+export async function augmentQuery(query: string, ports: AugmentPorts, provided?: Provided[], options?: { search?: string }): Promise<AugmentResult> {
+  // 조사에 쓰는 문장(분할 · 조사원 선택 · 수집). 없으면 질의 그대로다. 프로시저 선택과 라이터는 언제나 query 를 받는다.
+  const search = options?.search ?? query;
   const given = provided && provided.length > 0 ? provided : undefined;
   // 라이터를 부를 이유가 되는 사전 컨텍스트: 내용이 있는 것만.
   const providedUseful = (given ?? []).some((entry) => typeof entry.context === "string" && entry.context.trim() !== "");
   const allResearchers = await ports.listResearchers();
   // 복합 질의는 하위 질문으로도 라우팅한다: 통째로는 한 분야에 밀려 다른 분야의 조사원이 빠진다. 선택은 합집합이다.
-  const { parts, asked: selections, merged: researcherSelection } = await selectForQuery(query, allResearchers, ports);
+  const { parts, asked: selections, merged: researcherSelection } = await selectForQuery(search, allResearchers, ports);
   const routing: RoutingTrace = {
     parts: parts.length > 0 ? parts : undefined,
     researcherSteps: selections.map((entry) => ({ asked: entry.asked, steps: entry.selection.steps ?? [] })),
@@ -64,7 +67,7 @@ export async function augmentQuery(query: string, ports: AugmentPorts, provided?
     const asks = selections.filter((entry) => entry.selection.selected.some((chosen) => chosen.id === researcher.id)).map((entry) => entry.asked);
     const collected: Material[] = [];
     const errors: string[] = [];
-    for (const asked of asks.includes(query) ? [query] : asks) {
+    for (const asked of asks.includes(search) ? [search] : asks) {
       try {
         for (const material of await ports.collect(researcher, asked)) if (!collected.some((existing) => existing.title === material.title)) collected.push(material);
       } catch (error) {

@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "mode": "scenario",
+  "startedAt": "2026-11-25T08:59:08.004Z",
+  "inputUrl": "http://127.0.0.1:18199",
+  "testedUrl": "http://127.0.0.1:18199/",
+  "finalUrl": "http://127.0.0.1:18199/#runs/1",
+  "title": "dualcontext",
+  "mainPresent": true,
+  "documentStatus": 200,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "F:\\dev\\dualcontext\\test\\20261125\\175906_headless-browser-test\\screenshots\\item-skipped.png",
+    "F:\\dev\\dualcontext\\test\\20261125\\175906_headless-browser-test\\screenshots\\item-gaps.png"
+  ],
+  "trace": "F:\\dev\\dualcontext\\test\\20261125\\175906_headless-browser-test\\trace.zip",
+  "steps": [
+    {
+      "action": "goto",
+      "status": "passed"
+    },
+    {
+      "action": "assertRole",
+      "status": "passed"
+    },
+    {
+      "action": "click",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "screenshot",
+      "status": "passed"
+    },
+    {
+      "action": "click",
+      "status": "passed"
+    },
+    {
+      "action": "assertText",
+      "status": "passed"
+    },
+    {
+      "action": "click",
+      "status": "passed"
+    },
+    {
+      "action": "screenshot",
+      "status": "passed"
+    }
+  ],
+  "finishedAt": "2026-11-25T08:59:10.042Z"
+}

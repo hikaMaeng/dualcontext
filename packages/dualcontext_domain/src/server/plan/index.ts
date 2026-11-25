@@ -9,7 +9,7 @@ import { reevaluateLoop, type RunState } from "./reevaluate/index.js";
 import { seedTopItems } from "./seed/index.js";
 import { createRecorder } from "./steps/index.js";
 
-export type { ItemBuild, PlanCallRef, PlanOptions, PlanPorts, PlanProgress, Provided } from "./ports.js";
+export type { FactClaim, ItemBuild, PlanCallRef, PlanOptions, PlanPorts, PlanProgress, Provided } from "./ports.js";
 
 /**
  * 컨텍스트 계획기: 질의 분석 → 사전 의존성 단계 루프(DAG) → 종단점부터 웨이브 build → top 아이템 조립.
@@ -42,6 +42,7 @@ export async function planContext(query: string, options: PlanOptions): Promise<
       maxItems: config.maxItems,
       maxProvidedChars: config.maxProvidedChars,
       dedupe: config.dedupe,
+      gapCheck: config.gapCheck,
       reevaluate: { ...config.reevaluate }
     },
     items: state.graph.items,
@@ -84,7 +85,7 @@ export async function planContext(query: string, options: PlanOptions): Promise<
     const waves = await buildItems(query, state.graph, state.graph.items.map((item) => item.id), ports, now, (wave, i) => {
       throwIfAborted(signal);
       return progress("build", `wave ${i + 1}: ${wave.join(",")}`);
-    }, { rec, round: 0 });
+    }, { rec, round: 0, gapCheck: config.gapCheck, ...(signal ? { signal } : {}) });
     state.waves.push(...waves);
 
     if (config.mode === "decompose") {

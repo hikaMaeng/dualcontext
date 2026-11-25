@@ -47,7 +47,8 @@ export function nodeText(node: RunGraphNode, t: Texts, query: string): { title: 
     case "item":
       return {
         title: node.item?.name ?? node.id,
-        sub: parts([node.item && `${t[RSC.RUNS_CANVAS_LEVEL_TEXT]} ${node.item.level}`, node.item?.top && t[RSC.RUNS_CANVAS_FINAL_TEXT], node.round ? round : false]),
+        // 조사 생략은 부제 맨 앞에 둔다(부제는 한 줄이라 뒤는 말줄임될 수 있다).
+        sub: parts([node.item?.assessment?.outcome === "synthesized" && t[RSC.RUNS_CANVAS_SKIPPED_TEXT], node.item && `${t[RSC.RUNS_CANVAS_LEVEL_TEXT]} ${node.item.level}`, node.item?.top && t[RSC.RUNS_CANVAS_FINAL_TEXT], node.round ? round : false]),
         meta: parts([time, node.chars ? String(node.chars) : ""])
       };
     case "evaluate":

@@ -1,0 +1,13 @@
+[
+  { "action": "goto", "url": "/#runs/1" },
+  { "action": "assertRole", "role": "main" },
+  { "action": "click", "css": "[data-testid=\"run-node-item:i1\"][data-research=\"synthesized\"]" },
+  { "action": "assertText", "text": "빈틈 판정" },
+  { "action": "assertText", "text": "필요한 사실이 모두 앞 컨텍스트에 있음" },
+  { "action": "assertText", "text": "조사 없이 작성한 프롬프트" },
+  { "action": "screenshot", "name": "item-skipped" },
+  { "action": "click", "css": "[data-testid=\"run-node-item:i2\"][data-research=\"researched\"]" },
+  { "action": "assertText", "text": "앞 컨텍스트에 없는 사실이 있음" },
+  { "action": "click", "css": "[data-testid=\"run-node-item-fact\"][data-quoted=\"false\"]" },
+  { "action": "screenshot", "name": "item-gaps" }
+]

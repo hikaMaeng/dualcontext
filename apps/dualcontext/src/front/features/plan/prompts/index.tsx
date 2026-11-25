@@ -12,10 +12,12 @@ const labels: Record<PromptKey, { label: RSC; hint: RSC; reset: RSC }> = {
   analyze: { label: RSC.PLAN_PROMPTS_ANALYZE_LABEL, hint: RSC.PLAN_PROMPTS_ANALYZE_MESSAGE, reset: RSC.PLAN_PROMPTS_ANALYZE_RESET_BUTTON },
   prerequisites: { label: RSC.PLAN_PROMPTS_PREREQUISITES_LABEL, hint: RSC.PLAN_PROMPTS_PREREQUISITES_MESSAGE, reset: RSC.PLAN_PROMPTS_PREREQUISITES_RESET_BUTTON },
   dedupe: { label: RSC.PLAN_PROMPTS_DEDUPE_LABEL, hint: RSC.PLAN_PROMPTS_DEDUPE_MESSAGE, reset: RSC.PLAN_PROMPTS_DEDUPE_RESET_BUTTON },
-  evaluate: { label: RSC.PLAN_PROMPTS_EVALUATE_LABEL, hint: RSC.PLAN_PROMPTS_EVALUATE_MESSAGE, reset: RSC.PLAN_PROMPTS_EVALUATE_RESET_BUTTON }
+  evaluate: { label: RSC.PLAN_PROMPTS_EVALUATE_LABEL, hint: RSC.PLAN_PROMPTS_EVALUATE_MESSAGE, reset: RSC.PLAN_PROMPTS_EVALUATE_RESET_BUTTON },
+  assess: { label: RSC.PLAN_PROMPTS_ASSESS_LABEL, hint: RSC.PLAN_PROMPTS_ASSESS_MESSAGE, reset: RSC.PLAN_PROMPTS_ASSESS_RESET_BUTTON },
+  synthesize: { label: RSC.PLAN_PROMPTS_SYNTHESIZE_LABEL, hint: RSC.PLAN_PROMPTS_SYNTHESIZE_MESSAGE, reset: RSC.PLAN_PROMPTS_SYNTHESIZE_RESET_BUTTON }
 };
 
-/** 단계별 프롬프트 4종. 「기본값으로」는 /plan/defaults 의 프롬프트로 그 칸만 되돌린다(저장은 저장 버튼). */
+/** 단계별 프롬프트 6종. 「기본값으로」는 /plan/defaults 의 프롬프트로 그 칸만 되돌린다(저장은 저장 버튼). */
 export function PromptsEditor({ prompts, defaults, t, onChange }: Props) {
   return (
     <Card role="group" aria-labelledby="plan-prompts-heading">

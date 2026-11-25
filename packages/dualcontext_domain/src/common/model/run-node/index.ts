@@ -27,7 +27,7 @@ export type LlmCall = {
   /** 노드 안에서 호출 순서(1부터). */
   seq: number;
   /** 무슨 호출인지 아는 경우(어댑터가 붙인다): analyze · prerequisites · dedupe · answer · evaluate. 라우터 · 프로시저 · 라이터 호출은 비어 있다. */
-  purpose?: "analyze" | "prerequisites" | "dedupe" | "answer" | "evaluate";
+  purpose?: "analyze" | "prerequisites" | "dedupe" | "answer" | "evaluate" | "assess" | "synthesize";
   prompt: string;
   /** 응답 본문. 실패하면 null. */
   response: string | null;
@@ -54,10 +54,13 @@ export type RunNodeDetail = {
   prerequisitesCalls?: LlmCall[];
   /** item 노드: 건네받은 사전 컨텍스트. */
   provided?: NodeProvided[];
-  /** item 노드: 이 아이템의 증강 결과(라우팅 기록 · 쌍과 자료 · 컨텍스트). classic 은 실행 행(routing · pairs · context)에 이미 있어 여기엔 없다. */
-  augment?: { routing: RoutingTrace; pairs: AugmentPair[]; context: string; researcherRouting: string; writer: AugmentResult["writer"] };
+  /** item 노드: 이 아이템의 증강 결과(라우팅 기록 · 쌍과 자료 · 컨텍스트). classic 은 실행 행(routing · pairs · context)에 이미 있어 여기엔 없다. 조사를 생략했거나 다시 만드는 중이면 null. */
+  augment?: { routing: RoutingTrace; pairs: AugmentPair[]; context: string; researcherRouting: string; writer: AugmentResult["writer"] } | null;
+  /** item 노드: 빈틈 점검 호출 · 조사 없이 작성한 호출. 아이템 노드의 시도별 필드(calls · augment · error · 이 둘)는 시도마다 통째로 바뀐다. */
+  assessCalls?: LlmCall[];
+  synthesizeCalls?: LlmCall[];
   /** 노드를 만들다 모델 호출이 아닌 곳에서 난 오류(조사원 수집 · DB 등). 모델 호출 오류는 calls[].error 에 있다. */
-  error?: string;
+  error?: string | null;
   /** 마지막으로 쓴 시각(ISO). */
   at: string;
 };

@@ -1,0 +1,42 @@
+{
+    "startedAt":  "2026-11-25T17:35:44.8229276+09:00",
+    "endedAt":  "2026-11-25T17:40:17.7651576+09:00",
+    "durationSec":  272.9,
+    "codexPath":  "C:\\Users\\hika0\\AppData\\Roaming\\npm\\codex.ps1",
+    "codexVersion":  "codex-cli 0.171.0",
+    "model":  "gpt-6.2-astra",
+    "effort":  "high",
+    "mode":  "free",
+    "sandbox":  "read-only",
+    "projectDir":  "F:\\dev\\dualcontext",
+    "codexCwd":  "F:\\dev\\dualcontext",
+    "gitTopLevel":  "F:/dev/dualcontext",
+    "gitHead":  "8ff3cef8849c2d5c1fa1b3e4f0ce9f3ce14ebb94",
+    "diffArgs":  [
+
+                 ],
+    "argv":  [
+                 "exec",
+                 "--cd",
+                 "F:\\dev\\dualcontext",
+                 "-m",
+                 "gpt-6.2-astra",
+                 "-c",
+                 "model_reasoning_effort=high",
+                 "-c",
+                 "windows.sandbox=\"unelevated\"",
+                 "-o",
+                 "F:\\dev\\dualcontext\\test\\20261125\\codex-review-gap\\result.md",
+                 "-s",
+                 "read-only",
+                 "-"
+             ],
+    "customPrompt":  true,
+    "promptFile":  "F:\\dev\\dualcontext\\test\\20261125\\codex-review-gap\\prompt.md",
+    "promptBytes":  2264,
+    "transcript":  "F:\\dev\\dualcontext\\test\\20261125\\codex-review-gap\\transcript.log",
+    "resultFile":  "F:\\dev\\dualcontext\\test\\20261125\\codex-review-gap\\result.md",
+    "exitCode":  0,
+    "psEdition":  "Desktop",
+    "psVersion":  "5.1.26100.10068"
+}

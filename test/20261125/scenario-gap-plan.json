@@ -1,0 +1,14 @@
+[
+  { "action": "goto", "url": "/#plan" },
+  { "action": "assertRole", "role": "main" },
+  { "action": "assertText", "text": "빈틈 조사" },
+  { "action": "assertText", "text": "기본값으로(조사 없이 작성)" },
+  { "action": "click", "testId": "plan-gap-shadow" },
+  { "action": "click", "testId": "plan-save" },
+  { "action": "assertRole", "role": "status" },
+  { "action": "screenshot", "name": "plan-gap-shadow-saved" },
+  { "action": "click", "testId": "plan-gap-on" },
+  { "action": "click", "testId": "plan-save" },
+  { "action": "assertRole", "role": "status" },
+  { "action": "screenshot", "name": "plan-gap-on-restored" }
+]

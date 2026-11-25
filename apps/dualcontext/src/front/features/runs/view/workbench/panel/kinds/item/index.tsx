@@ -6,6 +6,7 @@ import { neighborsOf } from "../../../model";
 import { BuildRow } from "../../rows/build";
 import { DedupeRow } from "../../rows/dedupe";
 import { PrerequisitesRow } from "../../rows/prerequisites";
+import { Assessment } from "../../parts/assessment";
 import { AugmentDetail } from "../../parts/augment-detail";
 import { CallList } from "../../parts/calls";
 import { ContextBox } from "../../parts/context";
@@ -34,7 +35,9 @@ export function ItemBody({ run, graph, node, doc, onSelect, t }: KindProps) {
   const prerequisites = steps.find((step): step is Extract<PlanStep, { kind: "prerequisites" }> => step.kind === "prerequisites" && step.item === item.id);
   // 이 아이템이 낸 사전 요구 후보가 들어 있는 중복 정리(그 단계 전체).
   const dedupes = steps.filter((step): step is Extract<PlanStep, { kind: "dedupe" }> => step.kind === "dedupe" && step.candidates.some((candidate) => candidate.owner === item.id));
-  const build = steps.find((step): step is Extract<PlanStep, { kind: "build" }> => step.kind === "build" && step.item === item.id);
+  // 재빌드한 아이템은 build 단계가 여럿이다. 노드 문서 · 아이템 상태와 같은 마지막 시도를 본다.
+  const build = [...steps].reverse().find((step): step is Extract<PlanStep, { kind: "build" }> => step.kind === "build" && step.item === item.id);
+  const skipped = item.assessment?.outcome === "synthesized";
   const provided = doc.doc?.provided;
   const fallbackPairs = run.pairs.filter((pair) => pair.item === item.name);
   const list = (nodes: typeof needs) =>
@@ -91,15 +94,24 @@ export function ItemBody({ run, graph, node, doc, onSelect, t }: KindProps) {
         )}
       </Section>
 
-      <AugmentDetail
-        run={run}
-        routing={augment?.routing ?? null}
-        pairs={augment?.pairs ?? fallbackPairs}
-        researcherRouting={augment?.researcherRouting ?? null}
-        testId="run-node-item"
-        t={t}
-      />
-      <CallList calls={doc.doc?.calls ?? []} testId="run-node-item-calls" t={t} />
+      {item.assessment && <Assessment assessment={item.assessment} items={items} onSelect={onSelect} t={t} />}
+      {doc.doc?.assessCalls && doc.doc.assessCalls.length > 0 && <CallList calls={doc.doc.assessCalls} testId="run-node-item-assess-calls" title={t[RSC.RUNS_NODE_ITEM_ASSESS_CALLS_LABEL]} t={t} />}
+      {doc.doc?.synthesizeCalls && doc.doc.synthesizeCalls.length > 0 && <CallList calls={doc.doc.synthesizeCalls} testId="run-node-item-synthesize-calls" title={t[RSC.RUNS_NODE_ITEM_SYNTHESIZE_CALLS_LABEL]} t={t} />}
+
+      {/* 조사를 생략한 아이템에는 라우팅 · 쌍이 없다. 빈 구역은 「라우터가 아무도 못 골랐다」로 읽히므로 보이지 않는다. */}
+      {!skipped && (
+        <>
+          <AugmentDetail
+            run={run}
+            routing={augment?.routing ?? null}
+            pairs={augment?.pairs ?? fallbackPairs}
+            researcherRouting={augment?.researcherRouting ?? null}
+            testId="run-node-item"
+            t={t}
+          />
+          <CallList calls={doc.doc?.calls ?? []} testId="run-node-item-calls" t={t} />
+        </>
+      )}
       <Section title={t[CONTEXT.RUNS_CONTEXT_LABEL]} testId="run-node-item-context">
         <ContextBox text={item.context || augment?.context} t={t} />
       </Section>

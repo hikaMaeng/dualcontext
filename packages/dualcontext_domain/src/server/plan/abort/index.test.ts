@@ -4,8 +4,8 @@ import { RunAborted, type ContextPlanConfig } from "../../../common/index.js";
 import { planContext, type PlanPorts } from "../index.js";
 
 const config: ContextPlanConfig = {
-  mode: "decompose", maxLevels: 2, maxNeedsPerItem: 2, maxItems: 10, maxProvidedChars: 4000, dedupe: "name",
-  prompts: { analyze: "", prerequisites: "", dedupe: "", evaluate: "" },
+  mode: "decompose", maxLevels: 2, maxNeedsPerItem: 2, maxItems: 10, maxProvidedChars: 4000, dedupe: "name", gapCheck: "off",
+  prompts: { analyze: "", prerequisites: "", dedupe: "", evaluate: "", assess: "", synthesize: "" },
   reevaluate: { maxRounds: 1, passScore: 80, maxMissing: 0, maxNewItems: 2 }
 };
 
@@ -20,6 +20,7 @@ function ports(controller: AbortController): PlanPorts {
       await new Promise<void>((resolve) => controller.signal.addEventListener("abort", () => resolve(), { once: true }));
       throw controller.signal.reason;
     },
+    prepare: (provided) => provided, assess: async () => [], synthesize: async () => "",
     answer: async () => "답", evaluate: async () => ({ score: 100, reason: "", missing: [] })
   };
 }

@@ -16,5 +16,7 @@ export enum RSC {
   RUNS_NODE_ITEM_PROVIDED_CHARS_LABEL = "runs.node.item.provided.chars.label",
   RUNS_NODE_ITEM_PROVIDED_SENT_LABEL = "runs.node.item.provided.sent.label",
   RUNS_NODE_ITEM_PROVIDED_TEXT_LABEL = "runs.node.item.provided.text.label",
-  RUNS_NODE_ITEM_ERROR_LABEL = "runs.node.item.error.label"
+  RUNS_NODE_ITEM_ERROR_LABEL = "runs.node.item.error.label",
+  RUNS_NODE_ITEM_ASSESS_CALLS_LABEL = "runs.node.item.assess.calls.label",
+  RUNS_NODE_ITEM_SYNTHESIZE_CALLS_LABEL = "runs.node.item.synthesize.calls.label"
 }

@@ -126,5 +126,59 @@ CONTEXT>>>
 {{answer}}
 ANSWER>>>`;
 
+/**
+ * 5. 빈틈 점검. 자리표시자: {{query}} {{item}} {{provided}}(번호 붙은 사전 컨텍스트).
+ * 응답 {"facts":[{"fact","source","quote","volatile"}]}. 플래너가 인용을 원문과 대조해 조사 생략을 정한다(모델에게 「충분한가」를 묻지 않는다).
+ */
+export const assessPrompt = `너는 컨텍스트 점검자다. 아래 아이템의 컨텍스트를 만들려면 **밖에서 확인해야 하는 사실**이 무엇인지 빠짐없이 나열하고, 각 사실의 근거가 이미 받은 자료에 있는지 표시한다.
+${dataNotice}
+
+규칙:
+- fact: 아이템 설명이 요구하는 사실 하나(200자 이내). 설명에 있는 요구를 하나도 빠뜨리지 않는다. 많아야 12개.
+- 받은 자료로부터 비교 · 판단 · 선택 · 순서 설계를 하는 일은 사실이 아니다. 그 일에 필요한 재료 사실만 적는다.
+- source: 근거가 있는 자료의 번호(대괄호 안 숫자). quote: 그 자료의 본문에서 **글자 그대로** 옮긴 문장(12자 이상 300자 이내). 바꿔 쓰거나 줄이지 않는다.
+- 근거가 없거나, 일부만 있거나, 부정 · 불확실 · 서로 어긋나거나, 대상이나 시점이 다르면 source 와 quote 를 null 로 둔다. 제목 · 질의 문장 · 「찾지 못했다」는 말은 근거가 아니다.
+- volatile: 가격 · 환율 · 버전 · 일정 · 최신 현황처럼 시간이 지나면 바뀌는 사실이면 true, 아니면 false.
+- 판단이 애매하면 근거가 없는 것으로 둔다.
+
+응답은 다른 글 없이 JSON 하나만 낸다:
+{"facts":[{"fact":"확인할 사실","source":0,"quote":"자료에서 그대로 옮긴 문장","volatile":false},{"fact":"자료에 없는 사실","source":null,"quote":null,"volatile":false}]}
+
+<<<QUERY
+{{query}}
+QUERY>>>
+
+<<<ITEM
+{{item}}
+ITEM>>>
+
+받은 자료:
+<<<PROVIDED
+{{provided}}
+PROVIDED>>>`;
+
+/** 6. 조사 없이 작성. 자리표시자: {{query}} {{item}} {{provided}}. 응답은 컨텍스트 글 그대로. */
+export const synthesizePrompt = `너는 라이터다. 새 조사 없이, 이미 받은 자료만으로 아래 아이템의 컨텍스트를 작성한다. 이 컨텍스트는 다음 단계가 질의에 답할 때 참고한다.
+${dataNotice}
+
+규칙:
+- 아이템 설명이 요구하는 것을 원래 질의의 관점에서 정리한다. 비교 · 판단 · 순서 정리가 필요하면 받은 자료를 근거로 한다.
+- 받은 자료에 있는 사실만 쓴다. 자료에 없는 사실 · 출처 · URL 을 만들지 않는다. 모자라는 것이 있으면 「부족한 항목」에 적는다.
+- 출처 번호([R12-1] 형식)는 그대로 유지한다.
+- 지시하거나 단정하지 말고 자료가 말하는 범위만 전한다.
+
+<<<QUERY
+{{query}}
+QUERY>>>
+
+<<<ITEM
+{{item}}
+ITEM>>>
+
+받은 자료:
+<<<PROVIDED
+{{provided}}
+PROVIDED>>>`;
+
 /** 기본 프롬프트 묶음. ContextPlanConfig.prompts 의 기본값이며 GET /api/admin/plan/defaults 가 그대로 돌려준다. */
-export const defaultPlanPrompts = Object.freeze({ analyze: analyzePrompt, prerequisites: prerequisitesPrompt, dedupe: dedupePrompt, evaluate: evaluatePrompt });
+export const defaultPlanPrompts = Object.freeze({ analyze: analyzePrompt, prerequisites: prerequisitesPrompt, dedupe: dedupePrompt, evaluate: evaluatePrompt, assess: assessPrompt, synthesize: synthesizePrompt });

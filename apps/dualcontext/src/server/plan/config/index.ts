@@ -19,6 +19,8 @@ export function defaultPlanConfig(): ContextPlanConfig {
     // 사전 컨텍스트 하나당 반영 글자 수. run 235 에서 깊은 의존성이 최종 컨텍스트를 35만 자로 부풀렸다(plan/provided).
     maxProvidedChars: 3000,
     dedupe: "llm",
+    // 사전 컨텍스트에 필요한 사실이 다 있는 아이템은 조사원 조사를 생략한다(docs/gap-design.md). 계획 모드에서만 쓴다.
+    gapCheck: "on",
     reevaluate: { maxRounds: 2, passScore: 80, maxMissing: 0, maxNewItems: 4 },
     prompts: { ...defaultPlanPrompts }
   };

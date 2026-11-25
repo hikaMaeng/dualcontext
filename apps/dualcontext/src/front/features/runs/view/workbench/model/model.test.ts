@@ -13,7 +13,7 @@ const round = (n: number, over: Partial<PlanRound> = {}): PlanRound => ({
 });
 const plan = (over: Partial<PlanTrace> = {}): PlanTrace => ({
   mode: "reevaluate",
-  limits: { maxLevels: 3, maxNeedsPerItem: 4, maxItems: 16, maxProvidedChars: 3000, dedupe: "name", reevaluate: { maxRounds: 2, passScore: 80, maxMissing: 0, maxNewItems: 4 } },
+  limits: { maxLevels: 3, maxNeedsPerItem: 4, maxItems: 16, maxProvidedChars: 3000, dedupe: "name", gapCheck: "on", reevaluate: { maxRounds: 2, passScore: 80, maxMissing: 0, maxNewItems: 4 } },
   items: [], levels: [], waves: [], rounds: [], stop: "passed", ms: 1, ...over
 });
 const answers = (after: Partial<Answers["after"]> = {}): Answers => ({ before: { text: "전", error: null, ms: 100 }, after: { text: "후", error: null, ms: 200, ...after } });

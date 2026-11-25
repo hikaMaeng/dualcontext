@@ -12,5 +12,11 @@ export enum RSC {
   PLAN_PROMPTS_DEDUPE_RESET_BUTTON = "plan.prompts.dedupe.reset.button",
   PLAN_PROMPTS_EVALUATE_LABEL = "plan.prompts.evaluate.label",
   PLAN_PROMPTS_EVALUATE_MESSAGE = "plan.prompts.evaluate.message",
-  PLAN_PROMPTS_EVALUATE_RESET_BUTTON = "plan.prompts.evaluate.reset.button"
+  PLAN_PROMPTS_EVALUATE_RESET_BUTTON = "plan.prompts.evaluate.reset.button",
+  PLAN_PROMPTS_ASSESS_LABEL = "plan.prompts.assess.label",
+  PLAN_PROMPTS_ASSESS_MESSAGE = "plan.prompts.assess.message",
+  PLAN_PROMPTS_ASSESS_RESET_BUTTON = "plan.prompts.assess.reset.button",
+  PLAN_PROMPTS_SYNTHESIZE_LABEL = "plan.prompts.synthesize.label",
+  PLAN_PROMPTS_SYNTHESIZE_MESSAGE = "plan.prompts.synthesize.message",
+  PLAN_PROMPTS_SYNTHESIZE_RESET_BUTTON = "plan.prompts.synthesize.reset.button"
 }

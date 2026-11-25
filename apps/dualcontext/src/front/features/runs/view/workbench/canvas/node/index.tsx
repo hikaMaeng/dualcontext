@@ -56,6 +56,7 @@ export function CanvasNode({ node, box, title, sub, meta, mark, label, selected,
       data-node-id={node.id}
       data-kind={node.kind}
       data-state={node.state}
+      data-research={node.item?.assessment?.outcome}
       data-selected={selected ? "true" : "false"}
       transform={`translate(${box.x},${box.y})`}
       className={cn("cursor-pointer outline-none [&:focus-visible>rect]:stroke-fg", dimmed && "opacity-40")}
