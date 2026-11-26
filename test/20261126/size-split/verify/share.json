@@ -1,0 +1,391 @@
+{
+  "at": "2026-11-26T12:46:23.087Z",
+  "origin": "http://127.0.0.1:18199",
+  "image": "sha256:957a99f1a7be787ede37e358f512d9ca292dc4eea6e4560c1219d55a353942f2",
+  "bundle": "93c0e4a64735d5e784132e03adbb840d7d7a1b3d27c712c82e27367fcf45b178  /app/dist/server/index.js",
+  "summary": {
+    "크기 없음": {
+      "id": 1,
+      "topCaps": [
+        33166,
+        33166,
+        33166
+      ],
+      "topTokens": [
+        13443,
+        13443,
+        13443
+      ],
+      "childCaps": [
+        33166,
+        33166
+      ],
+      "childTokens": [
+        13443,
+        13443
+      ],
+      "contextTokens": 40346,
+      "fits": []
+    },
+    "large": {
+      "id": 2,
+      "topCaps": [
+        3950,
+        3950,
+        3950
+      ],
+      "topTokens": [
+        3909,
+        3909,
+        3909
+      ],
+      "childCaps": [
+        33166,
+        33166
+      ],
+      "childTokens": [
+        13443,
+        13443
+      ],
+      "contextTokens": 11744,
+      "fits": [
+        [
+          "item:i3",
+          "output",
+          "cut"
+        ],
+        [
+          "item:i2",
+          "output",
+          "cut"
+        ],
+        [
+          "item:i1",
+          "output",
+          "cut"
+        ],
+        [
+          "fit",
+          "final",
+          "as-is"
+        ]
+      ]
+    },
+    "medium": {
+      "id": 3,
+      "topCaps": [
+        1283,
+        1283,
+        1283
+      ],
+      "topTokens": [
+        1243,
+        1243,
+        1243
+      ],
+      "childCaps": [
+        33166,
+        33166
+      ],
+      "childTokens": [
+        13443,
+        13443
+      ],
+      "contextTokens": 3746,
+      "fits": [
+        [
+          "item:i3",
+          "output",
+          "cut"
+        ],
+        [
+          "item:i2",
+          "output",
+          "cut"
+        ],
+        [
+          "item:i1",
+          "output",
+          "cut"
+        ],
+        [
+          "fit",
+          "final",
+          "as-is"
+        ]
+      ]
+    },
+    "small": {
+      "id": 4,
+      "topCaps": [
+        450,
+        450,
+        450
+      ],
+      "topTokens": [
+        445,
+        445,
+        445
+      ],
+      "childCaps": [
+        33166,
+        33166
+      ],
+      "childTokens": [
+        13443,
+        13443
+      ],
+      "contextTokens": 1352,
+      "fits": [
+        [
+          "item:i2",
+          "output",
+          "cut"
+        ],
+        [
+          "item:i3",
+          "output",
+          "cut"
+        ],
+        [
+          "item:i1",
+          "output",
+          "cut"
+        ],
+        [
+          "fit",
+          "final",
+          "as-is"
+        ]
+      ]
+    }
+  },
+  "passed": 22,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "크기 없음: 실행 성공, 1차 3개와 2차 2개",
+      "ok": true,
+      "actual": [
+        "ok",
+        3,
+        2
+      ],
+      "expected": [
+        "ok",
+        3,
+        2
+      ]
+    },
+    {
+      "name": "large: 실행 성공, 1차 3개와 2차 2개",
+      "ok": true,
+      "actual": [
+        "ok",
+        3,
+        2
+      ],
+      "expected": [
+        "ok",
+        3,
+        2
+      ]
+    },
+    {
+      "name": "large: 1차 상한 = 12000 / 3 - 50",
+      "ok": true,
+      "actual": [
+        3950,
+        3950,
+        3950
+      ],
+      "expected": [
+        3950,
+        3950,
+        3950
+      ]
+    },
+    {
+      "name": "large: 1차 글 ≤ 자기 상한(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "large: 2차 상한은 크기 인자가 없을 때와 같다",
+      "ok": true,
+      "actual": [
+        33166,
+        33166
+      ],
+      "expected": [
+        33166,
+        33166
+      ]
+    },
+    {
+      "name": "large: 이어 붙인 최종 컨텍스트 ≤ 12000",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "large: 최종 맞춤은 손대지 않는다(만들 때 나눴다)",
+      "ok": true,
+      "actual": [
+        "as-is",
+        null
+      ],
+      "expected": [
+        "as-is",
+        null
+      ]
+    },
+    {
+      "name": "large: 1차 아이템마다 크기를 지킨 맞춤 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "medium: 실행 성공, 1차 3개와 2차 2개",
+      "ok": true,
+      "actual": [
+        "ok",
+        3,
+        2
+      ],
+      "expected": [
+        "ok",
+        3,
+        2
+      ]
+    },
+    {
+      "name": "medium: 1차 상한 = 4000 / 3 - 50",
+      "ok": true,
+      "actual": [
+        1283,
+        1283,
+        1283
+      ],
+      "expected": [
+        1283,
+        1283,
+        1283
+      ]
+    },
+    {
+      "name": "medium: 1차 글 ≤ 자기 상한(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "medium: 2차 상한은 크기 인자가 없을 때와 같다",
+      "ok": true,
+      "actual": [
+        33166,
+        33166
+      ],
+      "expected": [
+        33166,
+        33166
+      ]
+    },
+    {
+      "name": "medium: 이어 붙인 최종 컨텍스트 ≤ 4000",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "medium: 최종 맞춤은 손대지 않는다(만들 때 나눴다)",
+      "ok": true,
+      "actual": [
+        "as-is",
+        null
+      ],
+      "expected": [
+        "as-is",
+        null
+      ]
+    },
+    {
+      "name": "medium: 1차 아이템마다 크기를 지킨 맞춤 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "small: 실행 성공, 1차 3개와 2차 2개",
+      "ok": true,
+      "actual": [
+        "ok",
+        3,
+        2
+      ],
+      "expected": [
+        "ok",
+        3,
+        2
+      ]
+    },
+    {
+      "name": "small: 1차 상한 = 1500 / 3 - 50",
+      "ok": true,
+      "actual": [
+        450,
+        450,
+        450
+      ],
+      "expected": [
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "name": "small: 1차 글 ≤ 자기 상한(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "small: 2차 상한은 크기 인자가 없을 때와 같다",
+      "ok": true,
+      "actual": [
+        33166,
+        33166
+      ],
+      "expected": [
+        33166,
+        33166
+      ]
+    },
+    {
+      "name": "small: 이어 붙인 최종 컨텍스트 ≤ 1500",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "small: 최종 맞춤은 손대지 않는다(만들 때 나눴다)",
+      "ok": true,
+      "actual": [
+        "as-is",
+        null
+      ],
+      "expected": [
+        "as-is",
+        null
+      ]
+    },
+    {
+      "name": "small: 1차 아이템마다 크기를 지킨 맞춤 기록",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ]
+}

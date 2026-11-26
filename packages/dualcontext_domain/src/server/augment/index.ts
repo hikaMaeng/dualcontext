@@ -14,7 +14,12 @@ export type AugmentPorts = SelectPorts & {
   selectProcedures: (query: string, researcher: Researcher, candidates: Procedure[]) => Promise<Selection<Procedure>>;
   collect: (researcher: Researcher, query: string) => Promise<Material[]>;
   /** provided 는 사전 컨텍스트(계획기가 앞 아이템에서 만든 것). 없으면 undefined 로 부른다(기존 라이터와 호환). */
-  writer: { mode: WriterMode; write: (query: string, pairs: Pair[], provided?: Provided[]) => Promise<string> | string };
+  writer: {
+    mode: WriterMode;
+    write: (query: string, pairs: Pair[], provided?: Provided[]) => Promise<string> | string;
+    /** 라이터가 취합하기 전에 자료를 예산에 맞춘다. **모든 쌍을 한 번에** 받는다(쌍별 호출에서도 조사원 수를 알아야 한다). 반환하는 pairs 는 원본 그대로다. */
+    limit?: (pairs: Pair[], provided?: Provided[]) => Pair[];
+  };
 };
 
 /** 조사원 한 곳에서 모으는 자료의 상한(여러 질의로 모은 것을 합쳐도 컨텍스트가 길어지지 않게 한다). */
@@ -115,6 +120,7 @@ export async function augmentQuery(query: string, ports: AugmentPorts, provided?
   const useful = pairsUseful || providedUseful;
   // 웹 검색 쌍은 큐레이션 쌍 뒤에 둔다(라이터가 별도 섹션으로 다룬다). 반환하는 pairs 의 순서는 그대로다.
   const ordered = webLast(pairs);
+  const sent = useful && ports.writer.limit ? ports.writer.limit(ordered, given) : ordered;
   let context: string;
   let calls: number;
   if (!useful) {
@@ -127,11 +133,11 @@ export async function augmentQuery(query: string, ports: AugmentPorts, provided?
   } else if (ports.writer.mode === "per_pair") {
     // 쌍별 호출도 각 호출이 사전 컨텍스트를 받는다(쌍 하나만 보는 LLM 라이터도 앞 아이템을 반영해야 한다).
     // 쌍마다 호출은 서로 의존이 없으므로 병렬로 돌고 결과는 쌍 순서로 이어 붙인다.
-    const parts = await settleAll(ordered.map(async (pair) => (given ? ports.writer.write(query, [pair], given) : ports.writer.write(query, [pair]))));
+    const parts = await settleAll(sent.map(async (pair) => (given ? ports.writer.write(query, [pair], given) : ports.writer.write(query, [pair]))));
     context = mergeContexts(query, parts);
     calls = pairs.length;
   } else {
-    context = await (given ? ports.writer.write(query, ordered, given) : ports.writer.write(query, ordered));
+    context = await (given ? ports.writer.write(query, sent, given) : ports.writer.write(query, sent));
     calls = 1;
   }
 

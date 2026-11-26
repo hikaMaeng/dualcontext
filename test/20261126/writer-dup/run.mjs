@@ -14,7 +14,7 @@ const container = "dualcontext-budget-test";
 const stubPort = 18198;
 const base = `${origin}/api/admin`;
 const window = 4000;
-const inputLimit = 3667; // 창 4000 − 추론 몫 333 (docs/context-budget.md 의 몫 표)
+const inputLimit = 3670; // 창 4000 − 추론 몫 330 (docs/context-budget.md 의 몫 표)
 
 const require = createRequire(new URL("../../../packages/tokenizer/package.json", import.meta.url));
 const { Tokenizer } = require("@huggingface/tokenizers");
@@ -89,7 +89,7 @@ try {
   check("실행 성공", [run.status, run.error], ["ok", null]);
   check("조사원 하나에 분석 관점 둘(쌍 2개, 같은 조사원)", [run.pairs.length, new Set(run.pairs.map((pair) => pair.researcher)).size, new Set(run.pairs.map((pair) => pair.procedure)).size], [2, 1, 2]);
   const gathered = run.usage.materials.reduce((sum, entry) => sum + entry.tokens, 0);
-  check("모은 자료가 자료 몫(2833)보다 크다", gathered > 2833, true);
+  check("모은 자료가 조사원 몫(2515)보다 크다", gathered > 2515, true);
   check("서버가 라이터 프롬프트를 받았다(1번)", writerPrompts.length, 1);
   const prompt = writerPrompts[0] ?? "";
   const lines = prompt.split("\n").filter((line) => line.startsWith("- [출처: "));

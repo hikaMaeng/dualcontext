@@ -30,6 +30,7 @@ export function FitList({ fits, name, testId, t }: ListProps) {
       {fits.map((fit, index) => (
         <li key={`${fit.node}-${fit.kind}-${index}`} data-testid="budget-fit" data-node={fit.node} data-kind={fit.kind} data-method={fit.method} data-before={fit.before} data-after={fit.after} data-cap={fit.cap} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded border border-line px-2 py-1">
           <strong>{name ? name(fit.node) : fit.node}</strong>
+          {fit.researcher !== undefined && <span data-testid="budget-fit-researcher">{fit.researcher}</span>}
           <span className="text-muted">{kindText(fit.kind, t)} · {methodText(fit.method, t)}</span>
           <span className="tabular-nums">{formatCount(fit.before)} → {formatCount(fit.after)}</span>
           <span className="tabular-nums text-muted">{t[RSC.BUDGET_CAP_LABEL]} {formatCount(fit.cap)}</span>

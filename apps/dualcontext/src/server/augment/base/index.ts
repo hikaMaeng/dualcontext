@@ -1,5 +1,5 @@
 import type pg from "pg";
-import { augmentQuery, materialsCap, trimMaterials, type AugmentPorts, type Provided, type SourceLabeler } from "dualcontext_domain/server";
+import { augmentQuery, inputShare, trimMaterials, type AugmentPorts, type Provided, type SourceLabeler } from "dualcontext_domain/server";
 import { listProceduresOf } from "../../admin/procedures/index.js";
 import { listResearchers } from "../../admin/researchers/index.js";
 import { collect } from "../../collect/index.js";
@@ -54,22 +54,20 @@ export async function augment(deps: Deps, query: string, writerId?: number, prov
     writer: {
       mode: writer.mode,
       // 쌍 하나만 받는 호출(per_pair)은 그 조사원의 몫이다.
+      // 라이터가 취합하기 전에 조사원마다의 출력을 몫에 맞춰 자른다(템플릿 · 모델 라이터 공통). 실행 로그의 자료(pairs)는 자르지 않는다.
+      limit: (pairs, given) => {
+        const limits = deps.budget?.limits;
+        if (!limits) return pairs;
+        const node = usageScope().node ?? "query";
+        // 이 노드의 조사원 예산 = 입력 예산 / (1 + 이번에 받는 의존 글 수). 조사원 하나의 몫 = 그것 / 선정된 조사원 수.
+        const result = trimMaterials(pairs, inputShare(limits, (given ?? []).length), countTokens);
+        for (const { name, before, after } of result.cut) deps.budget?.record({ node, kind: "materials", researcher: name, cap: result.share, before, after, method: "trimmed", attempts: 0, keys: { total: 0, kept: 0 }, priority: { total: 0, kept: 0 }, added: 0 });
+        return result.pairs;
+      },
       write: (text, pairs, given) => {
-        // 모델 라이터만: 자료가 이번 호출의 창에 남은 몫을 넘으면 줄인다(창 때문에 필요한 제약). 템플릿 라이터는 프롬프트가 없으므로 줄이지 않는다.
-        // 실행 로그의 자료(pairs)는 줄이지 않는다.
-        const limits = writer.usesModel ? deps.budget?.limits : null;
-        let sent = pairs;
-        if (limits) {
-          const node = usageScope().node ?? "query";
-          const provided = (given ?? []).reduce((sum, entry) => sum + countTokens(entry.context), 0);
-          const cap = materialsCap(limits, provided, deps.budget?.capOf(node));
-          const trimmed = trimMaterials(pairs, cap, text, countTokens);
-          if (trimmed.trimmed) {
-            sent = trimmed.pairs;
-            deps.budget?.record({ node, kind: "materials", cap, before: trimmed.before, after: trimmed.after, method: "trimmed", attempts: 0, keys: { total: 0, kept: 0 }, priority: { total: 0, kept: 0 }, added: 0 });
-          }
-        }
-        return withUsage({ stage: "writer", ...(pairs.length === 1 ? { researcher: pairs[0].researcher.name } : {}) }, () => writer.write(text, sent, given));
+        // 노드의 출력 상한은 라이터에게 먼저 알린다. 지켰는지는 만든 뒤 세어 보고 넘으면 맞춘다(fit).
+        const output = deps.budget?.capOf(usageScope().node ?? "query");
+        return withUsage({ stage: "writer", ...(pairs.length === 1 ? { researcher: pairs[0].researcher.name } : {}) }, () => writer.write(text, pairs, given, output));
       }
     }
   };

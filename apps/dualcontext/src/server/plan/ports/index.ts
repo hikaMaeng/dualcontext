@@ -5,6 +5,7 @@ import { augment, type Deps } from "../../augment/base/index.js";
 import { recordModel, type NodeSink } from "../calls/index.js";
 import { parseAnalyze, parseAssess, parseDedupe, parseEvaluate, parsePrerequisites, parseSynthesis } from "../parse/index.js";
 import { stripProvidedSections } from "../provided/index.js";
+import { outputLimitNote } from "../../writer/index.js";
 import { prepareProvided, type ProvidedLimit } from "../provided/index.js";
 import { fitOutput } from "../../fit/index.js";
 import { usageScope, withUsage } from "../../tokens/scope/index.js";
@@ -130,7 +131,8 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
     async synthesize(query, item, prepared, ref) {
       record.builds.delete(buildKey(item));
       const rec = recordModel(deps.model, "synthesize");
-      const prompt = fillPlanPrompt(prompts.synthesize, { query, item: itemQuery(item), provided: numbered(prepared) });
+      const filled = fillPlanPrompt(prompts.synthesize, { query, item: itemQuery(item), provided: numbered(prepared) });
+      const prompt = ref?.cap === undefined ? filled : `${filled}\n\n${outputLimitNote(ref.cap)}`;
       try {
         let context = await withUsage(itemTags("synthesize", ref?.item), () => generate(() => rec.model.chat(prompt), parseSynthesis));
         context = await fitItem(context, item, ref);

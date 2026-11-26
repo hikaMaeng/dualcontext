@@ -99,12 +99,12 @@ async function augmentOnce(deps: Deps, query: string, options: RunAugmentOptions
     // classic: 증강 한 번의 모델 호출(라우팅 · 프로시저 · 라이터)을 classic 노드로 남긴다. 라우팅 · 쌍 · 컨텍스트는 실행 행에 있다.
     const rec = recordModel(deps.model);
     try {
-      // 단일 노드는 의존하는 쪽이 없으므로 의존 글을 받는 몫(root)이 상한이다. 라이터가 자료 몫을 정할 때 읽으므로 만들기 전에 남긴다.
+      // 단일 노드는 읽는 쪽이 없으므로 노드의 출력 상한(node)이 상한이다. 라이터에게 알려야 하므로 만들기 전에 남긴다.
       const limits = deps.budget?.limits;
-      if (limits) deps.budget?.cap(runNodeKey.classic, limits.root);
+      if (limits) deps.budget?.cap(runNodeKey.classic, limits.node);
       const result = await withUsage({ node: runNodeKey.classic }, () => engine.augment({ ...deps, model: rec.model }, query, options.writerId));
       if (deps.budget && limits && result.context.trim() !== "") {
-        const fitted = await fitOutput({ model: deps.model, budget: deps.budget, ...(options.onNode ? { onNode: options.onNode } : {}) }, { node: runNodeKey.classic, kind: "output", text: result.context, cap: limits.root, query });
+        const fitted = await fitOutput({ model: deps.model, budget: deps.budget, ...(options.onNode ? { onNode: options.onNode } : {}) }, { node: runNodeKey.classic, kind: "output", text: result.context, cap: limits.node, query });
         if (fitted !== result.context) return { result: { ...result, context: fitted }, plan: null };
       }
       return { result, plan: null };

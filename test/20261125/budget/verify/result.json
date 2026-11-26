@@ -1,9 +1,9 @@
 {
-  "at": "2026-11-26T12:25:30.776Z",
+  "at": "2026-11-26T12:49:05.235Z",
   "origin": "http://127.0.0.1:18199",
-  "image": "sha256:bee6d3c842a3f3beca41a73717a5e53312d5c0a223011aa67ce6a10dd032598e",
+  "image": "sha256:957a99f1a7be787ede37e358f512d9ca292dc4eea6e4560c1219d55a353942f2",
   "bundle": [
-    "c280d35217828ff47a48d8c296c9ef99ac5e88f56775c1e18e9be325e892395a  /app/dist/server/index.js"
+    "93c0e4a64735d5e784132e03adbb840d7d7a1b3d27c712c82e27367fcf45b178  /app/dist/server/index.js"
   ],
   "passed": 99,
   "failed": 0,
@@ -47,8 +47,8 @@
     {
       "name": "classic(크기 없음): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 7294,
-      "expected": 7294
+      "actual": 7345,
+      "expected": 7345
     },
     {
       "name": "classic(크기 없음): 채팅 출력 합 = 가짜 서버 원장",
@@ -86,19 +86,15 @@
       "actual": [
         [
           "frame",
-          2000
+          1000
         ],
         [
           "input",
           142000
         ],
         [
-          "materials",
-          6250
-        ],
-        [
           "node",
-          33750
+          41500
         ],
         [
           "reasoning",
@@ -106,11 +102,11 @@
         ],
         [
           "reserve",
-          50000
+          49500
         ],
         [
           "root",
-          100000
+          99500
         ],
         [
           "window",
@@ -120,19 +116,15 @@
       "expected": [
         [
           "frame",
-          2000
+          1000
         ],
         [
           "input",
           142000
         ],
         [
-          "materials",
-          6250
-        ],
-        [
           "node",
-          33750
+          41500
         ],
         [
           "reasoning",
@@ -140,11 +132,11 @@
         ],
         [
           "reserve",
-          50000
+          49500
         ],
         [
           "root",
-          100000
+          99500
         ],
         [
           "window",
@@ -156,10 +148,10 @@
       "name": "classic(크기 없음): 상한 표",
       "ok": true,
       "actual": {
-        "classic": 100000
+        "classic": 41500
       },
       "expected": {
-        "classic": 100000
+        "classic": 41500
       }
     },
     {
@@ -225,8 +217,8 @@
     {
       "name": "classic(small): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 16590,
-      "expected": 16590
+      "actual": 16641,
+      "expected": 16641
     },
     {
       "name": "classic(small): 채팅 출력 합 = 가짜 서버 원장",
@@ -387,14 +379,14 @@
     {
       "name": "decompose(창 8000): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 129486,
-      "expected": 129486
+      "actual": 128273,
+      "expected": 128273
     },
     {
       "name": "decompose(창 8000): 채팅 출력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 73091,
-      "expected": 73091
+      "actual": 70577,
+      "expected": 70577
     },
     {
       "name": "decompose(창 8000): 단계 fit 의 요청 수 = 축약 프롬프트 수",
@@ -421,23 +413,23 @@
       ]
     },
     {
-      "name": "decompose: 창 8000 의 몫(자기 1/3 · 의존 2/3)",
+      "name": "decompose: 창 8000 의 몫(출력 여유 33% · 틀 · 입력 예산)",
       "ok": true,
       "actual": [
         8000,
-        2666,
-        5334,
-        666,
-        7334,
-        1334
+        2640,
+        5030,
+        660,
+        7340,
+        1980
       ],
       "expected": [
         8000,
-        2666,
-        5334,
-        666,
-        7334,
-        1334
+        2640,
+        5030,
+        660,
+        7340,
+        1980
       ]
     },
     {
@@ -447,59 +439,59 @@
       "expected": true
     },
     {
-      "name": "decompose: 의존 글 하나의 상한 = 의존 몫(root) / 의존 수(6)",
+      "name": "decompose: 의존 글 하나의 상한 = 입력 예산 / (1 + 의존 수 6)",
       "ok": true,
       "actual": [
-        889,
-        889,
-        889,
-        889,
-        889,
-        889
+        718,
+        718,
+        718,
+        718,
+        718,
+        718
       ],
       "expected": [
-        889,
-        889,
-        889,
-        889,
-        889,
-        889
+        718,
+        718,
+        718,
+        718,
+        718,
+        718
       ]
     },
     {
-      "name": "decompose: 최상위 아이템의 상한 = min(자기 천장(의존 없으면 root, 있으면 node), root / 최상위 수)",
+      "name": "decompose: 최상위 아이템의 상한 = min(node, root / 최상위 수)",
       "ok": true,
       "actual": [
-        1334,
-        2667
+        1980,
+        1980
       ],
       "expected": [
-        1334,
-        2667
+        1980,
+        1980
       ]
     },
     {
       "name": "decompose: 상한 표(budget.caps)가 아이템의 cap 과 같다",
       "ok": true,
       "actual": [
-        1334,
-        2667,
-        889,
-        889,
-        889,
-        889,
-        889,
-        889
+        1980,
+        1980,
+        718,
+        718,
+        718,
+        718,
+        718,
+        718
       ],
       "expected": [
-        1334,
-        2667,
-        889,
-        889,
-        889,
-        889,
-        889,
-        889
+        1980,
+        1980,
+        718,
+        718,
+        718,
+        718,
+        718,
+        718
       ]
     },
     {
@@ -545,7 +537,7 @@
       "expected": true
     },
     {
-      "name": "decompose: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(7334)를 넘지 않는다(원본 토크나이저)",
+      "name": "decompose: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(7340)를 넘지 않는다(원본 토크나이저)",
       "ok": true,
       "actual": 0,
       "expected": 0
@@ -611,7 +603,7 @@
       "expected": true
     },
     {
-      "name": "호출 전 검사: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(3667)를 넘지 않는다(원본 토크나이저)",
+      "name": "호출 전 검사: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(3670)를 넘지 않는다(원본 토크나이저)",
       "ok": true,
       "actual": 0,
       "expected": 0
@@ -637,14 +629,14 @@
     {
       "name": "자료 몫(모델 라이터, 창 4000): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 18206,
-      "expected": 18206
+      "actual": 14362,
+      "expected": 14362
     },
     {
       "name": "자료 몫(모델 라이터, 창 4000): 채팅 출력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 13372,
-      "expected": 13372
+      "actual": 8766,
+      "expected": 8766
     },
     {
       "name": "자료 몫(모델 라이터, 창 4000): 단계 fit 의 요청 수 = 축약 프롬프트 수",
@@ -677,17 +669,17 @@
       "expected": true
     },
     {
-      "name": "자료 몫: 모델 라이터는 창에 남은 몫(2833)으로 줄인다",
+      "name": "자료 몫: 모델 라이터는 조사원 몫(2515)으로 줄인다",
       "ok": true,
       "actual": [
         [
-          2833,
+          2515,
           true
         ]
       ],
       "expected": [
         [
-          2833,
+          2515,
           true
         ]
       ]
@@ -719,14 +711,14 @@
     {
       "name": "자료 몫(템플릿 라이터, 창 4000): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 6852,
-      "expected": 6852
+      "actual": 4810,
+      "expected": 4810
     },
     {
       "name": "자료 몫(템플릿 라이터, 창 4000): 채팅 출력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 2678,
-      "expected": 2678
+      "actual": 1016,
+      "expected": 1016
     },
     {
       "name": "자료 몫(템플릿 라이터, 창 4000): 단계 fit 의 요청 수 = 축약 프롬프트 수",
@@ -753,10 +745,20 @@
       ]
     },
     {
-      "name": "자료 몫: 템플릿 라이터는 프롬프트가 없으므로 줄이지 않는다",
+      "name": "자료 몫: 템플릿 라이터도 조사원 몫(2515)으로 자른다(2026-11-26 조사원별 몫)",
       "ok": true,
-      "actual": 0,
-      "expected": 0
+      "actual": [
+        [
+          2515,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          2515,
+          true
+        ]
+      ]
     },
     {
       "name": "자료 몫: 템플릿 글은 노드 상한을 넘으면 맞춘다",
@@ -896,5 +898,5 @@
     "guarded": 4,
     "off": 7
   },
-  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13863 output_tokens=10010 embedding_tokens=24"
+  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13913 output_tokens=10010 embedding_tokens=24"
 }

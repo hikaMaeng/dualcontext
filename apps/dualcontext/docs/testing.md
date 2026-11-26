@@ -117,6 +117,14 @@ docker compose -p dualcrawltest down
 
 계획 `tests/plans/size-split-20261126.md`, 보고 `tests/reports/size-split/`. 단위 시험: 도메인 `budget`, 앱 `mcp/tools/augment/envelope`. 격리 인스턴스 검사: `test/20261126/size-split/run.mjs <서버> <표지>`.
 
+## 노드 예산 명세
+
+계획 `tests/plans/node-budget-20261126.md`, 보고 `tests/reports/node-budget/`. 단위 시험: 도메인 `budget` · `plan`, 앱 `writer`. 격리 인스턴스 검사: `test/20261126/node-budget/run.mjs <서버> <표지>`.
+
+## 조사원별 몫
+
+계획 · 보고는 노드 예산 명세와 같은 문서다. 격리 인스턴스 검사: `test/20261126/researcher-share/run.mjs <서버> <표지>`.
+
 ## 최종 축약의 표기 손실
 
 계획 `tests/plans/final-fit-loss-20261126.md`, 보고 `tests/reports/final-fit-loss/`. 저장된 실행의 판정 재현과 손실 측정: `test/20261126/fitloss/run.mjs <실행 번호>`.

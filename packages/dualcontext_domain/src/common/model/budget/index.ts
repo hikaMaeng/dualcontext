@@ -17,14 +17,12 @@ export const minContextTokens = 4_000;
 export const maxContextTokens = 4_000_000;
 
 /**
- * 창 하나에서 나눠 쓰는 몫(토큰). 상한은 호출이 창 안에서 끝나는 데 필요한 것만 둔다.
- * reserve = 노드가 자기 일(틀 · 자료 · 출력 · 추론)에 쓰는 몫, root = 의존 글을 받는 몫(창 - reserve),
- * node = 의존이 있는 노드의 출력 상한, materials = 라이터에 건네는 조사 자료의 최소 보장 몫,
- * reasoning · frame = 추론과 프롬프트 틀에 비워 두는 몫, input = 어떤 호출의 프롬프트도 넘으면 안 되는 크기(창 - reasoning).
+ * 노드의 라이터 창을 나눈 몫(토큰). 창 = frame(프롬프트 틀) + reserve(출력 여유, 추론 포함) + root(조사원 결과와 의존 컨텍스트의 입력 예산).
+ * node = 노드 글 하나의 출력 상한(reserve - reasoning), input = 어떤 호출의 프롬프트도 넘으면 안 되는 크기(창 - reasoning).
  */
-export type BudgetLimits = { window: number; reserve: number; root: number; node: number; materials: number; reasoning: number; frame: number; input: number };
+export type BudgetLimits = { window: number; reserve: number; root: number; node: number; reasoning: number; frame: number; input: number };
 
-/** 노드 하나의 상한. cap = 이 노드가 만드는 컨텍스트의 상한, share = 이 노드가 받는 사전 컨텍스트 하나의 상한. */
+/** 노드 하나의 상한. cap = 이 노드가 만드는 컨텍스트의 상한, share = 이 노드의 조사원 결과 몫이자 사전 컨텍스트 하나의 상한. */
 export type NodeCap = { cap: number; share: number };
 
 /**
@@ -41,6 +39,8 @@ export type KeyCount = { total: number; kept: number };
 export type FitReport = {
   node: string;
   kind: FitKind;
+  /** 조사원 하나의 출력을 자른 기록(kind = materials)의 조사원 이름. 이때 cap 은 그 조사원의 몫이다. */
+  researcher?: string;
   cap: number;
   before: number;
   after: number;

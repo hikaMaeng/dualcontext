@@ -3,6 +3,7 @@
 // 사용: node test/20261125/budget/run.mjs http://127.0.0.1:18199   (컨테이너 이름 dualcontext-budget-test)
 // 결과: test/20261125/budget/verify/result.json
 // 2026-11-26: 상한을 창 때문에 필요한 최소한으로 바꾼 뒤의 기대값(docs/context-budget.md 의 몫 표)과 라우터 판정 계측 검사를 더했다.
+// 2026-11-26(2): 노드 창 = 틀 + 출력 여유 33% + 입력 예산, 입력 예산은 조사원 : 의존 글 = 1 : 1 로 나눈다(사용자 명세)에 맞춰 기대값을 바꿨다.
 import { execFile, execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -144,8 +145,8 @@ try {
 
   // ── 1. classic, 기본 창(150000), 크기 인자 없음: 상한은 root(100000)이고 글은 그대로
   const plain = await runOnce("classic(크기 없음)", { query: "장비 보증 기간과 연장 비용은 어떻게 판단하나?", mode: "classic" });
-  check("classic(크기 없음): 150k 창의 몫(설계 표 그대로)", Object.entries(plain.budget.limits).sort(), Object.entries({ window: 150000, reserve: 50000, root: 100000, reasoning: 8000, frame: 2000, input: 142000, materials: 6250, node: 33750 }).sort());
-  check("classic(크기 없음): 상한 표", plain.budget.caps, { classic: 100000 });
+  check("classic(크기 없음): 150k 창의 몫(설계 표 그대로)", Object.entries(plain.budget.limits).sort(), Object.entries({ window: 150000, reserve: 49500, root: 99500, reasoning: 8000, frame: 1000, input: 142000, node: 41500 }).sort());
+  check("classic(크기 없음): 상한 표", plain.budget.caps, { classic: 41500 });
   check("classic(크기 없음): 맞춘 기록 없음(창 안)", plain.budget.fits, []);
   check("classic(크기 없음): 줄이지 않았으므로 원문 없음 · 축약 호출 없음", [plain.budget.original, fitPrompts.length], [undefined, 0]);
   const plainTokens = count(plain.context);
@@ -176,13 +177,13 @@ try {
   await setWindow(8000);
   const planned = await runOnce("decompose(창 8000)", { query: "장비 보증 기간과 연장 비용은 어떻게 판단하나?", mode: "decompose", plan: { gapCheck: "off", maxLevels: 2, maxNeedsPerItem: needsOf, maxItems: 12 } });
   const limits = planned.budget.limits;
-  check("decompose: 창 8000 의 몫(자기 1/3 · 의존 2/3)", [limits.window, limits.reserve, limits.root, limits.reasoning, limits.input, limits.node], [8000, 2666, 5334, 666, 7334, 1334]);
+  check("decompose: 창 8000 의 몫(출력 여유 33% · 틀 · 입력 예산)", [limits.window, limits.reserve, limits.root, limits.reasoning, limits.input, limits.node], [8000, 2640, 5030, 660, 7340, 1980]);
   const items = planned.plan.items;
   const tops = items.filter((item) => item.top);
   const parent = items.find((item) => item.needs.length === needsOf);
   check("decompose: 의존 6개인 아이템이 있다", Boolean(parent), true);
-  check("decompose: 의존 글 하나의 상한 = 의존 몫(root) / 의존 수(6)", parent.needs.map((id) => items.find((item) => item.id === id).cap), parent.needs.map(() => Math.floor(limits.root / needsOf)));
-  check("decompose: 최상위 아이템의 상한 = min(자기 천장(의존 없으면 root, 있으면 node), root / 최상위 수)", tops.map((item) => item.cap), tops.map((item) => Math.min(item.needs.length === 0 ? limits.root : limits.node, Math.floor(limits.root / tops.length))));
+  check("decompose: 의존 글 하나의 상한 = 입력 예산 / (1 + 의존 수 6)", parent.needs.map((id) => items.find((item) => item.id === id).cap), parent.needs.map(() => Math.floor(limits.root / (needsOf + 1))));
+  check("decompose: 최상위 아이템의 상한 = min(node, root / 최상위 수)", tops.map((item) => item.cap), tops.map(() => Math.min(limits.node, Math.floor(limits.root / tops.length))));
   check("decompose: 상한 표(budget.caps)가 아이템의 cap 과 같다", items.map((item) => planned.budget.caps[`item:${item.id}`]), items.map((item) => item.cap));
   const over = items.filter((item) => item.status === "built" && count(item.context) > item.cap);
   check("decompose: 만들어진 모든 아이템 컨텍스트 ≤ 자기 상한(원본 토크나이저)", over.map((item) => `${item.id}:${count(item.context)}>${item.cap}`), []);
@@ -192,14 +193,14 @@ try {
   check("decompose: 라이터가 받는 자료는 자료 몫 안으로 줄여 전달(trimmed 기록은 자료 몫을 넘지 않는다)", planned.budget.fits.filter((entry) => entry.kind === "materials" && entry.after > entry.cap).length, 0);
   const nodeDoc = await call("GET", `/runs/${planned.id}/nodes/${encodeURIComponent(`item:${parent.needs[0]}`)}`);
   check("decompose: 줄인 아이템 노드에 축약 호출이 남는다", nodeDoc.fitCalls?.length > 0 && nodeDoc.fitCalls.every((entry) => entry.purpose === "fit"), true);
-  check("decompose: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(7334)를 넘지 않는다(원본 토크나이저)", served.filter((entry) => entry.kind !== "embedding" && entry.tokens > 7334).length, 0);
+  check("decompose: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(7340)를 넘지 않는다(원본 토크나이저)", served.filter((entry) => entry.kind !== "embedding" && entry.tokens > 7340).length, 0);
 
   // ── 4. 호출 전 검사: 창(4000)보다 큰 프롬프트는 서버로 보내지 않는다(라이터 호출이 막히고 기본 조립으로 대체된다)
   await setWindow(4000);
   const hugeQuery = `장비 보증 기간 ${"보증 연장 조건과 비용 ".repeat(1500)}`;
   const guarded = await runOnce("호출 전 검사(창 4000)", { query: hugeQuery, mode: "classic" });
-  check("호출 전 검사: 입력 한도를 넘는 라이터 프롬프트는 막혀 대체 조립 표지가 컨텍스트에 남는다", /over the input limit of 3667 \(context window 4000\)/.test(guarded.context), true);
-  check("호출 전 검사: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(3667)를 넘지 않는다(원본 토크나이저)", served.filter((entry) => entry.kind !== "embedding" && entry.tokens > 3667).length, 0);
+  check("호출 전 검사: 입력 한도를 넘는 라이터 프롬프트는 막혀 대체 조립 표지가 컨텍스트에 남는다", /over the input limit of 3670 \(context window 4000\)/.test(guarded.context), true);
+  check("호출 전 검사: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(3670)를 넘지 않는다(원본 토크나이저)", served.filter((entry) => entry.kind !== "embedding" && entry.tokens > 3670).length, 0);
 
   // ── 4b. 라이터 자료: 모델 라이터만, 창에 남은 몫을 넘을 때만 줄인다. 템플릿 라이터는 줄이지 않는다.
   execFileSync("docker", ["exec", container, "sh", "-c", 'node -e \'const fs=require("fs"),d=process.env.DUALCONTEXT_DATA_DIR+"/bigdocs";fs.mkdirSync(d,{recursive:true});for(let f=1;f<=12;f++)fs.writeFileSync(d+"/doc"+f+".md",Array.from({length:60},(_,i)=>"장비 보증 문서 "+f+" 항목 "+i+": 보증 값 "+"3141592653589793238462643383279".repeat(3)+f+"-"+i+".").join("\\n"))\'']);
@@ -211,14 +212,14 @@ try {
   const modelWriter = await runOnce("자료 몫(모델 라이터, 창 4000)", writerQuery);
   const gathered = modelWriter.usage.materials.reduce((total, entry) => total + entry.tokens, 0);
   const trimmed = modelWriter.budget.fits.filter((entry) => entry.kind === "materials");
-  // materialsCap = max(166, 3667 − 166(틀) − 0(의존 글) − min(상한 2667, node 668)) = 2833
-  check("자료 몫: 모은 자료가 몫보다 크다(줄일 이유가 있다)", gathered > 2833, true);
-  check("자료 몫: 모델 라이터는 창에 남은 몫(2833)으로 줄인다", trimmed.map((entry) => [entry.cap, entry.after <= entry.cap]), [[2833, true]]);
+  // 의존 글이 없으므로 조사원 몫 = 입력 예산 전부 = 4000 − 1320(출력 여유) − 165(틀) = 2515
+  check("자료 몫: 모은 자료가 몫보다 크다(줄일 이유가 있다)", gathered > 2515, true);
+  check("자료 몫: 모델 라이터는 조사원 몫(2515)으로 줄인다", trimmed.map((entry) => [entry.cap, entry.after <= entry.cap]), [[2515, true]]);
   check("자료 몫: 실행 로그의 자료는 줄이지 않는다(장부의 자료 토큰 = 모은 그대로)", gathered >= trimmed[0]?.before * 0.9, true);
   await call("POST", "/writers/1/activate");
   const template = await runOnce("자료 몫(템플릿 라이터, 창 4000)", writerQuery);
-  check("자료 몫: 템플릿 라이터는 프롬프트가 없으므로 줄이지 않는다", template.budget.fits.filter((entry) => entry.kind === "materials").length, 0);
-  check("자료 몫: 템플릿 글은 노드 상한을 넘으면 맞춘다", count(template.context) <= template.budget.limits.root, true);
+  check("자료 몫: 템플릿 라이터도 조사원 몫(2515)으로 자른다(2026-11-26 조사원별 몫)", template.budget.fits.filter((entry) => entry.kind === "materials").map((entry) => [entry.cap, entry.after <= entry.cap]), [[2515, true]]);
+  check("자료 몫: 템플릿 글은 노드 상한을 넘으면 맞춘다", count(template.context) <= template.budget.limits.node, true);
   await call("POST", "/writers/2/activate");
   await call("PUT", `/researchers/${target.id}`, { ...target, config: { path: "gapdocs", topK: 3 } });
 

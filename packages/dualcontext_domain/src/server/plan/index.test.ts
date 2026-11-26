@@ -453,14 +453,14 @@ test("ports 의 ref: build 는 라운드 · 아이템 · 건넨 사전 아이템
 });
 
 test("예산: 의존 그래프를 다 펼친 뒤 만들기 전에 위에서 아래로 상한을 정해 ref 와 아이템에 싣는다. 예산이 없으면 상한이 없다", async () => {
-  const limits = { window: 24_000, reserve: 8_000, root: 6_000, node: 4_000, materials: 2_000, reasoning: 1_000, frame: 500, input: 23_000 };
+  const limits = { window: 24_000, reserve: 8_000, root: 6_000, node: 4_000, reasoning: 1_000, frame: 500, input: 23_000 };
   const spec = { analyze: ["A", "B"], prereq: { A: ["C", "D", "E"] } };
   const budgeted = fake(spec);
   const { trace } = await planContext("q", { config: config(), ports: budgeted.ports, now: budgeted.now, budget: limits });
-  // 최상위 2개 → 조립 몫 3000. A 는 의존 3개 → 의존 글 하나의 몫 6000/3 = 2000 이고 C · D · E 의 상한이 된다.
-  assert.deepEqual(budgeted.log.refs.A, { round: 0, item: "i1", provided: ["i3", "i4", "i5"], cap: 3000, share: 2000, top: true, ask: "A: A 설명" });
-  assert.deepEqual([budgeted.log.refs.B?.cap, budgeted.log.refs.C?.cap, budgeted.log.refs.C?.top], [3000, 2000, false]);
-  assert.deepEqual(trace.items.map((item) => item.cap), [3000, 3000, 2000, 2000, 2000]);
+  // 최상위 2개 → 조립 몫 3000. A 는 의존 3개 → 조사원 · 의존 글 하나의 몫 6000/(1+3) = 1500 이고 C · D · E 의 상한이 된다.
+  assert.deepEqual(budgeted.log.refs.A, { round: 0, item: "i1", provided: ["i3", "i4", "i5"], cap: 3000, share: 1500, top: true, ask: "A: A 설명" });
+  assert.deepEqual([budgeted.log.refs.B?.cap, budgeted.log.refs.C?.cap, budgeted.log.refs.C?.top], [3000, 1500, false]);
+  assert.deepEqual(trace.items.map((item) => item.cap), [3000, 3000, 1500, 1500, 1500]);
   const plain = fake(spec);
   const unbudgeted = await planContext("q", { config: config(), ports: plain.ports, now: plain.now });
   assert.equal(plain.log.refs.A?.cap, undefined);
@@ -468,7 +468,7 @@ test("예산: 의존 그래프를 다 펼친 뒤 만들기 전에 위에서 아�
 });
 
 test("예산: reevaluate 는 보강 라운드에서 늘 최상위 아이템의 몫을 미리 남긴다", async () => {
-  const limits = { window: 24_000, reserve: 8_000, root: 6_000, node: 4_000, materials: 2_000, reasoning: 1_000, frame: 500, input: 23_000 };
+  const limits = { window: 24_000, reserve: 8_000, root: 6_000, node: 4_000, reasoning: 1_000, frame: 500, input: 23_000 };
   const { ports, log, now } = fake({ analyze: ["A"], evaluations: [evalOf(100)] });
   await planContext("q", { config: config({ mode: "reevaluate" }, { maxNewItems: 2, maxRounds: 1 }), ports, now, budget: limits });
   // 최상위 1 + 보강 몫 2 × 1라운드 = 3 → 6000 / 3

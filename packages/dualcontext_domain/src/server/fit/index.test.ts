@@ -128,21 +128,34 @@ test("sourceKeys: 질의에 닿는 단락의 표기만 priority", () => {
 const researcher = (id: number) => ({ id, name: `r${id}`, description: "", keywords: [], enabled: true, type: "folder" as const, config: {}, procedureIds: [], defaultProcedureId: null, groupId: 1 });
 const pair = (id: number, texts: string[]): Pair => ({ researcher: researcher(id), procedure: null, materials: texts.map((text, index) => ({ title: `t${id}-${index}`, text })) });
 
-test("trimMaterials: 상한 안이면 받은 배열 그대로", () => {
-  const pairs = [pair(1, ["가나다라"])];
-  const result = trimMaterials(pairs, 1000, "q", count);
-  assert.equal(result.trimmed, false);
+test("trimMaterials: 조사원 몫 = 예산 / 조사원 수. 아무도 넘지 않으면 받은 배열 그대로", () => {
+  const pairs = [pair(1, ["가나다라"]), pair(2, [])];
+  const result = trimMaterials(pairs, 1000, count);
+  assert.deepEqual([result.share, result.cut], [500, []]);
   assert.equal(result.pairs, pairs);
 });
 
-test("trimMaterials: 조사원마다 첫 자료부터 돌아가며 담아 앞 조사원이 몫을 독점하지 않는다. 같은 조사원의 쌍은 같은 자료를 본다", () => {
+test("trimMaterials: 몫을 넘는 조사원만 순위대로 담다가 넘치는 자료의 뒤를 자른다. 남는 몫은 넘기지 않고, 자료 없는 조사원도 수에 넣는다", () => {
   const big = "가".repeat(2000);
-  const pairs = [pair(1, [big, big]), pair(2, [big, big]), { ...pair(2, []), materials: pair(2, [big, big]).materials }];
-  const result = trimMaterials(pairs, 1200, "가", count);
-  assert.equal(result.trimmed, true);
-  assert.ok(result.after <= 1200);
-  const per = (id: number) => result.pairs.find((entry) => entry.researcher.id === id)?.materials.length ?? 0;
-  assert.ok(per(1) >= 1 && per(2) >= 1);
+  const small = pair(2, ["나".repeat(100)]);
+  const pairs = [pair(1, [big, big, big]), small, pair(3, []), pair(4, []), pair(5, [])];
+  const result = trimMaterials(pairs, 5000, count);
+  assert.equal(result.share, 1000);
+  assert.deepEqual(result.cut.map((entry) => entry.name), [pairs[0].researcher.name]);
+  assert.ok(result.cut[0].after <= 1000 && result.cut[0].after > 990 && result.cut[0].before > 1500);
+  const kept = result.pairs[0].materials;
+  assert.equal(kept.length, 2);
+  assert.equal(kept[0].text, big);
+  assert.ok(big.startsWith(kept[1].text.split("\n")[0]) && /…\(이하 \d+자 생략\)$/.test(kept[1].text));
+  assert.equal(result.pairs[1].materials, small.materials);
+});
+
+test("trimMaterials: 같은 조사원의 쌍은 한 번만 세고 같은 잘린 자료를 본다. 서로게이트 쌍은 가르지 않는다", () => {
+  const first = pair(1, ["😀".repeat(500)]);
+  const result = trimMaterials([first, { ...first }], 101, count);
+  assert.equal(result.share, 101);
+  assert.deepEqual(result.pairs[0].materials, result.pairs[1].materials);
+  assert.ok(!/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/.test(result.pairs[0].materials[0].text));
 });
 
 test("keysOf: 주소(스킴 · 도메인/경로 · 퍼센트 인코딩)의 조각은 표기로 세지 않는다", () => {

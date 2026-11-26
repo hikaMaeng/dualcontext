@@ -5,7 +5,6 @@ export enum RSC {
   BUDGET_ROOT_LABEL = "budget.root.label",
   BUDGET_INPUT_LABEL = "budget.input.label",
   BUDGET_NODE_LABEL = "budget.node.label",
-  BUDGET_MATERIALS_LABEL = "budget.materials.label",
   BUDGET_SIZE_LABEL = "budget.size.label",
   BUDGET_SIZE_NONE_TEXT = "budget.size.none.text",
   BUDGET_SIZE_SMALL_TEXT = "budget.size.small.text",

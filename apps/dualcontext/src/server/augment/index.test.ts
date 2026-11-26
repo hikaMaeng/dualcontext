@@ -212,9 +212,9 @@ test("classic 의 단일 노드는 창에서 노드 몫을 뺀 나머지(root)�
   const budget = createBudget(budgetLimits(150_000), null);
   const engine: RunAugmentEngine = { augment: async () => longResult, planContext: neverPlan };
   await runAugment({ ...deps, budget }, "질의", {}, engine);
-  assert.equal(budget.snapshot().caps.classic, 100_000);
+  assert.equal(budget.snapshot().caps.classic, 41_500);
   assert.equal(prompts.length, 0);
-  const tight = createBudget({ ...budgetLimits(150_000)!, root: 300 }, null);
+  const tight = createBudget({ ...budgetLimits(150_000)!, node: 300 }, null);
   const outcome = await runAugment({ ...deps, budget: tight }, "컨텍스트 창", {}, engine);
   assert.ok(outcome.result.context.length < longContext.length);
   assert.equal(tight.snapshot().fits[0].kind, "output");

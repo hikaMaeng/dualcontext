@@ -1,42 +1,68 @@
 import type { Material, Pair } from "../../../common/index.js";
-import { cutToFit } from "../cut/index.js";
 
-/** 이보다 작게 남을 자료는 싣지 않는다(토큰). */
-const minPiece = 100;
+const textOf = (material: Material, text = material.text) => `${material.title}\n${text}`;
+const omitted = (chars: number) => `…(이하 ${chars}자 생략)`;
 
-const textOf = (material: Material) => `${material.title}\n${material.text}`;
+/** 자료 하나의 뒤를 잘라 limit 토큰 안에 넣는다(앞부분 + 생략 표지). 한 글자도 못 담으면 null. */
+function truncate(material: Material, limit: number, count: (text: string) => number): Material | null {
+  const at = (length: number) => {
+    // 서로게이트 쌍의 가운데서 자르지 않는다.
+    const end = /[\uD800-\uDBFF]/.test(material.text.charAt(length - 1)) ? length - 1 : length;
+    return `${material.text.slice(0, end)}\n${omitted(material.text.length - end)}`;
+  };
+  let low = 0;
+  let high = material.text.length - 1;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (count(textOf(material, at(middle))) <= limit) low = middle;
+    else high = middle - 1;
+  }
+  return low > 0 && count(textOf(material, at(low))) <= limit ? { ...material, text: at(low) } : null;
+}
+
+export type TrimmedResearcher = { name: string; before: number; after: number };
+
+export type TrimmedMaterials = {
+  pairs: Pair[];
+  /** 조사원 하나의 몫(토큰). */
+  share: number;
+  /** 몫을 넘어 자른 조사원들. */
+  cut: TrimmedResearcher[];
+};
 
 /**
- * 라이터에 건네는 조사 자료를 상한에 맞춘다. 같은 조사원의 쌍들은 같은 자료를 가지므로 조사원마다 한 번만 센다.
- * 조사원들의 첫 자료, 둘째 자료 … 순으로 돌아가며 담고(수집기의 순위를 따른다), 들어가지 않는 자료는 남은 몫만큼 덜어 싣는다.
- * 상한 안이면 받은 배열을 그대로 돌려준다.
+ * 라이터가 취합하기 전에 조사원마다의 출력을 몫에 맞춰 자른다. 몫 = cap(이 노드의 조사원 예산) / 조사원 수(라우터가 선정한 조사원, 자료가 없는 조사원도 센다).
+ * 남는 몫은 다른 조사원에게 넘기지 않는다. 몫을 넘는 조사원은 수집기의 순위대로 담다가 처음 넘치는 자료의 뒤를 자르고 그 뒤 자료는 버린다.
+ * 같은 조사원의 쌍들은 같은 자료를 가지므로 조사원마다 한 번만 센다. 아무도 넘지 않으면 받은 배열을 그대로 돌려준다.
  */
-export function trimMaterials(pairs: Pair[], cap: number, query: string, count: (text: string) => number): { pairs: Pair[]; before: number; after: number; trimmed: boolean } {
-  const found = new Map<number, Material[]>();
-  for (const pair of pairs) if (!found.has(pair.researcher.id)) found.set(pair.researcher.id, pair.materials);
-  const before = [...found.values()].flat().reduce((sum, material) => sum + count(textOf(material)), 0);
-  if (before <= cap) return { pairs, before, after: before, trimmed: false };
-  const kept = new Map<number, Material[]>([...found.keys()].map((id) => [id, []]));
-  const rows = Math.max(...[...found.values()].map((materials) => materials.length));
-  let used = 0;
-  for (let row = 0; row < rows; row += 1) {
-    // 같은 순위의 자료는 남은 몫을 고르게 나눈다(앞 조사원이 몫을 다 쓰지 않게).
-    const waiting = [...found].filter(([, materials]) => materials[row]);
-    waiting.forEach(([id, materials], index) => {
-      const material = materials[row];
-      const share = Math.floor((cap - used) / (waiting.length - index));
-      const size = count(textOf(material));
-      if (size <= share) {
-        kept.get(id)?.push(material);
-        used += size;
-        return;
+export function trimMaterials(pairs: Pair[], cap: number, count: (text: string) => number): TrimmedMaterials {
+  const found = new Map<number, Pair>();
+  for (const pair of pairs) if (!found.has(pair.researcher.id)) found.set(pair.researcher.id, pair);
+  const share = Math.floor(cap / Math.max(1, found.size));
+  const kept = new Map<number, Material[]>();
+  const cut: TrimmedResearcher[] = [];
+  for (const [id, { researcher, materials }] of found) {
+    const sizes = materials.map((material) => count(textOf(material)));
+    const before = sizes.reduce((sum, size) => sum + size, 0);
+    if (before <= share) continue;
+    const taken: Material[] = [];
+    let used = 0;
+    for (const [index, material] of materials.entries()) {
+      if (used + sizes[index] <= share) {
+        taken.push(material);
+        used += sizes[index];
+        continue;
       }
-      if (share < minPiece) return;
-      const text = cutToFit(material.text, share - count(material.title), query, count);
-      if (text === "") return;
-      kept.get(id)?.push({ ...material, text });
-      used += count(textOf({ ...material, text }));
-    });
+      const piece = truncate(material, share - used, count);
+      if (piece) {
+        taken.push(piece);
+        used += count(textOf(piece));
+      }
+      break;
+    }
+    kept.set(id, taken);
+    cut.push({ name: researcher.name, before, after: used });
   }
-  return { pairs: pairs.map((pair) => ({ ...pair, materials: kept.get(pair.researcher.id) ?? [] })), before, after: used, trimmed: true };
+  if (cut.length === 0) return { pairs, share, cut };
+  return { pairs: pairs.map((pair) => ({ ...pair, materials: kept.get(pair.researcher.id) ?? pair.materials })), share, cut };
 }

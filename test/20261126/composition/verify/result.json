@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-26T12:25:31.166Z",
+  "at": "2026-11-26T12:49:05.554Z",
   "origin": "http://127.0.0.1:18199",
   "runs": {
     "a": [
@@ -50,8 +50,8 @@
     {
       "name": "A: 생성 합계",
       "ok": true,
-      "actual": 28865,
-      "expected": 28865
+      "actual": 28967,
+      "expected": 28967
     },
     {
       "name": "A: 비교 답변 합계는 분리(0 보다 크다)",
@@ -77,23 +77,23 @@
       "actual": {
         "fit": 14979,
         "researcher-routing": 722,
-        "writer": 13164
+        "writer": 13266
       },
       "expected": {
         "fit": 14979,
         "researcher-routing": 722,
-        "writer": 13164
+        "writer": 13266
       }
     },
     {
       "name": "A: 노드 종류별 토큰",
       "ok": true,
       "actual": {
-        "classic": 13886,
+        "classic": 13988,
         "fit": 14979
       },
       "expected": {
-        "classic": 13886,
+        "classic": 13988,
         "fit": 14979
       }
     },
@@ -114,8 +114,8 @@
     {
       "name": "A: 노드 × 공정 칸의 합 = 생성 합계",
       "ok": true,
-      "actual": 28865,
-      "expected": 28865
+      "actual": 28967,
+      "expected": 28967
     },
     {
       "name": "A: 라우터 토큰 합 = 조사원 라우터 항목의 합",
@@ -161,19 +161,19 @@
       "name": "A: 실행별 합계",
       "ok": true,
       "actual": [
-        6943,
-        21922
+        6994,
+        21973
       ],
       "expected": [
-        6943,
-        21922
+        6994,
+        21973
       ]
     },
     {
       "name": "B: 생성 합계",
       "ok": true,
-      "actual": 195993,
-      "expected": 195993
+      "actual": 192266,
+      "expected": 192266
     },
     {
       "name": "B: 비교 답변 합계는 분리(0 보다 크다)",
@@ -199,18 +199,18 @@
       "actual": {
         "analyze": 666,
         "dedupe": 1501,
-        "fit": 127824,
+        "fit": 125319,
         "prerequisites": 2120,
         "researcher-routing": 2839,
-        "writer": 61043
+        "writer": 59821
       },
       "expected": {
         "analyze": 666,
         "dedupe": 1501,
-        "fit": 127824,
+        "fit": 125319,
         "prerequisites": 2120,
         "researcher-routing": 2839,
-        "writer": 61043
+        "writer": 59821
       }
     },
     {
@@ -219,12 +219,12 @@
       "actual": {
         "analyze": 666,
         "dedupe": 1501,
-        "item": 193826
+        "item": 190099
       },
       "expected": {
         "analyze": 666,
         "dedupe": 1501,
-        "item": 193826
+        "item": 190099
       }
     },
     {
@@ -244,8 +244,8 @@
     {
       "name": "B: 노드 × 공정 칸의 합 = 생성 합계",
       "ok": true,
-      "actual": 195993,
-      "expected": 195993
+      "actual": 192266,
+      "expected": 192266
     },
     {
       "name": "B: 라우터 토큰 합 = 조사원 라우터 항목의 합",
@@ -291,10 +291,10 @@
       "name": "B: 실행별 합계",
       "ok": true,
       "actual": [
-        195993
+        192266
       ],
       "expected": [
-        195993
+        192266
       ]
     },
     {

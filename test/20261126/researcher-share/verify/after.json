@@ -1,0 +1,270 @@
+{
+  "at": "2026-11-26T12:49:39.285Z",
+  "origin": "http://127.0.0.1:18199",
+  "image": "sha256:957a99f1a7be787ede37e358f512d9ca292dc4eea6e4560c1219d55a353942f2",
+  "bundle": "93c0e4a64735d5e784132e03adbb840d7d7a1b3d27c712c82e27367fcf45b178  /app/dist/server/index.js",
+  "summary": {
+    "모델 라이터(일괄)": {
+      "id": 1,
+      "researchers": 4,
+      "share": 1257,
+      "cuts": [
+        [
+          "시험 보증 문서 big",
+          8199,
+          1257
+        ]
+      ],
+      "sections": [
+        [
+          "시험 보증 문서 big",
+          1257
+        ],
+        [
+          "시험 보증 문서 s1",
+          163
+        ],
+        [
+          "시험 보증 문서 s2",
+          163
+        ],
+        [
+          "시험 보증 문서 s3",
+          163
+        ]
+      ],
+      "contextTokens": 8
+    },
+    "모델 라이터(쌍별)": {
+      "id": 2,
+      "researchers": 4,
+      "share": 1257,
+      "cuts": [
+        [
+          "시험 보증 문서 big",
+          8199,
+          1257
+        ]
+      ],
+      "sections": [
+        [
+          "시험 보증 문서 s3",
+          163
+        ],
+        [
+          "시험 보증 문서 s1",
+          163
+        ],
+        [
+          "시험 보증 문서 s2",
+          163
+        ],
+        [
+          "시험 보증 문서 big",
+          1257
+        ]
+      ],
+      "contextTokens": 61
+    },
+    "템플릿 라이터": {
+      "id": 3,
+      "researchers": 4,
+      "share": 1257,
+      "cuts": [
+        [
+          "시험 보증 문서 big",
+          8199,
+          1257
+        ]
+      ],
+      "sections": [],
+      "contextTokens": 1862
+    }
+  },
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "모델 라이터(일괄): 실행 성공, 조사원 둘 이상",
+      "ok": true,
+      "actual": [
+        "ok",
+        true,
+        true
+      ],
+      "expected": [
+        "ok",
+        true,
+        true
+      ]
+    },
+    {
+      "name": "모델 라이터(일괄): 몫을 넘은 조사원만 자르고, 몫 = 5030 / 조사원 수",
+      "ok": true,
+      "actual": [
+        [
+          "시험 보증 문서 big",
+          1257,
+          true,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          "시험 보증 문서 big",
+          1257,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "모델 라이터(일괄): 실행 로그의 자료는 자르지 않는다",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "모델 라이터(일괄): 받은 프롬프트의 모든 조사원 자료 ≤ 몫(원본 토크나이저, 되살린 자료 4개)",
+      "ok": true,
+      "actual": [
+        true,
+        []
+      ],
+      "expected": [
+        true,
+        []
+      ]
+    },
+    {
+      "name": "모델 라이터(일괄): 큰 조사원의 자료는 잘린 표지가 있고 비지 않았다",
+      "ok": true,
+      "actual": [
+        [
+          true,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "모델 라이터(쌍별): 실행 성공, 조사원 둘 이상",
+      "ok": true,
+      "actual": [
+        "ok",
+        true,
+        true
+      ],
+      "expected": [
+        "ok",
+        true,
+        true
+      ]
+    },
+    {
+      "name": "모델 라이터(쌍별): 몫을 넘은 조사원만 자르고, 몫 = 5030 / 조사원 수",
+      "ok": true,
+      "actual": [
+        [
+          "시험 보증 문서 big",
+          1257,
+          true,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          "시험 보증 문서 big",
+          1257,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "모델 라이터(쌍별): 실행 로그의 자료는 자르지 않는다",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "모델 라이터(쌍별): 받은 프롬프트의 모든 조사원 자료 ≤ 몫(원본 토크나이저, 되살린 자료 4개)",
+      "ok": true,
+      "actual": [
+        true,
+        []
+      ],
+      "expected": [
+        true,
+        []
+      ]
+    },
+    {
+      "name": "모델 라이터(쌍별): 큰 조사원의 자료는 잘린 표지가 있고 비지 않았다",
+      "ok": true,
+      "actual": [
+        [
+          true,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "템플릿 라이터: 실행 성공, 조사원 둘 이상",
+      "ok": true,
+      "actual": [
+        "ok",
+        true,
+        true
+      ],
+      "expected": [
+        "ok",
+        true,
+        true
+      ]
+    },
+    {
+      "name": "템플릿 라이터: 몫을 넘은 조사원만 자르고, 몫 = 5030 / 조사원 수",
+      "ok": true,
+      "actual": [
+        [
+          "시험 보증 문서 big",
+          1257,
+          true,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          "시험 보증 문서 big",
+          1257,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "템플릿 라이터: 실행 로그의 자료는 자르지 않는다",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "템플릿 라이터: 만들어진 글에 잘린 표지가 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ]
+}

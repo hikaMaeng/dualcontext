@@ -89,7 +89,7 @@ try {
   await page.goto(`${origin}/#runs/${runs.planned}`);
   await page.getByTestId("run-budget").waitFor();
   await page.getByTestId("run-budget-detail").locator("> summary").click();
-  check("요약: 입력 한도 7,334", (await page.getByTestId("run-budget").innerText()).includes("7,334"), true);
+  check("요약: 입력 한도 7,340", (await page.getByTestId("run-budget").innerText()).includes("7,340"), true);
   check("격리 인스턴스: 브라우저 오류 없음", errors.splice(0), []);
 
   // ── 배포 서버(읽기만): 실제 모델 실행의 합산, 판정 기록 전의 실행은 라우터 표가 비어도 열린다.

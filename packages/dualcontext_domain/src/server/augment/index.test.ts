@@ -277,3 +277,19 @@ test("provided 가 없거나 내용이 모두 비면 기존과 같다: 쓸모없
     assert.deepEqual(result.writer, { mode: "batch", calls: 0 });
   }
 });
+
+test("자료 제한(limit)은 모든 쌍을 한 번에 받고, per_pair 라이터는 제한된 자료를 받으며 반환하는 pairs 는 원본이다", async () => {
+  const received: number[] = [];
+  const written: string[] = [];
+  const result = await augmentQuery("긴급 환불 뉴스", ports("per_pair", {
+    writer: {
+      mode: "per_pair",
+      limit: (pairs) => (received.push(pairs.length), pairs.map((pair) => ({ ...pair, materials: [{ title: "잘림", text: "t" }] }))),
+      write: (_q, pairs) => (written.push(pairs[0].materials[0].title), "p")
+    }
+  }));
+  assert.deepEqual(received, [result.pairs.length]);
+  assert.ok(result.pairs.length > 1 && written.length === result.pairs.length && written.every((title) => title === "잘림"));
+  assert.ok(result.pairs.every((pair) => pair.materials?.[0].text === "원문"));
+});
+

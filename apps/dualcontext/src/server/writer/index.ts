@@ -67,16 +67,20 @@ export function fillWriterPrompt(template: string, query: string, pairs: Pair[],
   return placed ? filled : `${filled}\n\n${block}`;
 }
 
-/** 라이터 설정을 도메인이 쓰는 {mode, write} 로 만든다. usesModel = 자료가 모델의 프롬프트에 실리는가(템플릿 라이터는 아니다). provided 는 계획기가 넘기는 사전 컨텍스트다(classic 경로는 넘기지 않는다). labels 는 실행의 출처 번호표다(템플릿 라이터와 대체 조립이 쓴다). */
+/** 생성 호출에 알리는 출력 상한. 글자 수는 한국어 글의 어림(토큰당 1.8자)이고, 지켰는지는 토큰을 세어 확인한다. */
+export const outputLimitNote = (tokens: number): string => `[출력 제한] 답은 ${tokens}토큰(약 ${Math.floor(tokens * 1.8)}자) 이내로 쓴다. 넘으면 일부가 잘린다.`;
+
+/** 라이터 설정을 도메인이 쓰는 {mode, write} 로 만든다. provided 는 계획기가 넘기는 사전 컨텍스트다(classic 경로는 넘기지 않는다). labels 는 실행의 출처 번호표다(템플릿 라이터와 대체 조립이 쓴다). */
 export function createWriter(model: ModelClient, config: WriterConfig | null, labels: SourceLabeler = createSourceLabeler()) {
   if (!config || config.engine === "template") {
-    return { mode: config?.mode ?? "batch", usesModel: false, write: (query: string, pairs: Pair[], provided?: Provided[]) => writeContext(query, pairs, provided, labels) };
+    return { mode: config?.mode ?? "batch", write: (query: string, pairs: Pair[], provided?: Provided[], _output?: number) => writeContext(query, pairs, provided, labels) };
   }
   return {
     mode: config.mode,
-    usesModel: true,
-    async write(query: string, pairs: Pair[], provided?: Provided[]): Promise<string> {
-      const prompt = fillWriterPrompt(config.prompt, query, pairs, provided);
+    async write(query: string, pairs: Pair[], provided?: Provided[], output?: number): Promise<string> {
+      const filled = fillWriterPrompt(config.prompt, query, pairs, provided);
+      // 쌍별 호출은 결과를 이어 붙이므로 호출 하나에 노드 상한을 알리지 않는다.
+      const prompt = output === undefined || config.mode === "per_pair" ? filled : `${filled}\n\n${outputLimitNote(output)}`;
       try {
         return await model.chat(prompt);
       } catch (error) {

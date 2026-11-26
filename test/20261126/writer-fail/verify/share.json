@@ -1,0 +1,94 @@
+{
+  "at": "2026-11-26T12:47:14.901Z",
+  "origin": "http://127.0.0.1:18199",
+  "image": "sha256:957a99f1a7be787ede37e358f512d9ca292dc4eea6e4560c1219d55a353942f2",
+  "bundle": "93c0e4a64735d5e784132e03adbb840d7d7a1b3d27c712c82e27367fcf45b178  /app/dist/server/index.js",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "기본(크기 없음): 실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "기본(크기 없음): 서버가 라이터 요청을 거절했다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기본(크기 없음): 대체 글이 노드 상한을 넘어 맞춤을 거쳤다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기본(크기 없음): 컨텍스트에 실패 표지가 한 번 있다",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "기본(크기 없음): 표지에 거절 이유가 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기본(크기 없음): 컨텍스트 ≤ 상한 990(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기본(size=small): 실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "기본(size=small): 서버가 라이터 요청을 거절했다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기본(size=small): 대체 글이 노드 상한을 넘어 맞춤을 거쳤다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기본(size=small): 컨텍스트에 실패 표지가 한 번 있다",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "기본(size=small): 표지에 거절 이유가 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기본(size=small): 컨텍스트 ≤ 상한 1500(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ]
+}

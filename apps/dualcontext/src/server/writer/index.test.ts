@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { Pair, Researcher } from "dualcontext_domain/common";
 import { createSourceLabeler } from "dualcontext_domain/server";
-import { createWriter, describePairs, fillWriterPrompt } from "./index.js";
+import { createWriter, describePairs, fillWriterPrompt, outputLimitNote } from "./index.js";
 import type { ModelClient } from "../model/index.js";
 
 const researcher = (id: number, name: string, type: Researcher["type"]): Researcher => ({ id, name, description: "설명", keywords: [], enabled: true, type, config: {}, procedureIds: [], defaultProcedureId: null, groupId: 1 });
@@ -80,4 +80,15 @@ test("라이터는 사전 컨텍스트를 반영한다: 템플릿은 섹션, LLM
   assert.match(seen, /규정 본문/);
   const failing = createWriter({ chat: async () => { throw new Error("down"); } } as unknown as ModelClient, { id: 1, name: "w", engine: "llm", mode: "batch", prompt: "{{query}}", active: true });
   assert.match(await failing.write("질", pairs, provided), /라이터 LLM 호출 실패[\s\S]*사전 제공된 컨텍스트/);
+});
+
+test("LLM 라이터는 노드의 출력 상한을 프롬프트 끝에 알린다. 상한이 없거나 쌍별이면 프롬프트는 이전과 같다", async () => {
+  const seen: string[] = [];
+  const model = { chat: async (prompt: string) => (seen.push(prompt), "ok") } as unknown as ModelClient;
+  const config = { id: 2, name: "w", engine: "llm" as const, mode: "batch" as const, prompt: "{{query}}", active: true };
+  await createWriter(model, config).write("질", [], undefined, 10_000);
+  await createWriter(model, config).write("질", []);
+  await createWriter(model, { ...config, mode: "per_pair" }).write("질", [], undefined, 10_000);
+  assert.deepEqual(seen, [`질\n\n${outputLimitNote(10_000)}`, "질", "질"]);
+  assert.match(seen[0], /10000토큰\(약 18000자\) 이내/);
 });

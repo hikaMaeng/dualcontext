@@ -83,7 +83,7 @@ try {
     check(`${name}: 대체 글이 노드 상한을 넘어 맞춤을 거쳤다`, Boolean(output) && output.before > output.cap, true);
     check(`${name}: 컨텍스트에 실패 표지가 한 번 있다`, run.context.split(mark).length - 1, 1);
     check(`${name}: 표지에 거절 이유가 있다`, run.context.includes("stub refuses the writer") || run.context.includes("400"), true);
-    const cap = capNode ? 1500 : run.budget.limits.root;
+    const cap = capNode ? 1500 : run.budget.limits.node;
     check(`${name}: 컨텍스트 ≤ 상한 ${cap}(원본 토크나이저)`, count(run.context) <= cap, true);
   }
 
