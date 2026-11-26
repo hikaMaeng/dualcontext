@@ -104,3 +104,7 @@ docker compose -p dualcrawltest down
 ## 출처 번호
 
 계획 `tests/plans/source-labels-20261126.md`, 보고 `tests/reports/source-labels/`. 단위 시험: 도메인 `write`, 앱 `augment` · `writer`. 실행 로그의 번호 검사: `test/20261126/labels/run.mjs <서버> <실행 번호…>`(템플릿 라이터의 글이 대상).
+
+## 최종 축약의 표기 손실
+
+계획 `tests/plans/final-fit-loss-20261126.md`, 보고 `tests/reports/final-fit-loss/`. 저장된 실행의 판정 재현과 손실 측정: `test/20261126/fitloss/run.mjs <실행 번호>`.
