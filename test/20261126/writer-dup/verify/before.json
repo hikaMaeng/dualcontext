@@ -1,0 +1,94 @@
+{
+  "at": "2026-11-26T11:13:38.558Z",
+  "origin": "http://127.0.0.1:18199",
+  "image": "sha256:c81349af770ca4e9d5bc1591eeffc91df8ebe8fffff5791a39c50d9bea18d714",
+  "bundle": "b90bf705c6ea2e3b3d0e70bc44e414716611b6491be81f6d7b19e10d159901d4  /app/dist/server/index.js",
+  "window": 4000,
+  "promptTokens": 0,
+  "gathered": 8204,
+  "contextHead": "# 참고 자료\n\n## 조사원: 시험 보증 문서\n\n<b>장비</b> <b>보증</b> 문서 1 항목 0: <b>보증</b> 값 3141592653589793238462643383279314159265358979323846264338327931415926535897932384626433832791-0.\n\n <b>장비</b> <b>보증</b> 문서 1 항목 1:",
+  "passed": 3,
+  "failed": 5,
+  "checks": [
+    {
+      "name": "실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "조사원 하나에 분석 관점 둘(쌍 2개, 같은 조사원)",
+      "ok": true,
+      "actual": [
+        2,
+        1,
+        2
+      ],
+      "expected": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "모은 자료가 자료 몫(2833)보다 크다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "서버가 라이터 프롬프트를 받았다(1번)",
+      "ok": false,
+      "actual": 0,
+      "expected": 1
+    },
+    {
+      "name": "받은 프롬프트에 자료가 있고 되풀이된 자료 줄이 없다",
+      "ok": false,
+      "actual": [
+        false,
+        0
+      ],
+      "expected": [
+        true,
+        0
+      ]
+    },
+    {
+      "name": "받은 프롬프트에 두 관점이 모두 있다",
+      "ok": false,
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "받은 프롬프트 ≤ 입력 한도(원본 토크나이저)",
+      "ok": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "name": "컨텍스트는 모델 라이터의 글이고 대체 조립이 아니다",
+      "ok": false,
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        true,
+        false
+      ]
+    }
+  ]
+}

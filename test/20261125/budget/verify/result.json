@@ -1,9 +1,9 @@
 {
-  "at": "2026-11-26T07:33:39.237Z",
+  "at": "2026-11-26T11:14:48.339Z",
   "origin": "http://127.0.0.1:18199",
-  "image": "sha256:c81349af770ca4e9d5bc1591eeffc91df8ebe8fffff5791a39c50d9bea18d714",
+  "image": "sha256:fa16e1863f86a26cecb0610d9cde2ec723aba33f27b8cb5daaed82b8fe521c47",
   "bundle": [
-    "b90bf705c6ea2e3b3d0e70bc44e414716611b6491be81f6d7b19e10d159901d4  /app/dist/server/index.js"
+    "cab253959005abca841ffe64700796f443b401630a117f6b3b5c676d1325aff1  /app/dist/server/index.js"
   ],
   "passed": 99,
   "failed": 0,
@@ -637,8 +637,8 @@
     {
       "name": "자료 몫(모델 라이터, 창 4000): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 18207,
-      "expected": 18207
+      "actual": 18206,
+      "expected": 18206
     },
     {
       "name": "자료 몫(모델 라이터, 창 4000): 채팅 출력 합 = 가짜 서버 원장",

@@ -16,6 +16,21 @@ test("LLM 라이터 입력에서 웹 검색 쌍은 머리에 성격이 밝혀지
   assert.match(second, /자료 성격: 공개 웹 검색에서 가져온 조각이다/);
 });
 
+test("LLM 라이터 입력: 조사원의 자료는 관점이 여럿이어도 한 번만 싣고 뒤 쌍은 처음 쌍을 가리킨다", () => {
+  const first = researcher(1, "문서", "folder");
+  const view = (id: number, name: string): Pair["procedure"] => ({ id, name, appliesWhen: [], steps: ["순서"], impacts: ["임팩트"], outputFormat: "표", enabled: true });
+  const other: Pair = { researcher: researcher(2, "다른", "folder"), procedure: null, materials: [{ title: "별개", text: "다른 본문" }] };
+  const text = describePairs([{ ...pair(first), procedure: view(1, "관점 가") }, other, { ...pair(first), procedure: view(2, "관점 나") }]);
+  assert.equal(text.split("- [출처: 제목] 본문").length - 1, 1);
+  assert.equal(text.split("- [출처: 별개] 다른 본문").length - 1, 1);
+  assert.match(text, /### 쌍 3\n[\s\S]*프로시저: 관점 나[\s\S]*자료: 쌍 1의 자료와 같다\./);
+});
+
+test("LLM 라이터 입력: 자료가 없는 조사원의 쌍은 모두 (없음)이다", () => {
+  const empty: Pair = { ...pair(researcher(1, "문서", "folder")), materials: [] };
+  assert.equal(describePairs([empty, empty]).split("- (없음)").length - 1, 2);
+});
+
 test("템플릿 라이터는 도메인의 별도 섹션 조립을 그대로 쓴다", async () => {
   const writer = createWriter({ chat: async () => "" } as unknown as ModelClient, null);
   const context = await writer.write("질", [pair(researcher(1, "문서", "folder")), pair(researcher(2, "덕덕고", "duckduckgo"))]);

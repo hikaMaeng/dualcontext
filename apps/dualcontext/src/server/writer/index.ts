@@ -16,8 +16,14 @@ export async function loadWriter(pool: pg.Pool, writerId?: number): Promise<Writ
   return rows[0] ?? null;
 }
 
-/** LLM 라이터 입력. 웹 검색 쌍은 머리에 성격을 밝혀(큐레이션 쌍 뒤에 놓는다) 모델이 비중을 정하게 한다. */
+/**
+ * LLM 라이터 입력. 웹 검색 쌍은 머리에 성격을 밝혀(큐레이션 쌍 뒤에 놓는다) 모델이 비중을 정하게 한다.
+ * 조사원 하나의 자료는 **처음 나온 쌍에만** 싣고, 같은 조사원의 뒤 쌍은 그 쌍을 가리킨다: 같은 조사원의 쌍들은 같은 자료를 가지며,
+ * 자료 몫(`trimMaterials`)도 조사원마다 한 번만 센다. 쌍마다 실으면 프롬프트가 몫의 관점 수 배가 되어 입력 한도를 넘는다.
+ */
 export function describePairs(pairs: Pair[]): string {
+  /** 조사원 id → 자료를 실은 쌍 번호. 수명 = 이 호출. */
+  const carried = new Map<number, number>();
   return pairs
     .map((pair, index) => {
       const web = isWebSource(pair.researcher);
@@ -30,7 +36,13 @@ export function describePairs(pairs: Pair[]): string {
         lines.push(`출력 형식: ${pair.procedure.outputFormat}`);
       } else lines.push("프로시저: 없음");
       if (pair.error) lines.push(`수집 오류: ${pair.error}`);
-      lines.push("자료:", ...(pair.materials.length > 0 ? pair.materials.map((m) => `- [출처: ${m.title}] ${m.text}`) : ["- (없음)"]));
+      const first = carried.get(pair.researcher.id);
+      if (pair.materials.length === 0) lines.push("자료:", "- (없음)");
+      else if (first !== undefined) lines.push(`자료: 쌍 ${first}의 자료와 같다.`);
+      else {
+        carried.set(pair.researcher.id, index + 1);
+        lines.push("자료:", ...pair.materials.map((m) => `- [출처: ${m.title}] ${m.text}`));
+      }
       return lines.join("\n");
     })
     .join("\n\n");
