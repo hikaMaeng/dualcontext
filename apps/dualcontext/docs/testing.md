@@ -109,6 +109,10 @@ docker compose -p dualcrawltest down
 
 계획 `tests/plans/writer-material-dup-20261126.md`, 보고 `tests/reports/writer-material-dup/`. 단위 시험: `server/writer/index.test.ts`. 격리 인스턴스 검사: `test/20261126/writer-dup/run.mjs <서버> <표지>`(가짜 서버가 받은 라이터 프롬프트가 기준).
 
+## 라이터 실패 표지 보존
+
+계획 `tests/plans/writer-fail-notice-20261126.md`, 보고 `tests/reports/writer-fail-notice/`. 단위 시험: 도메인 `fit`. 격리 인스턴스 검사: `test/20261126/writer-fail/run.mjs <서버> <표지>`(가짜 서버가 라이터 요청을 거절한다).
+
 ## 최종 축약의 표기 손실
 
 계획 `tests/plans/final-fit-loss-20261126.md`, 보고 `tests/reports/final-fit-loss/`. 저장된 실행의 판정 재현과 손실 측정: `test/20261126/fitloss/run.mjs <실행 번호>`.

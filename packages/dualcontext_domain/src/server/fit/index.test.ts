@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { cleanText, cutToFit, fitText, keysOf, sourceKeys, type FitPorts } from "./index.js";
 import { trimMaterials } from "./materials/index.js";
+import { writerFailureNotice } from "../write/failure/index.js";
 import type { Pair } from "../../common/index.js";
 
 /** 시험용 토큰 수: 네 글자에 한 토큰(올림). */
@@ -174,4 +175,34 @@ test("fitText: 덜어내기의 생략 표지 수(N개 단락 생략)는 새 수�
   assert.equal(result.added, 0);
   assert.ok(result.priority.kept > 0);
   assert.ok(!keysOf("…(37개 단락 생략)").has("37"));
+});
+
+const failed = `${writerFailureNotice("prompt is 212646 tokens,\nover the input limit")}\n\n${document}`;
+
+test("fitText: 라이터 실패 표지는 단락 덜어내기에서도 맨 앞에 남고 결과는 상한 안이다. 축약 프롬프트에는 싣지 않는다", async () => {
+  const prompts: string[] = [];
+  const result = await fitText({ text: failed, cap: 80, query: "Qwen3 서버의 컨텍스트 창" }, ports(async (prompt) => (prompts.push(prompt), "너무 길다 ".repeat(200))));
+  assert.equal(result.method, "cut");
+  assert.ok(result.text.startsWith("[라이터 LLM 호출 실패: prompt is 212646 tokens, over the input limit - 기본 조립으로 대체]\n"));
+  assert.ok(result.after <= 80);
+  assert.equal(result.before, count(failed));
+  assert.ok(prompts.length > 0 && prompts.every((prompt) => !prompt.includes("라이터 LLM 호출 실패")));
+});
+
+test("fitText: 모델 축약이 표지를 빼도 남는다. 표지가 여럿이면 한 줄로 합치고, 다시 맞춰도 말이 겹치지 않는다", async () => {
+  const twice = `${failed}\n\n## 다음\n\n${writerFailureNotice("timeout")}\n\n${document}`;
+  const summary = "[R1-1] Qwen3 서버의 컨텍스트 창은 150000 토큰, 슬롯 4개, 슬롯당 37500. [R1-3] 2026-03-14 OOM, 원인 maxProvidedChars.";
+  const first = await fitText({ text: twice, cap: count(summary) + 60, query: "Qwen3 서버의 컨텍스트 창은 몇 토큰인가" }, ports(async () => summary));
+  assert.equal(first.method, "compressed");
+  assert.equal(first.text.split("라이터 LLM 호출 실패").length - 1, 1);
+  const again = await fitText({ text: `${first.text}\n\n${writerFailureNotice("timeout")}\n\n${document}`, cap: count(summary) + 60, query: "Qwen3" }, ports(async () => summary));
+  assert.equal(again.text.split("다른 구간에도 같은 실패가 있다").length - 1, 1);
+});
+
+test("fitText: 상한 안의 글은 표지가 있어도 그대로이고, 결정적 축소로 빠지는 섹션의 표지는 올리지 않는다", async () => {
+  const kept = await fitText({ text: failed, cap: count(failed), query: "q" }, ports());
+  assert.equal(kept.text, failed);
+  const nested = `${document}\n\n## 아래 단계\n\n${writerFailureNotice("timeout")}`;
+  const reduced = await fitText({ text: nested, cap: count(document), query: "q", reduce: (text) => text.split("\n\n## 아래 단계")[0] }, ports());
+  assert.ok(!reduced.text.includes("라이터 LLM 호출 실패"));
 });

@@ -1,6 +1,6 @@
 import type pg from "pg";
 import { isRunAborted, type Pair, type WriterConfig } from "dualcontext_domain/common";
-import { createSourceLabeler, describeProvided, isWebSource, webSectionNote, webSectionTitle, writeContext, type Provided, type SourceLabeler } from "dualcontext_domain/server";
+import { createSourceLabeler, describeProvided, isWebSource, webSectionNote, webSectionTitle, writeContext, writerFailureNotice, type Provided, type SourceLabeler } from "dualcontext_domain/server";
 import type { ModelClient } from "../model/index.js";
 
 const columns = "id, name, engine, mode, prompt, active";
@@ -83,7 +83,7 @@ export function createWriter(model: ModelClient, config: WriterConfig | null, la
         if (isRunAborted(error)) throw error;
         // LLM 라이터 실패를 숨기지 않는다: 결정적 조립 결과 앞에 실패 사실을 적는다.
         const reason = error instanceof Error ? error.message : String(error);
-        return `[라이터 LLM 호출 실패: ${reason.slice(0, 120)} - 기본 조립으로 대체]\n\n${writeContext(query, pairs, provided, labels)}`;
+        return `${writerFailureNotice(reason)}\n\n${writeContext(query, pairs, provided, labels)}`;
       }
     }
   };

@@ -1,6 +1,7 @@
 import { isRunAborted, type FitMethod, type FitReport, type KeyCount } from "../../common/index.js";
 import { cutToFit } from "./cut/index.js";
 import { keysOf, numbersOf, sourceKeys } from "./keys/index.js";
+import { splitNotices } from "./notices/index.js";
 import { compressPrompt, type RetryNote } from "./prompt/index.js";
 import { joinUnits, splitUnits } from "./units/index.js";
 
@@ -52,10 +53,30 @@ export function cleanText(text: string, frames: string[] = []): string {
  * 글을 상한에 맞춘다: 안이면 그대로 → 중복 · 틀 제거 → 모델 축약(최대 2번) → 단락 덜어내기. 어느 경우든 결과는 상한 안이다.
  * 축약 결과는 (1) 상한 안 (2) 질의에 닿는 표기를 min(keepRatio, 덜어내기가 남기는 수) 이상 남김 (3) 원문에 없는 수가 없음 을 만족하면 바로 쓴다.
  * 만족하는 것이 없으면 상한 안의 후보(축약 결과들, 덜어낸 글) 중 새 수가 적고 질의 표기를 많이 남긴 것을 쓴다(같으면 축약 결과).
+ * 라이터 실패 표지 줄은 덜어내지 않는다: 상한을 넘으면 표지를 떼어 두고 본문만 남은 몫에 맞춘 뒤 맨 앞에 붙인다(표지 하나도 못 담는 상한은 예외).
  * 취소(RunAborted)는 삼키지 않는다. 모델 실패는 error 에 남기고 덜어내기로 간다.
  * see apps/dualcontext/docs/context-budget.md
  */
 export async function fitText(request: FitRequest, ports: FitPorts): Promise<FitResult> {
+  const { text, cap } = request;
+  const { count } = ports;
+  const before = count(text);
+  if (before > cap) {
+    // 결정적 축소를 먼저 한다: 빠지는 섹션(아래 단계의 글)에 든 표지는 이 글의 표지가 아니다.
+    const { reduce, ...rest } = request;
+    const { body, notice } = splitNotices(reduce ? reduce(text) : text);
+    // 표지와 본문을 잇는 빈 줄 몫까지 뺀다.
+    const room = cap - count(notice) - 2;
+    if (notice !== "" && room > 0) {
+      const fitted = await fitBody({ ...rest, text: body, cap: room }, ports);
+      const result = [notice, fitted.text].filter(Boolean).join("\n\n");
+      return { ...fitted, text: result, cap, before, after: count(result), method: fitted.method === "as-is" ? "cleaned" : fitted.method };
+    }
+  }
+  return fitBody(request, ports);
+}
+
+async function fitBody(request: FitRequest, ports: FitPorts): Promise<FitResult> {
   const { text, cap, query } = request;
   const { count } = ports;
   const source = sourceKeys(text, query);

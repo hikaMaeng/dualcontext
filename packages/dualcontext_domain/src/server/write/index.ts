@@ -1,5 +1,6 @@
 import type { Material, Pair, Procedure, Researcher } from "../../common/index.js";
 import type { Provided } from "../plan/ports.js";
+import { writerFailureMark } from "./failure/index.js";
 import { createSourceLabeler, type SourceLabeler } from "./labels/index.js";
 
 /** 웹 검색 계열 조사원인가. 큐레이션한 자료와 달리 출처 신뢰도와 최신성이 균일하지 않아 컨텍스트에서 따로 다룬다. */
@@ -132,7 +133,7 @@ export function quotableText(context: string): string {
     }
     const text = line.trim();
     const frame = text === materialNote || text === webSectionNote || text === providedSectionNote;
-    if (frame || text.startsWith("질의:") || text.startsWith("[라이터 LLM 호출 실패") || /^…\((?:이하 \d+자|\d+개 단락) 생략\)$/.test(text)) continue;
+    if (frame || text.startsWith("질의:") || text.startsWith(writerFailureMark) || /^…\((?:이하 \d+자|\d+개 단락) 생략\)$/.test(text)) continue;
     kept.push(line);
   }
   return kept.join("\n");

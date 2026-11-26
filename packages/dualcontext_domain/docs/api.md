@@ -45,7 +45,8 @@
 | `materialsCap(limits, provided, outputCap?)` | 이번 라이터 호출이 자료에 쓸 수 있는 토큰(최소 몫 이상). | `src/server/budget` |
 | `compositionOf(inputs, nodeKey?)` · `parseRunIds` · `scopeOf` · `nodeKindOf` | 토큰 구성(범위 · 공정 · 노드 비중, 라우터 · 자료 · 맞춤의 효과)과 실행 번호 파싱. | `src/common/model/composition` |
 | `planCaps(items, limits, pendingTops?)` | 의존 그래프의 노드마다 출력 상한(`cap`)과 의존 글 하나의 몫(`share`)을 위에서 아래로 정한다. 부모가 여럿이면 가장 작은 몫, 바닥 `minCap`(300). | `src/server/budget` |
-| `fitText(request, { count, compress? })` | 글을 토큰 상한에 맞춘다: 그대로 → 중복 · 틀 제거(`reduce` 가 있으면 먼저) → 모델 축약(최대 2번, 상한 · 질의 표기 80% · 새 수 없음을 코드로 대조) → 단락 덜어내기. 결과는 항상 상한 안이고 방법 · 지킨 표기 수 · 새 수치 수 · 실패 이유를 돌려준다. 순수 함수이고 모델 · 토크나이저는 포트로 받는다. | `src/server/fit` |
+| `fitText(request, { count, compress? })` | 글을 토큰 상한에 맞춘다: 그대로 → 중복 · 틀 제거(`reduce` 가 있으면 먼저) → 모델 축약(최대 2번, 상한 · 질의 표기 80% · 새 수 없음을 코드로 대조) → 단락 덜어내기. 결과는 항상 상한 안이고 방법 · 지킨 표기 수 · 새 수치 수 · 실패 이유를 돌려준다. 순수 함수이고 모델 · 토크나이저는 포트로 받는다. 라이터 실패 표지 줄은 덜어내지 않고 한 줄로 맨 앞에 남긴다. | `src/server/fit` |
+| `writerFailureNotice(reason)` · `writerFailureMark` | 모델 라이터가 실패해 기본 조립으로 대체했음을 알리는 한 줄과 그 시작 글. 앱의 라이터가 만들고 `fitText` · `quotableText` 가 알아본다. | `src/server/write/failure` |
 | `cutToFit(text, cap, query, count)` | 원문의 부분집합으로 상한에 맞춘다(질의에 닿는 단락 우선, 머리글 동반, 원래 순서, 생략 표지). | `src/server/fit/cut` |
 | `trimMaterials(pairs, cap, query, count)` | 라이터에 건넬 조사 자료를 조사원 순환으로 상한에 맞춘다. | `src/server/fit/materials` |
 | `keysOf` · `sourceKeys` | 지켜야 할 표기(출처 번호 · 수치 · 식별자)와 그중 질의에 닿는 것. | `src/server/fit/keys` |
