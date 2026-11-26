@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { budgetLimits, materialsCap, minCap, planCaps } from "./index.js";
+import { budgetLimits, headingReserve, materialsCap, minCap, planCaps } from "./index.js";
 
 const item = (id: string, top: boolean, needs: string[] = []) => ({ id, top, needs });
 const leaves = (ids: string[]) => ids.map((id) => item(id, false));
@@ -51,6 +51,26 @@ test("planCaps: 최상위 아이템은 조립 몫(root/최상위 수)을 넘지 
   assert.equal(planCaps(tops, limits).get("t0")?.cap, 6_250);
   assert.equal(planCaps(tops.slice(0, 4), limits, 12).get("t0")?.cap, 6_250);
   assert.equal(planCaps(tops.slice(0, 2), limits).get("t0")?.cap, 50_000);
+});
+
+test("planCaps: 크기 인자가 있으면 최상위가 그 크기를 나눠 갖고(제목 몫 제외), 사전 아이템의 상한은 그대로다", () => {
+  const limits = budgetLimits(150_000)!;
+  // 1차 3개, a 는 2차 x · y 에, x 는 3차 p · q 에 의존한다.
+  const items = [item("a", true, ["x", "y"]), item("b", true), item("c", true), item("x", false, ["p", "q"]), item("y", false), item("p", false), item("q", false)];
+  const sized = planCaps(items, limits, 0, 12_000);
+  assert.deepEqual(["a", "b", "c"].map((id) => sized.get(id)!.cap), Array(3).fill(4_000 - headingReserve));
+  const plain = planCaps(items, limits);
+  for (const id of ["x", "y", "p", "q"]) assert.deepEqual(sized.get(id), plain.get(id), id);
+  assert.deepEqual([sized.get("x")!.cap, sized.get("y")!.cap, sized.get("p")!.cap], [33_750, 50_000, 50_000]);
+  assert.equal(sized.get("a")!.share, 50_000);
+});
+
+test("planCaps: 크기 인자는 보강 몫도 미리 빼고, 창의 몫보다 클 수 없으며, 바닥 아래로 내려가지 않는다", () => {
+  const limits = budgetLimits(150_000)!;
+  const tops = ["a", "b", "c"].map((id) => item(id, true));
+  assert.equal(planCaps(tops, limits, 2, 12_000).get("a")!.cap, 2_400 - headingReserve);
+  assert.equal(planCaps(tops, budgetLimits(8_000)!, 0, 12_000).get("a")!.cap, Math.floor(5_334 / 3) - headingReserve);
+  assert.equal(planCaps(Array.from({ length: 10 }, (_, index) => item(`t${index}`, true)), limits, 0, 1_500).get("t0")!.cap, minCap);
 });
 
 test("planCaps: 여러 부모가 쓰는 노드는 가장 작은 몫을 따른다", () => {

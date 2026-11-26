@@ -47,9 +47,10 @@ export function buildReply(input: ReplyInput): string {
   const next = effort === "high" && coverage === "partial" ? "effort=xhigh" : "-";
   const lines = [head.join(" "), `next: ${next}`];
   // 크기에 맞추려고 일부 단락을 덜어냈다면 호스트가 알아야 한다(어떤 내용이 빠졌는지는 모른다).
-  const fit = budget?.fits.find((entry) => entry.kind === "final");
-  if (fit && fit.method === "cut") lines.push(`note: trimmed to size=${budget?.size}; some paragraphs were left out, call again with a larger size if details are missing`);
-  else if (fit && fit.method === "compressed") lines.push(`note: condensed to size=${budget?.size}; wording is shortened, numbers and names were kept`);
+  // 크기는 최종 맞춤뿐 아니라 아이템 글(계획 모드)과 단일 글(classic)의 맞춤에서도 지켜진다.
+  const methods = new Set(budget?.size ? budget.fits.filter((entry) => entry.kind === "final" || entry.kind === "output").map((entry) => entry.method) : []);
+  if (methods.has("cut")) lines.push(`note: trimmed to size=${budget?.size}; some paragraphs were left out, call again with a larger size if details are missing`);
+  else if (methods.has("compressed")) lines.push(`note: condensed to size=${budget?.size}; wording is shortened, numbers and names were kept`);
   if (coverage === "partial" && plan?.stop === "deadline") lines.push("note: stopped at the time budget; this context is what was gathered so far and may be incomplete");
   else if (coverage === "partial") for (const { name, description } of missingOf(plan)) lines.push(`missing: ${oneLine(name)}${description ? ` - ${oneLine(description)}` : ""}`);
   lines.push("---");

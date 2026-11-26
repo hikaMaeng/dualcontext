@@ -2,6 +2,8 @@ import type { BudgetLimits, NodeCap, PlanItem } from "../../common/index.js";
 
 /** 상한의 바닥. 의존이 아무리 많아도 글 하나가 이보다 작게 잘리지는 않는다. */
 export const minCap = 300;
+/** 크기 인자가 있을 때 최상위 아이템 하나의 몫에서 조립이 붙이는 제목(「## 이름」과 빈 줄) 자리로 빼는 토큰. */
+export const headingReserve = 50;
 
 const reasoningCeiling = 8_000;
 const frameCeiling = 2_000;
@@ -38,10 +40,12 @@ export function materialsCap(limits: BudgetLimits, provided: number, outputCap: 
  * - 부모 p 가 의존 글 하나에 줄 수 있는 몫 = root / p 의 의존 수.
  * - 노드의 출력 상한 = min(자기 천장, 최상위면 조립 몫, 모든 부모의 몫). 자기 천장 = 의존이 없으면 root, 있으면 limits.node. 바닥은 minCap.
  * pendingTops 는 보강 라운드에서 늘 수 있는 최상위 아이템 수다(몫을 미리 남긴다).
+ * output 은 호출자가 고른 최종 출력의 크기(토큰)다. 있으면 조립 몫 = output(root 를 넘지 않는다) / 최상위 수 - headingReserve 이고,
+ * 최종 라이터가 없으므로 최상위 글을 **만들 때** 나눠 갖는다. 사전 아이템의 상한에는 영향이 없다(직전 노드와의 관계만 본다).
  */
-export function planCaps(items: Pick<PlanItem, "id" | "needs" | "top">[], limits: BudgetLimits, pendingTops = 0): Map<string, NodeCap> {
-  const tops = items.filter((item) => item.top).length + Math.max(0, pendingTops);
-  const rootShare = Math.floor(limits.root / Math.max(1, tops));
+export function planCaps(items: Pick<PlanItem, "id" | "needs" | "top">[], limits: BudgetLimits, pendingTops = 0, output?: number): Map<string, NodeCap> {
+  const tops = Math.max(1, items.filter((item) => item.top).length + Math.max(0, pendingTops));
+  const rootShare = output === undefined ? Math.floor(limits.root / tops) : Math.floor(Math.min(output, limits.root) / tops) - headingReserve;
   const shareOf = (item: Pick<PlanItem, "needs">) => Math.max(minCap, Math.floor(limits.root / Math.max(1, item.needs.length)));
   const ceilingOf = (item: Pick<PlanItem, "needs">) => (item.needs.length === 0 ? limits.root : limits.node);
   const caps = new Map<string, NodeCap>(items.map((item) => [item.id, { cap: item.top ? Math.min(ceilingOf(item), rootShare) : ceilingOf(item), share: shareOf(item) }]));

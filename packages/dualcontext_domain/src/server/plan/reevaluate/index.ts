@@ -23,6 +23,8 @@ export type RunState = {
   signal?: AbortSignal;
   /** 컨텍스트 예산(없으면 상한 없음). */
   budget?: BudgetLimits;
+  /** 호출자가 고른 최종 출력 크기(토큰). */
+  output?: number;
 };
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -128,7 +130,7 @@ export async function reevaluateLoop(query: string, state: RunState): Promise<{ 
         progress("build", `round ${round + 1} wave ${i + 1}: ${wave.join(",")}`),
         {
           rec, round: round + 1, gapCheck: config.gapCheck, ...(state.signal ? { signal: state.signal } : {}),
-          ...(state.budget ? { budget: { limits: state.budget, pendingTops: limits.maxNewItems * Math.max(0, limits.maxRounds - round - 1) } } : {})
+          ...(state.budget ? { budget: { limits: state.budget, pendingTops: limits.maxNewItems * Math.max(0, limits.maxRounds - round - 1), ...(state.output !== undefined ? { output: state.output } : {}) } } : {})
         }
       );
       state.waves.push(...waves);

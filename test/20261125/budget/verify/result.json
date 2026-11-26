@@ -1,9 +1,9 @@
 {
-  "at": "2026-11-26T11:53:00.752Z",
+  "at": "2026-11-26T12:25:30.776Z",
   "origin": "http://127.0.0.1:18199",
-  "image": "sha256:d7babee07f9ba87dad7dae248a157bf3fc5df88181f5656eb177df5667222bc9",
+  "image": "sha256:bee6d3c842a3f3beca41a73717a5e53312d5c0a223011aa67ce6a10dd032598e",
   "bundle": [
-    "129e0c331a8e38bd818887f075cd277b88711d4feef04a8129c934ee26ed7381  /app/dist/server/index.js"
+    "c280d35217828ff47a48d8c296c9ef99ac5e88f56775c1e18e9be325e892395a  /app/dist/server/index.js"
   ],
   "passed": 99,
   "failed": 0,
@@ -896,5 +896,5 @@
     "guarded": 4,
     "off": 7
   },
-  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13862 output_tokens=10010 embedding_tokens=24"
+  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13863 output_tokens=10010 embedding_tokens=24"
 }

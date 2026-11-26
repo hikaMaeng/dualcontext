@@ -74,7 +74,8 @@ export async function runAugment(deps: Deps, query: string, options: RunAugmentO
 
 /**
  * 크기 인자(small · medium · large)가 있으면 최종 컨텍스트를 그 크기(토큰)에 맞춘다. 없으면 그대로 내보낸다.
- * 줄이는 일은 보강 루프가 모두 끝난 뒤 한 번이다(평가는 줄이기 전의 전체를 본다). 이미 작으면 모델을 부르지 않는다.
+ * 계획 모드는 최상위 아이템이 만들 때부터 이 크기를 나눠 가지므로(`output`) 여기서는 넘쳤을 때만(바닥 상한 · 승격 · 긴 제목) 줄인다.
+ * 줄이는 일은 보강 루프가 모두 끝난 뒤 한 번이다. 이미 작으면 모델을 부르지 않는다.
  * 줄였으면 원문은 예산 기록에 남기고, 계획의 마지막 답변 재사용은 포기한다(컨텍스트가 달라졌다).
  */
 async function fitFinal(deps: Deps, query: string, outcome: RunAugmentOutcome, onNode?: NodeSink): Promise<RunAugmentOutcome> {
@@ -114,7 +115,7 @@ async function augmentOnce(deps: Deps, query: string, options: RunAugmentOptions
 
   const config: ContextPlanConfig = { ...stored, mode };
   const ports = createPlanPorts(deps, options.writerId, config, engine.augment, options.onNode);
-  const { context, trace } = await engine.planContext(query, { config, ports, ...(deps.budget?.limits ? { budget: deps.budget.limits } : {}), ...(options.signal ? { signal: options.signal } : {}), ...(options.onProgress ? { onProgress: options.onProgress } : {}), ...(options.onTrace ? { onTrace: options.onTrace } : {}) });
+  const { context, trace } = await engine.planContext(query, { config, ports, ...(deps.budget?.limits ? { budget: deps.budget.limits } : {}), ...(deps.budget?.size ? { output: sizeTokens[deps.budget.size] } : {}),...(options.signal ? { signal: options.signal } : {}), ...(options.onProgress ? { onProgress: options.onProgress } : {}), ...(options.onTrace ? { onTrace: options.onTrace } : {}) });
   const result = planResult(context, trace, ports.record.builds);
   const last = ports.record.lastAnswer;
   // 마지막 라운드 답변이 정확히 최종 컨텍스트로 만든 것일 때만 넘긴다(같은 프롬프트 · 같은 입력이므로 다시 부를 이유가 없다).

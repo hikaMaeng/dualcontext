@@ -6,8 +6,8 @@ import type { ItemBuild, PlanCallRef, PlanPorts, Provided } from "../ports.js";
 import { settleAll } from "../settle/index.js";
 import type { StepRecorder } from "../steps/index.js";
 
-/** 예산을 쓰는 실행의 상한 계산 재료. pendingTops = 앞으로 보강으로 늘 수 있는 최상위 아이템 수. */
-export type BuildBudget = { limits: BudgetLimits; pendingTops: number };
+/** 예산을 쓰는 실행의 상한 계산 재료. pendingTops = 앞으로 보강으로 늘 수 있는 최상위 아이템 수, output = 호출자가 고른 최종 출력 크기(토큰, 있으면 최상위가 나눠 갖는다). */
+export type BuildBudget = { limits: BudgetLimits; pendingTops: number; output?: number };
 
 type BuildPorts = Pick<PlanPorts, "build" | "prepare" | "assess" | "synthesize">;
 
@@ -95,7 +95,7 @@ export async function buildItems(
 ): Promise<string[][]> {
   const waves = computeWaves(graph, ids);
   // 그래프를 다 펼친 뒤에 만들기 시작하므로, 이번에 만들 아이템의 상한을 만들기 전에 위에서 아래로 한 번에 정한다.
-  const caps = record?.budget ? planCaps(graph.items, record.budget.limits, record.budget.pendingTops) : undefined;
+  const caps = record?.budget ? planCaps(graph.items, record.budget.limits, record.budget.pendingTops, record.budget.output) : undefined;
   for (const id of ids) {
     const item = graph.byId.get(id);
     const entry = caps?.get(id);

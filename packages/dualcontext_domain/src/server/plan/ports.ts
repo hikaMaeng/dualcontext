@@ -62,6 +62,8 @@ export type PlanOptions = {
   config: ContextPlanConfig;
   /** 컨텍스트 예산. 없으면 상한을 정하지 않는다. */
   budget?: BudgetLimits;
+  /** 호출자가 고른 최종 출력 크기(토큰). budget 이 있을 때 최상위 아이템이 만들 때부터 나눠 갖는다. */
+  output?: number;
   ports: PlanPorts;
   now?: () => number;
   /**

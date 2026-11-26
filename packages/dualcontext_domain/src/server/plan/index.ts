@@ -33,7 +33,7 @@ export async function planContext(query: string, options: PlanOptions): Promise<
   // 부분 trace: 아직 멈추지 않았으므로 stop=null 이고 rounds 는 루프가 채우는 state.rounds 다.
   const emit = () => options.onTrace?.(trace(null, { rounds: state.rounds }));
   const rec = createRecorder(now, started, emit);
-  const state: RunState = { graph: createGraph(), config, ports, now, progress, waves: [], levels: [], rounds: [], rec, ...(options.signal ? { signal: options.signal } : {}), ...(options.budget ? { budget: options.budget } : {}) };
+  const state: RunState = { graph: createGraph(), config, ports, now, progress, waves: [], levels: [], rounds: [], rec, ...(options.signal ? { signal: options.signal } : {}), ...(options.budget ? { budget: options.budget } : {}), ...(options.output !== undefined ? { output: options.output } : {}) };
   const trace = (stop: PlanStop | null, extra: Partial<PlanTrace> = {}): PlanTrace => ({
     mode: config.mode as PlanTrace["mode"],
     limits: {
@@ -88,7 +88,7 @@ export async function planContext(query: string, options: PlanOptions): Promise<
     }, {
       rec, round: 0, gapCheck: config.gapCheck, ...(signal ? { signal } : {}),
       // reevaluate 는 보강 라운드에서 늘 최상위 아이템의 몫을 미리 남긴다.
-      ...(options.budget ? { budget: { limits: options.budget, pendingTops: config.mode === "reevaluate" ? config.reevaluate.maxNewItems * config.reevaluate.maxRounds : 0 } } : {})
+      ...(options.budget ? { budget: { limits: options.budget, pendingTops: config.mode === "reevaluate" ? config.reevaluate.maxNewItems * config.reevaluate.maxRounds : 0, ...(options.output !== undefined ? { output: options.output } : {}) } } : {})
     });
     state.waves.push(...waves);
 

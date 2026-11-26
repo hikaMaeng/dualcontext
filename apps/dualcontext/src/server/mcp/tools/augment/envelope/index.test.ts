@@ -70,3 +70,11 @@ test("크기 인자가 있으면 머리에 size 가 붙고, 덜어냈거나 줄�
   assert.match(buildReply({ ...base, budget: fit("compressed") }), /note: condensed to size=small; wording is shortened, numbers and names were kept/);
   assert.doesNotMatch(buildReply({ ...base, budget: fit("as-is") }), /note:/);
 });
+
+test("크기 인자의 note 는 아이템 글의 맞춤(계획 모드)도 알리고, 크기 인자가 없는 실행의 맞춤은 알리지 않는다", () => {
+  const report = (kind: string, method: string) => ({ node: "n", kind, cap: 10, before: 20, after: 9, method, attempts: 0, keys: { total: 0, kept: 0 }, priority: { total: 0, kept: 0 }, added: 0 });
+  const record = (size: string | null) => ({ limits: null, size, caps: {}, fits: [report("output", "cut"), report("final", "as-is")], droppedFits: 0 }) as never;
+  const base = { effort: "middle" as const, result: result("본문"), plan: null, elapsedMs: 1000 };
+  assert.match(buildReply({ ...base, budget: record("large") }), /note: trimmed to size=large/);
+  assert.doesNotMatch(buildReply({ ...base, budget: record(null) }), /note:/);
+});
