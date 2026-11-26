@@ -44,7 +44,22 @@ const item = (id: string, name: string, top: boolean, needs: string[] = []): Pla
   pairs: [{ researcher: `${name}조사원`, procedure: null, materialCount: 0, procedureRouting: "embedding" }]
 });
 
-test("planResult: 모든 아이템 쌍을 평탄화하고 item 을 달며, 기록된 원본이 있으면 자료를 쓴다", () => {
+test("출처 번호표: 한 실행의 모든 아이템이 하나를 함께 쓰고, 다른 실행은 새로 만든다", async () => {
+  const seen: unknown[] = [];
+  const engine: RunAugmentEngine = { planContext, augment: async (d) => { seen.push(d.sources); return classic; } };
+  const answers = () => ['{"items":[{"name":"환불 처리","description":"환불 처리 절차"}]}', '{"needs":[{"name":"환불 규정","description":"사내 환불 규정"}]}', '{"needs":[]}'];
+  const config = { ...defaultPlanConfig(), mode: "decompose" as const, dedupe: "name" as const, maxLevels: 2 };
+  await runAugment(deps(config, answers()).deps, "질의", {}, engine);
+  await runAugment(deps(config, answers()).deps, "질의", {}, engine);
+  await runAugment(deps(undefined).deps, "질의", {}, { augment: engine.augment, planContext: neverPlan });
+  assert.equal(seen.length, 5);
+  assert.ok(seen.every((sources) => typeof sources === "function"));
+  assert.equal(seen[0], seen[1]);
+  assert.equal(seen[2], seen[3]);
+  assert.equal(new Set(seen).size, 3);
+});
+
+test("planResult:모든 아이템 쌍을 평탄화하고 item 을 달며, 기록된 원본이 있으면 자료를 쓴다", () => {
   const trace = { items: [item("i1", "가", true, ["i2"]), item("i2", "나", false)] } as PlanTrace;
   const builds = new Map<string, AugmentResult>([[`가\u0000가 설명`, classic]]);
   const result = planResult("최종", trace, builds);

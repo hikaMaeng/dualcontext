@@ -100,3 +100,7 @@ docker compose -p dualcrawltest down
 ## 토큰 계측
 
 `server/tokens/ledger/index.test.ts`: 가짜 추론 서버로 서버 `usage` · 어림 · 재시도 · `stream_options` 거절 · 실행 간 장부 분리 · 큐의 문맥을 확인한다. 토크나이저의 외부 기준 시험은 `packages/tokenizer`.
+
+## 출처 번호
+
+계획 `tests/plans/source-labels-20261126.md`, 보고 `tests/reports/source-labels/`. 단위 시험: 도메인 `write`, 앱 `augment` · `writer`. 실행 로그의 번호 검사: `test/20261126/labels/run.mjs <서버> <실행 번호…>`(템플릿 라이터의 글이 대상).

@@ -1,6 +1,6 @@
 import type pg from "pg";
 import { isRunAborted, type Pair, type WriterConfig } from "dualcontext_domain/common";
-import { describeProvided, isWebSource, webSectionNote, webSectionTitle, writeContext, type Provided } from "dualcontext_domain/server";
+import { createSourceLabeler, describeProvided, isWebSource, webSectionNote, webSectionTitle, writeContext, type Provided, type SourceLabeler } from "dualcontext_domain/server";
 import type { ModelClient } from "../model/index.js";
 
 const columns = "id, name, engine, mode, prompt, active";
@@ -55,10 +55,10 @@ export function fillWriterPrompt(template: string, query: string, pairs: Pair[],
   return placed ? filled : `${filled}\n\n${block}`;
 }
 
-/** 라이터 설정을 도메인이 쓰는 {mode, write} 로 만든다. usesModel = 자료가 모델의 프롬프트에 실리는가(템플릿 라이터는 아니다). provided 는 계획기가 넘기는 사전 컨텍스트다(classic 경로는 넘기지 않는다). */
-export function createWriter(model: ModelClient, config: WriterConfig | null) {
+/** 라이터 설정을 도메인이 쓰는 {mode, write} 로 만든다. usesModel = 자료가 모델의 프롬프트에 실리는가(템플릿 라이터는 아니다). provided 는 계획기가 넘기는 사전 컨텍스트다(classic 경로는 넘기지 않는다). labels 는 실행의 출처 번호표다(템플릿 라이터와 대체 조립이 쓴다). */
+export function createWriter(model: ModelClient, config: WriterConfig | null, labels: SourceLabeler = createSourceLabeler()) {
   if (!config || config.engine === "template") {
-    return { mode: config?.mode ?? "batch", usesModel: false, write: (query: string, pairs: Pair[], provided?: Provided[]) => writeContext(query, pairs, provided) };
+    return { mode: config?.mode ?? "batch", usesModel: false, write: (query: string, pairs: Pair[], provided?: Provided[]) => writeContext(query, pairs, provided, labels) };
   }
   return {
     mode: config.mode,
@@ -71,7 +71,7 @@ export function createWriter(model: ModelClient, config: WriterConfig | null) {
         if (isRunAborted(error)) throw error;
         // LLM 라이터 실패를 숨기지 않는다: 결정적 조립 결과 앞에 실패 사실을 적는다.
         const reason = error instanceof Error ? error.message : String(error);
-        return `[라이터 LLM 호출 실패: ${reason.slice(0, 120)} - 기본 조립으로 대체]\n\n${writeContext(query, pairs, provided)}`;
+        return `[라이터 LLM 호출 실패: ${reason.slice(0, 120)} - 기본 조립으로 대체]\n\n${writeContext(query, pairs, provided, labels)}`;
       }
     }
   };

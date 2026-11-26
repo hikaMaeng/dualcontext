@@ -1,0 +1,98 @@
+{
+  "at": "2026-11-26T07:32:46.195Z",
+  "origin": "http://127.0.0.1:18081",
+  "run": 355,
+  "items": 2,
+  "labels": 11,
+  "heads": 38,
+  "materials": 18,
+  "passed": 1,
+  "failed": 2,
+  "checks": [
+    {
+      "name": "번호가 붙은 블록이 있고 모두 저장된 자료와 대조된다",
+      "ok": true,
+      "actual": {
+        "heads": 38,
+        "shortened": 0,
+        "unmatched": [],
+        "unmatchedCount": 0
+      }
+    },
+    {
+      "name": "번호 하나는 자료 하나만 가리킨다",
+      "ok": false,
+      "actual": [
+        {
+          "label": "R23-1",
+          "materials": [
+            "계약이 끝난 후 왜 월세 계약서를 돌려달라는 요구가 있을까요? 전세계약서도 같은지요?",
+            "침수피해를 입어 보증금 반환을 요구했지만 집주인이 거부하고 있다. 어떻게 해야할까요?\n저는 전세의 반지하에 살고 있는데 비가 올 때마다 물이 들"
+          ]
+        },
+        {
+          "label": "R23-2",
+          "materials": [
+            "전세금을 대신 주는 보험이 있다던데 자세한 정보를 알고 싶습니다.",
+            "카드 보증을 섰는데 연체자가 파산 신고를 하면 돈은 어떻게 되나요?\n\n친구가 급한 사정으로 두 개 회사의 카드 빚 보증을 담보로 주었는데, 결국"
+          ]
+        },
+        {
+          "label": "R23-3",
+          "materials": [
+            "부동산 임대차 계약서와 전세계약서의 차이가 무엇인가요? 또한 전세 계약서로 계약을 할 경우 잔금을 지급한 뒤에도 다시 확정일자를 받아야 하는 건",
+            "계약이 끝난 후 왜 월세 계약서를 돌려달라는 요구가 있을까요? 전세계약서도 같은지요?"
+          ]
+        },
+        {
+          "label": "R7-1",
+          "materials": [
+            "전세가압류, 재산권 동결과 보증금 반환 의무의 법리적 충돌 ... (https://www.lawleader.co.kr/news/articleVi",
+            "전세보증금반환소송, 절차와 기간 총정리 — 지급명령부터 강제 ... (https://domolaw.co.kr/legal-guide/6a70d46"
+          ]
+        },
+        {
+          "label": "R7-2",
+          "materials": [
+            "임차인 보증금채권 가압류 통지받은 임대인, 지급하면 안 되는 ... (https://www.lawtalk.co.kr/posts/173892)",
+            "전세보증금 반환소송 절차·비용·기간, 보증금을 돌려받는 가장 ... (https://attorneychoi.co.kr/%EC%A0%84%EC%8"
+          ]
+        },
+        {
+          "label": "R7-3",
+          "materials": [
+            "전월세 보증금반환: 내용증명부터 임차권등기,가압류,소송 ... (https://www.lawtalk.co.kr/posts/46195)",
+            "전세금반환소송 절차부터 경매까지, 꼭 알아야 할 7단계 전략 (https://kimnpartners.co.kr/blog/%EC%A0%84%EC%"
+          ]
+        },
+        {
+          "label": "R7-4",
+          "materials": [
+            "주택임대차보호법 > 법령 > 본문 | 국가법령정보센터 (https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A3%B",
+            "전세금반환소송 절차와 비용, 강제경매까지 완벽 가이드 (https://realestate.kimnpartners.co.kr/blog/%EC%A0"
+          ]
+        },
+        {
+          "label": "R7-5",
+          "materials": [
+            "보증금 반환 채권 가압류와 제3채무자의 의무: 임대인이 반드시 ... (https://law-post.com/post/108_kr.html)",
+            "전세보증금반환소송, 승소 후 강제집행 진행 방법 - 네이버 블로그 (https://m.blog.naver.com/law1005/223705434"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "같은 자료는 번호 하나만 갖는다",
+      "ok": false,
+      "actual": [
+        {
+          "title": "계약이 끝난 후 왜 월세 계약서를 돌려달라는 요구가 있을까요? 전세계약서도 같은지요?",
+          "labels": [
+            "R23-1",
+            "R23-3"
+          ]
+        }
+      ]
+    }
+  ]
+}

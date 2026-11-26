@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { Pair, Procedure, Researcher } from "../../common/index.js";
-import { mergeContexts, sourceLabel, webLast, writeContext } from "./index.js";
+import { mergeContexts, webLast, writeContext } from "./index.js";
+import { createSourceLabeler } from "./labels/index.js";
 
 const researcher = (id: number, name: string): Researcher => ({ id, name, description: "", keywords: [], enabled: true, type: "folder", config: {}, procedureIds: [], defaultProcedureId: null, groupId: 1 });
 const procedure = (id: number, name: string): Procedure => ({ id, name, appliesWhen: [], steps: ["첫째 본다", "둘째 비교한다"], impacts: ["영향"], outputFormat: "표", enabled: true });
@@ -23,7 +24,20 @@ test("같은 조사원의 자료는 프로시저가 여럿이어도 한 번만 �
   assert.doesNotMatch(context, /문서 B \(질의와의 유사도/);
   assert.match(context, /- 기본 — 볼 순서: 첫째 본다 → 둘째 비교한다/);
   assert.match(context, /- 긴급 — /);
-  assert.equal(sourceLabel(docs, 0), "R1-1");
+});
+
+test("번호표를 함께 쓰는 호출들은 다른 자료에 같은 번호를 붙이지 않고, 같은 자료에는 같은 번호를 붙인다", () => {
+  const labels = createSourceLabeler();
+  const write = (list: typeof materials, who = docs) => writeContext("환불", [{ researcher: who, procedure: null, materials: list }], undefined, labels);
+  const first = write(materials);
+  const second = write([{ title: "문서 C", text: "본문 C" }, materials[0]]);
+  assert.match(first, /\[R1-1\] 문서 A[\s\S]*\[R1-2\] 문서 B/);
+  assert.match(second, /\[R1-3\] 문서 C[\s\S]*\[R1-1\] 문서 A/);
+  // 제목이 같아도 본문이 다르면 다른 자료다. 번호는 조사원마다 따로 센다.
+  assert.match(write([{ title: "문서 A", text: "다른 본문" }]), /\[R1-4\] 문서 A/);
+  assert.match(write(materials, web), /\[R2-1\] 문서 A/);
+  // 번호표를 주지 않은 호출은 그 호출 안에서 1부터다.
+  assert.match(writeContext("환불", [{ researcher: docs, procedure: null, materials: [materials[1]] }]), /\[R1-1\] 문서 B/);
 });
 
 test("컨텍스트는 명령이 아니라 참고 자료로 쓰이고, 쓰지 않아도 된다고 밝힌다", () => {

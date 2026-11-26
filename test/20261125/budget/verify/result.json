@@ -1,9 +1,9 @@
 {
-  "at": "2026-11-26T04:32:17.310Z",
+  "at": "2026-11-26T07:33:39.237Z",
   "origin": "http://127.0.0.1:18199",
-  "image": "sha256:fd9eb59891ca31e6ccdf463812d21bceda8c4715bb216fa1374b29ff0308a95d",
+  "image": "sha256:c81349af770ca4e9d5bc1591eeffc91df8ebe8fffff5791a39c50d9bea18d714",
   "bundle": [
-    "b535c567a402212f4d69da7dd1660c4c99c12a7f949b3d88f0f55122b578bcad  /app/dist/server/index.js"
+    "b90bf705c6ea2e3b3d0e70bc44e414716611b6491be81f6d7b19e10d159901d4  /app/dist/server/index.js"
   ],
   "passed": 99,
   "failed": 0,
@@ -637,8 +637,8 @@
     {
       "name": "자료 몫(모델 라이터, 창 4000): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 18206,
-      "expected": 18206
+      "actual": 18207,
+      "expected": 18207
     },
     {
       "name": "자료 몫(모델 라이터, 창 4000): 채팅 출력 합 = 가짜 서버 원장",
@@ -785,8 +785,8 @@
     {
       "name": "창 0 + size=medium: 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 7295,
-      "expected": 7295
+      "actual": 7294,
+      "expected": 7294
     },
     {
       "name": "창 0 + size=medium: 채팅 출력 합 = 가짜 서버 원장",
@@ -896,5 +896,5 @@
     "guarded": 4,
     "off": 7
   },
-  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13863 output_tokens=10010 embedding_tokens=24"
+  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13862 output_tokens=10010 embedding_tokens=24"
 }

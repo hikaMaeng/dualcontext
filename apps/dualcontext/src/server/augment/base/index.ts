@@ -1,5 +1,5 @@
 import type pg from "pg";
-import { augmentQuery, materialsCap, trimMaterials, type AugmentPorts, type Provided } from "dualcontext_domain/server";
+import { augmentQuery, materialsCap, trimMaterials, type AugmentPorts, type Provided, type SourceLabeler } from "dualcontext_domain/server";
 import { listProceduresOf } from "../../admin/procedures/index.js";
 import { listResearchers } from "../../admin/researchers/index.js";
 import { collect } from "../../collect/index.js";
@@ -24,6 +24,8 @@ export type Deps = {
   runKey?: string;
   /** 이 실행의 컨텍스트 예산(`startRun` 이 채운다). 없으면 상한 없이 돈다. */
   budget?: RunBudget;
+  /** 이 실행의 출처 번호표(`runAugment` 가 채운다). 아이템마다 라이터를 불러도 번호가 겹치지 않는다. 없으면 호출마다 1부터다. */
+  sources?: SourceLabeler;
 };
 
 /**
@@ -33,7 +35,7 @@ export type Deps = {
  */
 export async function augment(deps: Deps, query: string, writerId?: number, provided?: Provided[], search?: string) {
   const selectors = createSelectors(deps.pool, deps.model);
-  const writer = createWriter(deps.model, await loadWriter(deps.pool, writerId));
+  const writer = createWriter(deps.model, await loadWriter(deps.pool, writerId), deps.sources);
   const ports: AugmentPorts = {
     listResearchers: () => listResearchers(deps.pool),
     listProceduresOf: (researcher) => listProceduresOf(deps.pool, researcher.id),

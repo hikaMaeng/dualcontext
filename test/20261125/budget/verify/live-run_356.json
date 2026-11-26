@@ -1,0 +1,123 @@
+{
+  "at": "2026-11-26T07:31:48.973Z",
+  "origin": "http://127.0.0.1:18081",
+  "runId": 356,
+  "durationMs": 1307339,
+  "window": 150000,
+  "size": "small",
+  "original": {
+    "tokens": 33133,
+    "chars": 67339
+  },
+  "final": {
+    "tokens": 1488,
+    "chars": 3116,
+    "method": "cut",
+    "attempts": 1,
+    "priority": {
+      "kept": 7,
+      "total": 55
+    },
+    "added": 0,
+    "error": null
+  },
+  "fitRequests": [
+    {
+      "ok": true,
+      "input": 13200,
+      "output": 1444,
+      "reasoning": 1008,
+      "estimatedInput": 13190,
+      "estimatedOutput": 1439,
+      "ms": 130872,
+      "source": "server"
+    }
+  ],
+  "serverMinusTokenizer": [
+    {
+      "input": 10,
+      "output": 5
+    }
+  ],
+  "chatTotals": {
+    "calls": 53,
+    "input": 94939,
+    "output": 40122
+  },
+  "fitTotals": {
+    "calls": 1,
+    "input": 13200,
+    "output": 1444,
+    "ms": 130872
+  },
+  "passed": 9,
+  "failed": 1,
+  "checks": [
+    {
+      "name": "실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "크기 인자 기록",
+      "ok": true,
+      "actual": "small",
+      "expected": "small"
+    },
+    {
+      "name": "최종 컨텍스트 ≤ 크기 상한(원본 토크나이저)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "최종 컨텍스트 토큰 기록 = 원본 토크나이저",
+      "ok": true,
+      "actual": 1488,
+      "expected": 1488
+    },
+    {
+      "name": "최종 맞춤 기록이 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "기록의 이후 = 원본 토크나이저로 센 값",
+      "ok": true,
+      "actual": 1488,
+      "expected": 1488
+    },
+    {
+      "name": "기록의 이전 = 줄이기 전 글",
+      "ok": true,
+      "actual": 33133,
+      "expected": 33133
+    },
+    {
+      "name": "줄였으면 원문이 기록에 있다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "질의에 닿는 표기를 80% 이상 남겼다(기록: 남긴 수 / 전체)",
+      "ok": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "name": "원문에 없는 새 수치가 없다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { sizeTokens, type Answer, type AugmentPair, type AugmentResult, type ContextMode, type ContextPlanConfig, type PlanTrace, type WriterMode } from "dualcontext_domain/common";
-import { planContext, type PlanOptions, type PlanProgress } from "dualcontext_domain/server";
+import { createSourceLabeler, planContext, type PlanOptions, type PlanProgress } from "dualcontext_domain/server";
 import { runNodeKey } from "dualcontext_domain/common";
 import { recordModel, type NodeSink } from "../plan/calls/index.js";
 import { readPlanConfig } from "../plan/config/index.js";
@@ -67,7 +67,9 @@ export function planResult(context: string, trace: PlanTrace, builds: Map<string
  * 아이템마다 기본 증강을 부르고 1차 아이템 컨텍스트를 합친다. 계획 모드에서 analyze 가 실패하면 오류를 숨기지 않고 던진다.
  */
 export async function runAugment(deps: Deps, query: string, options: RunAugmentOptions = {}, engine: RunAugmentEngine = realEngine): Promise<RunAugmentOutcome> {
-  return fitFinal(deps, query, await augmentOnce(deps, query, options, engine), options.onNode);
+  // 출처 번호표는 실행마다 하나다: 모든 아이템 · 보강 라운드의 라이터가 함께 써야 최종 컨텍스트에서 번호가 겹치지 않는다.
+  const run: Deps = { ...deps, sources: createSourceLabeler() };
+  return fitFinal(run, query, await augmentOnce(run, query, options, engine), options.onNode);
 }
 
 /**

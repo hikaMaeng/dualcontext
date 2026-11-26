@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-26T07:32:46.298Z",
+  "origin": "http://127.0.0.1:18081",
+  "run": 356,
+  "items": 10,
+  "labels": 66,
+  "heads": 335,
+  "materials": 66,
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "번호가 붙은 블록이 있고 모두 저장된 자료와 대조된다",
+      "ok": true,
+      "actual": {
+        "heads": 335,
+        "shortened": 4,
+        "unmatched": [],
+        "unmatchedCount": 0
+      }
+    },
+    {
+      "name": "번호 하나는 자료 하나만 가리킨다",
+      "ok": true,
+      "actual": []
+    },
+    {
+      "name": "같은 자료는 번호 하나만 갖는다",
+      "ok": true,
+      "actual": []
+    }
+  ]
+}

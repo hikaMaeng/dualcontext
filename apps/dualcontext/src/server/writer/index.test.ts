@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { Pair, Researcher } from "dualcontext_domain/common";
+import { createSourceLabeler } from "dualcontext_domain/server";
 import { createWriter, describePairs, fillWriterPrompt } from "./index.js";
 import type { ModelClient } from "../model/index.js";
 
@@ -19,6 +20,16 @@ test("템플릿 라이터는 도메인의 별도 섹션 조립을 그대로 쓴�
   const writer = createWriter({ chat: async () => "" } as unknown as ModelClient, null);
   const context = await writer.write("질", [pair(researcher(1, "문서", "folder")), pair(researcher(2, "덕덕고", "duckduckgo"))]);
   assert.match(context, /## 웹 검색 결과\(검증되지 않은 보조 자료\)/);
+});
+
+test("번호표를 함께 받은 라이터들(아이템마다 새 라이터)은 번호를 이어 매긴다: 템플릿과 LLM 실패 대체 조립 모두", async () => {
+  const labels = createSourceLabeler();
+  const material = (title: string): Pair => ({ ...pair(researcher(1, "문서", "folder")), materials: [{ title, text: "본문" }] });
+  const model = { chat: async () => { throw new Error("down"); } } as unknown as ModelClient;
+  assert.match(await createWriter(model, null, labels).write("질", [material("가")]), /\[R1-1\] 가/);
+  assert.match(await createWriter(model, null, labels).write("질", [material("나")]), /\[R1-2\] 나/);
+  const failing = createWriter(model, { id: 1, name: "w", engine: "llm", mode: "batch", prompt: "{{query}}", active: true }, labels);
+  assert.match(await failing.write("질", [material("다")]), /\[R1-3\] 다/);
 });
 
 const provided = [{ name: "환불 규정", context: "규정 본문" }];

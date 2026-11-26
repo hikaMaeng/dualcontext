@@ -1,5 +1,6 @@
 import type { Material, Pair, Procedure, Researcher } from "../../common/index.js";
 import type { Provided } from "../plan/ports.js";
+import { createSourceLabeler, type SourceLabeler } from "./labels/index.js";
 
 /** 웹 검색 계열 조사원인가. 큐레이션한 자료와 달리 출처 신뢰도와 최신성이 균일하지 않아 컨텍스트에서 따로 다룬다. */
 export const isWebSource = (researcher: Researcher): boolean => researcher.type === "duckduckgo";
@@ -39,9 +40,6 @@ export function describeProvided(provided: Provided[] | undefined, level = 2): s
   ];
 }
 
-/** 자료마다 붙는 출처 번호. 조사원 id 와 순서로 정해져, 쌍별 호출로 나뉘어도 번호가 겹치지 않는다. */
-export const sourceLabel = (researcher: Researcher, index: number) => `R${researcher.id}-${index + 1}`;
-
 function describeProcedure(procedure: Procedure): string {
   const parts: string[] = [];
   if (procedure.steps.length > 0) parts.push(`볼 순서: ${procedure.steps.join(" → ")}`);
@@ -50,9 +48,9 @@ function describeProcedure(procedure: Procedure): string {
   return `- ${procedure.name}${parts.length > 0 ? ` — ${parts.join("; ")}` : ""}`;
 }
 
-function describeMaterial(researcher: Researcher, material: Material, index: number): string {
+function describeMaterial(label: string, material: Material): string {
   const relevance = material.match === "identifier" ? " (질의에 적힌 표기와 일치)" : material.score === undefined ? "" : ` (질의와의 유사도 ${material.score.toFixed(2)})`;
-  return `[${sourceLabel(researcher, index)}] ${material.title}${relevance}\n${material.text}`;
+  return `[${label}] ${material.title}${relevance}\n${material.text}`;
 }
 
 /**
@@ -62,8 +60,9 @@ function describeMaterial(researcher: Researcher, material: Material, index: num
  * 자료마다 출처 번호와 유사도를 붙여 모델이 비중을 스스로 정하게 한다.
  * 「부족한 항목」은 실제로 있을 때만 쓴다(자료가 없거나 수집이 실패한 조사원).
  * provided(사전 컨텍스트)가 있으면 조사원 자료 앞에 「사전 제공된 컨텍스트」 섹션을 둔다. 없으면 이전과 같은 글이다.
+ * 출처 번호는 labels(번호표)가 정한다. 주지 않으면 이 호출만의 번호표다: 여러 호출의 글을 합칠 때는 번호표 하나를 함께 넘긴다.
  */
-export function writeContext(query: string, pairs: Pair[], provided?: Provided[]): string {
+export function writeContext(query: string, pairs: Pair[], provided?: Provided[], labels: SourceLabeler = createSourceLabeler()): string {
   const groups = new Map<number, { researcher: Researcher; materials: Material[]; procedures: Procedure[]; error?: string }>();
   for (const pair of pairs) {
     const group = groups.get(pair.researcher.id) ?? { researcher: pair.researcher, materials: pair.materials, procedures: [], error: pair.error };
@@ -96,7 +95,7 @@ export function writeContext(query: string, pairs: Pair[], provided?: Provided[]
       webOpened = true;
       lines.push(`## ${webSectionTitle}`, "", webSectionNote, "");
     }
-    lines.push(`${isWebSource(researcher) ? "###" : "##"} 조사원: ${researcher.name}`, "", ...materials.flatMap((material, index) => [describeMaterial(researcher, material, index), ""]));
+    lines.push(`${isWebSource(researcher) ? "###" : "##"} 조사원: ${researcher.name}`, "", ...materials.flatMap((material) => [describeMaterial(labels(researcher, material), material), ""]));
     if (procedures.length > 0) lines.push(`${procedureNote}(질문에 맞지 않으면 쓰지 않는다):`, ...procedures.map(describeProcedure), "");
   }
 
