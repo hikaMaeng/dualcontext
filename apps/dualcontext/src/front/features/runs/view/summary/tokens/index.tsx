@@ -3,6 +3,7 @@ import { TokenBadges } from "../../../../../components/token-usage/badge";
 import { RSC } from "../../../../../components/token-usage/resource";
 import type { Texts } from "../../../../../i18n";
 import type { RunDetail } from "../../../../../lib/run";
+import { RunTokenComposition } from "../composition";
 import { nodeText } from "../../workbench/canvas/labels";
 import { buildRunGraph, nodeOf } from "../../workbench/model";
 import { graphNodeKey, usageOf } from "../../workbench/model/usage";
@@ -28,6 +29,7 @@ export function RunTokens({ detail, t }: { detail: RunDetail; t: Texts }) {
         <span className="text-muted">{t[RSC.TOKENS_HEADING]}</span>
         <TokenBadges entries={usage.entries} requests={usage.requests} {...(usage.context ? { context: { usage, size: usage.context, materials: usage.materials } } : {})} final testId="run-tokens-totals" t={t} />
       </p>
+      <RunTokenComposition detail={detail} nodeName={nodeName} t={t} />
       <details data-testid="run-tokens-node-section">
         <summary className="cursor-pointer text-muted">{t[RSC.TOKENS_BYNODE_HEADING]}</summary>
         <ul data-testid="run-tokens-nodes" className="grid gap-1 ps-4 pt-1">

@@ -1,5 +1,6 @@
 import type pg from "pg";
 import type { CallTokens } from "dualcontext_domain/common";
+import { budgetLimits } from "dualcontext_domain/server";
 import { Agent, fetch } from "undici";
 import { createTaskQueue, RetryLater, type Priority, type QueueStats } from "../queue/index.js";
 import { chatTokens, embeddingTokens, recordAttempt, serverOf, type ServerUsage } from "../tokens/measure/index.js";
@@ -37,10 +38,10 @@ export type AiServer = { embedding: Endpoint; chat: Endpoint };
 
 export class ModelNotConfigured extends Error {}
 
-/** 프롬프트가 모델의 컨텍스트 창보다 크다. 서버가 조용히 잘라 받는 일이 없게 보내기 전에 막는다(재시도하지 않는다). */
+/** 프롬프트가 입력 한도(컨텍스트 창 - 추론 몫)보다 크다. 서버가 조용히 잘라 받는 일이 없게 보내기 전에 막는다(재시도하지 않는다). */
 export class ContextOverflowError extends Error {
-  constructor(readonly tokens: number, readonly window: number) {
-    super(`prompt is ${tokens} tokens, over the context window of ${window}`);
+  constructor(readonly tokens: number, readonly window: number, readonly limit: number) {
+    super(`prompt is ${tokens} tokens, over the input limit of ${limit} (context window ${window})`);
   }
 }
 
@@ -172,9 +173,11 @@ export function createModelClient(pool: pg.Pool, envApiKey: string, control: Cha
         const scope = usageScope();
         const { chat } = await resolve();
         if (!chat.model) throw new ModelNotConfigured("chat model is not configured");
-        if (chat.contextTokens) {
+        // 창에서 추론 몫을 뺀 입력 한도를 넘는 프롬프트는 답이 만들어질 자리가 없으므로 보내지 않는다.
+        const limits = budgetLimits(chat.contextTokens);
+        if (limits) {
           const tokens = countTokens(prompt);
-          if (tokens > chat.contextTokens) throw Object.assign(new ContextOverflowError(tokens, chat.contextTokens), { sentTo: { server: serverOf(chat.baseUrl), model: chat.model } });
+          if (tokens > limits.input) throw Object.assign(new ContextOverflowError(tokens, limits.window, limits.input), { sentTo: { server: serverOf(chat.baseUrl), model: chat.model } });
         }
         return chatQueue.submit({ endpoint: chat, prompt, scope }, submitOptions()).catch((error: unknown) => {
           throw error instanceof Error ? Object.assign(error, { sentTo: { server: serverOf(chat.baseUrl), model: chat.model } }) : error;

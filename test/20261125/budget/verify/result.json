@@ -1,11 +1,11 @@
 {
-  "at": "2026-11-25T15:33:57.342Z",
+  "at": "2026-11-26T04:32:17.310Z",
   "origin": "http://127.0.0.1:18199",
-  "image": "sha256:d3837ea62d98d6c213347d18f770f77e59b6ca4f937a095032a2d1cc433295b0",
+  "image": "sha256:fd9eb59891ca31e6ccdf463812d21bceda8c4715bb216fa1374b29ff0308a95d",
   "bundle": [
-    "15d81a2196d7b32b96a3d2cc0e926c100b2d2e5aa10b2d62c6b14d721d372b70  /app/dist/server/index.js"
+    "b535c567a402212f4d69da7dd1660c4c99c12a7f949b3d88f0f55122b578bcad  /app/dist/server/index.js"
   ],
-  "passed": 70,
+  "passed": 99,
   "failed": 0,
   "checks": [
     {
@@ -63,17 +63,93 @@
       "expected": 0
     },
     {
-      "name": "classic(크기 없음): 예산 한도",
+      "name": "classic(크기 없음): 조사원 라우터의 채팅 항목에는 모두 갈래 이름이 있다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic(크기 없음): 라우터 판정 기록이 있고 고른 수 ≤ 본 후보 수",
       "ok": true,
       "actual": [
-        150000,
-        100000,
-        8000
+        true,
+        true
       ],
       "expected": [
-        150000,
-        100000,
-        8000
+        true,
+        true
+      ]
+    },
+    {
+      "name": "classic(크기 없음): 150k 창의 몫(설계 표 그대로)",
+      "ok": true,
+      "actual": [
+        [
+          "frame",
+          2000
+        ],
+        [
+          "input",
+          142000
+        ],
+        [
+          "materials",
+          6250
+        ],
+        [
+          "node",
+          33750
+        ],
+        [
+          "reasoning",
+          8000
+        ],
+        [
+          "reserve",
+          50000
+        ],
+        [
+          "root",
+          100000
+        ],
+        [
+          "window",
+          150000
+        ]
+      ],
+      "expected": [
+        [
+          "frame",
+          2000
+        ],
+        [
+          "input",
+          142000
+        ],
+        [
+          "materials",
+          6250
+        ],
+        [
+          "node",
+          33750
+        ],
+        [
+          "reasoning",
+          8000
+        ],
+        [
+          "reserve",
+          50000
+        ],
+        [
+          "root",
+          100000
+        ],
+        [
+          "window",
+          150000
+        ]
       ]
     },
     {
@@ -163,6 +239,24 @@
       "ok": true,
       "actual": 2,
       "expected": 2
+    },
+    {
+      "name": "classic(small): 조사원 라우터의 채팅 항목에는 모두 갈래 이름이 있다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "classic(small): 라우터 판정 기록이 있고 고른 수 ≤ 본 후보 수",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
     },
     {
       "name": "size=small: 최종 컨텍스트 ≤ 1500 토큰(원본 토크나이저)",
@@ -293,14 +387,14 @@
     {
       "name": "decompose(창 8000): 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 127467,
-      "expected": 127467
+      "actual": 129486,
+      "expected": 129486
     },
     {
       "name": "decompose(창 8000): 채팅 출력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 69477,
-      "expected": 69477
+      "actual": 73091,
+      "expected": 73091
     },
     {
       "name": "decompose(창 8000): 단계 fit 의 요청 수 = 축약 프롬프트 수",
@@ -309,17 +403,41 @@
       "expected": 16
     },
     {
-      "name": "decompose: 창 8000 에서 나온 몫(자기 1/3 · 의존 2/3)",
+      "name": "decompose(창 8000): 조사원 라우터의 채팅 항목에는 모두 갈래 이름이 있다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "decompose(창 8000): 라우터 판정 기록이 있고 고른 수 ≤ 본 후보 수",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "decompose: 창 8000 의 몫(자기 1/3 · 의존 2/3)",
       "ok": true,
       "actual": [
         8000,
         2666,
-        5334
+        5334,
+        666,
+        7334,
+        1334
       ],
       "expected": [
         8000,
         2666,
-        5334
+        5334,
+        666,
+        7334,
+        1334
       ]
     },
     {
@@ -349,23 +467,23 @@
       ]
     },
     {
-      "name": "decompose: 최상위 아이템의 상한 = min(노드 상한, root / 최상위 수)",
+      "name": "decompose: 최상위 아이템의 상한 = min(자기 천장(의존 없으면 root, 있으면 node), root / 최상위 수)",
       "ok": true,
       "actual": [
-        1333,
-        1333
+        1334,
+        2667
       ],
       "expected": [
-        1333,
-        1333
+        1334,
+        2667
       ]
     },
     {
       "name": "decompose: 상한 표(budget.caps)가 아이템의 cap 과 같다",
       "ok": true,
       "actual": [
-        1333,
-        1333,
+        1334,
+        2667,
         889,
         889,
         889,
@@ -374,8 +492,8 @@
         889
       ],
       "expected": [
-        1333,
-        1333,
+        1334,
+        2667,
         889,
         889,
         889,
@@ -427,7 +545,7 @@
       "expected": true
     },
     {
-      "name": "decompose: 서버가 받은 어떤 채팅 프롬프트도 창(8000)을 넘지 않는다(원본 토크나이저)",
+      "name": "decompose: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(7334)를 넘지 않는다(원본 토크나이저)",
       "ok": true,
       "actual": 0,
       "expected": 0
@@ -469,16 +587,182 @@
       "expected": 0
     },
     {
-      "name": "호출 전 검사: 창을 넘는 라이터 프롬프트는 막혀 대체 조립 표지가 컨텍스트에 남는다",
+      "name": "호출 전 검사(창 4000): 조사원 라우터의 채팅 항목에는 모두 갈래 이름이 있다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "호출 전 검사(창 4000): 라우터 판정 기록이 있고 고른 수 ≤ 본 후보 수",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "호출 전 검사: 입력 한도를 넘는 라이터 프롬프트는 막혀 대체 조립 표지가 컨텍스트에 남는다",
       "ok": true,
       "actual": true,
       "expected": true
     },
     {
-      "name": "호출 전 검사: 서버가 받은 어떤 채팅 프롬프트도 창(4000)을 넘지 않는다(원본 토크나이저)",
+      "name": "호출 전 검사: 서버가 받은 어떤 채팅 프롬프트도 입력 한도(3667)를 넘지 않는다(원본 토크나이저)",
       "ok": true,
       "actual": 0,
       "expected": 0
+    },
+    {
+      "name": "자료 몫(모델 라이터, 창 4000): 실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "자료 몫(모델 라이터, 창 4000): 채팅 요청 수 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "자료 몫(모델 라이터, 창 4000): 채팅 입력 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 18206,
+      "expected": 18206
+    },
+    {
+      "name": "자료 몫(모델 라이터, 창 4000): 채팅 출력 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 13372,
+      "expected": 13372
+    },
+    {
+      "name": "자료 몫(모델 라이터, 창 4000): 단계 fit 의 요청 수 = 축약 프롬프트 수",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "자료 몫(모델 라이터, 창 4000): 조사원 라우터의 채팅 항목에는 모두 갈래 이름이 있다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "자료 몫(모델 라이터, 창 4000): 라우터 판정 기록이 있고 고른 수 ≤ 본 후보 수",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "자료 몫: 모은 자료가 몫보다 크다(줄일 이유가 있다)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "자료 몫: 모델 라이터는 창에 남은 몫(2833)으로 줄인다",
+      "ok": true,
+      "actual": [
+        [
+          2833,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          2833,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "자료 몫: 실행 로그의 자료는 줄이지 않는다(장부의 자료 토큰 = 모은 그대로)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "자료 몫(템플릿 라이터, 창 4000): 실행 성공",
+      "ok": true,
+      "actual": [
+        "ok",
+        null
+      ],
+      "expected": [
+        "ok",
+        null
+      ]
+    },
+    {
+      "name": "자료 몫(템플릿 라이터, 창 4000): 채팅 요청 수 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "자료 몫(템플릿 라이터, 창 4000): 채팅 입력 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 6852,
+      "expected": 6852
+    },
+    {
+      "name": "자료 몫(템플릿 라이터, 창 4000): 채팅 출력 합 = 가짜 서버 원장",
+      "ok": true,
+      "actual": 2678,
+      "expected": 2678
+    },
+    {
+      "name": "자료 몫(템플릿 라이터, 창 4000): 단계 fit 의 요청 수 = 축약 프롬프트 수",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "자료 몫(템플릿 라이터, 창 4000): 조사원 라우터의 채팅 항목에는 모두 갈래 이름이 있다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "자료 몫(템플릿 라이터, 창 4000): 라우터 판정 기록이 있고 고른 수 ≤ 본 후보 수",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "자료 몫: 템플릿 라이터는 프롬프트가 없으므로 줄이지 않는다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "자료 몫: 템플릿 글은 노드 상한을 넘으면 맞춘다",
+      "ok": true,
+      "actual": true,
+      "expected": true
     },
     {
       "name": "창 0 + size=medium: 실행 성공",
@@ -501,8 +785,8 @@
     {
       "name": "창 0 + size=medium: 채팅 입력 합 = 가짜 서버 원장",
       "ok": true,
-      "actual": 7294,
-      "expected": 7294
+      "actual": 7295,
+      "expected": 7295
     },
     {
       "name": "창 0 + size=medium: 채팅 출력 합 = 가짜 서버 원장",
@@ -515,6 +799,24 @@
       "ok": true,
       "actual": 0,
       "expected": 0
+    },
+    {
+      "name": "창 0 + size=medium: 조사원 라우터의 채팅 항목에는 모두 갈래 이름이 있다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "창 0 + size=medium: 라우터 판정 기록이 있고 고른 수 ≤ 본 후보 수",
+      "ok": true,
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ]
     },
     {
       "name": "창 0: 예산 한도 없음 · 상한 표 비어 있음",
@@ -592,7 +894,7 @@
     "small": 2,
     "planned": 3,
     "guarded": 4,
-    "off": 5
+    "off": 7
   },
-  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13862 output_tokens=10010 embedding_tokens=24"
+  "mcpHead": "[dualcontext] effort=light coverage=ok sources=1 elapsed=0s size=small context_tokens=1492 input_tokens=13863 output_tokens=10010 embedding_tokens=24"
 }

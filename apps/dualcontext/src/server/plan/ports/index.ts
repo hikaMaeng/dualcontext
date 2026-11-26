@@ -197,6 +197,8 @@ export function createPlanPorts(deps: Deps, writerId: number | undefined, config
       if (ref?.item) attempts.delete(ref.item);
       const patch = { assessCalls: attempt.assess, synthesizeCalls: attempt.synthesize, provided: given };
       const sent = prepareProvided(provided, limitOf(ref));
+      // 라이터가 자료 몫을 정할 때 이 노드의 출력 상한을 읽으므로 만들기 전에 남긴다.
+      if (ref?.item && ref.cap !== undefined) deps.budget?.cap(runNodeKey.item(ref.item), ref.cap);
       let result: AugmentResult;
       try {
         const tools = { ...deps, model: rec.model };

@@ -166,3 +166,18 @@ test("자료는 조사원마다 한 번, 닫힌 장부의 기록은 버린다", 
   assert.deepEqual(usage.materials, [{ node: "classic", researcher: "R", count: 1, tokens: countTokens("제목\n본문"), chars: 5 }]);
   assert.deepEqual(usage.context, usage.contexts.classic);
 });
+
+test("장부: 라우터 갈래가 다른 요청은 따로 쌓이고, 같은 (노드, 갈래)의 판정은 마지막 것만 남는다. 닫은 뒤의 판정은 버린다", () => {
+  const ledger = createLedger();
+  const request = { node: "item:i1", stage: "researcher-routing", kind: "chat", server: "s", model: "m", ok: true, input: 10, output: 1, reasoning: 0, estimatedInput: 10, estimatedOutput: 1, source: "server", ms: 1 } as const;
+  ledger.record({ ...request, router: "전역" });
+  ledger.record({ ...request, router: "코드" });
+  ledger.record({ ...request, router: "코드" });
+  ledger.route({ node: "item:i1", router: "코드", candidates: 4, selected: 0 });
+  ledger.route({ node: "item:i1", router: "코드", candidates: 4, selected: 2 });
+  ledger.close();
+  ledger.route({ node: "item:i2", router: "코드", candidates: 4, selected: 1 });
+  const { entries, routes } = ledger.snapshot();
+  assert.deepEqual(entries.map((entry) => [entry.router, entry.calls]), [["전역", 1], ["코드", 2]]);
+  assert.deepEqual(routes, [{ node: "item:i1", router: "코드", candidates: 4, selected: 2 }]);
+});

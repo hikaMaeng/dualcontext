@@ -32,7 +32,7 @@ export async function fitOutput({ model, budget, onNode }: FitContext, args: Fit
   const rec = recordModel(model, "fit");
   const result = await withUsage({ node: args.node, stage: "fit" }, () =>
     fitText(
-      { text: args.text, cap: args.cap, query: args.query, ...(budget.limits ? { inputLimit: budget.limits.root } : {}), frames: frameTexts(), ...(args.reduce ? { reduce: args.reduce } : {}) },
+      { text: args.text, cap: args.cap, query: args.query, ...(budget.limits ? { inputLimit: Math.max(args.cap, budget.limits.input - budget.limits.frame - Math.min(args.cap, budget.limits.node)) } : {}), frames: frameTexts(), ...(args.reduce ? { reduce: args.reduce } : {}) },
       { count: countTokens, compress: (prompt) => rec.model.chat(prompt) }
     )
   );

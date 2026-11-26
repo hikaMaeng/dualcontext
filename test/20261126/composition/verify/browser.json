@@ -1,0 +1,367 @@
+{
+  "at": "2026-11-26T04:38:29.132Z",
+  "origin": "http://127.0.0.1:18199",
+  "deployed": "http://127.0.0.1:18081",
+  "passed": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "상세: 공정 줄의 토큰 = 장부에서 더한 값",
+      "ok": true,
+      "actual": {
+        "analyze": 666,
+        "dedupe": 1501,
+        "fit": 127824,
+        "prerequisites": 2120,
+        "researcher-routing": 2839,
+        "writer": 61043
+      },
+      "expected": {
+        "analyze": 666,
+        "dedupe": 1501,
+        "fit": 127824,
+        "prerequisites": 2120,
+        "researcher-routing": 2839,
+        "writer": 61043
+      }
+    },
+    {
+      "name": "상세: 비중 합 = 1",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "상세: 많이 쓴 순",
+      "ok": true,
+      "actual": [
+        "fit",
+        "writer",
+        "researcher-routing",
+        "prerequisites",
+        "dedupe",
+        "analyze"
+      ],
+      "expected": [
+        "fit",
+        "writer",
+        "researcher-routing",
+        "prerequisites",
+        "dedupe",
+        "analyze"
+      ]
+    },
+    {
+      "name": "상세: 비중이 글자(%)로 보인다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "상세: 노드 줄의 합 = 생성 합계, 이름은 노드 키가 아닌 아이템 이름",
+      "ok": true,
+      "actual": [
+        195993,
+        false
+      ],
+      "expected": [
+        195993,
+        false
+      ]
+    },
+    {
+      "name": "상세: 노드 × 공정 표의 줄 수 = 노드 줄 수",
+      "ok": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "name": "상세: 라우터 판정 수 = 장부",
+      "ok": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "상세: 라우터 토큰 = 장부의 갈래 항목 합",
+      "ok": true,
+      "actual": 2839,
+      "expected": 2839
+    },
+    {
+      "name": "상세: 비교 답변 범위가 따로 보인다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "상세: 표에는 접근 가능한 이름(caption)이 있다",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "합산: 조회 전에는 결과 없음",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "합산: 틀린 번호는 알리고 단추를 막는다",
+      "ok": true,
+      "actual": [
+        1,
+        true
+      ],
+      "expected": [
+        1,
+        true
+      ]
+    },
+    {
+      "name": "합산: 실행 수와 없는 번호",
+      "ok": true,
+      "actual": [
+        2,
+        true
+      ],
+      "expected": [
+        2,
+        true
+      ]
+    },
+    {
+      "name": "합산: 공정 줄 = API",
+      "ok": true,
+      "actual": [
+        [
+          "fit",
+          12933,
+          2046
+        ],
+        [
+          "writer",
+          1222,
+          11942
+        ],
+        [
+          "researcher-routing",
+          716,
+          6
+        ]
+      ],
+      "expected": [
+        [
+          "fit",
+          12933,
+          2046
+        ],
+        [
+          "writer",
+          1222,
+          11942
+        ],
+        [
+          "researcher-routing",
+          716,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "합산: 노드 종류의 이름",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "합산: 주소에 조건이 남는다",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "비교: 실행당 토큰과 차이(B − A)",
+      "ok": true,
+      "actual": [
+        [
+          "fit",
+          7490,
+          127824,
+          120334
+        ],
+        [
+          "writer",
+          6582,
+          61043,
+          54461
+        ],
+        [
+          "researcher-routing",
+          361,
+          2839,
+          2478
+        ],
+        [
+          "prerequisites",
+          0,
+          2120,
+          2120
+        ],
+        [
+          "dedupe",
+          0,
+          1501,
+          1501
+        ],
+        [
+          "analyze",
+          0,
+          666,
+          666
+        ]
+      ],
+      "expected": [
+        [
+          "fit",
+          7490,
+          127824,
+          120334
+        ],
+        [
+          "writer",
+          6582,
+          61043,
+          54461
+        ],
+        [
+          "researcher-routing",
+          361,
+          2839,
+          2478
+        ],
+        [
+          "prerequisites",
+          0,
+          2120,
+          2120
+        ],
+        [
+          "dedupe",
+          0,
+          1501,
+          1501
+        ],
+        [
+          "analyze",
+          0,
+          666,
+          666
+        ]
+      ]
+    },
+    {
+      "name": "비교: 두 쪽의 공정이 모두 있다",
+      "ok": true,
+      "actual": [
+        "analyze",
+        "dedupe",
+        "fit",
+        "prerequisites",
+        "researcher-routing",
+        "writer"
+      ],
+      "expected": [
+        "analyze",
+        "dedupe",
+        "fit",
+        "prerequisites",
+        "researcher-routing",
+        "writer"
+      ]
+    },
+    {
+      "name": "비교: 새로고침해도 같은 조건",
+      "ok": true,
+      "actual": "3",
+      "expected": "3"
+    },
+    {
+      "name": "요약: 입력 한도 7,334",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "격리 인스턴스: 브라우저 오류 없음",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "배포 서버: 공정 줄 = API",
+      "ok": true,
+      "actual": [
+        [
+          "fit",
+          29988
+        ],
+        [
+          "researcher-routing",
+          22941
+        ],
+        [
+          "collect",
+          5455
+        ],
+        [
+          "analyze",
+          3300
+        ],
+        [
+          "dedupe",
+          2097
+        ]
+      ],
+      "expected": [
+        [
+          "fit",
+          29988
+        ],
+        [
+          "researcher-routing",
+          22941
+        ],
+        [
+          "collect",
+          5455
+        ],
+        [
+          "analyze",
+          3300
+        ],
+        [
+          "dedupe",
+          2097
+        ]
+      ]
+    },
+    {
+      "name": "배포 서버: 판정 기록 전의 실행은 라우터 표가 없다",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "배포 서버 새 실행: 라우터 판정 수 = 장부",
+      "ok": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "배포 서버: 브라우저 오류 없음",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    }
+  ]
+}

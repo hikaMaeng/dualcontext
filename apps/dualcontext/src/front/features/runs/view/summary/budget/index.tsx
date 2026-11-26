@@ -25,6 +25,8 @@ export function RunBudget({ detail, t }: { detail: RunDetail; t: Texts }) {
   const rows: [string, string][] = limits
     ? [
         [t[RSC.BUDGET_WINDOW_LABEL], formatCount(limits.window)],
+        // 입력 한도는 이 값을 남기기 전의 실행에는 없다.
+        ...(limits.input ? [[t[RSC.BUDGET_INPUT_LABEL], formatCount(limits.input)] as [string, string]] : []),
         [t[RSC.BUDGET_ROOT_LABEL], formatCount(limits.root)],
         [t[RSC.BUDGET_NODE_LABEL], formatCount(limits.node)],
         [t[RSC.BUDGET_MATERIALS_LABEL], formatCount(limits.materials)]

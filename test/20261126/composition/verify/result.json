@@ -1,0 +1,337 @@
+{
+  "at": "2026-11-26T04:32:21.042Z",
+  "origin": "http://127.0.0.1:18199",
+  "runs": {
+    "a": [
+      1,
+      2
+    ],
+    "b": [
+      3
+    ]
+  },
+  "passed": 34,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "응답 200",
+      "ok": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "A 의 실행과 없는 번호",
+      "ok": true,
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          999999
+        ],
+        [
+          3
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          999999
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "name": "A: 생성 합계",
+      "ok": true,
+      "actual": 28865,
+      "expected": 28865
+    },
+    {
+      "name": "A: 비교 답변 합계는 분리(0 보다 크다)",
+      "ok": true,
+      "actual": [
+        9089,
+        true
+      ],
+      "expected": [
+        9089,
+        true
+      ]
+    },
+    {
+      "name": "A: 임베딩 입력 합",
+      "ok": true,
+      "actual": 65,
+      "expected": 65
+    },
+    {
+      "name": "A: 공정별 토큰",
+      "ok": true,
+      "actual": {
+        "fit": 14979,
+        "researcher-routing": 722,
+        "writer": 13164
+      },
+      "expected": {
+        "fit": 14979,
+        "researcher-routing": 722,
+        "writer": 13164
+      }
+    },
+    {
+      "name": "A: 노드 종류별 토큰",
+      "ok": true,
+      "actual": {
+        "classic": 13886,
+        "fit": 14979
+      },
+      "expected": {
+        "classic": 13886,
+        "fit": 14979
+      }
+    },
+    {
+      "name": "A: 비중 = 토큰 / 생성 합계, 합은 1",
+      "ok": true,
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "A: 노드 × 공정 칸의 합 = 생성 합계",
+      "ok": true,
+      "actual": 28865,
+      "expected": 28865
+    },
+    {
+      "name": "A: 라우터 토큰 합 = 조사원 라우터 항목의 합",
+      "ok": true,
+      "actual": 722,
+      "expected": 722
+    },
+    {
+      "name": "A: 판정 · 후보 · 고른 수 · 빈 판정",
+      "ok": true,
+      "actual": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "A: 자료 토큰",
+      "ok": true,
+      "actual": 126,
+      "expected": 126
+    },
+    {
+      "name": "A: 맞춤 건수",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "A: 최종 컨텍스트 토큰 합",
+      "ok": true,
+      "actual": 5393,
+      "expected": 5393
+    },
+    {
+      "name": "A: 실행별 합계",
+      "ok": true,
+      "actual": [
+        6943,
+        21922
+      ],
+      "expected": [
+        6943,
+        21922
+      ]
+    },
+    {
+      "name": "B: 생성 합계",
+      "ok": true,
+      "actual": 195993,
+      "expected": 195993
+    },
+    {
+      "name": "B: 비교 답변 합계는 분리(0 보다 크다)",
+      "ok": true,
+      "actual": [
+        6584,
+        true
+      ],
+      "expected": [
+        6584,
+        true
+      ]
+    },
+    {
+      "name": "B: 임베딩 입력 합",
+      "ok": true,
+      "actual": 89,
+      "expected": 89
+    },
+    {
+      "name": "B: 공정별 토큰",
+      "ok": true,
+      "actual": {
+        "analyze": 666,
+        "dedupe": 1501,
+        "fit": 127824,
+        "prerequisites": 2120,
+        "researcher-routing": 2839,
+        "writer": 61043
+      },
+      "expected": {
+        "analyze": 666,
+        "dedupe": 1501,
+        "fit": 127824,
+        "prerequisites": 2120,
+        "researcher-routing": 2839,
+        "writer": 61043
+      }
+    },
+    {
+      "name": "B: 노드 종류별 토큰",
+      "ok": true,
+      "actual": {
+        "analyze": 666,
+        "dedupe": 1501,
+        "item": 193826
+      },
+      "expected": {
+        "analyze": 666,
+        "dedupe": 1501,
+        "item": 193826
+      }
+    },
+    {
+      "name": "B: 비중 = 토큰 / 생성 합계, 합은 1",
+      "ok": true,
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "B: 노드 × 공정 칸의 합 = 생성 합계",
+      "ok": true,
+      "actual": 195993,
+      "expected": 195993
+    },
+    {
+      "name": "B: 라우터 토큰 합 = 조사원 라우터 항목의 합",
+      "ok": true,
+      "actual": 2839,
+      "expected": 2839
+    },
+    {
+      "name": "B: 판정 · 후보 · 고른 수 · 빈 판정",
+      "ok": true,
+      "actual": [
+        8,
+        8,
+        8,
+        0
+      ],
+      "expected": [
+        8,
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "name": "B: 자료 토큰",
+      "ok": true,
+      "actual": 418,
+      "expected": 418
+    },
+    {
+      "name": "B: 맞춤 건수",
+      "ok": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "B: 최종 컨텍스트 토큰 합",
+      "ok": true,
+      "actual": 3963,
+      "expected": 3963
+    },
+    {
+      "name": "B: 실행별 합계",
+      "ok": true,
+      "actual": [
+        195993
+      ],
+      "expected": [
+        195993
+      ]
+    },
+    {
+      "name": "b 가 없으면 null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "잘못된 요청 400: (없음)",
+      "ok": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "잘못된 요청 400: a=x",
+      "ok": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "잘못된 요청 400: a=5-1",
+      "ok": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "잘못된 요청 400: a=1-500",
+      "ok": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "잘못된 요청 400: a=1&b=zz",
+      "ok": true,
+      "actual": 400,
+      "expected": 400
+    }
+  ]
+}

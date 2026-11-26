@@ -3,6 +3,8 @@ import type { Deps } from "../../augment/index.js";
 import { runRegistry } from "../../run/index.js";
 import { bus, readRun, terminalSnapshot } from "./lifecycle/index.js";
 import { readNode, validNodeKey } from "./nodes/index.js";
+import { maxCompositionRuns, parseRunIds } from "dualcontext_domain/common";
+import { readComposition } from "./composition/index.js";
 import { EmbeddingUnavailable, listRuns } from "./list/index.js";
 import { readFilterOptions } from "./list/filters/index.js";
 import { parseListParams } from "./list/params/index.js";
@@ -39,6 +41,15 @@ export function runsRouter(deps: Deps) {
   // 필터에 쓸 이름들. /runs/:id 보다 먼저 선언해야 "filters" 가 id 로 잡히지 않는다.
   router.get("/runs/filters", async (_request, response) => {
     response.json(await readFilterOptions(deps.pool));
+  });
+
+  // 토큰 구성: a(필수) · b(비교, 선택) = `350-354,360` 꼴의 실행 번호. 응답은 CompositionReport. /runs/:id 보다 먼저 선언해야 한다.
+  router.get("/runs/composition", async (request, response) => {
+    const read = (value: unknown) => (typeof value === "string" && value.trim() !== "" ? parseRunIds(value) : undefined);
+    const a = read(request.query.a);
+    const b = read(request.query.b);
+    if (!a || b === null) return void response.status(400).json({ error: `a (required) and b are run ids such as 350-354,360 (at most ${maxCompositionRuns})` });
+    response.json(await readComposition(deps.pool, a, b ?? null));
   });
 
   // 폴링용: 현재 상태 전체. running 이면 같은 주소를 다시 부르면 된다.

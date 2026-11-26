@@ -30,7 +30,7 @@ export type TokenTally = {
 };
 
 /** 요청의 꼬리표. node 는 runNodeKey 규칙(그 밖에 query = 실행 질의 자체의 일). server · model 은 **그 요청을 보낼 때의** 주소(계정 정보 · 쿼리 제외)와 모델이다. */
-export type UsageTags = { node: string; stage: UsageStage; kind: UsageKind; server: string; model: string; researcher?: string };
+export type UsageTags = { node: string; stage: UsageStage; kind: UsageKind; server: string; model: string; researcher?: string; /** 조사원 라우터의 모델 호출만: 판정한 그룹(개별 라우터는 조사원) 이름. */ router?: string };
 
 /** 꼬리표가 모두 같은 요청의 합계. 채팅과 임베딩은 kind 가 달라 섞이지 않는다. */
 export type UsageEntry = TokenTally & UsageTags;
@@ -57,6 +57,9 @@ export type TextSize = { tokens: number; chars: number };
 /** 한 노드에서 조사원이 컨텍스트 생성에 건넨 자료의 크기. */
 export type MaterialUsage = TextSize & { node: string; researcher: string; count: number };
 
+/** 조사원 라우터 한 갈래의 판정 결과: 후보 몇 개를 보고 몇 개를 골랐는가(토큰과 나란히 놓아 그 호출이 무엇을 냈는지 본다). */
+export type RouteUsage = { node: string; router: string; candidates: number; selected: number };
+
 export type RunUsage = {
   /** 어림에 쓴 토크나이저 이름. */
   tokenizer: string;
@@ -65,6 +68,8 @@ export type RunUsage = {
   requests: UsageRequest[];
   droppedRequests: number;
   materials: MaterialUsage[];
+  /** 조사원 라우터의 판정 결과. 이 기록 전의 실행에는 없다. */
+  routes?: RouteUsage[];
   /** 키 = 노드 키. 그 노드가 만든 컨텍스트(classic 증강, 컨텍스트 아이템). */
   contexts: Record<string, TextSize>;
   /** 실행이 내놓은 최종 컨텍스트. 아직 없으면 null. */

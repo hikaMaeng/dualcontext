@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LIST_HASH, nodeHash, parseRunsHash, viewHash } from "./index";
+import { compositionHash, LIST_HASH, nodeHash, parseRunsHash, viewHash } from "./index";
 
 test("#runs 와 알 수 없는 해시는 목록이다", () => {
   assert.deepEqual(parseRunsHash(LIST_HASH), { kind: "list" });
@@ -27,4 +27,11 @@ test("깨진 노드 경로는 실행 뷰나 목록으로 되돌린다", () => {
   assert.deepEqual(parseRunsHash("#runs/240/node/"), { kind: "list" });
   assert.deepEqual(parseRunsHash("#runs/240/node/a/b"), { kind: "list" });
   assert.deepEqual(parseRunsHash("#runs/abc/node/x"), { kind: "list" });
+});
+
+test("#runs/composition 은 토큰 구성 화면이고 compositionHash 와 서로 되돌릴 수 있다", () => {
+  assert.deepEqual(parseRunsHash(compositionHash()), { kind: "composition", a: "", b: "" });
+  assert.deepEqual(parseRunsHash(compositionHash("350-354, 360")), { kind: "composition", a: "350-354, 360", b: "" });
+  assert.deepEqual(parseRunsHash(compositionHash("1,2", "3-4")), { kind: "composition", a: "1,2", b: "3-4" });
+  assert.deepEqual(parseRunsHash("#runs/composition/%E0%A4%A"), { kind: "composition", a: "", b: "" });
 });

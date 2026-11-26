@@ -17,3 +17,4 @@ MCP 서버(`augment_context`) + 관리자 사이트. 질의에 답할 때 쓸 �
 | Gap research design (per-node fact check before research) | docs/gap-design.md |
 | Token usage measurement | docs/token-usage.md |
 | Context budget and final condensing | docs/context-budget.md |
+| Token composition (shares by stage, node, router) | docs/token-composition.md |

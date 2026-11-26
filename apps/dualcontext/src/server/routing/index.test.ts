@@ -6,6 +6,8 @@ import { defaultRouterConfig } from "./config/index.js";
 import type { Routing } from "./groups/index.js";
 import { individualPrompt } from "./config/prompts.js";
 import { createSelectors } from "./index.js";
+import { createLedger } from "../tokens/ledger/index.js";
+import { usageScope, withUsage } from "../tokens/scope/index.js";
 
 const researcher = (id: number, name: string, description: string, router: Researcher["router"] = null, groupId = 1): Researcher => ({
   id, name, description, keywords: [], enabled: true, type: "folder", config: {}, procedureIds: [], defaultProcedureId: null, groupId, router
@@ -138,4 +140,23 @@ test("프로시저 선택: 그룹에 프로시저 라우터가 있으면 그 단
   const common = setup(routing, () => "[11]");
   await common.selectors.selectProcedures("구조 개선", researcher(1, "문서", "x"), candidates);
   assert.equal(common.prompts.length, 0);
+});
+
+test("계측: 라우터 갈래의 채팅 호출에는 갈래 이름이 붙고, 판정마다 본 후보 수와 고른 수가 장부에 남는다", async () => {
+  const llm: StageConfig = { steps: [{ type: "llm", topK: 3, prompt: "{{candidates}}", showScores: false, allowNone: true, parts: false, onError: "none" }] };
+  const routing = routingOf(llm, { groups: [group(2, "코드", 2)], routers: [instance(2, "코드 라우터", llm)] });
+  const solo = researcher(7, "웹", "최신 정보", llm);
+  const seen: (string | undefined)[] = [];
+  const { selectors } = setup(routing, (prompt) => {
+    seen.push(usageScope().router);
+    return prompt.includes("id=1 ") ? "[1]" : "[]";
+  });
+  const ledger = createLedger();
+  await withUsage({ ledger, node: "item:i1" }, () => selectors.selectResearchers("질의", [researcher(1, "문서", "설명"), researcher(8, "저장소", "코드", null, 2), researcher(9, "저장소2", "코드", null, 2), solo]));
+  assert.deepEqual([...seen].sort(), ["웹", "전역", "코드"].sort());
+  assert.deepEqual([...(ledger.snapshot().routes ?? [])].sort((a, b) => b.candidates - a.candidates || a.router.localeCompare(b.router)), [
+    { node: "item:i1", router: "코드", candidates: 2, selected: 0 },
+    { node: "item:i1", router: "웹", candidates: 1, selected: 0 },
+    { node: "item:i1", router: "전역", candidates: 1, selected: 1 }
+  ]);
 });

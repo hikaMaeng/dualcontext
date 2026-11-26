@@ -8,6 +8,7 @@ npm run test --workspaces
 
 * `src/server/app.test.ts`: 헬스(DB 정상 · 장애 503).
 * 컨텍스트 예산([context-budget](context-budget.md)): 도메인 `server/budget`(몫 · 상한 계산: 부모가 여럿 · 작은 창 · 바닥 · 보강 몫), `server/fit`(맞추기: 그대로 · 중복 제거 · 모델 축약 · 새 수 지어내면 재요청 · 덜어내기 · 모델 실패 · 자료 순환 줄이기 · 표기 추출), `server/plan/index.test.ts`(만들기 전에 상한을 정해 `ref` · 아이템에 싣는다). 앱 `budget/`(기록 상한), `fit/`(어댑터: 보고 · 축약 호출 기록), `plan/ports`(상한 초과 시 줄임 · 중첩 섹션 · `prepare` 의 몫), `augment`(classic 상한 · 크기 인자 · 이미 작으면 모델을 안 부름), `model`(호출 전 창 검사), `mcp/.../envelope`(`size=` · `note:`). 계획 · 보고서: `tests/plans/context-budget-20261125.md`.
+* 토큰 구성([token-composition](token-composition.md))과 창 기준 최소 상한: 도메인 `common/model/composition`(범위 · 비중 · 라우터 효과 · 번호 파싱), 앱 `admin/runs/composition`, `tokens/ledger`(판정 기록 · 갈래별 합계), `routing`(갈래 꼬리표 · 판정), `components/token-composition/model`(비교 · 행렬). 계획: `tests/plans/token-composition-20261126.md`.
 * `src/server/collect/collect.test.ts`: 폴더 경로 검증, MRL 축소, 식별자 검증.
 * `src/server/collect/codebase/codebase.test.ts`: URL · SSRF 대역 · DNS 재바인딩 · ref · 하위 경로 검증, 클론 인자(토큰이 argv 에 없음 · 환경 격리 · 가림), 스캔(심볼릭 링크 · 비밀 파일 · 상한), 구조 인덱스(심볼 · import · 호출), 검색(호출 이웃 보강), 볼륨 폴더 소스 경로 탈출 거부.
 * 코드베이스 실측(자동 테스트 아님): `collectCodebase` 를 공개 레포(expressjs/cors, pallets/flask `src/flask`)로 실제 클론 · 인덱싱 · 질의해 본 기록은 `test/20261115/codebase-researcher_report.md`.

@@ -3,6 +3,7 @@ export enum RSC {
   BUDGET_UNUSED_MESSAGE = "budget.unused.message",
   BUDGET_WINDOW_LABEL = "budget.window.label",
   BUDGET_ROOT_LABEL = "budget.root.label",
+  BUDGET_INPUT_LABEL = "budget.input.label",
   BUDGET_NODE_LABEL = "budget.node.label",
   BUDGET_MATERIALS_LABEL = "budget.materials.label",
   BUDGET_SIZE_LABEL = "budget.size.label",

@@ -13,6 +13,7 @@ export type RunBudget = {
   limits: BudgetLimits | null;
   size: ContextSize | null;
   cap(node: string, tokens: number): void;
+  capOf(node: string): number | undefined;
   record(report: FitReport): void;
   /** 최종 맞춤 전의 컨텍스트(줄였을 때만 남긴다). */
   original(text: string): void;
@@ -28,6 +29,7 @@ export function createBudget(limits: BudgetLimits | null, size: ContextSize | nu
     limits,
     size,
     cap: (node, tokens) => void (caps[node] = tokens),
+    capOf: (node) => caps[node],
     record: (report) => void (fits.length < maxFits ? fits.push(report) : (dropped += 1)),
     original: (text) => void (original = text),
     snapshot: () => ({ limits, size, caps: { ...caps }, fits: [...fits], droppedFits: dropped, ...(original !== undefined ? { original } : {}) })

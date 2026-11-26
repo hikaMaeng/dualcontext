@@ -1,5 +1,5 @@
 import type pg from "pg";
-import { augmentQuery, trimMaterials, type AugmentPorts, type Provided } from "dualcontext_domain/server";
+import { augmentQuery, materialsCap, trimMaterials, type AugmentPorts, type Provided } from "dualcontext_domain/server";
 import { listProceduresOf } from "../../admin/procedures/index.js";
 import { listResearchers } from "../../admin/researchers/index.js";
 import { collect } from "../../collect/index.js";
@@ -53,13 +53,21 @@ export async function augment(deps: Deps, query: string, writerId?: number, prov
       mode: writer.mode,
       // 쌍 하나만 받는 호출(per_pair)은 그 조사원의 몫이다.
       write: (text, pairs, given) => {
-        // 라이터(모델)가 받는 자료가 몫을 넘지 않게 줄인다. 실행 로그의 자료(pairs)는 줄이지 않는다.
-        const limits = deps.budget?.limits;
-        const trimmed = limits ? trimMaterials(pairs, limits.materials, text, countTokens) : null;
-        if (limits && trimmed?.trimmed) {
-          deps.budget?.record({ node: usageScope().node ?? "query", kind: "materials", cap: limits.materials, before: trimmed.before, after: trimmed.after, method: "trimmed", attempts: 0, keys: { total: 0, kept: 0 }, priority: { total: 0, kept: 0 }, added: 0 });
+        // 모델 라이터만: 자료가 이번 호출의 창에 남은 몫을 넘으면 줄인다(창 때문에 필요한 제약). 템플릿 라이터는 프롬프트가 없으므로 줄이지 않는다.
+        // 실행 로그의 자료(pairs)는 줄이지 않는다.
+        const limits = writer.usesModel ? deps.budget?.limits : null;
+        let sent = pairs;
+        if (limits) {
+          const node = usageScope().node ?? "query";
+          const provided = (given ?? []).reduce((sum, entry) => sum + countTokens(entry.context), 0);
+          const cap = materialsCap(limits, provided, deps.budget?.capOf(node));
+          const trimmed = trimMaterials(pairs, cap, text, countTokens);
+          if (trimmed.trimmed) {
+            sent = trimmed.pairs;
+            deps.budget?.record({ node, kind: "materials", cap, before: trimmed.before, after: trimmed.after, method: "trimmed", attempts: 0, keys: { total: 0, kept: 0 }, priority: { total: 0, kept: 0 }, added: 0 });
+          }
         }
-        return withUsage({ stage: "writer", ...(pairs.length === 1 ? { researcher: pairs[0].researcher.name } : {}) }, () => writer.write(text, trimmed?.pairs ?? pairs, given));
+        return withUsage({ stage: "writer", ...(pairs.length === 1 ? { researcher: pairs[0].researcher.name } : {}) }, () => writer.write(text, sent, given));
       }
     }
   };

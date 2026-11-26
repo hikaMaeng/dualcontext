@@ -55,13 +55,14 @@ export function fillWriterPrompt(template: string, query: string, pairs: Pair[],
   return placed ? filled : `${filled}\n\n${block}`;
 }
 
-/** 라이터 설정을 도메인이 쓰는 {mode, write} 로 만든다. provided 는 계획기가 넘기는 사전 컨텍스트다(classic 경로는 넘기지 않는다). */
+/** 라이터 설정을 도메인이 쓰는 {mode, write} 로 만든다. usesModel = 자료가 모델의 프롬프트에 실리는가(템플릿 라이터는 아니다). provided 는 계획기가 넘기는 사전 컨텍스트다(classic 경로는 넘기지 않는다). */
 export function createWriter(model: ModelClient, config: WriterConfig | null) {
   if (!config || config.engine === "template") {
-    return { mode: config?.mode ?? "batch", write: (query: string, pairs: Pair[], provided?: Provided[]) => writeContext(query, pairs, provided) };
+    return { mode: config?.mode ?? "batch", usesModel: false, write: (query: string, pairs: Pair[], provided?: Provided[]) => writeContext(query, pairs, provided) };
   }
   return {
     mode: config.mode,
+    usesModel: true,
     async write(query: string, pairs: Pair[], provided?: Provided[]): Promise<string> {
       const prompt = fillWriterPrompt(config.prompt, query, pairs, provided);
       try {

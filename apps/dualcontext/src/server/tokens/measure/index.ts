@@ -58,6 +58,7 @@ export function recordAttempt(scope: UsageScope, request: { kind: UsageKind; ser
     node: scope.node ?? "query",
     stage: scope.stage ?? "other",
     ...(scope.researcher !== undefined ? { researcher: scope.researcher } : {}),
+    ...(scope.router !== undefined ? { router: scope.router } : {}),
     input: tokens?.input ?? 0,
     output: tokens?.output ?? 0,
     reasoning: tokens?.reasoning ?? 0,

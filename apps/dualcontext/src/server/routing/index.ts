@@ -7,6 +7,7 @@ import { readRouterConfig } from "./config/index.js";
 import { readRouting, type Routing } from "./groups/index.js";
 import { runPipeline } from "./pipeline/index.js";
 import { splitWithConfig } from "./split/index.js";
+import { usageScope, withUsage } from "../tokens/scope/index.js";
 
 export { readRouterConfig } from "./config/index.js";
 
@@ -85,8 +86,15 @@ ${r.keywords.join(", ")}`),
         return { group, router, candidates: members(group.id, index === 0) };
       });
       // 그룹별 파이프라인과 조사원별 파이프라인은 병렬이고, 하나가 실패해도 시작한 쪽이 모두 정착한 뒤 던진다.
-      const groupPromise = settleAll(lanes.map((lane) => runPipeline(lane.router.stage, lane.candidates, env, pipelineOptions)));
-      const judgedPromise = settleAll(individual.map((researcher) => runPipeline(researcher.router as StageConfig, [researcher], env, pipelineOptions)));
+      // 갈래마다 그 안의 채팅 호출에 갈래 이름을 달고(질의 임베딩은 갈래가 함께 쓰므로 달지 않는다), 판정 결과(후보 수 · 고른 수)를 장부에 남긴다.
+      const judge = async (name: string, stage: StageConfig, candidates: Researcher[]) => {
+        const selection = await runPipeline(stage, candidates, { ...env, chat: (prompt: string) => withUsage({ router: name }, () => model.chat(prompt)) }, pipelineOptions);
+        const { ledger, node = "query" } = usageScope();
+        if (candidates.length > 0) ledger?.route({ node, router: name, candidates: candidates.length, selected: selection.selected.length });
+        return selection;
+      };
+      const groupPromise = settleAll(lanes.map((lane) => judge(lane.group.name, lane.router.stage, lane.candidates)));
+      const judgedPromise = settleAll(individual.map((researcher) => judge(researcher.name, researcher.router as StageConfig, [researcher])));
       await settled([groupPromise, judgedPromise]);
       const [byGroup, judged] = [await groupPromise, await judgedPromise];
       const scores = [...byGroup.flatMap((selection) => selection.scores ?? []), ...judged.flatMap((selection) => selection.scores ?? [])];
