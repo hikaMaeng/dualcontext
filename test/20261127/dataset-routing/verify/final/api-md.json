@@ -1,0 +1,1091 @@
+{
+  "phase": "md",
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T13:04:21.156Z",
+  "finishedAt": "2026-11-27T13:04:48.609Z",
+  "checks": [
+    {
+      "name": "MD 업로드 201/200",
+      "ok": true,
+      "detail": {
+        "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14",
+        "file": {
+          "name": "zz-verify-ortega.md",
+          "originalName": "zz-verify-ortega.md",
+          "size": 9070,
+          "sha256": "b19c370bd94c029923800accde88af9bd455c44b12045b65d906b9175b94bccd",
+          "format": "markdown"
+        }
+      }
+    },
+    {
+      "name": "미리보기: 문서 1개 · 청크 표본",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "tabular",
+          "columns",
+          "rows",
+          "files",
+          "totalFiles",
+          "totalRows",
+          "suggestedMapping",
+          "documents",
+          "warnings",
+          "chunks",
+          "stats",
+          "tokenizer",
+          "estimatedChunks"
+        ],
+        "chunkSamples": 25
+      }
+    },
+    {
+      "name": "임베딩 차원 측정(실제 임베딩 서버)",
+      "ok": true,
+      "detail": {
+        "model": "embeddinggemma2:mp",
+        "dimensions": 768,
+        "ms": 95
+      }
+    },
+    {
+      "name": "데이터셋 저장 201",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "id": 32
+      }
+    },
+    {
+      "name": "빌드 접수 202",
+      "ok": true,
+      "detail": {
+        "id": 34,
+        "datasetId": 32,
+        "status": "queued",
+        "counts": {
+          "documentsRead": 0,
+          "chunksMade": 0,
+          "vectorsStored": 0,
+          "vectorsCopied": 0,
+          "documentsSkipped": 0
+        },
+        "expectedDocuments": null,
+        "error": null,
+        "errorCode": null,
+        "usage": null,
+        "snapshot": {
+          "limits": {
+            "maxChunks": 200000,
+            "maxFileBytes": 104857600,
+            "maxFolderFiles": 20000
+          },
+          "source": {
+            "kind": "upload",
+            "files": [
+              "zz-verify-ortega.md"
+            ],
+            "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14"
+          },
+          "mapping": null,
+          "chunking": {
+            "method": "markdown",
+            "maxTokens": 128,
+            "minTokens": 0,
+            "tokenizer": {
+              "kind": "builtin"
+            },
+            "headingPrefix": true,
+            "overlapTokens": 16,
+            "stripFrontMatter": true
+          },
+          "embedding": {
+            "model": "embeddinggemma2:mp",
+            "dimensions": 768,
+            "inputLimit": null,
+            "queryPrefix": "",
+            "mrlDimensions": 256,
+            "documentPrefix": ""
+          },
+          "tokenizer": "builtin"
+        },
+        "revision": null,
+        "table": null,
+        "createdAt": "2026-11-27T13:04:21.417Z",
+        "startedAt": null,
+        "finishedAt": null
+      }
+    },
+    {
+      "name": "MD 빌드 ready",
+      "ok": true,
+      "detail": {
+        "id": 34,
+        "datasetId": 32,
+        "status": "ready",
+        "counts": {
+          "documentsRead": 1,
+          "chunksMade": 25,
+          "vectorsStored": 25,
+          "vectorsCopied": 0,
+          "documentsSkipped": 0
+        },
+        "expectedDocuments": 1,
+        "error": null,
+        "errorCode": null,
+        "usage": {
+          "routes": [],
+          "context": null,
+          "entries": [
+            {
+              "ms": 2470,
+              "kind": "embedding",
+              "node": "query",
+              "calls": 1,
+              "input": 2799,
+              "model": "embeddinggemma2:mp",
+              "stage": "dataset-build",
+              "failed": 0,
+              "output": 0,
+              "server": "http://host.docker.internal:18180/v1",
+              "measured": 0,
+              "reasoning": 0,
+              "estimatedInput": 2799,
+              "estimatedOutput": 0
+            }
+          ],
+          "contexts": {},
+          "requests": [
+            {
+              "at": "2026-11-27T13:04:24.082Z",
+              "ms": 2470,
+              "ok": true,
+              "seq": 1,
+              "kind": "embedding",
+              "node": "query",
+              "input": 2799,
+              "model": "embeddinggemma2:mp",
+              "stage": "dataset-build",
+              "output": 0,
+              "server": "http://host.docker.internal:18180/v1",
+              "source": "estimate",
+              "reasoning": 0,
+              "estimatedInput": 2799,
+              "estimatedOutput": 0
+            }
+          ],
+          "materials": [],
+          "tokenizer": "qwen3.5",
+          "droppedRequests": 0
+        },
+        "snapshot": {
+          "limits": {
+            "maxChunks": 200000,
+            "maxFileBytes": 104857600,
+            "maxFolderFiles": 20000
+          },
+          "source": {
+            "kind": "upload",
+            "files": [
+              "zz-verify-ortega.md"
+            ],
+            "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14"
+          },
+          "mapping": null,
+          "chunking": {
+            "method": "markdown",
+            "maxTokens": 128,
+            "minTokens": 0,
+            "tokenizer": {
+              "kind": "builtin"
+            },
+            "headingPrefix": true,
+            "overlapTokens": 16,
+            "stripFrontMatter": true
+          },
+          "embedding": {
+            "model": "embeddinggemma2:mp",
+            "dimensions": 768,
+            "inputLimit": null,
+            "queryPrefix": "",
+            "mrlDimensions": 256,
+            "documentPrefix": ""
+          },
+          "tokenizer": "qwen3.5"
+        },
+        "revision": {
+          "kind": "files",
+          "files": [
+            {
+              "path": "zz-verify-ortega.md",
+              "size": 9070,
+              "sha256": "b19c370bd94c029923800accde88af9bd455c44b12045b65d906b9175b94bccd"
+            }
+          ]
+        },
+        "table": "ds_u32_b34",
+        "createdAt": "2026-11-27T13:04:21.417Z",
+        "startedAt": "2026-11-27T13:04:21.443Z",
+        "finishedAt": "2026-11-27T13:04:24.217Z"
+      }
+    },
+    {
+      "name": "모든 청크 ≤ 최대 토큰(DB token_count)",
+      "ok": true,
+      "detail": {
+        "rows": 25,
+        "dbMaxTokenCount": 126,
+        "dbOver": 0,
+        "distinctDocChunk": 25,
+        "recountRows": 25,
+        "recountMaxBody": 126,
+        "recountOver": 0,
+        "maxTokens": 128
+      }
+    },
+    {
+      "name": "모든 청크 본문 ≤ 최대 토큰(호스트 tokenizer 재계산)",
+      "ok": true,
+      "detail": {
+        "rows": 25,
+        "dbMaxTokenCount": 126,
+        "dbOver": 0,
+        "distinctDocChunk": 25,
+        "recountRows": 25,
+        "recountMaxBody": 126,
+        "recountOver": 0,
+        "maxTokens": 128
+      }
+    },
+    {
+      "name": "(doc_id, chunk_index) 중복 없음",
+      "ok": true,
+      "detail": {
+        "rows": 25,
+        "dbMaxTokenCount": 126,
+        "dbOver": 0,
+        "distinctDocChunk": 25,
+        "recountRows": 25,
+        "recountMaxBody": 126,
+        "recountOver": 0,
+        "maxTokens": 128
+      }
+    },
+    {
+      "name": "시험 검색: 냉각수 청크가 1위",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "top": [
+          {
+            "score": 0.7893,
+            "title": "zz-verify 오르테가 궤도 정비소 운영 지침",
+            "body": "# zz-verify 오르테가 궤도 정비소 운영 지침 > ## 냉각수 교체 주기\n\n1차 냉각 루프의 냉각수는 412 운용시간마다 교체한다. 교체"
+          },
+          {
+            "score": 0.7891,
+            "title": "zz-verify 오르테가 궤도 정비소 운영 지침",
+            "body": "# zz-verify 오르테가 궤도 정비소 운영 지침 > ## 냉각수 교체 주기\n\n1차 냉각 루프의 냉각수는 412 운용시간마다 교체한다. 교체"
+          }
+        ],
+        "meta": {
+          "model": "embeddinggemma2:mp",
+          "dimensions": 768,
+          "mrlDimensions": 256,
+          "buildId": 34,
+          "ms": 144
+        }
+      }
+    },
+    {
+      "name": "데이터셋 조사원 저장",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "id": 65
+      }
+    }
+  ],
+  "result": {
+    "upload": {
+      "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14",
+      "file": {
+        "name": "zz-verify-ortega.md",
+        "originalName": "zz-verify-ortega.md",
+        "size": 9070,
+        "sha256": "b19c370bd94c029923800accde88af9bd455c44b12045b65d906b9175b94bccd",
+        "format": "markdown"
+      }
+    },
+    "preview": {
+      "status": 200,
+      "warnings": [
+        {
+          "code": "approximate-tokenizer"
+        }
+      ],
+      "estimate": 25,
+      "chunkSample": [
+        {
+          "docId": "zz-verify-ortega.md",
+          "index": 0,
+          "text": "# zz-verify 오르테가 궤도 정비소 운영 지침\r\n\r\n이 문서는 가상의 오르테가 궤도 정비소(코드명 ZZV-ORTEGA)의 운영 규칙을 정리한 검증용 자료다.",
+          "tokens": 50
+        },
+        {
+          "docId": "zz-verify-ortega.md",
+          "index": 1,
+          "text": "# zz-verify 오르테가 궤도 정비소 운영 지침\n\n## 도킹 절차\r\n\r\n정비선은 도킹 전 반드시 자이로 안정화 점검표 K-17 을 완료한다. 도킹 포트 3번은 화물선 전용이며 승무원 이송에는 쓰지 않는다. 접근 속도는 초속 0.4미터를 넘지 않는다. (항목 1-1) 이 규정은 오르테가 정비소의 모든 교대 근무자에게 적용되며, 위반 시 정비 위원회가 경위를 조사한다.",
+          "tokens": 113
+        }
+      ]
+    },
+    "dataset": {
+      "id": 32,
+      "name": "zz-verify-md",
+      "description": "zz-verify 오르테가 정비소 MD",
+      "source": {
+        "kind": "upload",
+        "files": [
+          "zz-verify-ortega.md"
+        ],
+        "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14"
+      },
+      "mapping": null,
+      "chunking": {
+        "method": "markdown",
+        "maxTokens": 128,
+        "minTokens": 0,
+        "tokenizer": {
+          "kind": "builtin"
+        },
+        "headingPrefix": true,
+        "overlapTokens": 16,
+        "stripFrontMatter": true
+      },
+      "embedding": {
+        "model": "embeddinggemma2:mp",
+        "dimensions": 768,
+        "inputLimit": null,
+        "queryPrefix": "",
+        "mrlDimensions": 256,
+        "documentPrefix": ""
+      },
+      "limits": {
+        "maxFileBytes": 104857600,
+        "maxChunks": 200000,
+        "maxFolderFiles": 20000
+      },
+      "license": null,
+      "activeBuildId": 34,
+      "previousBuildId": null,
+      "readiness": "ready",
+      "latestBuild": {
+        "id": 34,
+        "datasetId": 32,
+        "status": "ready",
+        "counts": {
+          "documentsRead": 1,
+          "chunksMade": 25,
+          "vectorsStored": 25,
+          "vectorsCopied": 0,
+          "documentsSkipped": 0
+        },
+        "expectedDocuments": 1,
+        "error": null,
+        "errorCode": null,
+        "usage": {
+          "routes": [],
+          "context": null,
+          "entries": [
+            {
+              "ms": 2470,
+              "kind": "embedding",
+              "node": "query",
+              "calls": 1,
+              "input": 2799,
+              "model": "embeddinggemma2:mp",
+              "stage": "dataset-build",
+              "failed": 0,
+              "output": 0,
+              "server": "http://host.docker.internal:18180/v1",
+              "measured": 0,
+              "reasoning": 0,
+              "estimatedInput": 2799,
+              "estimatedOutput": 0
+            }
+          ],
+          "contexts": {},
+          "requests": [
+            {
+              "at": "2026-11-27T13:04:24.082Z",
+              "ms": 2470,
+              "ok": true,
+              "seq": 1,
+              "kind": "embedding",
+              "node": "query",
+              "input": 2799,
+              "model": "embeddinggemma2:mp",
+              "stage": "dataset-build",
+              "output": 0,
+              "server": "http://host.docker.internal:18180/v1",
+              "source": "estimate",
+              "reasoning": 0,
+              "estimatedInput": 2799,
+              "estimatedOutput": 0
+            }
+          ],
+          "materials": [],
+          "tokenizer": "qwen3.5",
+          "droppedRequests": 0
+        },
+        "snapshot": {
+          "limits": {
+            "maxChunks": 200000,
+            "maxFileBytes": 104857600,
+            "maxFolderFiles": 20000
+          },
+          "source": {
+            "kind": "upload",
+            "files": [
+              "zz-verify-ortega.md"
+            ],
+            "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14"
+          },
+          "mapping": null,
+          "chunking": {
+            "method": "markdown",
+            "maxTokens": 128,
+            "minTokens": 0,
+            "tokenizer": {
+              "kind": "builtin"
+            },
+            "headingPrefix": true,
+            "overlapTokens": 16,
+            "stripFrontMatter": true
+          },
+          "embedding": {
+            "model": "embeddinggemma2:mp",
+            "dimensions": 768,
+            "inputLimit": null,
+            "queryPrefix": "",
+            "mrlDimensions": 256,
+            "documentPrefix": ""
+          },
+          "tokenizer": "qwen3.5"
+        },
+        "revision": {
+          "kind": "files",
+          "files": [
+            {
+              "path": "zz-verify-ortega.md",
+              "size": 9070,
+              "sha256": "b19c370bd94c029923800accde88af9bd455c44b12045b65d906b9175b94bccd"
+            }
+          ]
+        },
+        "table": "ds_u32_b34",
+        "createdAt": "2026-11-27T13:04:21.417Z",
+        "startedAt": "2026-11-27T13:04:21.443Z",
+        "finishedAt": "2026-11-27T13:04:24.217Z"
+      },
+      "usedBy": [],
+      "createdAt": "2026-11-27T13:04:21.369Z",
+      "updatedAt": "2026-11-27T13:04:24.217Z"
+    },
+    "build": {
+      "id": 34,
+      "datasetId": 32,
+      "status": "ready",
+      "counts": {
+        "documentsRead": 1,
+        "chunksMade": 25,
+        "vectorsStored": 25,
+        "vectorsCopied": 0,
+        "documentsSkipped": 0
+      },
+      "expectedDocuments": 1,
+      "error": null,
+      "errorCode": null,
+      "usage": {
+        "routes": [],
+        "context": null,
+        "entries": [
+          {
+            "ms": 2470,
+            "kind": "embedding",
+            "node": "query",
+            "calls": 1,
+            "input": 2799,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "failed": 0,
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 2799,
+            "estimatedOutput": 0
+          }
+        ],
+        "contexts": {},
+        "requests": [
+          {
+            "at": "2026-11-27T13:04:24.082Z",
+            "ms": 2470,
+            "ok": true,
+            "seq": 1,
+            "kind": "embedding",
+            "node": "query",
+            "input": 2799,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 2799,
+            "estimatedOutput": 0
+          }
+        ],
+        "materials": [],
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
+      },
+      "snapshot": {
+        "limits": {
+          "maxChunks": 200000,
+          "maxFileBytes": 104857600,
+          "maxFolderFiles": 20000
+        },
+        "source": {
+          "kind": "upload",
+          "files": [
+            "zz-verify-ortega.md"
+          ],
+          "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14"
+        },
+        "mapping": null,
+        "chunking": {
+          "method": "markdown",
+          "maxTokens": 128,
+          "minTokens": 0,
+          "tokenizer": {
+            "kind": "builtin"
+          },
+          "headingPrefix": true,
+          "overlapTokens": 16,
+          "stripFrontMatter": true
+        },
+        "embedding": {
+          "model": "embeddinggemma2:mp",
+          "dimensions": 768,
+          "inputLimit": null,
+          "queryPrefix": "",
+          "mrlDimensions": 256,
+          "documentPrefix": ""
+        },
+        "tokenizer": "qwen3.5"
+      },
+      "revision": {
+        "kind": "files",
+        "files": [
+          {
+            "path": "zz-verify-ortega.md",
+            "size": 9070,
+            "sha256": "b19c370bd94c029923800accde88af9bd455c44b12045b65d906b9175b94bccd"
+          }
+        ]
+      },
+      "table": "ds_u32_b34",
+      "createdAt": "2026-11-27T13:04:21.417Z",
+      "startedAt": "2026-11-27T13:04:21.443Z",
+      "finishedAt": "2026-11-27T13:04:24.217Z"
+    },
+    "audit": {
+      "rows": 25,
+      "dbMaxTokenCount": 126,
+      "dbOver": 0,
+      "distinctDocChunk": 25,
+      "recountRows": 25,
+      "recountMaxBody": 126,
+      "recountOver": 0,
+      "maxTokens": 128
+    },
+    "search": {
+      "hits": [
+        {
+          "id": 8,
+          "docId": "zz-verify-ortega.md",
+          "sourceId": "zz-verify-ortega.md",
+          "chunkIndex": 7,
+          "title": "zz-verify 오르테가 궤도 정비소 운영 지침",
+          "body": "# zz-verify 오르테가 궤도 정비소 운영 지침 > ## 냉각수 교체 주기\n\n1차 냉각 루프의 냉각수는 412 운용시간마다 교체한다. 교체 때는 질소 퍼지를 두 번 반복하고, 잔류 산소가 0.8퍼센트 이하인지 확인한다. 교체 기록은 정비 원장 ORT-LOG 에 남긴다. (항목 2-3) 이 규정은 오르테가 정비소의 모든 교대 근무자에게 적용되며, 위반 시 정비 위원회가 경위를 조사한다.",
+          "score": 0.7893
+        },
+        {
+          "id": 7,
+          "docId": "zz-verify-ortega.md",
+          "sourceId": "zz-verify-ortega.md",
+          "chunkIndex": 6,
+          "title": "zz-verify 오르테가 궤도 정비소 운영 지침",
+          "body": "# zz-verify 오르테가 궤도 정비소 운영 지침 > ## 냉각수 교체 주기\n\n1차 냉각 루프의 냉각수는 412 운용시간마다 교체한다. 교체 때는 질소 퍼지를 두 번 반복하고, 잔류 산소가 0.8퍼센트 이하인지 확인한다. 교체 기록은 정비 원장 ORT-LOG 에 남긴다. (항목 2-2) 이 규정은 오르테가 정비소의 모든 교대 근무자에게 적용되며, 위반 시 정비 위원회가 경위를 조사한다.",
+          "score": 0.7891
+        }
+      ],
+      "model": "embeddinggemma2:mp",
+      "dimensions": 768,
+      "mrlDimensions": 256,
+      "buildId": 34,
+      "ms": 144
+    },
+    "researcher": {
+      "id": 65,
+      "name": "zz-verify-오르테가 정비소",
+      "description": "가상의 오르테가 궤도 정비소(ZZV-ORTEGA) 운영 지침. 도킹 절차, 냉각수 교체 주기, 비상 감압 대응, 공구 반출, 우주복 점검, 식량 보급 규정을 묻는 질의를 맡는다.",
+      "keywords": [
+        "오르테가",
+        "궤도 정비소",
+        "냉각수",
+        "도킹",
+        "ZZV-ORTEGA"
+      ],
+      "enabled": true,
+      "type": "pgvector",
+      "config": {
+        "topK": 3,
+        "datasetId": 32
+      },
+      "router": null,
+      "routing": null,
+      "groupId": 1,
+      "defaultProcedureId": null,
+      "procedureIds": [],
+      "datasetReadiness": "ready"
+    },
+    "routerPreview": {
+      "status": 200,
+      "body": {
+        "parts": [],
+        "mode": "embedding",
+        "selected": [
+          "zz-verify-오르테가 정비소",
+          "웹 검색(덕덕고)"
+        ],
+        "asked": [
+          {
+            "asked": "오르테가 정비소에서 냉각수는 몇 시간마다 교체해?",
+            "mode": "embedding",
+            "selected": [
+              "zz-verify-오르테가 정비소",
+              "웹 검색(덕덕고)"
+            ],
+            "steps": [
+              {
+                "type": "embedding",
+                "input": 26,
+                "output": 1,
+                "ms": 302
+              }
+            ],
+            "groups": [
+              {
+                "groupId": 1,
+                "group": "전역",
+                "router": "전역 라우터",
+                "mode": "embedding",
+                "steps": [
+                  {
+                    "type": "embedding",
+                    "input": 26,
+                    "output": 1,
+                    "ms": 302
+                  }
+                ],
+                "selected": [
+                  "zz-verify-오르테가 정비소"
+                ]
+              },
+              {
+                "groupId": 2,
+                "group": "코드",
+                "router": "코드 조사원 LLM 라우터",
+                "mode": "llm",
+                "steps": [
+                  {
+                    "type": "llm",
+                    "input": 32,
+                    "output": 0,
+                    "ms": 22178
+                  }
+                ],
+                "selected": []
+              }
+            ],
+            "individual": [
+              {
+                "researcher": "웹 검색(덕덕고)",
+                "selected": true,
+                "mode": "llm",
+                "steps": [
+                  {
+                    "type": "llm",
+                    "input": 1,
+                    "output": 1,
+                    "ms": 4888
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "scores": [
+          {
+            "name": "zz-verify-오르테가 정비소",
+            "score": 0.7767,
+            "selected": true
+          },
+          {
+            "name": "환경 과학·공학 문제은행",
+            "score": 0.598,
+            "selected": false
+          },
+          {
+            "name": "에너지 관리·발전 문제은행",
+            "score": 0.5971,
+            "selected": false
+          },
+          {
+            "name": "요리·제빵·식품 생활 Q&A",
+            "score": 0.5901,
+            "selected": false
+          },
+          {
+            "name": "PC·스마트폰 사용법 Q&A",
+            "score": 0.5895,
+            "selected": false
+          },
+          {
+            "name": "여행·여가 Q&A",
+            "score": 0.5864,
+            "selected": false
+          },
+          {
+            "name": "농업·작물 문제은행",
+            "score": 0.5846,
+            "selected": false
+          },
+          {
+            "name": "부동산·공인중개 문제은행",
+            "score": 0.5793,
+            "selected": false
+          },
+          {
+            "name": "생활 건강 상담 Q&A",
+            "score": 0.5742,
+            "selected": false
+          },
+          {
+            "name": "의학 문제은행",
+            "score": 0.5712,
+            "selected": false
+          },
+          {
+            "name": "GPU Ark 그래픽카드 사양",
+            "score": 0.57,
+            "selected": false
+          },
+          {
+            "name": "재테크·세금 생활 Q&A",
+            "score": 0.5674,
+            "selected": false
+          },
+          {
+            "name": "미국 기업 산업 동향 기사",
+            "score": 0.5659,
+            "selected": false
+          },
+          {
+            "name": "생활·노동 법률 상담 Q&A",
+            "score": 0.5644,
+            "selected": false
+          },
+          {
+            "name": "역사·문화·언어 상식 Q&A",
+            "score": 0.5605,
+            "selected": false
+          },
+          {
+            "name": "산업 뉴스(합성)",
+            "score": 0.5573,
+            "selected": false
+          },
+          {
+            "name": "과학 원리 상식 Q&A",
+            "score": 0.5557,
+            "selected": false
+          },
+          {
+            "name": "CVE 취약점과 영향 정보",
+            "score": 0.5534,
+            "selected": false
+          },
+          {
+            "name": "판례·법령 질의응답",
+            "score": 0.5492,
+            "selected": false
+          },
+          {
+            "name": "육아·청소년 양육 Q&A",
+            "score": 0.5457,
+            "selected": false
+          },
+          {
+            "name": "금융 시황 리포트(합성)",
+            "score": 0.5386,
+            "selected": false
+          },
+          {
+            "name": "법률 용어 사전",
+            "score": 0.5379,
+            "selected": false
+          },
+          {
+            "name": "경제·회계·금융 제도 문제은행",
+            "score": 0.5353,
+            "selected": false
+          },
+          {
+            "name": "심리·상담 이론 문제은행",
+            "score": 0.5215,
+            "selected": false
+          },
+          {
+            "name": "한국사 시험 문제은행",
+            "score": 0.5207,
+            "selected": false
+          },
+          {
+            "name": "AI 머신러닝 연구 논문 초록",
+            "score": 0.5175,
+            "selected": false
+          }
+        ],
+        "procedures": [
+          {
+            "researcher": "zz-verify-오르테가 정비소",
+            "mode": "none",
+            "selected": [],
+            "steps": []
+          },
+          {
+            "researcher": "웹 검색(덕덕고)",
+            "mode": "embedding",
+            "selected": [
+              "[웹] 실시간 현황·날씨 확인",
+              "수치·사실 추출"
+            ],
+            "steps": [
+              {
+                "type": "embedding",
+                "input": 19,
+                "output": 2,
+                "ms": 203
+              }
+            ]
+          }
+        ],
+        "researcherMs": 22189,
+        "usage": {
+          "tokenizer": "qwen3.5",
+          "entries": [
+            {
+              "node": "query",
+              "stage": "researcher-routing",
+              "kind": "embedding",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "embeddinggemma2:mp",
+              "calls": 2,
+              "failed": 0,
+              "measured": 0,
+              "input": 108,
+              "output": 0,
+              "reasoning": 0,
+              "estimatedInput": 108,
+              "estimatedOutput": 0,
+              "ms": 411
+            },
+            {
+              "node": "query",
+              "stage": "researcher-routing",
+              "kind": "chat",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "qwen36-35b",
+              "router": "웹 검색(덕덕고)",
+              "calls": 1,
+              "failed": 0,
+              "measured": 1,
+              "input": 407,
+              "output": 40,
+              "reasoning": 33,
+              "estimatedInput": 397,
+              "estimatedOutput": 36,
+              "ms": 4846
+            },
+            {
+              "node": "query",
+              "stage": "researcher-routing",
+              "kind": "chat",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "qwen36-35b",
+              "router": "코드",
+              "calls": 1,
+              "failed": 0,
+              "measured": 1,
+              "input": 2519,
+              "output": 77,
+              "reasoning": 72,
+              "estimatedInput": 2509,
+              "estimatedOutput": 73,
+              "ms": 22137
+            },
+            {
+              "node": "query",
+              "stage": "procedure-routing",
+              "kind": "embedding",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "embeddinggemma2:mp",
+              "researcher": "웹 검색(덕덕고)",
+              "calls": 1,
+              "failed": 0,
+              "measured": 0,
+              "input": 15,
+              "output": 0,
+              "reasoning": 0,
+              "estimatedInput": 15,
+              "estimatedOutput": 0,
+              "ms": 200
+            }
+          ],
+          "requests": [
+            {
+              "kind": "embedding",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "embeddinggemma2:mp",
+              "ok": true,
+              "ms": 168,
+              "node": "query",
+              "stage": "researcher-routing",
+              "input": 15,
+              "output": 0,
+              "reasoning": 0,
+              "estimatedInput": 15,
+              "estimatedOutput": 0,
+              "source": "estimate",
+              "seq": 1,
+              "at": "2026-11-27T13:04:26.373Z"
+            },
+            {
+              "kind": "embedding",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "embeddinggemma2:mp",
+              "ok": true,
+              "ms": 243,
+              "node": "query",
+              "stage": "researcher-routing",
+              "input": 93,
+              "output": 0,
+              "reasoning": 0,
+              "estimatedInput": 93,
+              "estimatedOutput": 0,
+              "source": "estimate",
+              "seq": 2,
+              "at": "2026-11-27T13:04:26.483Z"
+            },
+            {
+              "kind": "chat",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "qwen36-35b",
+              "ok": true,
+              "ms": 4846,
+              "node": "query",
+              "stage": "researcher-routing",
+              "router": "웹 검색(덕덕고)",
+              "input": 407,
+              "output": 40,
+              "reasoning": 33,
+              "estimatedInput": 397,
+              "estimatedOutput": 36,
+              "source": "server",
+              "seq": 3,
+              "at": "2026-11-27T13:04:31.093Z"
+            },
+            {
+              "kind": "chat",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "qwen36-35b",
+              "ok": true,
+              "ms": 22137,
+              "node": "query",
+              "stage": "researcher-routing",
+              "router": "코드",
+              "input": 2519,
+              "output": 77,
+              "reasoning": 72,
+              "estimatedInput": 2509,
+              "estimatedOutput": 73,
+              "source": "server",
+              "seq": 4,
+              "at": "2026-11-27T13:04:48.382Z"
+            },
+            {
+              "kind": "embedding",
+              "server": "http://host.docker.internal:18180/v1",
+              "model": "embeddinggemma2:mp",
+              "ok": true,
+              "ms": 200,
+              "node": "query",
+              "stage": "procedure-routing",
+              "researcher": "웹 검색(덕덕고)",
+              "input": 15,
+              "output": 0,
+              "reasoning": 0,
+              "estimatedInput": 15,
+              "estimatedOutput": 0,
+              "source": "estimate",
+              "seq": 5,
+              "at": "2026-11-27T13:04:48.606Z"
+            }
+          ],
+          "droppedRequests": 0,
+          "materials": [],
+          "routes": [
+            {
+              "node": "query",
+              "router": "전역",
+              "candidates": 26,
+              "selected": 1
+            },
+            {
+              "node": "query",
+              "router": "웹 검색(덕덕고)",
+              "candidates": 1,
+              "selected": 1
+            },
+            {
+              "node": "query",
+              "router": "코드",
+              "candidates": 32,
+              "selected": 0
+            }
+          ],
+          "contexts": {},
+          "context": null
+        },
+        "ms": 22413
+      }
+    }
+  }
+}

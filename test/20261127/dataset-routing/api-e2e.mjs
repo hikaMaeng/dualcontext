@@ -13,7 +13,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const [origin = "http://127.0.0.1:18081", phase = "counts"] = process.argv.slice(2);
 const admin = `${origin}/api/admin`;
 const here = new URL("./", import.meta.url);
-const out = new URL("./verify/", import.meta.url);
+// 출력 폴더: VERIFY_OUT(이 파일 기준 상대 경로, 기본 verify/). 최종 판 재검증은 verify/final/.
+const out = new URL(`./${process.env.VERIFY_OUT ?? "verify"}/`, import.meta.url);
 mkdirSync(out, { recursive: true });
 const stateFile = fileURLToPath(new URL("state.json", out));
 const state = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, "utf8")) : { datasets: [], researchers: [], uploads: [], runs: [], queries: [], findings: [], checks: [] };
@@ -212,7 +213,7 @@ async function phaseFolder() {
   let atRestart = null;
   let restart = null;
   if (running === 0 && otherBuilds === 0) {
-    atRestart = await waitBuild(datasetId, buildId, { timeoutMs: 1_800_000, onTick: (b) => b.status === "embedding" && (b.vectorsStored ?? b.counts?.vectorsStored ?? 0) >= 500 });
+    atRestart = await waitBuild(datasetId, buildId, { timeoutMs: 1_800_000, onTick: (b) => b.status === "embedding" && (b.vectorsStored ?? b.counts?.vectorsStored ?? 0) >= Number(process.env.FOLDER_RESTART_VECTORS ?? 500) });
     const stillRunning = Number(psql("select count(*) from augment_runs where status not in ('ok','error','cancelled')"));
     if (stillRunning === 0 && !["ready", "failed", "cancelled"].includes(atRestart.status)) {
       const t0 = Date.now();
@@ -305,7 +306,8 @@ async function phaseCleanup() {
   for (const id of state.researchers) log.push({ kind: "researcher", id, status: (await api(`/researchers/${id}`, { method: "DELETE" })).status });
   for (const id of state.datasets) log.push({ kind: "dataset", id, status: (await api(`/datasets/${id}`, { method: "DELETE" })).status });
   for (const id of state.uploads) {
-    execFileSync("docker", ["exec", "dualcontext", "sh", "-c", `rm -rf "$DUALCONTEXT_DATA_DIR/datasets/uploads/${id}"`]);
+    // 2f480de 부터 업로드 삭제 API 가 있다(DELETE /dataset-uploads/:uploadId).
+    log.push({ kind: "upload-delete", id, status: (await api(`/dataset-uploads/${id}`, { method: "DELETE" })).status });
     log.push({ kind: "upload", id, exists: execFileSync("docker", ["exec", "dualcontext", "sh", "-c", `test -e "$DUALCONTEXT_DATA_DIR/datasets/uploads/${id}" && echo yes || echo no`], { encoding: "utf8" }).trim() });
   }
   const leftovers = {
@@ -316,7 +318,37 @@ async function phaseCleanup() {
   return { log, leftovers };
 }
 
-const phases = { counts: phaseCounts, md: phaseMd, run: phaseRun, folder: phaseFolder, hf: phaseHf, cleanup: phaseCleanup };
+/** 큰 폴더의 미리보기 · 빌드 시작 준비(fetching) 시간만 잰다. 빌드는 첫 벡터가 저장되면 취소한다(전체 적재는 하지 않는다). */
+async function phaseFolderPrep() {
+  const path = process.env.DATASET_FOLDER;
+  if (!path) throw new Error("DATASET_FOLDER is required");
+  const source = { kind: "folder", path, include: ["**/*.md"], exclude: ["**/node_modules/**", "**/.git/**"] };
+  const chunk = chunking("markdown", 512, 64);
+  let t = Date.now();
+  const preview = await api("/datasets/preview", { method: "POST", body: { source, chunking: chunk, limit: 5 } });
+  const previewMs = Date.now() - t;
+  check("큰 폴더 미리보기 200", preview.status === 200, { previewMs, totalFiles: preview.json?.totalFiles, estimatedChunks: preview.json?.estimatedChunks, warnings: preview.json?.warnings });
+  const embedding = await embeddingSettings();
+  const created = await api("/datasets", { method: "POST", body: { name: "zz-verify-folder-prep", description: "zz-verify 시작 준비 시간", source, mapping: null, chunking: chunk, embedding } });
+  remember("datasets", created.json.id);
+  const datasetId = created.json.id;
+  t = Date.now();
+  const started = await api(`/datasets/${datasetId}/builds`, { method: "POST", body: {} });
+  const marks = {};
+  const last = await waitBuild(datasetId, started.json.id, {
+    timeoutMs: 1_800_000,
+    onTick: (b) => {
+      if (!marks[b.status]) marks[b.status] = Date.now() - t;
+      return (b.counts?.vectorsStored ?? 0) > 0;
+    }
+  });
+  const firstVectorMs = Date.now() - t;
+  const cancel = await api(`/datasets/${datasetId}/builds/${started.json.id}/cancel`, { method: "POST" });
+  check("시작 준비 뒤 첫 벡터 · 취소", (last?.counts?.vectorsStored ?? 0) > 0 && cancel.status === 202, { marks, firstVectorMs, expected: last?.expectedDocuments, cancel: cancel.json?.status });
+  return { previewMs, preview: { totalFiles: preview.json?.totalFiles, estimatedChunks: preview.json?.estimatedChunks, files: preview.json?.files?.length, warnings: preview.json?.warnings }, marks, firstVectorMs, last, cancel: cancel.json };
+}
+
+const phases = { "folder-prep": phaseFolderPrep, counts: phaseCounts, md: phaseMd, run: phaseRun, folder: phaseFolder, hf: phaseHf, cleanup: phaseCleanup };
 if (!phases[phase]) throw new Error(`unknown phase ${phase}`);
 const startedAt = new Date().toISOString();
 const result = await phases[phase]();

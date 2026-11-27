@@ -1,0 +1,287 @@
+{
+  "datasets": [
+    32,
+    33,
+    34,
+    35,
+    37
+  ],
+  "researchers": [
+    65,
+    66
+  ],
+  "uploads": [
+    "abeacb69db30ef4e3f3ddf88a40abc14",
+    "aca3d4701463f762f71bdf58f5b25dd3"
+  ],
+  "runs": [
+    360
+  ],
+  "queries": [
+    11
+  ],
+  "findings": [],
+  "checks": [
+    3
+  ],
+  "md": {
+    "uploadId": "abeacb69db30ef4e3f3ddf88a40abc14",
+    "datasetId": 32,
+    "buildId": 34,
+    "table": "ds_u32_b34",
+    "researcherId": 65,
+    "dimensions": 768
+  },
+  "runId": 360,
+  "folder": {
+    "datasetId": 34,
+    "builds": [
+      36,
+      37,
+      38
+    ],
+    "tables": [
+      "ds_u34_b36",
+      "ds_u34_b38"
+    ]
+  },
+  "routingCheckRaw": {
+    "rows": [
+      {
+        "query": {
+          "text": "오르테가 정비소 도킹 포트 3번은 무슨 용도로 써?",
+          "kind": "manual",
+          "purpose": "tune",
+          "expect": "select"
+        },
+        "group": "전역",
+        "router": "전역 라우터",
+        "funnel": {
+          "candidates": 27,
+          "embedding": {
+            "score": 0.7632293588806527,
+            "rank": 2,
+            "topScore": 0.7664439844433084,
+            "minScore": 0.67,
+            "margin": 0.05,
+            "topK": 3,
+            "passed": true,
+            "reason": null,
+            "competitors": [
+              {
+                "name": "zz-verify-오르테가 정비소",
+                "score": 0.7664439844433084
+              },
+              {
+                "name": "환경 과학·공학 문제은행",
+                "score": 0.593727728311452
+              },
+              {
+                "name": "여행·여가 Q&A",
+                "score": 0.593609061006607
+              },
+              {
+                "name": "부동산·공인중개 문제은행",
+                "score": 0.5918283272775975
+              },
+              {
+                "name": "농업·작물 문제은행",
+                "score": 0.5863236719693238
+              }
+            ]
+          },
+          "llm": null,
+          "collect": null
+        },
+        "selected": true,
+        "correct": true,
+        "selectedOthers": [
+          "zz-verify-오르테가 정비소"
+        ]
+      },
+      {
+        "query": {
+          "text": "파이썬 리스트를 역순으로 정렬하는 방법",
+          "kind": "manual",
+          "purpose": "tune",
+          "expect": "avoid"
+        },
+        "group": "전역",
+        "router": "전역 라우터",
+        "funnel": {
+          "candidates": 27,
+          "embedding": {
+            "score": 0.5657903308467191,
+            "rank": 3,
+            "topScore": 0.598273559931303,
+            "minScore": 0.67,
+            "margin": 0.05,
+            "topK": 3,
+            "passed": false,
+            "reason": "below-min-score",
+            "competitors": [
+              {
+                "name": "PC·스마트폰 사용법 Q&A",
+                "score": 0.598273559931303
+              },
+              {
+                "name": "CVE 취약점과 영향 정보",
+                "score": 0.5774865567358234
+              },
+              {
+                "name": "zz-verify-오르테가 정비소",
+                "score": 0.5620052633669333
+              },
+              {
+                "name": "판례·법령 질의응답",
+                "score": 0.5600863198239979
+              },
+              {
+                "name": "여행·여가 Q&A",
+                "score": 0.5559674826070266
+              }
+            ]
+          },
+          "llm": null,
+          "collect": null
+        },
+        "selected": false,
+        "correct": true,
+        "selectedOthers": []
+      }
+    ],
+    "metrics": {
+      "all": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "tune": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "verify": {
+        "queries": 0,
+        "positiveSelectRate": null,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      }
+    },
+    "baseline": {
+      "all": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "tune": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "verify": {
+        "queries": 0,
+        "positiveSelectRate": null,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      }
+    },
+    "usage": {
+      "tokenizer": "qwen3.5",
+      "entries": [
+        {
+          "node": "query",
+          "stage": "authoring",
+          "kind": "embedding",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "embeddinggemma2:mp",
+          "calls": 2,
+          "failed": 0,
+          "measured": 0,
+          "input": 31,
+          "output": 0,
+          "reasoning": 0,
+          "estimatedInput": 31,
+          "estimatedOutput": 0,
+          "ms": 312
+        }
+      ],
+      "requests": [
+        {
+          "kind": "embedding",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "embeddinggemma2:mp",
+          "ok": true,
+          "ms": 191,
+          "node": "query",
+          "stage": "authoring",
+          "input": 18,
+          "output": 0,
+          "reasoning": 0,
+          "estimatedInput": 18,
+          "estimatedOutput": 0,
+          "source": "estimate",
+          "seq": 1,
+          "at": "2026-11-27T13:12:29.595Z"
+        },
+        {
+          "kind": "embedding",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "embeddinggemma2:mp",
+          "ok": true,
+          "ms": 121,
+          "node": "query",
+          "stage": "authoring",
+          "input": 13,
+          "output": 0,
+          "reasoning": 0,
+          "estimatedInput": 13,
+          "estimatedOutput": 0,
+          "source": "estimate",
+          "seq": 2,
+          "at": "2026-11-27T13:12:29.719Z"
+        }
+      ],
+      "droppedRequests": 0,
+      "materials": [],
+      "routes": [
+        {
+          "node": "query",
+          "router": "전역",
+          "candidates": 27,
+          "selected": 0
+        }
+      ],
+      "contexts": {},
+      "context": null
+    },
+    "ms": 326
+  },
+  "hf": {
+    "datasetId": 37,
+    "buildId": 41,
+    "table": "ds_u37_b41"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "phase": "counts",
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T13:01:50.681Z",
+  "finishedAt": "2026-11-27T13:01:51.631Z",
+  "checks": [],
+  "result": {
+    "counts": {
+      "researchers": 58,
+      "datasets": 26,
+      "procedures": 98,
+      "routers": 3,
+      "augment_runs": 294,
+      "dataset_builds": 26,
+      "routing_queries": 0,
+      "routing_checks": 0,
+      "routing_findings": 7,
+      "writers": 3,
+      "researcher_groups": 2
+    },
+    "runningRuns": 0,
+    "openBuilds": 0,
+    "hfSettings": {
+      "hasToken": false,
+      "updatedAt": "2026-11-27T07:20:07.638Z"
+    },
+    "at": "2026-11-27T13:01:51.631Z"
+  }
+}

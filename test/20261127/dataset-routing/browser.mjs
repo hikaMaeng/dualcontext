@@ -12,8 +12,9 @@ const [origin = "http://127.0.0.1:18081"] = process.argv.slice(2);
 const root = process.env.HEADLESS_BROWSER_PLAYWRIGHT_ROOT;
 const require = createRequire(`${root}/package.json`);
 const { chromium } = require(root);
-const out = new URL("./verify/", import.meta.url);
-const shots = new URL("./verify/shots/", import.meta.url);
+// 출력 폴더: VERIFY_OUT(이 파일 기준 상대 경로, 기본 verify/). 최종 판 재검증은 verify/final/.
+const out = new URL(`./${process.env.VERIFY_OUT ?? "verify"}/`, import.meta.url);
+const shots = new URL("shots/", out);
 mkdirSync(shots, { recursive: true });
 const shot = (name) => fileURLToPath(new URL(`${name}.png`, shots));
 const stateFile = fileURLToPath(new URL("state.json", out));
@@ -68,6 +69,8 @@ try {
   page.on("console", (message) => message.type() === "error" && errors.push(`console: ${message.text()} @ ${page.url()}`));
   page.on("response", async (response) => {
     if (!response.url().includes("/api/admin")) return;
+    // 화면에서 올린 업로드 id 도 정리 대상으로 남긴다.
+    if (response.url().includes("/dataset-uploads") && response.request().method() === "PUT") response.json().then((j) => j?.uploadId && remember("uploads", j.uploadId)).catch(() => undefined);
     let text = "";
     try {
       text = await response.text();

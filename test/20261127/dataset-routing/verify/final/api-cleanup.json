@@ -1,0 +1,98 @@
+{
+  "phase": "cleanup",
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T13:17:37.179Z",
+  "finishedAt": "2026-11-27T13:17:39.840Z",
+  "checks": [],
+  "result": {
+    "log": [
+      {
+        "kind": "run",
+        "id": 360,
+        "status": 204
+      },
+      {
+        "kind": "query",
+        "id": 11,
+        "status": 204
+      },
+      {
+        "kind": "query",
+        "id": 9,
+        "status": 204
+      },
+      {
+        "kind": "query",
+        "id": 10,
+        "status": 204
+      },
+      {
+        "kind": "routing_checks",
+        "ids": [
+          "3"
+        ],
+        "deleted": 2
+      },
+      {
+        "kind": "researcher",
+        "id": 65,
+        "status": 204
+      },
+      {
+        "kind": "researcher",
+        "id": 66,
+        "status": 204
+      },
+      {
+        "kind": "dataset",
+        "id": 32,
+        "status": 204
+      },
+      {
+        "kind": "dataset",
+        "id": 33,
+        "status": 204
+      },
+      {
+        "kind": "dataset",
+        "id": 34,
+        "status": 204
+      },
+      {
+        "kind": "dataset",
+        "id": 35,
+        "status": 204
+      },
+      {
+        "kind": "dataset",
+        "id": 37,
+        "status": 204
+      },
+      {
+        "kind": "upload-delete",
+        "id": "abeacb69db30ef4e3f3ddf88a40abc14",
+        "status": 204
+      },
+      {
+        "kind": "upload",
+        "id": "abeacb69db30ef4e3f3ddf88a40abc14",
+        "exists": "no"
+      },
+      {
+        "kind": "upload-delete",
+        "id": "aca3d4701463f762f71bdf58f5b25dd3",
+        "status": 204
+      },
+      {
+        "kind": "upload",
+        "id": "aca3d4701463f762f71bdf58f5b25dd3",
+        "exists": "no"
+      }
+    ],
+    "leftovers": {
+      "datasets": "1",
+      "researchers": "0",
+      "buildTables": ""
+    }
+  }
+}
