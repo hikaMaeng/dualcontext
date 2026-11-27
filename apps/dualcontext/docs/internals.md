@@ -230,3 +230,16 @@ snake_case 이름은 조각과 함께 밑줄로 이은 전체(`url_for`)도 색�
 * **계측**: `GET /api/admin/status` 의 `queues`(소비자 수 · 진행 중 · 최대 진행 · 대기 · 지연 · 발행 · 재시도 · 취소), `activeRuns`, `eventLoop`(읽으면 비워지는 p50 · p99 · max ms). 병렬성 판정은 큐의 `maxInFlight` 와 이벤트 루프 지연으로 한다.
 * **스트림 가드**: 수신 중에 누적 content 4M자 · 줄 1M자 · 비스트리밍 JSON 8MB · 오류 본문 4KB 로 끊고(재시도하지 않는다), `[DONE]` 을 보면 스트림을 닫는다. `extractJson` 은 스캔 총량 예산(500만 문자)으로 병적 입력의 O(n²) 를 묶는다.
 * DB 풀 기본 10(`DUALCONTEXT_DB_POOL`), 연결 대기 10초, 풀 오류는 기록만 한다. `/health` 는 전용 풀(1개)을 쓴다.
+
+## 데이터셋 서버 경계
+
+설계 두 문서를 여러 담당이 폴더별로 병렬 구현하도록 2026-11-27 계약과 골격을 먼저 고정했다. 골격 함수는 `not implemented: <폴더>` 를 던지고 라우터는 501 을 돌려준다.
+
+* **조사원 타입은 늘리지 않았다.** 「벡터 데이터」는 기존 `pgvector` 이고 `config` 가 두 모양이다: `datasetId`(데이터셋) 또는 `table`(옛 방식, 그대로 동작). 타입을 늘리면 수집 큐 · 목록 필터 · 요약 · 프리셋이 모두 바뀌어야 해서다. 서버 검증은 `admin/researchers` 의 `z.union([dataset, table])`.
+* **폴더 사이 계약은 `server/datasets/types.ts` 하나**: 출처(`sources`) → 파서(`parse`) → 매핑(`mapping`)이 `DatasetDocument` 를 순서가 고정된 비동기 열로 내놓고, 빌드가 `datasets/chunk` 로 `DatasetChunk` 를 만들어 임베딩 · 저장한다. 재개 기준은 `docId` 순서다(출처가 같은 데이터면 같은 순서로 내놓아야 한다).
+* **청킹용 토크나이저 · 청크 변환은 `datasets/tokenizer` · `datasets/chunk`** 로 따로 둔다: 미리보기(출처 담당)와 빌드(빌드 담당)가 같이 쓰기 때문이다. 순수 로직은 `packages/chunking`(다른 워크스페이스에 의존하지 않고 `TokenCounter` 모양만 받는다).
+* **장기 객체는 `admin/index.ts#createAdminServices`** 가 만든다(`HfClient` · `DatasetContext` · `DatasetBuilder` · `CheckRunner`). 만들 때는 아무것도 시작하지 않고, 진입점이 `datasetBuilder.resume()` 을 기다리지 않고 부르며 종료 때 `close()` 한다.
+* **업로드 라우터는 `express.json` 앞**: `.json` 파일을 `application/json` 으로 보내도 JSON 파서(100kb 상한)가 본문을 먼저 읽지 않게. 300KB JSON 본문으로 501(413 아님)을 확인했다.
+* **R4 는 옵트인 필드다**: 라우터 단계의 `text` · `examples`(임베딩) · `scope`(LLM)를 켠 라우터만 조사원의 `routing` 프로필을 읽는다. 생략 = 지금 동작. 기본 라우터 설정은 바꾸지 않는다.
+* **토큰 장부 단계 `dataset-build` · `authoring`** 을 더했다(실행이 아닌 작업의 모델 호출 꼬리표).
+* **파서 라이브러리**(정확한 버전, 2주 이상 된 판): `csv-parse` 7.0.3, `hyparquet` 1.32.0 + `hyparquet-compressors` 1.1.3, `unpdf` 2.1.0(pdf.js 서버리스 빌드 내장), `mammoth` 1.13.0, `@huggingface/tokenizers` 0.2.0(`packages/chunking`). 시험 픽스처용 `hyparquet-writer` 0.18.0(개발 의존성). 앱의 `build:server` 와 같은 esbuild 옵션으로 묶은 번들을 node_modules 없는 폴더에서 돌려 CSV · Parquet(snappy · gzip) · PDF · DOCX · WordPiece · Qwen BPE 가 모두 읽혔다(번들 3.5MB, 대부분 pdf.js).

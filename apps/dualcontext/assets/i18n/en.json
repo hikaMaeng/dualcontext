@@ -8,7 +8,6 @@
   "app.nav.procedures.button": "Procedures",
   "app.nav.router.button": "Router",
   "app.nav.writers.button": "Writers",
-  "app.nav.aiserver.button": "AI server",
   "app.nav.try.button": "Try a query",
   "common.save.button": "Save",
   "common.delete.button": "Delete",
@@ -740,5 +739,15 @@
   "runs.composition.result.label": "Token composition result",
   "runs.composition.count.label": "Runs",
   "runs.composition.missing.alert": "Missing or unmetered runs",
-  "budget.input.label": "Input limit (tokens)"
+  "budget.input.label": "Input limit (tokens)",
+  "app.nav.settings.button": "Settings",
+  "settings.title.text": "Settings",
+  "settings.tabs.label": "Settings sections",
+  "settings.tab.aiserver.button": "AI server",
+  "settings.tab.huggingface.button": "Hugging Face",
+  "settings.huggingface.title.text": "Hugging Face",
+  "tokens.stage.dataset_build.text": "Dataset build",
+  "tokens.stage.authoring.text": "Routing authoring",
+  "datasets.section.title.text": "Data",
+  "researchers.routing.title.text": "Routing"
 }

@@ -8,7 +8,6 @@
   "app.nav.procedures.button": "프로시저",
   "app.nav.router.button": "라우터",
   "app.nav.writers.button": "라이터",
-  "app.nav.aiserver.button": "AI 서버 설정",
   "app.nav.try.button": "시험 실행",
   "common.save.button": "저장",
   "common.delete.button": "삭제",
@@ -740,5 +739,15 @@
   "runs.composition.result.label": "토큰 구성 결과",
   "runs.composition.count.label": "실행 수",
   "runs.composition.missing.alert": "없거나 토큰 기록이 없는 실행",
-  "budget.input.label": "입력 한도(토큰)"
+  "budget.input.label": "입력 한도(토큰)",
+  "app.nav.settings.button": "설정",
+  "settings.title.text": "설정",
+  "settings.tabs.label": "설정 하위 메뉴",
+  "settings.tab.aiserver.button": "AI 서버",
+  "settings.tab.huggingface.button": "허깅페이스",
+  "settings.huggingface.title.text": "허깅페이스",
+  "tokens.stage.dataset_build.text": "데이터셋 적재",
+  "tokens.stage.authoring.text": "라우팅 작성 지원",
+  "datasets.section.title.text": "데이터",
+  "researchers.routing.title.text": "라우팅"
 }

@@ -8,7 +8,6 @@
   "app.nav.procedures.button": "Procedimientos",
   "app.nav.router.button": "Enrutador",
   "app.nav.writers.button": "Redactores",
-  "app.nav.aiserver.button": "Servidor de IA",
   "app.nav.try.button": "Probar consulta",
   "common.save.button": "Guardar",
   "common.delete.button": "Eliminar",
@@ -740,5 +739,15 @@
   "runs.composition.result.label": "Resultado de la composición",
   "runs.composition.count.label": "Ejecuciones",
   "runs.composition.missing.alert": "Ejecuciones inexistentes o sin medición",
-  "budget.input.label": "Límite de entrada (tokens)"
+  "budget.input.label": "Límite de entrada (tokens)",
+  "app.nav.settings.button": "Configuración",
+  "settings.title.text": "Configuración",
+  "settings.tabs.label": "Secciones de configuración",
+  "settings.tab.aiserver.button": "Servidor de IA",
+  "settings.tab.huggingface.button": "Hugging Face",
+  "settings.huggingface.title.text": "Hugging Face",
+  "tokens.stage.dataset_build.text": "Construcción del conjunto de datos",
+  "tokens.stage.authoring.text": "Asistencia de enrutamiento",
+  "datasets.section.title.text": "Datos",
+  "researchers.routing.title.text": "Enrutamiento"
 }

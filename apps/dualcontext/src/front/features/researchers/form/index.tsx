@@ -7,9 +7,11 @@ import { api } from "../../../lib/api";
 import type { Texts } from "../../../i18n";
 import { RSC as SHARED } from "../../../resource";
 import { StageEditor } from "../../router/stage/index";
+import { DatasetSection } from "../../datasets/index";
 import { CrawlerFields } from "../crawler/index";
 import { RSC } from "../resource";
-import { blank, toBody, toForm, type Form } from "./model";
+import { RoutingCard } from "../routing/index";
+import { blank, toBody, toDraft, toForm, type Form } from "./model";
 
 type Props = {
   /** 고친 조사원. null 이면 새로 만든다. */
@@ -73,6 +75,14 @@ export function ResearcherForm({ item, procedures, groups, individualPrompt, onS
           <option value="crawler">{t[RSC.RESEARCHERS_TYPE_CRAWLER_TEXT]}</option>
         </Select>
       </Field>
+      {form.type === "pgvector" && (
+        <DatasetSection
+          datasetId={form.datasetId === "" ? null : Number(form.datasetId)}
+          legacyTable={form.datasetId === "" && form.table !== "" ? form.table : null}
+          onChange={(datasetId) => set("datasetId", datasetId === null ? "" : String(datasetId))}
+          t={t}
+        />
+      )}
       {form.type === "pgvector" && (
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={t[RSC.RESEARCHERS_PG_TABLE_LABEL]}><Input value={form.table} onChange={(e) => set("table", e.target.value)} /></Field>
@@ -151,6 +161,18 @@ export function ResearcherForm({ item, procedures, groups, individualPrompt, onS
         <p className="max-w-3xl text-sm text-muted">{t[RSC.RESEARCHERS_ROUTER_HINT_MESSAGE]}</p>
         {form.router !== null && <StageEditor stage="individual" config={form.router} defaultPrompt={individualPrompt} t={t} onChange={(router) => set("router", router)} />}
       </fieldset>
+      <RoutingCard
+        draft={toDraft(form)}
+        onApply={(patch) =>
+          setForm((current) => ({
+            ...current,
+            ...(patch.description !== undefined ? { description: patch.description } : {}),
+            ...(patch.keywords !== undefined ? { keywords: patch.keywords.join(", ") } : {}),
+            ...(patch.routing !== undefined ? { routing: patch.routing ?? null } : {})
+          }))
+        }
+        t={t}
+      />
       <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.enabled} onChange={(e) => set("enabled", e.target.checked)} />{t[SHARED.COMMON_ENABLED_LABEL]}</label>
       <div className="flex items-center gap-3">
         <Button type="submit">{t[SHARED.COMMON_SAVE_BUTTON]}</Button>

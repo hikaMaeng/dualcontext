@@ -7,7 +7,12 @@
 export type UsageStage =
   | "analyze" | "prerequisites" | "dedupe" | "assess" | "synthesize"
   | "split" | "researcher-routing" | "collect" | "procedure-routing" | "writer"
-  | "answer" | "evaluate" | "run-search" | "fit" | "other";
+  | "answer" | "evaluate" | "run-search" | "fit"
+  /** 데이터셋 빌드의 임베딩 · 시험 검색. */
+  | "dataset-build"
+  /** 라우팅 작성 지원(점검 · 프로필 · 제안 · 질의 생성). */
+  | "authoring"
+  | "other";
 
 export type UsageKind = "chat" | "embedding";
 

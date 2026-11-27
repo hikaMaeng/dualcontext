@@ -1,5 +1,5 @@
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { adminRouter } from "./admin/index.js";
+import { adminRouter, createAdminServices } from "./admin/index.js";
 import { abandonRunningRuns, backfillInBackground, startupBackfillLimit } from "./admin/runs/index.js";
 import { createApp } from "./app.js";
 import { createHealthPool, createPool, pingDatabase } from "./db/index.js";
@@ -51,8 +51,11 @@ if (stdio) {
   if (abandoned > 0) console.log(`closed ${abandoned} interrupted run(s)`);
   // 옛 실행 로그의 질의 임베딩(의미 검색용)을 뒤에서 채운다. 기다리지 않고, 임베딩 서버가 안 되면 조용히 멈춘다. 당기는 순서는 뒤(background)다.
   backfillInBackground(pool, model.background(), startupBackfillLimit);
+  // 데이터셋 빌더 · 라우팅 점검 실행기 · 허깅페이스 클라이언트. 중단된 데이터셋 빌드는 뒤에서 이어 간다(기다리지 않는다).
+  const services = createAdminServices(deps);
+  void services.datasetBuilder.resume().catch((error: unknown) => console.error(`dataset build resume failed: ${error instanceof Error ? error.message : String(error)}`));
   const healthPool = createHealthPool(env.databaseUrl);
-  const app = createApp({ checkDatabase: () => pingDatabase(healthPool), admin: adminRouter(deps) });
+  const app = createApp({ checkDatabase: () => pingDatabase(healthPool), admin: adminRouter(deps, services) });
   const server = app.listen(env.port, () => {
     console.log(`dualcontext listening on ${env.port}`);
   });
@@ -78,7 +81,10 @@ if (stdio) {
         clearInterval(drain);
         server.closeAllConnections();
         internal.closeAllConnections();
-        void Promise.all([collectors.close(), model.close()]).then(() => Promise.all([pool.end(), healthPool.end()])).finally(() => process.exit(0));
+        void Promise.all([services.datasetBuilder.close(), services.checkRunner.close()])
+          .then(() => Promise.all([collectors.close(), model.close()]))
+          .then(() => Promise.all([pool.end(), healthPool.end()]))
+          .finally(() => process.exit(0));
       }, 100);
     });
   }

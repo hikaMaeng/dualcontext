@@ -8,7 +8,6 @@
   "app.nav.procedures.button": "Procédures",
   "app.nav.router.button": "Routeur",
   "app.nav.writers.button": "Rédacteurs",
-  "app.nav.aiserver.button": "Serveur d'IA",
   "app.nav.try.button": "Tester une requête",
   "common.save.button": "Enregistrer",
   "common.delete.button": "Supprimer",
@@ -740,5 +739,15 @@
   "runs.composition.result.label": "Résultat de la composition",
   "runs.composition.count.label": "Exécutions",
   "runs.composition.missing.alert": "Exécutions absentes ou non mesurées",
-  "budget.input.label": "Limite d'entrée (jetons)"
+  "budget.input.label": "Limite d'entrée (jetons)",
+  "app.nav.settings.button": "Paramètres",
+  "settings.title.text": "Paramètres",
+  "settings.tabs.label": "Sections des paramètres",
+  "settings.tab.aiserver.button": "Serveur d'IA",
+  "settings.tab.huggingface.button": "Hugging Face",
+  "settings.huggingface.title.text": "Hugging Face",
+  "tokens.stage.dataset_build.text": "Construction du jeu de données",
+  "tokens.stage.authoring.text": "Aide au routage",
+  "datasets.section.title.text": "Données",
+  "researchers.routing.title.text": "Routage"
 }

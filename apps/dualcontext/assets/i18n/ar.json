@@ -8,7 +8,6 @@
   "app.nav.procedures.button": "الإجراءات",
   "app.nav.router.button": "الموجّه",
   "app.nav.writers.button": "الكتّاب",
-  "app.nav.aiserver.button": "خادم الذكاء الاصطناعي",
   "app.nav.try.button": "تجربة استعلام",
   "common.save.button": "حفظ",
   "common.delete.button": "حذف",
@@ -740,5 +739,15 @@
   "runs.composition.result.label": "نتيجة تركيب الرموز",
   "runs.composition.count.label": "عمليات التشغيل",
   "runs.composition.missing.alert": "عمليات غير موجودة أو بلا قياس",
-  "budget.input.label": "حد الإدخال (رموز)"
+  "budget.input.label": "حد الإدخال (رموز)",
+  "app.nav.settings.button": "الإعدادات",
+  "settings.title.text": "الإعدادات",
+  "settings.tabs.label": "أقسام الإعدادات",
+  "settings.tab.aiserver.button": "خادم الذكاء الاصطناعي",
+  "settings.tab.huggingface.button": "Hugging Face",
+  "settings.huggingface.title.text": "Hugging Face",
+  "tokens.stage.dataset_build.text": "بناء مجموعة البيانات",
+  "tokens.stage.authoring.text": "دعم كتابة التوجيه",
+  "datasets.section.title.text": "البيانات",
+  "researchers.routing.title.text": "التوجيه"
 }

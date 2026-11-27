@@ -8,7 +8,6 @@
   "app.nav.procedures.button": "प्रक्रियाएँ",
   "app.nav.router.button": "राउटर",
   "app.nav.writers.button": "लेखक",
-  "app.nav.aiserver.button": "AI सर्वर",
   "app.nav.try.button": "क्वेरी आज़माएँ",
   "common.save.button": "सहेजें",
   "common.delete.button": "हटाएँ",
@@ -740,5 +739,15 @@
   "runs.composition.result.label": "टोकन संरचना परिणाम",
   "runs.composition.count.label": "रन",
   "runs.composition.missing.alert": "अनुपस्थित या बिना मापन वाले रन",
-  "budget.input.label": "इनपुट सीमा (टोकन)"
+  "budget.input.label": "इनपुट सीमा (टोकन)",
+  "app.nav.settings.button": "सेटिंग्स",
+  "settings.title.text": "सेटिंग्स",
+  "settings.tabs.label": "सेटिंग्स अनुभाग",
+  "settings.tab.aiserver.button": "AI सर्वर",
+  "settings.tab.huggingface.button": "Hugging Face",
+  "settings.huggingface.title.text": "Hugging Face",
+  "tokens.stage.dataset_build.text": "डेटासेट निर्माण",
+  "tokens.stage.authoring.text": "रूटिंग लेखन सहायता",
+  "datasets.section.title.text": "डेटा",
+  "researchers.routing.title.text": "रूटिंग"
 }

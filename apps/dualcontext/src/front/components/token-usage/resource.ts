@@ -36,6 +36,8 @@ export enum RSC {
   TOKENS_STAGE_EVALUATE_TEXT = "tokens.stage.evaluate.text",
   TOKENS_STAGE_RUN_SEARCH_TEXT = "tokens.stage.run_search.text",
   TOKENS_STAGE_FIT_TEXT = "tokens.stage.fit.text",
+  TOKENS_STAGE_DATASET_BUILD_TEXT = "tokens.stage.dataset_build.text",
+  TOKENS_STAGE_AUTHORING_TEXT = "tokens.stage.authoring.text",
   TOKENS_FITNODE_TEXT = "tokens.fitnode.text",
   TOKENS_STAGE_OTHER_TEXT = "tokens.stage.other.text",
   TOKENS_MODEL_LABEL = "tokens.model.label",

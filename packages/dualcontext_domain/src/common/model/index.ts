@@ -1,3 +1,9 @@
+import type { DatasetReadiness } from "./dataset/index.js";
+
+/**
+ * 조사원 타입. pgvector 는 「벡터 데이터」: config.datasetId(데이터셋, 새 방식) 또는 config.table(옛 테이블 직접 지정, 호환)을 갖는다.
+ * 설정 모양은 dataset/types.ts 의 DatasetResearcherConfig · TableResearcherConfig.
+ */
 export type ResearcherType = "duckduckgo" | "pgvector" | "folder" | "codebase" | "crawler";
 
 /**
@@ -28,7 +34,22 @@ export type Researcher = {
    * 이 단계(stage) 파이프라인이 「이 조사원 하나를 쓸지」만 따로 판정한다(남으면 포함, 비면 제외). 포함된 뒤에는 그룹 선택과 같은 경로(수집 → 프로시저 매칭)로 합류한다.
    */
   router?: StageConfig | null;
+  /**
+   * 라우팅 프로필(R4 실험 필드). 라우터 단계 옵션(임베딩 `text` · `examples`, LLM `scope`)을 켠 라우터만 읽는다. 기본 라우터는 읽지 않는다.
+   * 없거나 null 이면 지금과 같다(임베딩 = 이름 + 설명 + 키워드, LLM = id · 이름 · 설명).
+   */
+  routing?: ResearcherRoutingProfile | null;
+  /** 데이터셋 조사원(config.datasetId)의 검색 준비 상태. 목록 응답이 채운다. ready 가 아니면 라우팅 후보에서 빠진다. 그 밖의 조사원은 없다. */
+  datasetReadiness?: DatasetReadiness;
 };
+
+/**
+ * 라우팅 프로필(R4: 측정 후 채택을 정하는 실험 옵션, 기본 꺼짐).
+ * - embeddingText: 임베딩 단계가 `text: "embedding-text"` 일 때 이름 + 설명 + 키워드 대신 쓰는 글(비면 기존 글).
+ * - scope · exclude: LLM 단계가 `scope: true` 일 때 후보 줄에 붙는 범위 · 제외 조건.
+ * - examples: 임베딩 단계가 `examples: true` 일 때 점수 = max(설명 벡터, 예시 질의 벡터들).
+ */
+export type ResearcherRoutingProfile = { embeddingText?: string; scope?: string; exclude?: string; examples?: string[] };
 
 /** 프로시저: 사람이 써 둔 분석·평가 순서와 임팩트 기준. 어느 조사원에도 속하지 않고 독립적으로 존재한다. */
 export type Procedure = {
@@ -60,9 +81,26 @@ type StepBase = {
  * - llm: 후보 목록을 LLM 에 주고 고르게 한다. allowNone 이면 「없음」을 답할 수 있다(없으면 빈 답은 무시하고 입력을 유지한다).
  */
 export type RouterStep =
-  | (StepBase & { type: "embedding"; topK: number; minScore: number; margin: number })
+  | (StepBase & {
+      type: "embedding";
+      topK: number;
+      minScore: number;
+      margin: number;
+      /** R4: 후보 글. 생략 · "combined" = 이름 + 설명 + 키워드(기존). "embedding-text" = routing.embeddingText(비면 기존 글). */
+      text?: "combined" | "embedding-text";
+      /** R4: 예시 질의 벡터 모드. 켜면 점수 = max(후보 글 벡터, routing.examples 벡터). 생략 = 끔. minScore · margin 재보정이 필요하다. */
+      examples?: boolean;
+    })
   | (StepBase & { type: "keyword"; topK: number })
-  | (StepBase & { type: "llm"; topK: number; prompt: string; showScores: boolean; allowNone: boolean });
+  | (StepBase & {
+      type: "llm";
+      topK: number;
+      prompt: string;
+      showScores: boolean;
+      allowNone: boolean;
+      /** R4: 후보 줄에 routing.scope · exclude 를 붙인다. 생략 = 끔. */
+      scope?: boolean;
+    });
 
 export type StageConfig = { steps: RouterStep[] };
 
@@ -250,6 +288,9 @@ export const serviceDomain = Object.freeze({
 });
 
 export * from "./plan/index.js";
+export * from "./dataset/index.js";
+export * from "./huggingface/index.js";
+export * from "./authoring/index.js";
 export * from "./run-node/index.js";
 export * from "./usage/index.js";
 

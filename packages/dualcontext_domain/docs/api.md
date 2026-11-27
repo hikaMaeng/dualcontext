@@ -3,7 +3,7 @@
 | Export | 용도 |
 | --- | --- |
 | `dualcontext_domain` | 공통 진입점(모델 타입). |
-| `dualcontext_domain/common` | 런타임 중립: `Researcher`(`defaultProcedureId`: 프로시저 라우팅이 비었을 때 대신 붙는 기본 프로시저 id 또는 null, 선택 필드 `router`: 개별 라우터, null 이면 전역), `Procedure`, `RouterConfig`, `WriterConfig`, `Material`, `Pair`, `AugmentResult`. |
+| `dualcontext_domain/common` | 런타임 중립: `Researcher`(`defaultProcedureId`: 프로시저 라우팅이 비었을 때 대신 붙는 기본 프로시저 id 또는 null, 선택 필드 `router`: 개별 라우터, null 이면 전역, 선택 필드 `routing`: R4 `ResearcherRoutingProfile`, 선택 필드 `datasetReadiness`), `Procedure`, `RouterConfig`(`RouterStep` 의 R4 옵트인 필드 임베딩 `text` · `examples`, LLM `scope`), `WriterConfig`, `Material`, `Pair`, `AugmentResult`. 데이터셋(`Dataset` · `DatasetBuild` · `DatasetSource` · `DatasetMapping` · `DatasetChunking` · `DatasetEmbedding` · `DatasetResearcherConfig` · `TableResearcherConfig`, 출발값 `datasetChunkingDefaults` · `datasetLimitDefaults` · `maxIndexedDimensions` · `datasetSearchDefaults`), 허깅페이스(`Hf*`), 라우팅 작성 지원(`ResearcherDraft` · `RoutingQuery` · `RoutingCheck` · `RoutingFunnel` · `LintWarning` · `RoutingFinding` · `DataProfile` · `DraftSuggestion` · `ImprovementSuggestion` · `ResearcherOperationalStats`)과 각 관리 API 의 요청 · 응답 타입(`src/common/model/{dataset/api.ts, huggingface/index.ts, authoring/api.ts}`). |
 | `dualcontext_domain/server` | 서버 전용: `augmentQuery`, 라우팅 규칙, `writeContext`, `mergeContexts`, `planContext`(+ `PlanPorts`, `PlanOptions`, `PlanProgress`, `ItemBuild`, `Provided`). |
 | `dualcontext_domain/front` | 프런트 전용(현재 비어 있음). |
 

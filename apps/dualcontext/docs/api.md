@@ -71,6 +71,29 @@ missing: <부족한 컨텍스트 이름 - 설명>      (coverage=partial 일 때
 
 요청 본문 검증은 zod 로 하고, 실패하면 `400`.
 
+## 데이터셋 · 허깅페이스 · 라우팅 작성 지원
+
+설계: [dataset-design](dataset-design.md), [routing-authoring-design](routing-authoring-design.md). 요청 · 응답 타입은 도메인 패키지가 정본이다: `packages/dualcontext_domain/src/common/model/{dataset/api.ts, huggingface/index.ts, authoring/api.ts}`. 경로는 모두 `/api/admin` 아래이며, 2026-11-27 기준 아래 경로는 **골격(501)** 으로 마운트돼 있고 담당 폴더가 채운다.
+
+| 경로 | 라우터(서버 폴더) | 계약 타입 |
+| --- | --- | --- |
+| `GET/PUT /settings/huggingface`, `POST /settings/huggingface/verify` | `admin/huggingface` | `HfSettingsView` · `HfSettingsInput` · `HfVerifyResult`. 토큰 값은 어떤 응답에도 없다 |
+| `GET /hf/search`, `GET /hf/splits`, `GET /hf/preview` | `admin/huggingface` | `HfSearchResponse` · `HfSplitsResponse` · `HfPreviewResponse` |
+| `PUT /dataset-uploads?name=&uploadId=` | `admin/dataset-sources/uploads` | 원시 본문(`express.json` 앞에 마운트). `DatasetUploadResponse` |
+| `GET /dataset-folders?path=`, `GET /dataset-tables` | `admin/dataset-sources` | `DatasetFolderListing` · `DatasetTableInfo[]` |
+| `POST /datasets/preview` | `admin/dataset-sources` | `DatasetPreviewRequest` → `DatasetPreviewResponse` |
+| `GET/POST /datasets`, `GET/PUT/DELETE /datasets/:id`, `POST /datasets/probe` | `admin/datasets` | `DatasetInput` · `Dataset` · `DatasetInUseError`(409) · `DatasetProbeRequest/Response` |
+| `GET/POST /datasets/:id/builds`, `GET /datasets/:id/builds/:buildId`, `POST …/cancel` | `admin/datasets` | `DatasetBuildRequest` · `DatasetBuild` |
+| `POST /datasets/:id/search` | `admin/datasets` | `DatasetSearchRequest` → `DatasetSearchResponse` |
+| `POST /authoring/lint`, `POST /authoring/embedding-check` | `admin/authoring` | `LintRequest/Response` · `EmbeddingCheckRequest/Response` |
+| `POST /authoring/checks/estimate`, `POST/GET /authoring/checks`, `GET /authoring/checks/:id`, `POST …/cancel`, `POST …/rerun` | `admin/authoring` | `RoutingCheckRequest` · `RoutingCheckEstimate` · `RoutingCheck` |
+| `GET/POST /routing-queries`, `PUT/DELETE /routing-queries/:id`, `GET /routing-queries/candidates`, `POST /routing-queries/import`, `POST /routing-queries/from-run` | `admin/authoring` | `RoutingQuery*` · `RunLabelRequest` |
+| `GET/POST /routing-findings`, `PUT/DELETE /routing-findings/:id` | `admin/authoring` | `RoutingFinding*` |
+| `POST /router/preview` 의 `draft` 확장 | `admin/router` | `RouterPreviewDraftRequest/Response` |
+| `POST /authoring/profile`, `POST /authoring/neighbors`, `POST /authoring/suggest`, `POST /authoring/queries/generate`, `GET /authoring/stats` | `admin/authoring-assist` | `ProfileRequest/Response` · `NeighborsRequest/Response` · `SuggestRequest/Response` · `GenerateQueriesRequest/Response` · `OperationalStatsResponse` |
+
+조사원 본문(`/researchers`)의 추가: `routing`(R4 `ResearcherRoutingProfile`, 생략하면 `PUT` 이 기존 값 유지)과 벡터 데이터 `config` 의 두 모양 — `{ datasetId, topK, perDoc?, minScore?, identifierSearch? }`(데이터셋) 또는 아래 「조사원 `config`」의 테이블 방식(호환).
+
 ## 토큰 사용량
 
 실행 상세(`GET /runs/:id` · SSE)의 `usage`(`RunUsage` 또는 `null`), 실행 목록 항목의 `tokens`(`{ context, models: [{ kind, server, model, input, output, calls, measured }] }`, 계측 전 실행에는 없다), 노드 상세 호출의 `tokens` · `server` · `model`. 뜻은 [token-usage](token-usage.md). `usage.routes`(라우터 판정)와 항목의 `router` 는 [token-composition](token-composition.md).

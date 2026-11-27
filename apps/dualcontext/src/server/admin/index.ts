@@ -16,10 +16,34 @@ import { routerRouter } from "./router/index.js";
 import { routersRouter } from "./routers/index.js";
 import { runsRouter, startRun } from "./runs/index.js";
 import { writersRouter } from "./writers/index.js";
+import { createCheckRunner, type CheckRunner } from "../authoring/check/index.js";
+import { createDatasetBuilder, type DatasetBuilder } from "../datasets/build/index.js";
+import type { DatasetContext } from "../datasets/types.js";
+import { createHfClient, type HfClient } from "../huggingface/index.js";
+import { authoringRouter } from "./authoring/index.js";
+import { authoringAssistRouter } from "./authoring-assist/index.js";
+import { datasetSourcesRouter } from "./dataset-sources/index.js";
+import { datasetUploadsRouter } from "./dataset-sources/uploads/index.js";
+import { datasetsRouter } from "./datasets/index.js";
+import { huggingfaceRouter } from "./huggingface/index.js";
+
+/**
+ * 서버에 하나씩 있는 장기 객체(만들 때는 아무것도 시작하지 않는다). 서버 진입점(index.ts)이 만들어 시작 · 종료를 맡고,
+ * 관리 API 가 같은 것을 쓴다. 시험은 생략해도 된다(그때는 adminRouter 가 새로 만든다).
+ */
+export type AdminServices = { hf: HfClient; datasets: DatasetContext; datasetBuilder: DatasetBuilder; checkRunner: CheckRunner };
+
+export function createAdminServices(deps: Deps): AdminServices {
+  const hf = createHfClient(deps.pool);
+  const datasets: DatasetContext = { pool: deps.pool, model: deps.model, dataDir: deps.dataDir, hf };
+  return { hf, datasets, datasetBuilder: createDatasetBuilder(datasets), checkRunner: createCheckRunner(deps) };
+}
 
 /** 관리자 API. /api/admin 아래에 붙는다. 인증이 없으므로 게시 포트는 루프백으로만 연다. */
-export function adminRouter(deps: Deps) {
+export function adminRouter(deps: Deps, services: AdminServices = createAdminServices(deps)) {
   const router = express.Router();
+  // 원시 본문 업로드는 JSON 파서보다 먼저 붙인다(.json 파일을 application/json 으로 보내도 스트림이 그대로 남게).
+  router.use(datasetUploadsRouter(services.datasets));
   router.use(express.json());
   router.use(researchersRouter(deps.pool));
   router.use(crawlRouter(deps));
@@ -31,6 +55,12 @@ export function adminRouter(deps: Deps) {
   router.use(writersRouter(deps.pool));
   router.use(aiServerRouter(deps.pool, deps.model));
   router.use(runsRouter(deps));
+  router.use(huggingfaceRouter(deps.pool, services.hf));
+  // /datasets/preview 는 출처 담당이 먼저 가져간다(데이터셋 라우터의 /datasets/:id 계열보다 앞).
+  router.use(datasetSourcesRouter(services.datasets));
+  router.use(datasetsRouter(services.datasets, services.datasetBuilder));
+  router.use(authoringRouter(deps, services.checkRunner));
+  router.use(authoringAssistRouter(deps, services.datasets, services.checkRunner));
 
   // 데이터베이스 상태 + 실행 계측: 추론 큐(소비자 수 · 진행 중 · 대기 · 지연 재투입 · 발행 · 재시도), 조사원 수집 큐(종류별 같은 지표, 없으면 null),
   // 진행 중 실행 수, 이벤트 루프 지연(읽으면 비워진다).

@@ -8,7 +8,6 @@
   "app.nav.procedures.button": "流程",
   "app.nav.router.button": "路由器",
   "app.nav.writers.button": "撰写器",
-  "app.nav.aiserver.button": "AI 服务器",
   "app.nav.try.button": "试运行",
   "common.save.button": "保存",
   "common.delete.button": "删除",
@@ -740,5 +739,15 @@
   "runs.composition.result.label": "令牌构成结果",
   "runs.composition.count.label": "运行数",
   "runs.composition.missing.alert": "不存在或无令牌记录的运行",
-  "budget.input.label": "输入上限（令牌）"
+  "budget.input.label": "输入上限（令牌）",
+  "app.nav.settings.button": "设置",
+  "settings.title.text": "设置",
+  "settings.tabs.label": "设置分区",
+  "settings.tab.aiserver.button": "AI 服务器",
+  "settings.tab.huggingface.button": "Hugging Face",
+  "settings.huggingface.title.text": "Hugging Face",
+  "tokens.stage.dataset_build.text": "数据集构建",
+  "tokens.stage.authoring.text": "路由编写辅助",
+  "datasets.section.title.text": "数据",
+  "researchers.routing.title.text": "路由"
 }

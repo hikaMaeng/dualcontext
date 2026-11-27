@@ -1,11 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Button } from "../../components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
-import { Checkbox, Input } from "../../components/ui/input";
-import { Field } from "../../components/layout";
-import { api } from "../../lib/api";
-import type { Texts } from "../../i18n";
-import { RSC as SHARED } from "../../resource";
+import { Button } from "../../../components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
+import { Checkbox, Input } from "../../../components/ui/input";
+import { Field } from "../../../components/layout";
+import { api } from "../../../lib/api";
+import type { Texts } from "../../../i18n";
+import { RSC as SHARED } from "../../../resource";
 import { RSC } from "./resource";
 
 type Kind = "embedding" | "chat";

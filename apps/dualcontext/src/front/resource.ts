@@ -17,7 +17,7 @@ export enum RSC {
   APP_NAV_ROUTER_BUTTON = "app.nav.router.button",
   APP_NAV_PLAN_BUTTON = "app.nav.plan.button",
   APP_NAV_WRITERS_BUTTON = "app.nav.writers.button",
-  APP_NAV_AISERVER_BUTTON = "app.nav.aiserver.button",
+  APP_NAV_SETTINGS_BUTTON = "app.nav.settings.button",
   APP_NAV_TRY_BUTTON = "app.nav.try.button",
   APP_NAV_RUNS_BUTTON = "app.nav.runs.button",
   COMMON_SAVE_BUTTON = "common.save.button",

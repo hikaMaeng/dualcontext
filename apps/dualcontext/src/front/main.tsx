@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
-import { Activity, Bot, FlaskConical, GitBranch, History, ListChecks, Network, PenLine, Search } from "lucide-react";
+import { Activity, FlaskConical, GitBranch, History, ListChecks, Network, PenLine, Search, Settings } from "lucide-react";
 import { Button } from "./components/ui/button";
-import { AiServerView } from "./features/aiserver";
 import { PlanView } from "./features/plan";
 import { ProceduresView } from "./features/procedures";
 import { ResearchersView } from "./features/researchers";
 import { RouterView } from "./features/router";
 import { RunsView } from "./features/runs";
+import { SettingsView } from "./features/settings";
+import { legacySettingsHash } from "./features/settings/route";
 import { TryView } from "./features/try";
 import { WritersView } from "./features/writers";
 import { direction, resolveLanguage, texts } from "./i18n";
@@ -21,7 +22,7 @@ const t = texts(language);
 document.documentElement.lang = language;
 document.documentElement.dir = direction(language);
 
-type Page = "researchers" | "procedures" | "router" | "plan" | "writers" | "aiserver" | "try" | "runs";
+type Page = "researchers" | "procedures" | "router" | "plan" | "writers" | "settings" | "try" | "runs";
 type DatabaseStatus = { koreanConfig: boolean; koreanSample: string | null };
 
 const pages: { id: Page; label: string; icon: typeof Search }[] = [
@@ -30,13 +31,18 @@ const pages: { id: Page; label: string; icon: typeof Search }[] = [
   { id: "router", label: t[RSC.APP_NAV_ROUTER_BUTTON], icon: GitBranch },
   { id: "plan", label: t[RSC.APP_NAV_PLAN_BUTTON], icon: Network },
   { id: "writers", label: t[RSC.APP_NAV_WRITERS_BUTTON], icon: PenLine },
-  { id: "aiserver", label: t[RSC.APP_NAV_AISERVER_BUTTON], icon: Bot },
+  { id: "settings", label: t[RSC.APP_NAV_SETTINGS_BUTTON], icon: Settings },
   { id: "try", label: t[RSC.APP_NAV_TRY_BUTTON], icon: FlaskConical },
   { id: "runs", label: t[RSC.APP_NAV_RUNS_BUTTON], icon: History }
 ];
 
 // `#runs/227` 처럼 화면 안의 하위 경로가 붙은 해시도 첫 마디로 화면을 정한다(하위 경로는 그 화면이 해석한다).
-const fromHash = (): Page => (pages.find((entry) => entry.id === window.location.hash.slice(1).split("/")[0])?.id ?? "researchers");
+// 옛 주소(`#aiserver`)는 기록을 남기지 않고 새 주소로 바꾼 뒤 읽는다.
+const fromHash = (): Page => {
+  const moved = legacySettingsHash(window.location.hash);
+  if (moved) window.history.replaceState(null, "", moved);
+  return pages.find((entry) => entry.id === window.location.hash.slice(1).split("/")[0])?.id ?? "researchers";
+};
 
 function App() {
   const [page, setPage] = useState<Page>(fromHash);
@@ -83,7 +89,7 @@ function App() {
         {page === "router" && <RouterView t={t} />}
         {page === "plan" && <PlanView t={t} />}
         {page === "writers" && <WritersView t={t} />}
-        {page === "aiserver" && <AiServerView t={t} />}
+        {page === "settings" && <SettingsView t={t} />}
         {page === "try" && <TryView t={t} />}
         {page === "runs" && <RunsView t={t} />}
       </main>
