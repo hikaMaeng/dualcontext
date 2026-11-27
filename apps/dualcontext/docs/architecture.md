@@ -13,7 +13,7 @@
 | `src/server/collect/queues` | 조사원 수집의 종류별 작업 큐(`web` · `store` · `crawl` · `codebase`)와 소비자 수 설정. 수집 진입점(`collect/index.ts`)이 조사원 타입에 맞는 큐로 보낸다. 모든 요청을 받고 부하의 상한은 소비자 수다. | `collect/queues/index.ts` |
 | `src/server/collect/abort` · `collect/timeout` | 수집기의 취소 규약(`isAbort` · `throwIfAborted` · `raceAbort`)과 시한 있는 쿼리(`withStatementTimeout`: 체크아웃한 연결의 `begin; set local statement_timeout; …; commit`). | `collect/abort/index.ts` |
 | `src/server/workers` | CPU 격리 스레드 소비자(`node:worker_threads`). 하위 폴더: `search`(색인 키 해시로 고정되는 검색 스레드 · 색인 캐시 · 협력 취소), `build`(작업 단위 빌드 스레드 · foreground/background 2단계), `regex`(임의 정규식 전용 스레드 하나), `pool`(작업 장부 · 종료 등록), `thread`(스레드 기동 · 종료 확인), `location`(번들 기준 워커 URL), `config`(환경 변수 설정), `testing`(풀 시험용 가짜 스레드), `dist-check`(dist 단독 실행 확인). esbuild 진입점은 각 폴더의 `worker.ts` 이며 `dist/server/workers/<이름>.js` 로 나온다. | `workers/index.ts` |
-| `src/server/collect` | 조사원 타입별 수집기 폴더: `duckduckgo`, `pgvector`, `folder`, `crawler`. `crawler/` 는 역할별 하위 폴더(`config` 설정·상한, `guard` SSRF 방어, `robots`(정규식 없는 매칭), `chunk`, `client` 크롤러 컨테이너 REST 클라이언트, `walk` 너비 우선 크롤, `embedding` 임베딩 설정 고정 · 벡터 검증, `store` 캐시·백필·DB 코사인 검색)로 나뉜다. | `collect/index.ts`, `collect/crawler/index.ts` |
+| `src/server/collect` | 조사원 타입별 수집기 폴더: `duckduckgo`, `pgvector`, `folder`, `crawler`. `crawler/` 는 역할별 하위 폴더(`config` 설정·상한, `guard` SSRF 방어, `robots`(정규식 없는 매칭), `chunk`, `client` 내장 크롤러 REST 클라이언트, `walk` 너비 우선 크롤, `embedding` 임베딩 설정 고정 · 벡터 검증, `store` 캐시·백필·DB 코사인 검색)로 나뉜다. | `collect/index.ts`, `collect/crawler/index.ts` |
 | `src/server/writer` | 라이터 설정을 `{mode, write}` 로 바꾼다(LLM 실패 시 기본 조립으로 대체). 계획기의 사전 컨텍스트는 템플릿이면 「사전 제공된 컨텍스트」 섹션, LLM 이면 프롬프트에 넣는다(`fillWriterPrompt`). | `writer/index.ts` |
 | `src/server/model` | AI 서버 클라이언트(임베딩 · LLM, OpenAI 호환). 호출은 `queue/` 의 작업 큐에 담기고 소비자가 당겨 간다(채팅 · 임베딩 각자의 큐, 모든 요청을 받는다). `chat/`(스트리밍, 유휴 시간 기준 중단, 수신 중 바이트 상한), `stream/`(SSE 해석 · 스트림 가드), `retry/`(일시 오류 분류 · 백오프)로 나눈다. `forRun` 은 실행에 바인딩된(runKey · 취소 신호) façade 를 돌려준다. | `model/index.ts` |
 | `src/server/queue` | 큐와 소비자: 실행별 라운드로빈 ready 큐(`ring.ts`) · 재시도 지연 큐(`delayed.ts`) · 작업 상태기계(정확히 한 번 settle, 취소는 되돌릴 수 없는 표식) · aging. | `queue/index.ts` |
@@ -68,20 +68,20 @@
 | `hf_settings` | 1행. 허깅페이스 토큰(쓰기 전용) |
 | `routing_queries` · `routing_checks` · `routing_findings` | 점검 질의(대상 조사원 · select/avoid · 조정/확인) · 점검 기록(스냅샷 · 결과, 조사원당 최근 N개) · 분석 기록. `researchers.routing`(R4 프로필) 열과 함께 `docker/initdb/013_routing_authoring.sql` |
 
-## 크롤러 조사원과 크롤러 컨테이너
+## 크롤러 조사원과 내장 크롤러
 
 ```
 질의 ─ collectCrawler ─ 캐시 있음? ─ 예 ─▶ DB 코사인 검색(상위 조각, SQL 한 번) ─▶ 자료
                            │ 아니오(또는 크롤 대상 설정이 바뀜)         ▲
                            ▼                                            │ 갱신 주기를 넘겼으면 백그라운드 재크롤
                 walk(너비 우선): URL 마다 SSRF 검사 → 허용 도메인 → robots.txt → 호스트별 간격
-                           │                          → 크롤러 컨테이너 POST /crawl (Chromium 렌더링 → 마크다운)
+                           │                          → 내장 크롤러 POST /crawl (Chromium 렌더링 → 마크다운)
                            ▼                          → 최종 URL 재검사 → 링크 추출
                 chunk(제목·문단 경계) ─ store(내용 해시가 같은 페이지는 임베딩 재사용) ─ 임베딩 서버
 ```
 
-* 크롤러 컨테이너(`apps/crawler`, 공식 Crawl4AI 이미지)는 **렌더링과 마크다운 변환만** 한다. 어디를 갈지(깊이·도메인·robots·간격·SSRF·상한)는 전부 dualcontext 서버(`collect/crawler/walk`)가 결정하고, 크롤러에는 검사를 통과한 URL 하나씩만 보낸다.
-* 캐시는 dualcontext 의 DB 에 둔다(볼륨 하나 규칙 유지). 크롤러 컨테이너는 상태가 없고 볼륨이 없다.
+* 내장 크롤러(같은 컨테이너의 Crawl4AI 프로세스, [crawler.md](crawler.md))는 **렌더링과 마크다운 변환만** 한다. 어디를 갈지(깊이·도메인·robots·간격·SSRF·상한)는 전부 서버(`collect/crawler/walk`)가 결정하고, 크롤러에는 검사를 통과한 URL 하나씩만 보낸다.
+* 캐시는 DB 에 둔다. 크롤러는 상태가 없다.
 * 진행 중인 크롤은 프로세스 메모리의 `Map<researcherId, Promise>` 하나(키 = `researchers.id`, 크롤 한 번이 끝나면 지운다, 크기는 조사원 수 이하)로 묶어 같은 조사원의 크롤이 겹치지 않게 한다. 크롤 · 임베딩 백필 · 코드 인덱스 빌드는 **공유 작업**이라 요청의 취소 신호로 죽지 않는다(요청은 기다림에서만 떨어진다). 백필의 단일 비행 키는 (조사원 id, 임베딩 모델)이고, 크롤 첫 실패 뒤 60초 동안은 질의가 크롤을 되풀이하지 않는다.
 * 코사인 순위는 **DB** 가 계산한다(`store/search.ts` 의 `searchSql`: 차원 · NULL · 비유한 선필터가 든 `materialized` CTE → `1 - (embedding <=> 질의)` → `minScore` → 페이지별 `perPage` → `topK`). 질의 벡터는 `[a,b,c]` 문자열로 바인딩하고, 체크아웃한 연결의 `set local statement_timeout = 30000` 안에서 돈다. 임베딩 설정(endpoint · 모델)은 작업 시작 때 한 번 읽어 고정하고(`embedding/`), 백필 UPDATE 는 읽은 텍스트와 같을 때만(`and text = $6`) 적용한다.
 * include/exclude 정규식은 관리자가 쓴 임의 정규식이라 메인에서 돌리지 않는다: 페이지의 링크를 50개 묶음으로 `workers/regex` 스레드에 보내고, 묶음이 200ms 안에 안 끝나면 스레드를 끝내고 그 묶음의 링크를 전부 제외한다.

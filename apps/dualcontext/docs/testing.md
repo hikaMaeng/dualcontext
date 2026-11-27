@@ -71,19 +71,13 @@ Git Bash 에서는 `MSYS_NO_PATHCONV=1` 을 붙여야 `/app/...` 경로가 변�
 
 `test/20261113/` 의 스크립트 3개: `routing-calibration.mjs`(질의와 조사원 설명의 유사도 분포로 기준값 선정), `routing-heldout.mjs`(기준값을 정할 때 쓰지 않은 질의 24개를 MCP 로 확인, 라벨은 실행 전에 고정), `routing-llm-eval.mjs`(같은 질의를 LLM 라우팅으로).
 
-## 크롤러 조사원(컨테이너 통합)
-
-운영 중인 스택을 건드리지 않고 임시 프로젝트 이름으로 크롤러만 띄워 확인한다.
+## 내장 크롤러 · 단일 컨테이너
 
 ```sh
-docker compose -p dualcrawltest build crawler
-docker compose -p dualcrawltest up -d --no-deps crawler
-# 임시 pgvector DB 에 004_crawler.sql 을 적용하고, 임베딩은 가짜 임베더로 대체한 통합 스크립트로
-# collectCrawler 를 실행한다(실제 사이트 크롤 → 청크 → 저장 → 검색 → 캐시 재사용 → 낡은 캐시의 백그라운드 재크롤).
-docker compose -p dualcrawltest down
+npm run crawler:check
 ```
 
-가짜 임베더는 순위 로직과 캐시 동작만 확인한다. 실제 임베딩 모델 품질은 배포 환경(AI 서버 설정)에서 따로 본다.
+운영 스택을 건드리지 않는 일회용 컨테이너에서 이미지 빌드, 헬스, 프로세스 계정, 크롤러의 DB · 볼륨 · sudo 접근 거부, 한국어 검색, 실제 크롤(서버의 클라이언트 코드), 토큰 · SSRF 거부, 크롤러 강제 종료 후 재시작, 정지를 확인한다. 항목의 뜻은 [crawler.md](crawler.md). 크롤 확인은 `https://example.com` 접속이 필요하다. 크롤 → 청크 → 임베딩 → 검색 전체 경로는 배포 환경(AI 서버 설정)에서 확인한다.
 
 ## 브라우저
 

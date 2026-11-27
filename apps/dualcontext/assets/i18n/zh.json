@@ -188,7 +188,7 @@
   "researchers.crawler.perpage.label": "单个页面最多取的片段数",
   "researchers.crawler.include.label": "包含路径模式(正则,每行一个)",
   "researchers.crawler.exclude.label": "排除路径模式(正则,每行一个)",
-  "researchers.crawler.hint.message": "由独立的爬虫容器渲染指定网站并以 Markdown 返回,切分为片段并生成嵌入,然后返回与查询最接近的片段。遵守 robots.txt,阻止内网地址,首次查询时爬取一次,之后按刷新间隔在后台重新爬取。",
+  "researchers.crawler.hint.message": "由内置爬虫(无头浏览器)渲染指定网站并以 Markdown 返回,切分为片段并生成嵌入,然后返回与查询最接近的片段。遵守 robots.txt,阻止内网地址,首次查询时爬取一次,之后按刷新间隔在后台重新爬取。",
   "researchers.crawler.status.label": "爬取缓存",
   "researchers.crawler.state.idle.status": "尚未爬取",
   "researchers.crawler.state.running.status": "爬取中",

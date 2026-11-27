@@ -188,7 +188,7 @@
   "researchers.crawler.perpage.label": "Max chunks taken from one page",
   "researchers.crawler.include.label": "Include path patterns (regex, one per line)",
   "researchers.crawler.exclude.label": "Exclude path patterns (regex, one per line)",
-  "researchers.crawler.hint.message": "Renders the given site in a separate crawler container, receives it as markdown, splits it into chunks and embeds them, then returns the chunks closest to the query. It obeys robots.txt, blocks internal-network addresses, crawls once on the first query and re-crawls in the background every refresh interval.",
+  "researchers.crawler.hint.message": "Renders the given site in the built-in crawler (headless browser), receives it as markdown, splits it into chunks and embeds them, then returns the chunks closest to the query. It obeys robots.txt, blocks internal-network addresses, crawls once on the first query and re-crawls in the background every refresh interval.",
   "researchers.crawler.status.label": "Crawl cache",
   "researchers.crawler.state.idle.status": "Not crawled yet",
   "researchers.crawler.state.running.status": "Crawling",

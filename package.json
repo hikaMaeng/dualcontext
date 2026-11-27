@@ -15,7 +15,8 @@
     "test": "turbo run test",
     "lint": "turbo run lint",
     "deploy": "bash scripts/deploy.sh",
-    "deploy:all": "bash scripts/deploy.sh --all"
+    "deploy:all": "bash scripts/deploy.sh --all",
+    "crawler:check": "bash apps/dualcontext/scripts/crawler-check/check.sh"
   },
   "devDependencies": {
     "turbo": "2.9.12",

@@ -154,13 +154,13 @@ docker cp ./manuals/. dualcontext:/var/lib/postgresql/data/manuals/
 타입 「사이트 크롤러」를 고르고 시작 URL(한 줄에 하나)을 적는다. 크롤러는 별도 컨테이너이므로 먼저 띄운다.
 
 ```sh
-npm run deploy crawler
+npm run deploy dualcontext
 ```
 
 * 처음 질의가 오면(또는 「지금 크롤」) 사이트를 크롤해 조각으로 나누고 임베딩해 둔다. 이후에는 캐시에서 바로 답하고, 갱신 주기(기본 24시간)가 지나면 백그라운드로 다시 크롤한다.
 * 임베딩 모델은 AI 서버 설정의 것을 쓴다. 비어 있으면 크롤러 조사원은 실패로 표시된다.
 * robots.txt 가 막는 경로, 내부망 주소, 허용 도메인 밖은 가져오지 않는다(상세는 `constraints.md`).
-* 크롤러 컨테이너 주소는 `DUALCONTEXT_CRAWLER_URL`(기본 `http://crawler:11235`), 토큰은 `DUALCONTEXT_CRAWLER_TOKEN`(기본값은 `apps/crawler/docker/env.defaults` 와 같다).
+* 크롤러는 같은 컨테이너에서 자동으로 뜬다(설정할 것이 없다). 환경 변수와 버전 올리기는 [crawler.md](crawler.md).
 
 ## 컨텍스트 계획(관리자 화면)
 
@@ -183,7 +183,7 @@ npm run deploy crawler
 | --- | --- | --- |
 | `PORT` | 예 | `10000-59999` 정수. |
 | `NODE_ENV` | 아니오 | `development`, `test`, `production`. 기본 `development`. |
-| `DUALCONTEXT_DATABASE_URL` | 예 | `postgresql://` URL. 이미지 기본값은 컨테이너 안 루프백 DB. |
+| `DUALCONTEXT_DATABASE_URL` | 예 | `postgresql://` URL. 이미지 기본값은 컨테이너 안 DB(unix 소켓). |
 | `DUALCONTEXT_DATA_DIR` | 예 | 볼륨 마운트 절대 경로. 이미지 기본값 `/var/lib/postgresql/data`. |
 | `DUALCONTEXT_LLM_API_KEY` | 아니오 | AI 서버 설정에 키가 없을 때 쓰는 키. |
 | `DUALCONTEXT_SEARCH_WORKERS` | 아니오 | 코드베이스 검색 스레드 수. 기본 2, 1-16. 색인 경로 해시로 스레드에 고정된다. |
