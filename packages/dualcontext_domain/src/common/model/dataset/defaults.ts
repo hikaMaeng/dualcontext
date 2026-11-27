@@ -1,4 +1,4 @@
-import type { DatasetChunking, DatasetEmbedding, DatasetLimits, DatasetMapping } from "./types.js";
+import type { DatasetChunking, DatasetEmbedding, DatasetLimits, DatasetMapping, DatasetSemanticChunking } from "./types.js";
 
 // 출발값(설계 문서의 기본값). 측정값이 아니다: 바꾸면 docs/dataset-design.md 와 함께 고친다.
 
@@ -13,6 +13,13 @@ export const datasetChunkingDefaults: DatasetChunking = {
   stripFrontMatter: true,
   tokenizer: { kind: "builtin" }
 };
+
+/**
+ * 의미 청킹 출발값(측정값 아님). datasetChunkingDefaults 에는 넣지 않는다: 옛 설정과 JSON 이 같아야 이전 빌드 벡터를 재사용한다.
+ * 범위: 분위수 50~99, 창 0~3(chunking 패키지 semanticLimits 와 같다).
+ */
+export const datasetSemanticDefaults: DatasetSemanticChunking = { breakpointPercentile: 95, windowSentences: 1 };
+export const datasetSemanticLimits = { percentile: { min: 50, max: 99 }, window: { min: 0, max: 3 } } as const;
 
 export const datasetEmbeddingDefaults: DatasetEmbedding = { model: "", dimensions: null, mrlDimensions: null, documentPrefix: "", queryPrefix: "", inputLimit: null };
 

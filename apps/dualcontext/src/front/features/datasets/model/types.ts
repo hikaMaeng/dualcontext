@@ -50,6 +50,7 @@ export type DraftProblem =
   | "chunk-max-invalid"
   | "chunk-overlap-invalid"
   | "chunk-min-invalid"
+  | "chunk-semantic-invalid"
   | "embedding-model-required"
   | "embedding-dimensions-required"
   | "mrl-required"

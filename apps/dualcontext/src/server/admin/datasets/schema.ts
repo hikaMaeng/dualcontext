@@ -1,6 +1,6 @@
 // 데이터셋 관리 API 의 입력 검사(담당 D). 계약: dualcontext_domain 의 dataset/api.ts (DatasetInput · DatasetSearchRequest · DatasetProbeRequest · DatasetBuildRequest).
 import { z } from "zod";
-import { maxIndexedDimensions } from "dualcontext_domain/common";
+import { datasetSemanticLimits, maxIndexedDimensions } from "dualcontext_domain/common";
 
 const identifier = z.string().regex(/^[a-z_][a-z0-9_]*$/);
 const relativePath = z.string().trim().min(1).max(1024).refine((value) => !value.split(/[\\/]/).includes(".."), "path must not contain ..");
@@ -24,15 +24,22 @@ const source = z.discriminatedUnion("kind", [
 
 const mapping = z.object({ title: z.string(), body: z.string(), embedText: z.string(), sourceId: z.string() });
 
+/** 의미 청킹 설정(semantic). 생략 가능(옛 설정 호환, 없으면 datasetSemanticDefaults). 범위는 datasetSemanticLimits. */
+const semanticChunking = z.object({
+  breakpointPercentile: z.number().int().min(datasetSemanticLimits.percentile.min).max(datasetSemanticLimits.percentile.max),
+  windowSentences: z.number().int().min(datasetSemanticLimits.window.min).max(datasetSemanticLimits.window.max)
+});
+
 const chunking = z
   .object({
-    method: z.enum(["none", "token", "recursive", "markdown"]),
+    method: z.enum(["none", "token", "recursive", "markdown", "semantic"]),
     maxTokens: z.number().int().min(16).max(32_768),
     overlapTokens: z.number().int().min(0),
     minTokens: z.number().int().min(0),
     headingPrefix: z.boolean(),
     stripFrontMatter: z.boolean(),
-    tokenizer: z.discriminatedUnion("kind", [z.object({ kind: z.literal("builtin") }), z.object({ kind: z.literal("huggingface"), model: z.string().regex(/^[A-Za-z0-9][\w.-]*\/[\w.-]+$/) })])
+    tokenizer: z.discriminatedUnion("kind", [z.object({ kind: z.literal("builtin") }), z.object({ kind: z.literal("huggingface"), model: z.string().regex(/^[A-Za-z0-9][\w.-]*\/[\w.-]+$/) })]),
+    semantic: semanticChunking.optional()
   })
   .refine((value) => value.overlapTokens < value.maxTokens, { message: "overlapTokens must be smaller than maxTokens", path: ["overlapTokens"] })
   .refine((value) => value.minTokens <= value.maxTokens, { message: "minTokens must not exceed maxTokens", path: ["minTokens"] });

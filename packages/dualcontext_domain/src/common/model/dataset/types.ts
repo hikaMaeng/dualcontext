@@ -46,15 +46,29 @@ export type DatasetMapping = { title: string; body: string; embedText: string; s
 /** 청킹용 토크나이저: 내장 Qwen3.5 BPE(임베딩 모델과 다르면 근사치) 또는 임베딩 모델의 `tokenizer.json`(HF 에서 받음, gated 는 토큰 필요). */
 export type DatasetTokenizer = { kind: "builtin" } | { kind: "huggingface"; model: string };
 
-/** 청킹 설정. 필드는 `chunking` 패키지의 ChunkOptions 와 같다(reservedTokens 는 문서 접두 문구로 서버가 계산한다). */
+/** 의미 청킹 설정(semantic 방식). 필드는 `chunking` 패키지의 SemanticOptions 와 같다. */
+export type DatasetSemanticChunking = {
+  /** 이웃 문장 거리의 분위수(50~99). 이 분위수 이상인 거리에서 나눈다. 출발값 95(상위 5%). */
+  breakpointPercentile: number;
+  /** 문장 벡터에 앞뒤로 붙이는 문장 수(0~3). 출발값 1. */
+  windowSentences: number;
+};
+
+/**
+ * 청킹 설정. 필드는 `chunking` 패키지의 ChunkOptions 와 같다(reservedTokens 는 문서 접두 문구로 서버가 계산한다).
+ * recursive · markdown 은 청크 시작 · 끝을 문장 단위 경계에 둔다(모델 호출 없음). token 은 고정 창이라 문장이 잘릴 수 있다.
+ * semantic 은 문장마다 임베딩 호출이 추가된다(데이터셋의 임베딩 모델). semantic 은 생략 가능: 없으면 출발값(datasetSemanticDefaults).
+ * 이 필드가 없는 옛 설정도 그대로 읽힌다.
+ */
 export type DatasetChunking = {
-  method: "none" | "token" | "recursive" | "markdown";
+  method: "none" | "token" | "recursive" | "markdown" | "semantic";
   maxTokens: number;
   overlapTokens: number;
   minTokens: number;
   headingPrefix: boolean;
   stripFrontMatter: boolean;
   tokenizer: DatasetTokenizer;
+  semantic?: DatasetSemanticChunking;
 };
 
 /**

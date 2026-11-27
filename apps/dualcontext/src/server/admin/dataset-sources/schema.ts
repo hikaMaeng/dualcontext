@@ -1,6 +1,7 @@
 // 데이터셋 출처 · 매핑 · 청킹 요청의 입력 검사(zod). 계약 타입은 dualcontext_domain 의 dataset/types.ts · api.ts 이며 이 스키마는 그 모양을 받는다.
 // 데이터셋 저장(담당 D)도 같은 출처 · 매핑 · 청킹 스키마를 가져다 쓸 수 있다.
 import { z } from "zod";
+import { datasetSemanticLimits } from "dualcontext_domain/common";
 
 const uploadSource = z.object({
   kind: z.literal("upload"),
@@ -35,14 +36,21 @@ export const datasetSourceSchema = z.discriminatedUnion("kind", [uploadSource, h
 const template = z.string().max(2_000);
 export const datasetMappingSchema = z.object({ title: template, body: template, embedText: template, sourceId: template });
 
+/** 의미 청킹 설정(semantic). 생략 가능(옛 설정 호환, 없으면 datasetSemanticDefaults). 범위는 datasetSemanticLimits. */
+const semanticChunking = z.object({
+  breakpointPercentile: z.number().int().min(datasetSemanticLimits.percentile.min).max(datasetSemanticLimits.percentile.max),
+  windowSentences: z.number().int().min(datasetSemanticLimits.window.min).max(datasetSemanticLimits.window.max)
+});
+
 export const datasetChunkingSchema = z.object({
-  method: z.enum(["none", "token", "recursive", "markdown"]),
+  method: z.enum(["none", "token", "recursive", "markdown", "semantic"]),
   maxTokens: z.number().int().min(1).max(32_768),
   overlapTokens: z.number().int().min(0),
   minTokens: z.number().int().min(0),
   headingPrefix: z.boolean(),
   stripFrontMatter: z.boolean(),
-  tokenizer: z.discriminatedUnion("kind", [z.object({ kind: z.literal("builtin") }), z.object({ kind: z.literal("huggingface"), model: z.string().regex(/^[A-Za-z0-9][\w.-]*\/[\w.-]+$/) })])
+  tokenizer: z.discriminatedUnion("kind", [z.object({ kind: z.literal("builtin") }), z.object({ kind: z.literal("huggingface"), model: z.string().regex(/^[A-Za-z0-9][\w.-]*\/[\w.-]+$/) })]),
+  semantic: semanticChunking.optional()
 });
 
 export const datasetPreviewSchema = z.object({

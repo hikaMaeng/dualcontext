@@ -9,7 +9,7 @@ import type {
   DatasetSourceKind,
   DatasetTableInfo
 } from "dualcontext_domain/common";
-import { datasetChunkingDefaults, datasetEmbeddingDefaults, datasetLimitDefaults, emptyDatasetMapping, maxIndexedDimensions } from "dualcontext_domain/common";
+import { datasetChunkingDefaults, datasetEmbeddingDefaults, datasetLimitDefaults, datasetSemanticLimits, emptyDatasetMapping, maxIndexedDimensions } from "dualcontext_domain/common";
 import type { DatasetDraft, DraftProblem, SourceDrafts } from "./types";
 
 export type { DatasetDraft, DraftProblem, PreviewState, SectionMode, SourceDrafts } from "./types";
@@ -185,6 +185,12 @@ export function chunkingProblems(draft: DatasetDraft): DraftProblem[] {
   if (!Number.isInteger(maxTokens) || maxTokens < 1) problems.push("chunk-max-invalid");
   if (method !== "none" && (!Number.isInteger(overlapTokens) || overlapTokens < 0 || overlapTokens >= maxTokens)) problems.push("chunk-overlap-invalid");
   if (!Number.isInteger(minTokens) || minTokens < 0 || minTokens >= maxTokens) problems.push("chunk-min-invalid");
+  if (method === "semantic" && draft.chunking.semantic !== undefined) {
+    const { breakpointPercentile, windowSentences } = draft.chunking.semantic;
+    const { percentile, window } = datasetSemanticLimits;
+    const within = (value: number, range: { min: number; max: number }) => Number.isInteger(value) && value >= range.min && value <= range.max;
+    if (!within(breakpointPercentile, percentile) || !within(windowSentences, window)) problems.push("chunk-semantic-invalid");
+  }
   return problems;
 }
 

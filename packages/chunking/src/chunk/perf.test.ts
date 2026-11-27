@@ -55,6 +55,9 @@ test("큰 문서: 작업량이 문서 길이에 비례한다(0.5MB → 2MB 에�
       // 글자당 작업량(센 글자 ÷ 입력 글자)은 상수여야 한다. 이차 시간이면 4배 길이에서 약 4배가 된다. 4MB 측정 기록은 docs/testing.md.
       assert.ok(large.work <= small.work * 1.25 + 1, `${kind}/${method}: work grew ${small.work.toFixed(1)} → ${large.work.toFixed(1)}`);
       assert.ok(large.work < 60, `${kind}/${method}: work ${large.work.toFixed(1)} per character`);
+      // 카운터 밖의 이차 비용(예: 절마다 전체 경계 집합을 다시 만듦)은 작업량에 안 잡힌다: 4배 길이에서 시간이 7배를 넘으면 실패.
+      // 2026-11-28 회귀 기록: markdown 0.5MB 424ms → 2MB 3647ms(8.6배, 작업량은 5.9 그대로), 고친 뒤 4.0배.
+      assert.ok(large.ms <= small.ms * 7 + 200, `${kind}/${method}: time grew ${small.ms.toFixed(0)}ms → ${large.ms.toFixed(0)}ms`);
     }
   }
 });

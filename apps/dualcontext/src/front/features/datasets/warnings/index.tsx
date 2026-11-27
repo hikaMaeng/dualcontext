@@ -6,6 +6,8 @@ import { RSC } from "./resource";
 const keys: Record<DatasetWarningCode, RSC> = {
   "approximate-tokenizer": RSC.DATASETS_WARNINGS_APPROXIMATE_TOKENIZER_ALERT,
   "oversized-chunks": RSC.DATASETS_WARNINGS_OVERSIZED_CHUNKS_ALERT,
+  "split-sentences": RSC.DATASETS_WARNINGS_SPLIT_SENTENCES_ALERT,
+  "semantic-failed": RSC.DATASETS_WARNINGS_SEMANTIC_FAILED_ALERT,
   "input-limit-exceeded": RSC.DATASETS_WARNINGS_INPUT_LIMIT_EXCEEDED_ALERT,
   "unsupported-files": RSC.DATASETS_WARNINGS_UNSUPPORTED_FILES_ALERT,
   "file-too-large": RSC.DATASETS_WARNINGS_FILE_TOO_LARGE_ALERT,

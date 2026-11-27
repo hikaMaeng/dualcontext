@@ -102,7 +102,9 @@ test("표 형태 행: 행 하나가 입력 하나이고 none 은 자르지 않�
 
 test("빈 글과 공백뿐인 글은 청크가 없다", () => {
   for (const method of methods) {
-    for (const input of ["", "  \n\t\n"]) assert.deepEqual(chunkText(input, { ...defaultChunkOptions, method }, fakeCounter), { chunks: [], oversized: 0 });
+    for (const input of ["", "  \n\t\n"]) {
+      assert.deepEqual(chunkText(input, { ...defaultChunkOptions, method }, fakeCounter), { chunks: [], oversized: 0, splitSentences: 0, midSentenceCuts: 0, noOverlapChunks: 0 });
+    }
   }
 });
 

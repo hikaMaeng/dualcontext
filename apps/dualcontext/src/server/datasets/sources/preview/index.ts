@@ -10,7 +10,7 @@ import { type FileSource, sourceFiles, streamSourceFiles } from "../files/index.
 import { describeTable } from "../table/index.js";
 import { withStatementTimeout } from "../../../collect/timeout/index.js";
 
-type SourcePreview = Omit<DatasetPreviewResponse, "chunks" | "stats" | "tokenizer" | "estimatedChunks">;
+type SourcePreview = Omit<DatasetPreviewResponse, "chunks" | "stats" | "semantic" | "tokenizer" | "estimatedChunks">;
 type Warning = DatasetPreviewResponse["warnings"][number];
 
 export const defaultPreviewLimit = 20;

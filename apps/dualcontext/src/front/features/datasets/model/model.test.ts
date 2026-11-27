@@ -33,6 +33,7 @@ const preview = (over: Partial<DatasetPreviewResponse>): DatasetPreviewResponse 
   documents: [],
   chunks: [],
   stats: null,
+  semantic: null,
   tokenizer: null,
   estimatedChunks: null,
   warnings: [],
@@ -119,6 +120,10 @@ test("저장 전 문제: 이름 · 출처 · 매핑 본문 · 청킹 · 임베�
   assert.deepEqual(draftProblems(badChunks, false), ["chunk-overlap-invalid", "chunk-min-invalid"]);
   const noneMethod = { ...filled, chunking: { ...filled.chunking, method: "none" as const, maxTokens: 64, overlapTokens: 64 } };
   assert.deepEqual(draftProblems(noneMethod, false), []);
+  const semantic = { ...filled, chunking: { ...filled.chunking, method: "semantic" as const, semantic: { breakpointPercentile: 95, windowSentences: 1 } } };
+  assert.deepEqual(draftProblems(semantic, false), []);
+  assert.deepEqual(draftProblems({ ...semantic, chunking: { ...semantic.chunking, semantic: { breakpointPercentile: 100, windowSentences: 1 } } }, false), ["chunk-semantic-invalid"]);
+  assert.deepEqual(draftProblems({ ...semantic, chunking: { ...semantic.chunking, semantic: { breakpointPercentile: 90, windowSentences: 4 } } }, false), ["chunk-semantic-invalid"]);
 });
 
 test("MRL: 원본이 2,000 을 넘으면 필요하고, 원본 · 2,000 을 넘을 수 없다", () => {

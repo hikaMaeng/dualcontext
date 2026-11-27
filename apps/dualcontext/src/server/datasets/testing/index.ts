@@ -6,6 +6,7 @@ import pg from "pg";
 import type { AiServer, ModelClient } from "../../model/index.js";
 import { recordAttempt } from "../../tokens/measure/index.js";
 import { usageScope } from "../../tokens/scope/index.js";
+import type { ChunkedDocument } from "../chunk/index.js";
 import type { DatasetChunk, DatasetDocument } from "../types.js";
 
 export const testDatabaseUrl = process.env.DUALCONTEXT_TEST_DATABASE_URL;
@@ -142,7 +143,7 @@ export function testDocument(docId: string, body: string, title = docId): Datase
 }
 
 /** 모의 청킹: 빈 줄로 나눈 문단 하나 = 청크 하나(토큰 = 단어 수). */
-export function fakeChunk(document: DatasetDocument): { chunks: DatasetChunk[]; oversized: number } {
+export async function fakeChunk(document: DatasetDocument): Promise<ChunkedDocument> {
   const parts = document.body.split(/\n\n+/).filter((part) => part.trim() !== "");
   return {
     chunks: parts.map((part, chunkIndex) => ({
@@ -155,6 +156,10 @@ export function fakeChunk(document: DatasetDocument): { chunks: DatasetChunk[]; 
       tokenCount: part.split(/\s+/).length,
       contentHash: document.contentHash
     })),
-    oversized: 0
+    oversized: 0,
+    splitSentences: 0,
+    midSentenceCuts: 0,
+    noOverlapChunks: 0,
+    semantic: null
   };
 }

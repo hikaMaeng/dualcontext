@@ -23,8 +23,9 @@ import { isAbort, throwIfAborted } from "../../collect/abort/index.js";
 import { createLedger } from "../../tokens/ledger/index.js";
 import { reduceMrl } from "../../collect/pgvector/index.js";
 import { withUsage } from "../../tokens/scope/index.js";
-import { chunkDocument } from "../chunk/index.js";
-import { datasetModel, embedDocuments, probeDimensions } from "../embedding/index.js";
+import { chunkDocument, type ChunkContext } from "../chunk/index.js";
+import { createSentenceEmbedder } from "../chunk-embedder/index.js";
+import { datasetModel, embedDocuments, probeDimensions, resolvedModelName } from "../embedding/index.js";
 import { DatasetInvalid, finalStatuses, getBuild, getDataset } from "../model/index.js";
 import { ensureFreeSpace } from "../sources/disk/index.js";
 import { countDocuments, readDocuments, resolveRevision } from "../sources/index.js";
@@ -283,6 +284,17 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     );
 
     const model = await datasetModel(ctx.model.forRun({ runKey: `dataset-build-${row.id}`, signal }), embedding, { background: true });
+    // 의미 청킹: 같은 고정 모델(background)로 문장 임베딩. 실패는 embedding 실패로 빌드를 멈춘다(청크를 다르게 만들지 않는다). 벡터는 내용 해시 캐시로 재사용.
+    const sentenceEmbedder = snapshot.chunking.method === "semantic" ? createSentenceEmbedder(model, await resolvedModelName(ctx.model, embedding), embedding.documentPrefix) : null;
+    const chunkContext: ChunkContext = sentenceEmbedder
+      ? {
+          signal,
+          embed: (texts, embedSignal) =>
+            sentenceEmbedder.embed(texts, embedSignal).catch((error: unknown) => {
+              throw embeddingFailure(error);
+            })
+        }
+      : { signal };
     let chunksMade = row.chunks_made;
     let skipped = 0;
     let status: DatasetBuildStatus = laterStatus(row.status, "parsing");
@@ -341,7 +353,7 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     );
     for await (const document of stream) {
       throwIfAborted(signal);
-      const chunked = ports.chunkDocument(document, snapshot.chunking, embedding, counter);
+      const chunked = await ports.chunkDocument(document, snapshot.chunking, embedding, counter, chunkContext);
       docs.push(document);
       chunks.push(...chunked.chunks);
       if (chunked.chunks.length > 0) await advance("chunking");

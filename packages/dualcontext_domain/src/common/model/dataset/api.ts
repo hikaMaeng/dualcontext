@@ -52,7 +52,13 @@ export type DatasetPreviewResponse = {
   documents: { docId: string; sourceId: string; title: string; body: string; embedText: string }[];
   /** 청킹 표본(chunking 을 준 경우). */
   chunks: { docId: string; index: number; text: string; tokens: number }[];
-  stats: { documents: number; chunks: number; tokens: DatasetTokenStats | null; oversized: number } | null;
+  /**
+   * splitSentences: 홀로 한도를 넘어 가운데를 자른 문장 단위 수. midSentenceCuts: 문장 단위 경계가 아닌 청크 경계(시작 · 끝 각각) 수.
+   * noOverlapChunks: 겹침을 설정했는데 앞 청크와 겹치지 않는 청크 수. 모두 표본 문서(semantic 이면 의미 청킹 표본)에서 센다.
+   */
+  stats: { documents: number; chunks: number; tokens: DatasetTokenStats | null; oversized: number; splitSentences: number; midSentenceCuts: number; noOverlapChunks: number } | null;
+  /** semantic 방식일 때만: 표본에서 실제로 부른 임베딩과, 출처 전체의 예상 추가 임베딩. 아니면 null. */
+  semantic: DatasetSemanticPreview | null;
   /** 실제로 쓴 토크나이저와 임베딩 모델 토크나이저가 아닌 근사치인지. */
   tokenizer: { name: string; approximate: boolean } | null;
   /** 표본 비율로 늘린 예상 청크 수(모르면 null). */
@@ -61,8 +67,28 @@ export type DatasetPreviewResponse = {
   warnings: { code: DatasetWarningCode; detail?: string }[];
 };
 
+/**
+ * 의미 청킹 미리보기. 표본 문서 일부만 임베딩한다(sampledDocuments ≤ stats 의 문서 수 정책은 서버 preview 의 상한).
+ * embedInputs · embedCalls: 이번 미리보기가 임베딩 서버에 보낸 글 · 요청 수(캐시로 재사용한 글은 cachedInputs 에 따로 센다).
+ * estimatedInputs · estimatedCalls: 출처 전체를 빌드할 때 청킹용으로 추가될 임베딩 글 · 요청 수의 추정(문장 단위 수 기준 상한, 모르면 null).
+ * fallbackDocuments: 문장 단위가 상한을 넘거나 3개 미만이라 임베딩 없이 recursive 로 처리한 표본 문서 수.
+ */
+export type DatasetSemanticPreview = {
+  sampledDocuments: number;
+  units: number;
+  embedInputs: number;
+  cachedInputs: number;
+  embedCalls: number;
+  ms: number;
+  estimatedInputs: number | null;
+  estimatedCalls: number | null;
+  fallbackDocuments: number;
+};
+
 export type DatasetWarningCode =
   | "approximate-tokenizer"
+  | "split-sentences"
+  | "semantic-failed"
   | "oversized-chunks"
   | "input-limit-exceeded"
   | "unsupported-files"

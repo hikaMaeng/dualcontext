@@ -1,10 +1,13 @@
 import { fitEnd, fitSuffix, nextCodePoint } from "../fit/index.js";
-import { exactRender, mergeSmall, type Span } from "../pack/index.js";
+import { countNoOverlap, exactRender, mergeSmall, type Span } from "../pack/index.js";
+import { countMidSentenceCuts, sentenceBoundaries } from "../sentence/index.js";
+import { findAtoms } from "../structure/index.js";
 import type { ChunkOptions, ChunkResult, TokenCounter } from "../types/index.js";
 
 /**
  * 토큰 고정 창: maxTokens - reservedTokens 토큰씩, 이웃과 overlapTokens 이하로 겹친다. 위치는 `fit` 의 galloping 이분 탐색으로 찾는다.
  * 청크 글은 원문 구간 그대로다(공백도 정리하지 않는다). 공백뿐인 창은 버린다.
+ * 고정 창이라 문장 가운데에서 끊길 수 있다: 그 수를 midSentenceCuts 로 알린다(문장 단위 경계는 sentence/ 로 센다).
  */
 export function chunkByTokens(text: string, options: ChunkOptions, counter: TokenCounter): ChunkResult {
   const budget = options.maxTokens - options.reservedTokens;
@@ -30,5 +33,12 @@ export function chunkByTokens(text: string, options: ChunkOptions, counter: Toke
     start = options.overlapTokens > 0 ? fitSuffix(text, start, end, options.overlapTokens, counter) : end;
   }
   const merged = mergeSmall(spans, options.minTokens, budget, exactRender(text), counter);
-  return { chunks: merged.map((span, index) => ({ index, text: span.text, tokens: span.tokens, start: span.start, end: span.end })), oversized: 0 };
+  const boundaries = sentenceBoundaries(text, 0, text.length, findAtoms(text, 0, text.length));
+  return {
+    chunks: merged.map((span, index) => ({ index, text: span.text, tokens: span.tokens, start: span.start, end: span.end })),
+    oversized: 0,
+    splitSentences: 0,
+    midSentenceCuts: countMidSentenceCuts(text, 0, text.length, merged, boundaries),
+    noOverlapChunks: countNoOverlap(merged, options.overlapTokens)
+  };
 }

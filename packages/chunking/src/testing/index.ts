@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { isBoundary } from "../fit/index.js";
+import { sentenceBoundaries, skipSpace } from "../sentence/index.js";
 import { findAtoms } from "../structure/index.js";
 import { createHfCounter } from "../tokenizers/huggingface/index.js";
 import type { ChunkOptions, ChunkResult, TokenCounter } from "../types/index.js";
@@ -93,13 +94,18 @@ const isLowAt = (text: string, p: number) => p >= 0 && p < text.length && text.c
  * 청킹 결과의 불변 조건(외부 기준: 설계 문서 「청킹」 절과 docs/constraints.md 의 소비자 불변 조건).
  * - 토큰 상한: none 이 아니면 모든 청크 tokens + reservedTokens ≤ maxTokens, tokens 는 counter 로 다시 잰 값과 같다.
  * - 원문 보존: 청크 글의 본문 부분 === input.slice(start, end), 겹침을 빼면 본문 영역의 공백 아닌 모든 글자를 덮는다.
- * - 겹침: 이웃 청크가 겹치면 그 구간의 토큰 수 ≤ overlapTokens.
+ * - 겹침: 이웃 청크가 겹치면 그 구간의 토큰 수 ≤ overlapTokens. 문장 단위 방식(recursive · markdown · semantic)은 마지막 문장 하나가 크면
+ *   2 × overlapTokens 까지 허용하되 그때 겹침은 문장 하나다(겹침 안에 문장 단위 경계가 없다).
+ * - 문장 단위: 문장 단위 방식이면 청크 시작 · 끝(공백 건너뜀)은 문장 단위 경계(sentenceBoundaries)이거나, 홀로 한도를 넘는 단위 안이다.
  * - 문자 경계: start · end 가 서로게이트 쌍 가운데가 아니다. 한도 48 이상이면 결합 문자 · ZWJ · 조합형 한글 가운데도 아니다
  *   (더 작은 한도에서는 글자 묶음 하나가 한도보다 클 수 있어 — 가족 이모지 11토큰 + 제목 경로 — 코드 포인트에서 끊는 것이 정해진 동작이다).
  * - 코드 펜스 · 표 행: 한도 안에 드는 펜스 · 행 가운데에 청크 경계가 없다(recursive · markdown).
  */
 export function assertChunkInvariants(input: string, options: ChunkOptions, counter: TokenCounter, result: ChunkResult, bodyFrom = 0): void {
   const budget = options.maxTokens - options.reservedTokens;
+  const sentenceMethod = options.method === "recursive" || options.method === "markdown" || options.method === "semantic";
+  const boundaries = sentenceMethod ? sentenceBoundaries(input, bodyFrom, input.length, findAtoms(input, bodyFrom, input.length)) : [];
+  const boundaryAt = new Set(boundaries.map((boundary) => boundary.at));
   const cutsCharacter = (p: number) => (options.maxTokens >= 48 ? !isBoundary(input, p) : isLowAt(input, p) && isHighAt(input, p - 1));
   const { chunks } = result;
   chunks.forEach((chunk, index) => {
@@ -118,7 +124,16 @@ export function assertChunkInvariants(input: string, options: ChunkOptions, coun
         assert.ok(options.overlapTokens > 0, `chunk ${index} overlaps without overlapTokens`);
         const overlap = counter.count(input.slice(chunk.start, previous.end));
         // minTokens 합치기는 겹침을 넓힐 수 있으므로 겹침 상한은 합치기가 없을 때만 본다.
-        if (options.minTokens === 0) assert.ok(overlap <= options.overlapTokens, `overlap ${overlap} > ${options.overlapTokens} at chunk ${index}`);
+        if (options.minTokens === 0) {
+          if (!sentenceMethod) assert.ok(overlap <= options.overlapTokens, `overlap ${overlap} > ${options.overlapTokens} at chunk ${index}`);
+          else {
+            assert.ok(overlap <= options.overlapTokens * 2, `overlap ${overlap} > 2 × ${options.overlapTokens} at chunk ${index}`);
+            if (overlap > options.overlapTokens) {
+              const inside = boundaries.some((boundary) => boundary.at > chunk.start && boundary.at < previous.end);
+              assert.ok(!inside, `overlap ${overlap} > ${options.overlapTokens} at chunk ${index} spans more than one sentence`);
+            }
+          }
+        }
       }
     }
   });
@@ -129,7 +144,24 @@ export function assertChunkInvariants(input: string, options: ChunkOptions, coun
     while (cursor < chunks.length && chunks[cursor].end <= p) cursor++;
     assert.ok(cursor < chunks.length && chunks[cursor].start <= p, `character ${p} (${JSON.stringify(input.slice(p, p + 10))}) is not covered`);
   }
-  if (options.method === "recursive" || options.method === "markdown") {
+  if (sentenceMethod) {
+    // 문장 단위 경계: 경계가 아니면 그 위치를 품은 단위가 홀로(접두 없이) 한도를 넘어야 한다.
+    const begin = skipSpace(input, bodyFrom, input.length);
+    const sorted = boundaries.map((boundary) => boundary.at);
+    // 마크다운도 같은 기준: 경로 때문에 문장을 자르게 되는 절은 경로를 붙이지 않으므로, 잘린 단위는 경로 없이도 몫을 넘는다.
+    const limit = budget;
+    for (const chunk of chunks) {
+      for (const p of [chunk.start, chunk.end]) {
+        const q = skipSpace(input, p, input.length);
+        if (q <= begin || q >= input.length || boundaryAt.has(q)) continue;
+        let k = sorted.length - 1;
+        while (k >= 0 && sorted[k] > q) k--;
+        const unitStart = k >= 0 ? sorted[k] : begin;
+        const unitEnd = k + 1 < sorted.length ? sorted[k + 1] : input.length;
+        const unitTokens = counter.count(input.slice(unitStart, unitEnd).trim());
+        assert.ok(unitTokens > limit, `chunk boundary ${q} cuts a sentence unit ${unitStart}..${unitEnd} of ${unitTokens} tokens (budget ${budget}): ${JSON.stringify(input.slice(unitStart, Math.min(unitEnd, unitStart + 80)))}`);
+      }
+    }
     for (const atom of findAtoms(input, bodyFrom, input.length)) {
       const text = input.slice(atom.start, atom.end);
       if (counter.count(text) * 3 > budget) continue;
@@ -140,4 +172,56 @@ export function assertChunkInvariants(input: string, options: ChunkOptions, coun
       }
     }
   }
+}
+
+/**
+ * 문장을 아는 무작위 산문(외부 기준 시험용). 문장마다 첫 라틴 글자를 대문자로 하고(소문자 시작은 약어 규칙이 문장 끝으로 보지 않는다),
+ * 문장 사이는 공백 하나, 문단 사이는 빈 줄. fold > 0 이면 PDF 처럼 표시 폭 fold 칸에서 줄을 접는다(라틴은 가까운 공백에서, 한글 · 한자는 낱말 가운데서도).
+ * starts = 실제 문장 시작 위치(생성기가 안다: 분할기의 판단과 무관한 기준).
+ */
+export function randomProse(seed: number, paragraphs: number, fold = 0): { text: string; starts: number[] } {
+  const random = seeded(seed);
+  const sentences: string[][] = [];
+  for (let p = 0; p < paragraphs; p++) {
+    sentences.push(Array.from({ length: 1 + random.next(7) }, () => {
+      const raw = sentence(random);
+      return raw.replace(/[a-z]/, (letter) => letter.toUpperCase());
+    }));
+  }
+  const starts: number[] = [];
+  let text = "";
+  const wide = (char: string) => /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿＀-｠]/.test(char);
+  for (let p = 0; p < sentences.length; p++) {
+    if (p > 0) text += "\n\n";
+    let column = 0;
+    let lastSpace = -1;
+    sentences[p].forEach((item, k) => {
+      if (k > 0) {
+        text += " ";
+        column++;
+        lastSpace = text.length - 1;
+      }
+      starts.push(text.length);
+      const chars = [...item];
+      chars.forEach((char, c) => {
+        text += char;
+        column += wide(char) ? 2 : 1;
+        if (char === " ") lastSpace = text.length - 1;
+        // 접기: 가까운 공백(뒤 12칸 안)을 줄바꿈으로. 없으면 라틴 낱말 가운데는 하이픈을 넣어(영어 PDF 는 공백 · 하이픈에서 접는다),
+        // 한글 · 한자 · 기호는 그 자리에서 접는다(한국어 PDF 는 낱말 가운데서도 접힌다).
+        if (fold > 0 && column >= fold) {
+          const insideLatin = /[A-Za-z]/.test(char) && /[A-Za-z]/.test(chars[c + 1] ?? "");
+          if (lastSpace >= 0 && text.length - lastSpace <= 12) {
+            text = `${text.slice(0, lastSpace)}\n${text.slice(lastSpace + 1)}`;
+            column = [...text.slice(lastSpace + 1)].reduce((sum, c) => sum + (wide(c) ? 2 : 1), 0);
+          } else {
+            text += insideLatin ? "-\n" : "\n";
+            column = 0;
+          }
+          lastSpace = -1;
+        }
+      });
+    });
+  }
+  return { text, starts };
 }
