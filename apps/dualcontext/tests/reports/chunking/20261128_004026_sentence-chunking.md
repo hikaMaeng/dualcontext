@@ -89,3 +89,9 @@
 ## 원자료
 
 `apps/dualcontext/tests/reports/chunking/20261128_004026/`: `compare.mts`(측정, 같은 폴더 옆에 `old/` = `git archive 379903d packages/chunking/src` 를 풀어 두고 `apps/dualcontext` 에서 `node --import tsx compare.mts`, 제목 접두 끔은 `HP=0`), `table.mjs`, `compare.json` · `compare-nohp.json` · `compare.md`, `semantic-live.mts`(인자: 임베딩 주소 · 모델) · `semantic-live.json`, `boundary-oracle.ts` · `boundary-oracle.txt`.
+
+## 배포본 헤드리스 확인
+
+- 판: 커밋 381269b, `npm run deploy dualcontext` status=ok, health 200
+- `test/20261128/chunking/browser.mjs`(저장하지 않는 읽기 전용): 9/9 통과. 원자료는 같은 폴더의 `browser.json` · 스크린샷
+- 미리보기 API(`packages/chunking/docs`, 256/32): recursive 문장 중간 절단 0, 겹침 없는 청크 1

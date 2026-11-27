@@ -1,0 +1,50 @@
+// 청킹 카드 헤드리스 확인(읽기 전용: 저장하지 않는다). 사용: HEADLESS_BROWSER_PLAYWRIGHT_ROOT=<playwright> node test/20261128/chunking/browser.mjs
+import { createRequire } from "node:module";
+import { writeFileSync } from "node:fs";
+const root = process.env.HEADLESS_BROWSER_PLAYWRIGHT_ROOT;
+const { chromium } = createRequire(`${root}/package.json`)(root);
+const origin = process.argv[2] ?? "http://127.0.0.1:18081";
+const count = async () => (await (await fetch(`${origin}/api/admin/datasets`)).json()).length;
+const before = await count();
+const checks = [];
+const check = (name, ok, detail = "") => { checks.push({ name, ok: Boolean(ok), detail }); console.log(`${ok ? "ok  " : "FAIL"} ${name} ${String(detail).slice(0, 200).replace(/\n/g, " ")}`); };
+const browser = await chromium.launch(process.env.HEADLESS_BROWSER_EXECUTABLE ? { executablePath: process.env.HEADLESS_BROWSER_EXECUTABLE } : {});
+const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, locale: "ko-KR" });
+const errors = [];
+page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+page.on("pageerror", (e) => errors.push(String(e)));
+try {
+  await page.goto(`${origin}/#researchers/new`);
+  await page.getByRole("button", { name: "새 데이터셋" }).click();
+  const data = page.getByRole("region", { name: "데이터" });
+  await data.getByRole("tab", { name: "폴더" }).click();
+  for (const part of ["workspace", "dualcontext", "packages", "chunking", "docs"]) await page.getByTestId("dataset-folder-entries").getByRole("button", { name: new RegExp(`^${part}/?$`) }).click({ timeout: 60000 });
+  await page.getByTestId("dataset-folder-use").click();
+  const chunk = page.getByRole("region", { name: "청킹" });
+  await page.getByTestId("dataset-chunking-result").waitFor({ timeout: 60000 });
+  check("재귀 기본 방식", (await page.getByTestId("dataset-chunking-method").inputValue()) === "recursive");
+  check("재귀 결과", true, await page.getByTestId("dataset-chunking-result").innerText());
+  await page.screenshot({ path: "test/20261128/chunking/recursive.png", fullPage: true });
+  await page.getByTestId("dataset-chunking-method").selectOption("token");
+  await page.getByTestId("dataset-chunking-token-note").waitFor({ timeout: 30000 });
+  check("토큰 방식 안내", true, await page.getByTestId("dataset-chunking-token-note").innerText());
+  await page.getByTestId("dataset-chunking-method").selectOption("semantic");
+  const model = page.getByRole("region", { name: "임베딩" }).getByRole("combobox", { name: "임베딩 모델" });
+  await model.fill("embeddinggemma2:mp");
+  await model.press("Tab");
+  await page.getByTestId("dataset-chunking-semantic-stats").waitFor({ timeout: 90000 });
+  check("의미 청킹 비용 안내", true, await page.getByTestId("dataset-chunking-semantic-cost").innerText());
+  check("의미 청킹 통계", true, await page.getByTestId("dataset-chunking-semantic-stats").innerText());
+  await page.screenshot({ path: "test/20261128/chunking/semantic.png", fullPage: true });
+  const keys = (await page.locator("body").innerText()).match(/\bdatasets\.[a-z0-9_.]+/g) ?? [];
+  check("번역 키 노출 없음", keys.length === 0, keys.join(","));
+  check("겹침 입력 존재", (await chunk.getByLabel("겹침 토큰").count()) === 1);
+} catch (error) {
+  check("시나리오 완료", false, error.message);
+  await page.screenshot({ path: "test/20261128/chunking/failure.png", fullPage: true });
+}
+check("콘솔 오류 없음", errors.length === 0, errors.join(" | "));
+await browser.close();
+check("데이터셋 수 불변", (await count()) === before, `${before}`);
+writeFileSync("test/20261128/chunking/browser.json", JSON.stringify({ origin, at: new Date().toISOString(), checks }, null, 1));
+process.exitCode = checks.every((c) => c.ok) ? 0 : 1;
