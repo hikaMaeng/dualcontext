@@ -1,0 +1,156 @@
+{
+ "base": "http://127.0.0.1:18081/api/admin",
+ "set": "test/20261115/route-eval-set.json",
+ "only": [
+  "heldout",
+  "real"
+ ],
+ "profiles": "test/20261127/r4-profiles.json",
+ "recal": 0.05,
+ "runs": 1,
+ "concurrency": 1,
+ "interleave": true,
+ "ambiguousExamples": [
+  {
+   "id": 37,
+   "topic": [
+    "역사·문화",
+    "한국사"
+   ]
+  },
+  {
+   "id": 38,
+   "topic": [
+    "역사·문화",
+    "한국사"
+   ]
+  },
+  {
+   "id": 41,
+   "topic": [
+    "한국사",
+    "역사·문화"
+   ]
+  },
+  {
+   "id": 42,
+   "topic": [
+    "한국사",
+    "역사·문화"
+   ]
+  },
+  {
+   "id": 74,
+   "topic": [
+    "역사·문화",
+    "한국사"
+   ]
+  }
+ ],
+ "examples": {
+  "법률 용어 사전": 3,
+  "판례·법령 질의응답": 3,
+  "의학 문제은행": 2,
+  "산업 뉴스(합성)": 3,
+  "금융 시황 리포트(합성)": 3,
+  "웹 검색(덕덕고)": 2,
+  "AI 머신러닝 연구 논문 초록": 3,
+  "GPU Ark 그래픽카드 사양": 3,
+  "미국 기업 산업 동향 기사": 2,
+  "CVE 취약점과 영향 정보": 3,
+  "소프트웨어 개발 질의응답": 3,
+  "요리·제빵·식품 생활 Q&A": 3,
+  "육아·청소년 양육 Q&A": 3,
+  "생활 건강 상담 Q&A": 2,
+  "재테크·세금 생활 Q&A": 3,
+  "생활·노동 법률 상담 Q&A": 4,
+  "여행·여가 Q&A": 3,
+  "PC·스마트폰 사용법 Q&A": 2,
+  "과학 원리 상식 Q&A": 3,
+  "심리·상담 이론 문제은행": 2,
+  "경제·회계·금융 제도 문제은행": 2,
+  "부동산·공인중개 문제은행": 2,
+  "환경 과학·공학 문제은행": 2,
+  "농업·작물 문제은행": 2,
+  "에너지 관리·발전 문제은행": 2
+ },
+ "configs": [
+  {
+   "name": "r4a",
+   "run": 1,
+   "file": "test/20261127/r4-compare-results/r4a_r1.json",
+   "metrics": {
+    "verify": {
+     "n": 62,
+     "errors": 0,
+     "positives": 54,
+     "negatives": 8,
+     "topicRecall": 0.901,
+     "fullRecall": 0.852,
+     "extra": 1.35,
+     "negClean": 0.125,
+     "negEmpty": 0.125,
+     "avgSelected": 2.97,
+     "p50": 58814,
+     "p95": 174056
+    },
+    "heldout": {
+     "n": 30,
+     "errors": 0,
+     "positives": 22,
+     "negatives": 8,
+     "topicRecall": 0.864,
+     "fullRecall": 0.818,
+     "extra": 1.18,
+     "negClean": 0.125,
+     "negEmpty": 0.125,
+     "avgSelected": 2.63,
+     "p50": 55925,
+     "p95": 173250
+    },
+    "real": {
+     "n": 32,
+     "errors": 0,
+     "positives": 32,
+     "negatives": 0,
+     "topicRecall": 0.927,
+     "fullRecall": 0.875,
+     "extra": 1.47,
+     "negClean": null,
+     "negEmpty": null,
+     "avgSelected": 3.28,
+     "p50": 69424,
+     "p95": 187854
+    },
+    "calibration": {
+     "n": 0,
+     "errors": 0,
+     "positives": 0,
+     "negatives": 0,
+     "topicRecall": 0,
+     "fullRecall": 0,
+     "extra": 0,
+     "negClean": null,
+     "negEmpty": null,
+     "avgSelected": 0,
+     "p50": null,
+     "p95": null
+    },
+    "all": {
+     "n": 62,
+     "errors": 0,
+     "positives": 54,
+     "negatives": 8,
+     "topicRecall": 0.901,
+     "fullRecall": 0.852,
+     "extra": 1.35,
+     "negClean": 0.125,
+     "negEmpty": 0.125,
+     "avgSelected": 2.97,
+     "p50": 58814,
+     "p95": 174056
+    }
+   }
+  }
+ ]
+}

@@ -115,7 +115,9 @@
 
 두 안은 같은 질의 세트(확인용)에서 현재 방식과 비교해 채택한다.
 
-구현(2026-11-27): 두 안은 라우터 단계 옵션으로 들어갔고 **기본값은 꺼짐**이다 — 임베딩 단계 `text: "embedding-text"`(조사원 `routing.embeddingText`) · `examples: true`(`routing.examples`), LLM 단계 `scope: true`(`routing.scope` · `exclude`). 옵션을 생략하면 순위 · 점수 · LLM 프롬프트가 기존과 같다(`src/server/routing/r4.test.ts`). 비교는 `node test/20261127/r4-compare.mjs`: 현재 · r4a(글 분리, 프로필 파일 필요) · r4b(예시 = 평가 세트 calibration 질의) · r4b-recal(minScore 재보정)을 `POST /router/preview` 로 돌려 확인용(heldout · real)을 주 지표로 채점한다. 실행 · 채택 결정은 배포 뒤.
+구현(2026-11-27): 두 안은 라우터 단계 옵션으로 들어갔고 **기본값은 꺼짐**이다 — 임베딩 단계 `text: "embedding-text"`(조사원 `routing.embeddingText`) · `examples: true`(`routing.examples`), LLM 단계 `scope: true`(`routing.scope` · `exclude`). 옵션을 생략하면 순위 · 점수 · LLM 프롬프트가 기존과 같다(`src/server/routing/r4.test.ts`). 비교는 `node test/20261127/r4-compare.mjs`: 현재 · r4a(글 분리, 프로필 파일 필요) · r4b(예시 = 평가 세트 calibration 질의) · r4b-recal(minScore 재보정)을 `POST /router/preview` 로 돌려 확인용(heldout · real)을 주 지표로 채점한다.
+
+측정 결과(2026-11-27, 확인용 62질의, 운영 서버): **채택 보류, 기본값 유지.** current tR 0.92 · 완전 적중 48/54 · extra 1.28 · 무관 질의 거절 2/8, r4a 0.901 · 46/54 · 1.35 · 1/8, r4b 0.948 · 49/54 · 1.5 · 1/8, r4b-recal(minScore 0.72) 0.91 · 47/54 · 1.19 · 2/8. 안끼리 차이가 질의 1~3개라 구분되지 않는다. r4b 는 재현율과 불필요 선택이 함께 오른다. 저장된 구성에서 예시 옵션은 전역(임베딩) 그룹에만 닿는다. r4a 의 코드 그룹 scope 는 이 세트에 코드 프로젝트 질의가 없어 측정되지 않았다. 다시 잴 때는 확인용 세트(무관 · 코드 질의)를 늘리고, 라벨을 지금 조사원 구성에 맞추고, minScore 를 훑는다. 보고: [r4-compare_report.md](../../../test/20261127/r4-compare_report.md), 분석 기록 #7(라우터 1).
 
 ## 단계와 인수 기준
 

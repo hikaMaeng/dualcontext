@@ -1,0 +1,3881 @@
+{
+ "dir": "test/20261127/r4-compare-results",
+ "files": [
+  "current_r1.json",
+  "current_r2.json",
+  "r4a_r1.json",
+  "r4b-recal_r1.json",
+  "r4b_r1.json"
+ ],
+ "metrics": {
+  "current_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.92,
+    "fullRecall": 0.889,
+    "fullHits": 48,
+    "extra": 1.28,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.92,
+    "p50": 39388,
+    "p95": 116203
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.886,
+    "fullRecall": 0.864,
+    "fullHits": 19,
+    "extra": 1.09,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.57,
+    "p50": 38596,
+    "p95": 98191
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.943,
+    "fullRecall": 0.906,
+    "fullHits": 29,
+    "extra": 1.41,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 3.25,
+    "p50": 41092,
+    "p95": 118772
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.92,
+    "fullRecall": 0.889,
+    "fullHits": 48,
+    "extra": 1.28,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.92,
+    "p50": 39388,
+    "p95": 116203
+   }
+  },
+  "current_r2": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.92,
+    "fullRecall": 0.889,
+    "fullHits": 48,
+    "extra": 1.3,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.94,
+    "p50": 47670,
+    "p95": 131234
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.886,
+    "fullRecall": 0.864,
+    "fullHits": 19,
+    "extra": 1.14,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.6,
+    "p50": 45242,
+    "p95": 194351
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.943,
+    "fullRecall": 0.906,
+    "fullHits": 29,
+    "extra": 1.41,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 3.25,
+    "p50": 49576,
+    "p95": 94115
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.92,
+    "fullRecall": 0.889,
+    "fullHits": 48,
+    "extra": 1.3,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.94,
+    "p50": 47670,
+    "p95": 131234
+   }
+  },
+  "r4a_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.901,
+    "fullRecall": 0.852,
+    "fullHits": 46,
+    "extra": 1.35,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 2.97,
+    "p50": 58814,
+    "p95": 174056
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.864,
+    "fullRecall": 0.818,
+    "fullHits": 18,
+    "extra": 1.18,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 2.63,
+    "p50": 55925,
+    "p95": 173250
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.927,
+    "fullRecall": 0.875,
+    "fullHits": 28,
+    "extra": 1.47,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 3.28,
+    "p50": 69424,
+    "p95": 187854
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.901,
+    "fullRecall": 0.852,
+    "fullHits": 46,
+    "extra": 1.35,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 2.97,
+    "p50": 58814,
+    "p95": 174056
+   }
+  },
+  "r4b-recal_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.91,
+    "fullRecall": 0.87,
+    "fullHits": 47,
+    "extra": 1.19,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.63,
+    "p50": 12764,
+    "p95": 271356
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.841,
+    "fullRecall": 0.773,
+    "fullHits": 17,
+    "extra": 1.18,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.37,
+    "p50": 10915,
+    "p95": 27082
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.958,
+    "fullRecall": 0.938,
+    "fullHits": 30,
+    "extra": 1.19,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 2.88,
+    "p50": 20767,
+    "p95": 414619
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.91,
+    "fullRecall": 0.87,
+    "fullHits": 47,
+    "extra": 1.19,
+    "negClean": 0.25,
+    "negCleanCount": 2,
+    "negEmpty": 0.125,
+    "avgSelected": 2.63,
+    "p50": 12764,
+    "p95": 271356
+   }
+  },
+  "r4b_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.948,
+    "fullRecall": 0.907,
+    "fullHits": 49,
+    "extra": 1.5,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 3.24,
+    "p50": 14335,
+    "p95": 189960
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.886,
+    "fullRecall": 0.818,
+    "fullHits": 18,
+    "extra": 1.59,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 3.2,
+    "p50": 10476,
+    "p95": 21871
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.99,
+    "fullRecall": 0.969,
+    "fullHits": 31,
+    "extra": 1.44,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 3.28,
+    "p50": 24447,
+    "p95": 274371
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.948,
+    "fullRecall": 0.907,
+    "fullHits": 49,
+    "extra": 1.5,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 3.24,
+    "p50": 14335,
+    "p95": 189960
+   }
+  }
+ },
+ "globalOnly": {
+  "current_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.849,
+    "fullRecall": 0.778,
+    "fullHits": 42,
+    "extra": 0.5,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.375,
+    "avgSelected": 1.87,
+    "p50": 39388,
+    "p95": 116203
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.841,
+    "fullRecall": 0.818,
+    "fullHits": 18,
+    "extra": 0.32,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.375,
+    "avgSelected": 1.57,
+    "p50": 38596,
+    "p95": 98191
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.854,
+    "fullRecall": 0.75,
+    "fullHits": 24,
+    "extra": 0.63,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 2.16,
+    "p50": 41092,
+    "p95": 118772
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.849,
+    "fullRecall": 0.778,
+    "fullHits": 42,
+    "extra": 0.5,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.375,
+    "avgSelected": 1.87,
+    "p50": 39388,
+    "p95": 116203
+   }
+  },
+  "current_r2": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.849,
+    "fullRecall": 0.778,
+    "fullHits": 42,
+    "extra": 0.5,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.375,
+    "avgSelected": 1.87,
+    "p50": 47670,
+    "p95": 131234
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.841,
+    "fullRecall": 0.818,
+    "fullHits": 18,
+    "extra": 0.32,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.375,
+    "avgSelected": 1.57,
+    "p50": 45242,
+    "p95": 194351
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.854,
+    "fullRecall": 0.75,
+    "fullHits": 24,
+    "extra": 0.63,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 2.16,
+    "p50": 49576,
+    "p95": 94115
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.849,
+    "fullRecall": 0.778,
+    "fullHits": 42,
+    "extra": 0.5,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.375,
+    "avgSelected": 1.87,
+    "p50": 47670,
+    "p95": 131234
+   }
+  },
+  "r4a_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.83,
+    "fullRecall": 0.741,
+    "fullHits": 40,
+    "extra": 0.56,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.5,
+    "avgSelected": 1.9,
+    "p50": 58814,
+    "p95": 174056
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.818,
+    "fullRecall": 0.773,
+    "fullHits": 17,
+    "extra": 0.36,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.5,
+    "avgSelected": 1.6,
+    "p50": 55925,
+    "p95": 173250
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.839,
+    "fullRecall": 0.719,
+    "fullHits": 23,
+    "extra": 0.69,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 2.19,
+    "p50": 69424,
+    "p95": 187854
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.83,
+    "fullRecall": 0.741,
+    "fullHits": 40,
+    "extra": 0.56,
+    "negClean": 0.5,
+    "negCleanCount": 4,
+    "negEmpty": 0.5,
+    "avgSelected": 1.9,
+    "p50": 58814,
+    "p95": 174056
+   }
+  },
+  "r4b-recal_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.84,
+    "fullRecall": 0.759,
+    "fullHits": 41,
+    "extra": 0.41,
+    "negClean": 0.625,
+    "negCleanCount": 5,
+    "negEmpty": 0.625,
+    "avgSelected": 1.58,
+    "p50": 12764,
+    "p95": 271356
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.795,
+    "fullRecall": 0.727,
+    "fullHits": 16,
+    "extra": 0.41,
+    "negClean": 0.625,
+    "negCleanCount": 5,
+    "negEmpty": 0.625,
+    "avgSelected": 1.37,
+    "p50": 10915,
+    "p95": 27082
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.87,
+    "fullRecall": 0.781,
+    "fullHits": 25,
+    "extra": 0.41,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 1.78,
+    "p50": 20767,
+    "p95": 414619
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.84,
+    "fullRecall": 0.759,
+    "fullHits": 41,
+    "extra": 0.41,
+    "negClean": 0.625,
+    "negCleanCount": 5,
+    "negEmpty": 0.625,
+    "avgSelected": 1.58,
+    "p50": 12764,
+    "p95": 271356
+   }
+  },
+  "r4b_r1": {
+   "verify": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.877,
+    "fullRecall": 0.796,
+    "fullHits": 43,
+    "extra": 0.72,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 2.19,
+    "p50": 14335,
+    "p95": 189960
+   },
+   "heldout": {
+    "n": 30,
+    "errors": 0,
+    "positives": 22,
+    "negatives": 8,
+    "topicRecall": 0.841,
+    "fullRecall": 0.773,
+    "fullHits": 17,
+    "extra": 0.82,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 2.2,
+    "p50": 10476,
+    "p95": 21871
+   },
+   "real": {
+    "n": 32,
+    "errors": 0,
+    "positives": 32,
+    "negatives": 0,
+    "topicRecall": 0.901,
+    "fullRecall": 0.813,
+    "fullHits": 26,
+    "extra": 0.66,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 2.19,
+    "p50": 24447,
+    "p95": 274371
+   },
+   "calibration": {
+    "n": 0,
+    "errors": 0,
+    "positives": 0,
+    "negatives": 0,
+    "topicRecall": 0,
+    "fullRecall": 0,
+    "fullHits": 0,
+    "extra": 0,
+    "negClean": null,
+    "negCleanCount": 0,
+    "negEmpty": null,
+    "avgSelected": 0,
+    "p50": null,
+    "p95": null
+   },
+   "all": {
+    "n": 62,
+    "errors": 0,
+    "positives": 54,
+    "negatives": 8,
+    "topicRecall": 0.877,
+    "fullRecall": 0.796,
+    "fullHits": 43,
+    "extra": 0.72,
+    "negClean": 0.125,
+    "negCleanCount": 1,
+    "negEmpty": 0.125,
+    "avgSelected": 2.19,
+    "p50": 14335,
+    "p95": 189960
+   }
+  }
+ },
+ "agreement": {
+  "current": {
+   "pairs": 62,
+   "same": 61,
+   "sameCode": 62,
+   "sameIndividual": 61,
+   "sameGlobal": 62
+  }
+ },
+ "laneDiff": {
+  "r4a_r1": {
+   "vs": "current_r1",
+   "pairs": 62,
+   "global": 32,
+   "code": 0,
+   "individual": 1,
+   "final": 33
+  },
+  "r4b-recal_r1": {
+   "vs": "current_r1",
+   "pairs": 62,
+   "global": 44,
+   "code": null,
+   "individual": null,
+   "final": 44
+  },
+  "r4b_r1": {
+   "vs": "current_r1",
+   "pairs": 62,
+   "global": 47,
+   "code": null,
+   "individual": null,
+   "final": 47
+  }
+ },
+ "latency": {
+  "current_r1": {
+   "total": {
+    "p50": 39388,
+    "p95": 116203,
+    "max": 247575
+   },
+   "global": {
+    "p50": 228,
+    "p95": 758,
+    "max": 912
+   },
+   "code": {
+    "p50": 33993,
+    "p95": 116177,
+    "max": 247553
+   },
+   "individual": {
+    "p50": 30602,
+    "p95": 71658,
+    "max": 101368
+   },
+   "errors": 0
+  },
+  "current_r2": {
+   "total": {
+    "p50": 47670,
+    "p95": 131234,
+    "max": 199042
+   },
+   "global": {
+    "p50": 223,
+    "p95": 686,
+    "max": 922
+   },
+   "code": {
+    "p50": 38719,
+    "p95": 131221,
+    "max": 199023
+   },
+   "individual": {
+    "p50": 43076,
+    "p95": 80891,
+    "max": 115045
+   },
+   "errors": 0
+  },
+  "r4a_r1": {
+   "total": {
+    "p50": 58814,
+    "p95": 174056,
+    "max": 270479
+   },
+   "global": {
+    "p50": 213,
+    "p95": 676,
+    "max": 859
+   },
+   "code": {
+    "p50": 53125,
+    "p95": 158865,
+    "max": 270034
+   },
+   "individual": {
+    "p50": 46510,
+    "p95": 87577,
+    "max": 260670
+   },
+   "errors": 0
+  },
+  "r4b-recal_r1": {
+   "total": {
+    "p50": 12764,
+    "p95": 271356,
+    "max": 418334
+   },
+   "global": {
+    "p50": 233,
+    "p95": 791,
+    "max": 905
+   },
+   "code": {
+    "p50": 5616,
+    "p95": 18235,
+    "max": 417860
+   },
+   "individual": {
+    "p50": 12453,
+    "p95": 220799,
+    "max": 414253
+   },
+   "errors": 0
+  },
+  "r4b_r1": {
+   "total": {
+    "p50": 14335,
+    "p95": 189960,
+    "max": 326530
+   },
+   "global": {
+    "p50": 238,
+    "p95": 830,
+    "max": 1973
+   },
+   "code": {
+    "p50": 6822,
+    "p95": 14268,
+    "max": 158950
+   },
+   "individual": {
+    "p50": 14311,
+    "p95": 189682,
+    "max": 326092
+   },
+   "errors": 0
+  }
+ },
+ "changed": {
+  "current_r2": [
+   {
+    "id": 135,
+    "set": "heldout",
+    "topics": [
+     [
+      "환경"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "환경 과학·공학 문제은행"
+    ],
+    "candidate": [
+     "환경 과학·공학 문제은행",
+     "웹 검색(덕덕고)"
+    ]
+   }
+  ],
+  "r4a_r1": [
+   {
+    "id": 75,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "경제·회계",
+     "재테크",
+     "미국 기업"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 76,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "재테크",
+      "미국 기업"
+     ]
+    ],
+    "allowed": [
+     "산업 뉴스"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "재테크·세금 생활 Q&A",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 77,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "경제·회계",
+     "재테크",
+     "미국 기업"
+    ],
+    "current": [
+     "미국 기업 산업 동향 기사",
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 79,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ]
+    ],
+    "allowed": [
+     "금융 시황",
+     "웹 검색",
+     "에너지"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "재테크·세금 생활 Q&A"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 81,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "판례",
+      "법률 용어",
+      "생활·노동"
+     ],
+     [
+      "의학",
+      "생활 건강"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "의학 문제은행",
+     "생활 건강 상담 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)",
+     "미국 기업 산업 동향 기사",
+     "생활·노동 법률 상담 Q&A"
+    ],
+    "candidate": [
+     "의학 문제은행",
+     "CVE 취약점과 영향 정보",
+     "판례·법령 질의응답",
+     "웹 검색(덕덕고)",
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "생활·노동 법률 상담 Q&A"
+    ]
+   },
+   {
+    "id": 83,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 84,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스",
+      "미국 기업"
+     ],
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "미국 기업 산업 동향 기사",
+     "금융 시황 리포트(합성)",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 86,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ],
+     [
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)",
+     "판례·법령 질의응답"
+    ]
+   },
+   {
+    "id": 87,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "산업 뉴스(합성)",
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "판례·법령 질의응답",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 88,
+    "set": "real",
+    "topics": [
+     [
+      "법률 용어"
+     ]
+    ],
+    "allowed": [
+     "판례",
+     "생활·노동"
+    ],
+    "current": [
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)",
+     "재테크·세금 생활 Q&A"
+    ],
+    "candidate": [
+     "판례·법령 질의응답",
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)",
+     "재테크·세금 생활 Q&A"
+    ]
+   },
+   {
+    "id": 89,
+    "set": "real",
+    "topics": [
+     [
+      "PC"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "PC·스마트폰 사용법 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 90,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "금융 시황"
+     ],
+     [
+      "법률 용어"
+     ]
+    ],
+    "allowed": [
+     "판례",
+     "생활·노동"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "법률 용어 사전"
+    ],
+    "candidate": [
+     "판례·법령 질의응답",
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)",
+     "법률 용어 사전"
+    ]
+   },
+   {
+    "id": 94,
+    "set": "real",
+    "topics": [
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [
+     "웹 검색"
+    ],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)",
+     "산업 뉴스(합성)"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 95,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ],
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)",
+     "여행·여가 Q&A"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)",
+     "CVE 취약점과 영향 정보"
+    ]
+   },
+   {
+    "id": 101,
+    "set": "real",
+    "topics": [
+     [
+      "CVE"
+     ],
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "CVE 취약점과 영향 정보",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "PC·스마트폰 사용법 Q&A"
+    ],
+    "candidate": [
+     "CVE 취약점과 영향 정보",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "GPU Ark 그래픽카드 사양"
+    ]
+   },
+   {
+    "id": 102,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "AI 머신러닝 연구 논문 초록",
+     "판례·법령 질의응답",
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)",
+     "환경 과학·공학 문제은행"
+    ]
+   },
+   {
+    "id": 103,
+    "set": "real",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "농업·작물 문제은행"
+    ],
+    "candidate": [
+     "환경 과학·공학 문제은행",
+     "AI 머신러닝 연구 논문 초록",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "농업·작물 문제은행"
+    ]
+   },
+   {
+    "id": 108,
+    "set": "heldout",
+    "topics": [
+     [
+      "재테크"
+     ]
+    ],
+    "allowed": [
+     "경제·회계"
+    ],
+    "current": [
+     "재테크·세금 생활 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 112,
+    "set": "heldout",
+    "topics": [
+     [
+      "한국사",
+      "역사·문화"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "한국사 시험 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "한국사 시험 문제은행",
+     "역사·문화·언어 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 113,
+    "set": "heldout",
+    "topics": [
+     [
+      "심리"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "심리·상담 이론 문제은행",
+     "에너지 관리·발전 문제은행",
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "심리·상담 이론 문제은행",
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 114,
+    "set": "heldout",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "CVE 취약점과 영향 정보",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 117,
+    "set": "heldout",
+    "topics": [
+     [
+      "금융 시황",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 119,
+    "set": "heldout",
+    "topics": [
+     [
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "산업 뉴스(합성)",
+     "여행·여가 Q&A",
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "환경 과학·공학 문제은행",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 121,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [
+     "웹 검색"
+    ],
+    "current": [
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "GPU Ark 그래픽카드 사양",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 123,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "여행·여가 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "과학 원리 상식 Q&A",
+     "역사·문화·언어 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 124,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 125,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "CVE 취약점과 영향 정보",
+     "여행·여가 Q&A",
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 128,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [
+     "요리"
+    ],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 129,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활 건강",
+      "의학"
+     ],
+     [
+      "재테크"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "생활 건강 상담 Q&A",
+     "재테크·세금 생활 Q&A",
+     "의학 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활 건강 상담 Q&A",
+     "의학 문제은행",
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 130,
+    "set": "heldout",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ],
+     [
+      "PC"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "재테크·세금 생활 Q&A",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "PC·스마트폰 사용법 Q&A",
+     "여행·여가 Q&A",
+     "재테크·세금 생활 Q&A",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 132,
+    "set": "heldout",
+    "topics": [
+     [
+      "한국사",
+      "역사·문화"
+     ],
+     [
+      "심리"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "역사·문화·언어 상식 Q&A",
+     "심리·상담 이론 문제은행",
+     "한국사 시험 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "심리·상담 이론 문제은행",
+     "웹 검색(덕덕고)",
+     "한국사 시험 문제은행"
+    ]
+   },
+   {
+    "id": 135,
+    "set": "heldout",
+    "topics": [
+     [
+      "환경"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "환경 과학·공학 문제은행"
+    ],
+    "candidate": [
+     "환경 과학·공학 문제은행",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 136,
+    "set": "heldout",
+    "topics": [
+     [
+      "여행"
+     ],
+     [
+      "웹 검색",
+      "재테크",
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "여행·여가 Q&A",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   }
+  ],
+  "r4b-recal_r1": [
+   {
+    "id": 75,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "경제·회계",
+     "재테크",
+     "미국 기업"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 76,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "재테크",
+      "미국 기업"
+     ]
+    ],
+    "allowed": [
+     "산업 뉴스"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "재테크·세금 생활 Q&A",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "재테크·세금 생활 Q&A",
+     "법률 용어 사전",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 77,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "경제·회계",
+     "재테크",
+     "미국 기업"
+    ],
+    "current": [
+     "미국 기업 산업 동향 기사",
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 79,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ]
+    ],
+    "allowed": [
+     "금융 시황",
+     "웹 검색",
+     "에너지"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "재테크·세금 생활 Q&A"
+    ],
+    "candidate": [
+     "미국 기업 산업 동향 기사",
+     "법률 용어 사전",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 80,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "심리·상담 이론 문제은행"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "과학 원리 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 81,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "판례",
+      "법률 용어",
+      "생활·노동"
+     ],
+     [
+      "의학",
+      "생활 건강"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "의학 문제은행",
+     "생활 건강 상담 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)",
+     "미국 기업 산업 동향 기사",
+     "생활·노동 법률 상담 Q&A"
+    ],
+    "candidate": [
+     "의학 문제은행",
+     "산업 뉴스(합성)",
+     "판례·법령 질의응답",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 82,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [
+     "미국 기업"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 83,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 84,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스",
+      "미국 기업"
+     ],
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "법률 용어 사전",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 85,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ]
+    ],
+    "allowed": [
+     "미국 기업"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "법률 용어 사전",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 86,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ],
+     [
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 87,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "산업 뉴스(합성)",
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 88,
+    "set": "real",
+    "topics": [
+     [
+      "법률 용어"
+     ]
+    ],
+    "allowed": [
+     "판례",
+     "생활·노동"
+    ],
+    "current": [
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)",
+     "재테크·세금 생활 Q&A"
+    ],
+    "candidate": [
+     "판례·법령 질의응답",
+     "생활·노동 법률 상담 Q&A",
+     "경제·회계·금융 제도 문제은행",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 89,
+    "set": "real",
+    "topics": [
+     [
+      "PC"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "PC·스마트폰 사용법 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 90,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "금융 시황"
+     ],
+     [
+      "법률 용어"
+     ]
+    ],
+    "allowed": [
+     "판례",
+     "생활·노동"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "법률 용어 사전"
+    ],
+    "candidate": [
+     "법률 용어 사전",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 92,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ],
+     [
+      "GPU"
+     ],
+     [
+      "미국 기업",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)",
+     "AI 머신러닝 연구 논문 초록"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "AI 머신러닝 연구 논문 초록",
+     "CVE 취약점과 영향 정보",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 94,
+    "set": "real",
+    "topics": [
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [
+     "웹 검색"
+    ],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)",
+     "산업 뉴스(합성)"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "CVE 취약점과 영향 정보",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 95,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ],
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)",
+     "여행·여가 Q&A"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 100,
+    "set": "real",
+    "topics": [
+     [
+      "요리"
+     ]
+    ],
+    "allowed": [
+     "과학"
+    ],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "요리·제빵·식품 생활 Q&A",
+     "과학 원리 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 101,
+    "set": "real",
+    "topics": [
+     [
+      "CVE"
+     ],
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "CVE 취약점과 영향 정보",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "PC·스마트폰 사용법 Q&A"
+    ],
+    "candidate": [
+     "CVE 취약점과 영향 정보",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 102,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "AI 머신러닝 연구 논문 초록",
+     "판례·법령 질의응답",
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 103,
+    "set": "real",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "농업·작물 문제은행"
+    ],
+    "candidate": [
+     "AI 머신러닝 연구 논문 초록",
+     "농업·작물 문제은행",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 104,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "재테크",
+      "미국 기업"
+     ]
+    ],
+    "allowed": [
+     "산업 뉴스"
+    ],
+    "current": [
+     "재테크·세금 생활 Q&A",
+     "미국 기업 산업 동향 기사",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "재테크·세금 생활 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 107,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활 건강",
+      "의학"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "생활 건강 상담 Q&A",
+     "의학 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 108,
+    "set": "heldout",
+    "topics": [
+     [
+      "재테크"
+     ]
+    ],
+    "allowed": [
+     "경제·회계"
+    ],
+    "current": [
+     "재테크·세금 생활 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "재테크·세금 생활 Q&A",
+     "생활·노동 법률 상담 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 109,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활·노동"
+     ]
+    ],
+    "allowed": [
+     "부동산"
+    ],
+    "current": [
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활·노동 법률 상담 Q&A",
+     "부동산·공인중개 문제은행",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 110,
+    "set": "heldout",
+    "topics": [
+     [
+      "농업"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "농업·작물 문제은행",
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 112,
+    "set": "heldout",
+    "topics": [
+     [
+      "한국사",
+      "역사·문화"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "한국사 시험 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "역사·문화·언어 상식 Q&A",
+     "한국사 시험 문제은행",
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 113,
+    "set": "heldout",
+    "topics": [
+     [
+      "심리"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "심리·상담 이론 문제은행",
+     "에너지 관리·발전 문제은행",
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 116,
+    "set": "heldout",
+    "topics": [
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [
+     "웹 검색"
+    ],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "CVE 취약점과 영향 정보",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 117,
+    "set": "heldout",
+    "topics": [
+     [
+      "금융 시황",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 119,
+    "set": "heldout",
+    "topics": [
+     [
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "산업 뉴스(합성)",
+     "여행·여가 Q&A",
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 120,
+    "set": "heldout",
+    "topics": [
+     [
+      "육아"
+     ]
+    ],
+    "allowed": [
+     "생활 건강",
+     "요리"
+    ],
+    "current": [
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "육아·청소년 양육 Q&A",
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 122,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "역사·문화·언어 상식 Q&A",
+     "육아·청소년 양육 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "역사·문화·언어 상식 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 123,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "여행·여가 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 124,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "요리·제빵·식품 생활 Q&A",
+     "과학 원리 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 125,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 128,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [
+     "요리"
+    ],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 129,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활 건강",
+      "의학"
+     ],
+     [
+      "재테크"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "생활 건강 상담 Q&A",
+     "재테크·세금 생활 Q&A",
+     "의학 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "재테크·세금 생활 Q&A",
+     "육아·청소년 양육 Q&A",
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 130,
+    "set": "heldout",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ],
+     [
+      "PC"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "재테크·세금 생활 Q&A",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "PC·스마트폰 사용법 Q&A",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 132,
+    "set": "heldout",
+    "topics": [
+     [
+      "한국사",
+      "역사·문화"
+     ],
+     [
+      "심리"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "역사·문화·언어 상식 Q&A",
+     "심리·상담 이론 문제은행",
+     "한국사 시험 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "역사·문화·언어 상식 Q&A",
+     "한국사 시험 문제은행",
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 133,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활·노동"
+     ],
+     [
+      "부동산"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "생활·노동 법률 상담 Q&A",
+     "부동산·공인중개 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 135,
+    "set": "heldout",
+    "topics": [
+     [
+      "환경"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "환경 과학·공학 문제은행"
+    ],
+    "candidate": [
+     "환경 과학·공학 문제은행",
+     "농업·작물 문제은행"
+    ]
+   },
+   {
+    "id": 136,
+    "set": "heldout",
+    "topics": [
+     [
+      "여행"
+     ],
+     [
+      "웹 검색",
+      "재테크",
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "여행·여가 Q&A",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   }
+  ],
+  "r4b_r1": [
+   {
+    "id": 75,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "경제·회계",
+     "재테크",
+     "미국 기업"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "금융 시황 리포트(합성)",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 76,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "재테크",
+      "미국 기업"
+     ]
+    ],
+    "allowed": [
+     "산업 뉴스"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "재테크·세금 생활 Q&A",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "재테크·세금 생활 Q&A",
+     "법률 용어 사전",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 77,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "경제·회계",
+     "재테크",
+     "미국 기업"
+    ],
+    "current": [
+     "미국 기업 산업 동향 기사",
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 79,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ]
+    ],
+    "allowed": [
+     "금융 시황",
+     "웹 검색",
+     "에너지"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "재테크·세금 생활 Q&A"
+    ],
+    "candidate": [
+     "미국 기업 산업 동향 기사",
+     "법률 용어 사전",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 80,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "심리·상담 이론 문제은행"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "PC·스마트폰 사용법 Q&A",
+     "과학 원리 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 81,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "판례",
+      "법률 용어",
+      "생활·노동"
+     ],
+     [
+      "의학",
+      "생활 건강"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "의학 문제은행",
+     "생활 건강 상담 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)",
+     "미국 기업 산업 동향 기사",
+     "생활·노동 법률 상담 Q&A"
+    ],
+    "candidate": [
+     "의학 문제은행",
+     "생활 건강 상담 Q&A",
+     "산업 뉴스(합성)",
+     "판례·법령 질의응답",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 82,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [
+     "미국 기업"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 83,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 84,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스",
+      "미국 기업"
+     ],
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "법률 용어 사전",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 85,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ]
+    ],
+    "allowed": [
+     "미국 기업"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "법률 용어 사전",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 86,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황"
+     ],
+     [
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 87,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "산업 뉴스(합성)",
+     "금융 시황 리포트(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "여행·여가 Q&A",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 88,
+    "set": "real",
+    "topics": [
+     [
+      "법률 용어"
+     ]
+    ],
+    "allowed": [
+     "판례",
+     "생활·노동"
+    ],
+    "current": [
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)",
+     "재테크·세금 생활 Q&A"
+    ],
+    "candidate": [
+     "판례·법령 질의응답",
+     "생활·노동 법률 상담 Q&A",
+     "경제·회계·금융 제도 문제은행",
+     "법률 용어 사전",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 89,
+    "set": "real",
+    "topics": [
+     [
+      "PC"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "PC·스마트폰 사용법 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 90,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ],
+     [
+      "금융 시황"
+     ],
+     [
+      "법률 용어"
+     ]
+    ],
+    "allowed": [
+     "판례",
+     "생활·노동"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)",
+     "법률 용어 사전"
+    ],
+    "candidate": [
+     "법률 용어 사전",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 92,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ],
+     [
+      "GPU"
+     ],
+     [
+      "미국 기업",
+      "산업 뉴스",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)",
+     "AI 머신러닝 연구 논문 초록"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "AI 머신러닝 연구 논문 초록",
+     "CVE 취약점과 영향 정보",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 94,
+    "set": "real",
+    "topics": [
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [
+     "웹 검색"
+    ],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)",
+     "산업 뉴스(합성)"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "CVE 취약점과 영향 정보",
+     "산업 뉴스(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 95,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ],
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)",
+     "여행·여가 Q&A"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 100,
+    "set": "real",
+    "topics": [
+     [
+      "요리"
+     ]
+    ],
+    "allowed": [
+     "과학"
+    ],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "요리·제빵·식품 생활 Q&A",
+     "과학 원리 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 101,
+    "set": "real",
+    "topics": [
+     [
+      "CVE"
+     ],
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "CVE 취약점과 영향 정보",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "PC·스마트폰 사용법 Q&A"
+    ],
+    "candidate": [
+     "CVE 취약점과 영향 정보",
+     "과학 원리 상식 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 102,
+    "set": "real",
+    "topics": [
+     [
+      "AI 머신러닝"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "AI 머신러닝 연구 논문 초록",
+     "판례·법령 질의응답",
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "AI 머신러닝 연구 논문 초록",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 103,
+    "set": "real",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)",
+     "농업·작물 문제은행"
+    ],
+    "candidate": [
+     "AI 머신러닝 연구 논문 초록",
+     "농업·작물 문제은행",
+     "소프트웨어 개발 질의응답",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 104,
+    "set": "real",
+    "topics": [
+     [
+      "금융 시황",
+      "재테크",
+      "미국 기업"
+     ]
+    ],
+    "allowed": [
+     "산업 뉴스"
+    ],
+    "current": [
+     "재테크·세금 생활 Q&A",
+     "미국 기업 산업 동향 기사",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "재테크·세금 생활 Q&A",
+     "산업 뉴스(합성)",
+     "법률 용어 사전",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 105,
+    "set": "real",
+    "topics": [
+     [
+      "산업 뉴스"
+     ]
+    ],
+    "allowed": [
+     "금융 시황",
+     "웹 검색",
+     "에너지"
+    ],
+    "current": [
+     "산업 뉴스(합성)",
+     "미국 기업 산업 동향 기사",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "미국 기업 산업 동향 기사",
+     "산업 뉴스(합성)",
+     "법률 용어 사전",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 107,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활 건강",
+      "의학"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "생활 건강 상담 Q&A",
+     "의학 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 108,
+    "set": "heldout",
+    "topics": [
+     [
+      "재테크"
+     ]
+    ],
+    "allowed": [
+     "경제·회계"
+    ],
+    "current": [
+     "재테크·세금 생활 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "재테크·세금 생활 Q&A",
+     "생활·노동 법률 상담 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 109,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활·노동"
+     ]
+    ],
+    "allowed": [
+     "부동산"
+    ],
+    "current": [
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활·노동 법률 상담 Q&A",
+     "부동산·공인중개 문제은행",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 110,
+    "set": "heldout",
+    "topics": [
+     [
+      "농업"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "농업·작물 문제은행",
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 112,
+    "set": "heldout",
+    "topics": [
+     [
+      "한국사",
+      "역사·문화"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "한국사 시험 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "역사·문화·언어 상식 Q&A",
+     "한국사 시험 문제은행",
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 113,
+    "set": "heldout",
+    "topics": [
+     [
+      "심리"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "심리·상담 이론 문제은행",
+     "에너지 관리·발전 문제은행",
+     "농업·작물 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "AI 머신러닝 연구 논문 초록",
+     "육아·청소년 양육 Q&A",
+     "심리·상담 이론 문제은행",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 114,
+    "set": "heldout",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "PC·스마트폰 사용법 Q&A",
+     "생활·노동 법률 상담 Q&A",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 116,
+    "set": "heldout",
+    "topics": [
+     [
+      "GPU"
+     ]
+    ],
+    "allowed": [
+     "웹 검색"
+    ],
+    "current": [
+     "GPU Ark 그래픽카드 사양",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "GPU Ark 그래픽카드 사양",
+     "CVE 취약점과 영향 정보",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 117,
+    "set": "heldout",
+    "topics": [
+     [
+      "금융 시황",
+      "웹 검색"
+     ]
+    ],
+    "allowed": [
+     "재테크"
+    ],
+    "current": [
+     "금융 시황 리포트(합성)",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "금융 시황 리포트(합성)",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 119,
+    "set": "heldout",
+    "topics": [
+     [
+      "웹 검색"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "산업 뉴스(합성)",
+     "여행·여가 Q&A",
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "산업 뉴스(합성)",
+     "요리·제빵·식품 생활 Q&A",
+     "과학 원리 상식 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 120,
+    "set": "heldout",
+    "topics": [
+     [
+      "육아"
+     ]
+    ],
+    "allowed": [
+     "생활 건강",
+     "요리"
+    ],
+    "current": [
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "육아·청소년 양육 Q&A",
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 121,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [
+     "웹 검색"
+    ],
+    "current": [
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활 건강 상담 Q&A",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 123,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "여행·여가 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 124,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "요리·제빵·식품 생활 Q&A",
+     "과학 원리 상식 Q&A",
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 125,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "PC·스마트폰 사용법 Q&A",
+     "여행·여가 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "육아·청소년 양육 Q&A",
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 127,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [],
+    "current": [
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "생활 건강 상담 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 128,
+    "set": "heldout",
+    "topics": [],
+    "allowed": [
+     "요리"
+    ],
+    "current": [
+     "요리·제빵·식품 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "요리·제빵·식품 생활 Q&A",
+     "여행·여가 Q&A",
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 129,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활 건강",
+      "의학"
+     ],
+     [
+      "재테크"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "생활 건강 상담 Q&A",
+     "재테크·세금 생활 Q&A",
+     "의학 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "재테크·세금 생활 Q&A",
+     "육아·청소년 양육 Q&A",
+     "생활 건강 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 130,
+    "set": "heldout",
+    "topics": [
+     [
+      "소프트웨어 개발"
+     ],
+     [
+      "PC"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "PC·스마트폰 사용법 Q&A",
+     "재테크·세금 생활 Q&A",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "PC·스마트폰 사용법 Q&A",
+     "AI 머신러닝 연구 논문 초록",
+     "파이썬 공식 문서(크롤)",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 132,
+    "set": "heldout",
+    "topics": [
+     [
+      "한국사",
+      "역사·문화"
+     ],
+     [
+      "심리"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "역사·문화·언어 상식 Q&A",
+     "심리·상담 이론 문제은행",
+     "한국사 시험 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "역사·문화·언어 상식 Q&A",
+     "한국사 시험 문제은행",
+     "생활·노동 법률 상담 Q&A",
+     "육아·청소년 양육 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 133,
+    "set": "heldout",
+    "topics": [
+     [
+      "생활·노동"
+     ],
+     [
+      "부동산"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "생활·노동 법률 상담 Q&A",
+     "부동산·공인중개 문제은행",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "생활·노동 법률 상담 Q&A",
+     "웹 검색(덕덕고)"
+    ]
+   },
+   {
+    "id": 135,
+    "set": "heldout",
+    "topics": [
+     [
+      "환경"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "환경 과학·공학 문제은행"
+    ],
+    "candidate": [
+     "환경 과학·공학 문제은행",
+     "농업·작물 문제은행"
+    ]
+   },
+   {
+    "id": 136,
+    "set": "heldout",
+    "topics": [
+     [
+      "여행"
+     ],
+     [
+      "웹 검색",
+      "재테크",
+      "금융 시황"
+     ]
+    ],
+    "allowed": [],
+    "current": [
+     "여행·여가 Q&A",
+     "재테크·세금 생활 Q&A",
+     "웹 검색(덕덕고)"
+    ],
+    "candidate": [
+     "여행·여가 Q&A",
+     "금융 시황 리포트(합성)",
+     "웹 검색(덕덕고)"
+    ]
+   }
+  ]
+ },
+ "paired": {
+  "current_r2": {
+   "vs": "current_r1",
+   "pairs": 62,
+   "fullGained": [],
+   "fullLost": [],
+   "extraFewer": 0,
+   "extraMore": 1
+  },
+  "r4a_r1": {
+   "vs": "current_r1",
+   "pairs": 62,
+   "fullGained": [
+    84
+   ],
+   "fullLost": [
+    87,
+    95,
+    129
+   ],
+   "extraFewer": 6,
+   "extraMore": 10
+  },
+  "r4b-recal_r1": {
+   "vs": "current_r1",
+   "pairs": 62,
+   "fullGained": [
+    84,
+    120
+   ],
+   "fullLost": [
+    113,
+    132,
+    133
+   ],
+   "extraFewer": 16,
+   "extraMore": 14
+  },
+  "r4b_r1": {
+   "vs": "current_r1",
+   "pairs": 62,
+   "fullGained": [
+    84,
+    88,
+    120
+   ],
+   "fullLost": [
+    132,
+    133
+   ],
+   "extraFewer": 6,
+   "extraMore": 22
+  }
+ }
+}
