@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { baseDraft, metrics } from "../store/fake";
-import { applyProposal, compareMetrics, formatMetric, needsLlm, proposalPatch, verifyWorsened } from "./model";
+import { applyProposal, compareMetrics, formatMetric, needsLlm, noImprovement, proposalPatch, verifyWorsened } from "./model";
 
 test("제안 → 패치: note 만 있으면 null(라우터 설정 제안은 폼에 넣지 않는다)", () => {
   assert.equal(proposalPatch({ note: "그룹 분리 검토" }), null);
@@ -30,6 +30,16 @@ test("확인용에서 나빠진 지표만 경고한다(확인용 질의가 없�
   assert.deepEqual(verifyWorsened({ all: good, tune: bad, verify: good }, { all: good, tune: bad, verify: good }), []);
   const empty = metrics({ queries: 0 });
   assert.deepEqual(verifyWorsened({ all: good, tune: good, verify: empty }, { all: good, tune: good, verify: empty }), []);
+});
+
+test("개선 없음: 전 · 후가 모두 0 이거나 같으면 참, 조정용 · 확인용 중 하나라도 좋아지면 거짓", () => {
+  const zero = metrics({ queries: 3, positiveSelectRate: 0, unrelatedFalseRate: 0 });
+  assert.equal(noImprovement({ all: zero, tune: zero, verify: zero }, { all: zero, tune: zero, verify: zero }), true);
+  const better = metrics({ queries: 3, positiveSelectRate: 0.5, unrelatedFalseRate: 0 });
+  assert.equal(noImprovement({ all: zero, tune: zero, verify: zero }, { all: better, tune: better, verify: zero }), false);
+  assert.equal(noImprovement({ all: zero, tune: zero, verify: zero }, { all: zero, tune: zero, verify: better }), false);
+  const worse = metrics({ queries: 3, positiveSelectRate: 0, unrelatedFalseRate: 1 });
+  assert.equal(noImprovement({ all: zero, tune: zero, verify: zero }, { all: worse, tune: worse, verify: zero }), true, "나빠지기만 해도 개선은 없다");
 });
 
 test("지표 글", () => {

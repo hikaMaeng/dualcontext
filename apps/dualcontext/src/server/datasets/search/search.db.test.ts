@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { after, before } from "node:test";
 import type pg from "pg";
-import { datasetChunkingDefaults, datasetEmbeddingDefaults, type DatasetEmbedding } from "dualcontext_domain/common";
+import { datasetChunkingDefaults, datasetEmbeddingDefaults, type DatasetEmbedding, type DatasetMapping } from "dualcontext_domain/common";
 import { reduceMrl } from "../../collect/pgvector/index.js";
 import { saveDataset } from "../model/index.js";
 import { createBuildTable, createVectorIndex, insertChunks } from "../store/index.js";
@@ -26,10 +26,10 @@ let sequence = 0;
 const embedding = (over: Partial<DatasetEmbedding>): DatasetEmbedding => ({ ...datasetEmbeddingDefaults, model: "mock-4", dimensions: 4, mrlDimensions: null, queryPrefix: "query: ", ...over });
 
 /** 데이터셋 + 빌드 테이블을 만들고 행을 넣은 뒤 그 빌드를 활성으로 둔다(빌더 없이 검색만 시험). */
-async function datasetWith(rows: { docId: string; chunkIndex?: number; body: string; vector: number[]; title?: string; sourceId?: string }[], emb: DatasetEmbedding, index = true) {
+async function datasetWith(rows: { docId: string; chunkIndex?: number; body: string; vector: number[]; title?: string; sourceId?: string }[], emb: DatasetEmbedding, index = true, mapping: DatasetMapping | null = null) {
   sequence += 1;
   const dataset = await saveDataset(pool, null, { name: `search-${sequence}`, source: { kind: "upload", uploadId: "u", files: ["f"] }, mapping: null, chunking: datasetChunkingDefaults, embedding: emb });
-  const build = (await pool.query<{ id: number }>("insert into dataset_builds (dataset_id, status, snapshot) values ($1, 'ready', $2) returning id", [dataset.id, { embedding: emb }])).rows[0]!.id;
+  const build = (await pool.query<{ id: number }>("insert into dataset_builds (dataset_id, status, snapshot) values ($1, 'ready', $2) returning id", [dataset.id, { embedding: emb, mapping }])).rows[0]!.id;
   const table = `ds_u${dataset.id}_b${build}`;
   await createBuildTable(pool, table, emb.dimensions as number, emb.mrlDimensions);
   const chunks = rows.map((row) => ({
@@ -95,16 +95,24 @@ test("행 id 중복 제거 + 문서당 perDoc + 청크 전체(1,200자로 자르
 test("식별자 검색: 행 수 5,000 이하는 기본으로 켜고, 넘으면 기본으로 끄며 명시하면 켠다", { skip: skipWithoutDatabase }, async () => {
   const { model } = mockModel({ defaultModel: "mock-4", dims: { "mock-4": 4 } });
   const cveRow = { docId: "cve", body: "CVE-2024-21709 취약점 설명", vector: [0, 0, 1, 0], sourceId: "61" };
-  const small = await datasetWith([cveRow, { docId: "x", body: "다른 글", vector: [1, 0, 0, 0] }], embedding({}));
+  const idMapping: DatasetMapping = { title: "", body: "{q}", embedText: "", sourceId: "{id}" };
+  const small = await datasetWith([cveRow, { docId: "x", body: "다른 글", vector: [1, 0, 0, 0] }], embedding({}), true, idMapping);
   const query = "@v:1,0,0,0 CVE-2024-21709 은 무엇인가";
   const smallHits = await searchDataset({ pool, model }, small.datasetId, query, { topK: 3, minScore: 0.5 });
   assert.deepEqual(smallHits.hits.map((hit) => [hit.docId, hit.match ?? "vector"]), [["cve", "identifier"], ["x", "vector"]]);
-  // 「질문 61」 같은 번호 참조는 source_id 로 찾는다.
+  // 「질문 61」 같은 번호 참조는 source_id 로 찾는다(매핑에 원본 ID 열이 있을 때만).
   const ref = await searchDataset({ pool, model }, small.datasetId, "@v:1,0,0,0 질문 61 의 답", { topK: 1, minScore: 0.5 });
   assert.equal(ref.hits[0]!.docId, "cve");
+  // 원본 ID 매핑이 없으면(source_id = 행 번호 · 파일 경로) 번호 참조를 하지 않는다: 같은 행이 있어도 붙지 않는다.
+  const noIdColumn = await datasetWith([cveRow, { docId: "x", body: "다른 글", vector: [1, 0, 0, 0] }], embedding({}));
+  const noRef = await searchDataset({ pool, model }, noIdColumn.datasetId, "@v:1,0,0,0 질문 61 의 답", { topK: 1, minScore: 0.5 });
+  assert.deepEqual(noRef.hits.map((hit) => [hit.docId, hit.match ?? "vector"]), [["x", "vector"]]);
+  // 글자 식별자(CVE)는 번호 열과 무관하게 찾는다.
+  const noIdLiteral = await searchDataset({ pool, model }, noIdColumn.datasetId, query, { topK: 3, minScore: 0.5 });
+  assert.deepEqual(noIdLiteral.hits.map((hit) => [hit.docId, hit.match ?? "vector"]), [["cve", "identifier"], ["x", "vector"]]);
 
   const filler = Array.from({ length: 5001 }, (_, index) => ({ docId: `f${index}`, body: `채움 ${index}`, vector: [0, 1, 0, 0] }));
-  const large = await datasetWith([cveRow, ...filler], embedding({}));
+  const large = await datasetWith([cveRow, ...filler], embedding({}), true, idMapping);
   const off = await searchDataset({ pool, model }, large.datasetId, query, { topK: 3, minScore: 0.5 });
   assert.equal(off.hits.length, 0);
   const on = await searchDataset({ pool, model }, large.datasetId, query, { topK: 3, minScore: 0.5, identifierSearch: true });
@@ -215,4 +223,17 @@ test("기존 테이블 출처 검색: 행 하나를 문서 하나로 본다(doc_
   const result = await searchDataset({ pool, model }, dataset.id, "@v:1,0,0,0", { topK: 3, perDoc: 1 });
   assert.deepEqual(result.hits.map((hit) => [hit.docId, hit.chunkIndex, hit.sourceId, hit.title]), [["1", 0, "s1", "같은"], ["2", 0, "s2", "같은"], ["3", 0, "", "t3"]]);
   assert.equal(result.mrlDimensions, 2);
+  // 기존 테이블: 출처에 idColumn 을 선언하지 않으면 번호 참조를 하지 않는다(옛 경로가 idColumn 없을 때와 같다).
+  await pool.query("insert into ds_search_legacy (source_id, title, body, embedding, embedding_mrl) values ('61', '무관한 61번 행', 'w', '[0,1,0,0]', '[0,1]')");
+  const refQuery = "@v:1,0,0,0 질문 61 답이 뭐야";
+  const off = await searchDataset({ pool, model }, dataset.id, refQuery, { topK: 1, perDoc: 1 });
+  assert.deepEqual(off.hits.map((hit) => [hit.sourceId, hit.match ?? "vector"]), [["s1", "vector"]]);
+  // idColumn: true 로 선언하고 다시 빌드하면(스냅샷) 옛 idColumn 조사원처럼 source_id 로 찾는다.
+  const declared = (await pool.query<{ id: number }>("insert into dataset_builds (dataset_id, status, snapshot, table_name) values ($1, 'ready', $2, 'ds_search_legacy') returning id", [
+    dataset.id,
+    { embedding: dataset.embedding, source: { kind: "table", table: "ds_search_legacy", idColumn: true }, mapping: null }
+  ])).rows[0]!.id;
+  await pool.query("update datasets set active_build_id = $2 where id = $1", [dataset.id, declared]);
+  const on = await searchDataset({ pool, model }, dataset.id, refQuery, { topK: 1, perDoc: 1 });
+  assert.deepEqual(on.hits.map((hit) => [hit.sourceId, hit.match ?? "vector"]), [["61", "identifier"], ["s1", "vector"]]);
 });

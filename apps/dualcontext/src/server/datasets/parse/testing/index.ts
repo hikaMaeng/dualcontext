@@ -87,7 +87,8 @@ export function storedZip(entries: Record<string, string>): Uint8Array {
 const escapeXml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** 문단 목록으로 DOCX 를 만든다. style 을 주면 그 스타일(Heading1 · Heading2)을 단다. 표 하나를 넣을 수 있다. */
-export function docxFile(paragraphs: { text: string; style?: "Heading1" | "Heading2" }[], table?: string[][]): Uint8Array {
+/** coreTitle 을 주면 docProps/core.xml 의 dc:title 로 넣는다(문서 속성 제목). */
+export function docxFile(paragraphs: { text: string; style?: "Title" | "Heading1" | "Heading2" }[], table?: string[][], options: { coreTitle?: string } = {}): Uint8Array {
   const body = paragraphs
     .map((p) => `<w:p>${p.style ? `<w:pPr><w:pStyle w:val="${p.style}"/></w:pPr>` : ""}<w:r><w:t xml:space="preserve">${escapeXml(p.text)}</w:t></w:r></w:p>`)
     .join("");
@@ -102,8 +103,13 @@ export function docxFile(paragraphs: { text: string; style?: "Heading1" | "Headi
       '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
     "word/_rels/document.xml.rels":
       '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
-    "word/styles.xml": `<?xml version="1.0" encoding="UTF-8"?><w:styles ${ns}><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/></w:style></w:styles>`,
-    "word/document.xml": `<?xml version="1.0" encoding="UTF-8"?><w:document ${ns}><w:body>${body}${tableXml}</w:body></w:document>`
+    "word/styles.xml": `<?xml version="1.0" encoding="UTF-8"?><w:styles ${ns}><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/></w:style></w:styles>`,
+    "word/document.xml": `<?xml version="1.0" encoding="UTF-8"?><w:document ${ns}><w:body>${body}${tableXml}</w:body></w:document>`,
+    ...(options.coreTitle !== undefined
+      ? {
+          "docProps/core.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${escapeXml(options.coreTitle)}</dc:title></cp:coreProperties>`
+        }
+      : {})
   });
 }
 

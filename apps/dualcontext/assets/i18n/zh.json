@@ -1379,5 +1379,7 @@
   "datasets.upload.delete.button": "删除",
   "datasets.upload.kept.status": "已保存的数据集正在使用此文件，因此只从列表中移除，服务器上的文件保留。",
   "datasets.upload.delete_failed.alert": "无法删除文件。",
-  "researchers.routing.queries.new_text.label": "新查询"
+  "researchers.routing.queries.new_text.label": "新查询",
+  "researchers.routing.improve.none.status": "没有改进：调整集和验证集的指标都没有变好。",
+  "researchers.routing.improve.dataconflict.alert": "此建议排除了该研究员数据中出现的主题。应用前请对照数据检查描述。相关词"
 }

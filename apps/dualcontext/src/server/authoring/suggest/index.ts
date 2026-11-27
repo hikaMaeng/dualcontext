@@ -14,11 +14,11 @@ export type { DraftPorts } from "./draft/index.js";
 /** checkId 없이 improve 를 부르면 던진다(400). */
 export class SuggestRequestInvalid extends Error {}
 
-/** datasets 는 draft 모드에서 프로필을 새로 만들 때 쓴다(골격에 없던 인자: 프로필 출처가 데이터셋 표본을 읽는다). */
+/** datasets 는 프로필 · 표본을 읽을 때 쓴다(draft: 프로필 생성, improve: 데이터 표본. 프로필 출처가 데이터셋 표본을 읽는다). */
 export async function suggest(deps: Deps, checks: CheckRunner, request: SuggestRequest, datasets: DatasetContext, ports: DraftPorts = {}): Promise<SuggestResponse> {
   if (request.mode === "improve") {
     if (request.checkId === undefined) throw new SuggestRequestInvalid("improve needs checkId");
-    return { drafts: [], improvements: await suggestImprovements(deps, checks, request.checkId, request.draft, request.profile) };
+    return { drafts: [], improvements: await suggestImprovements(deps, checks, request.checkId, request.draft, request.profile, datasets, ports) };
   }
   return { drafts: await suggestDrafts(deps, datasets, request.draft, request.profile, ports), improvements: [] };
 }

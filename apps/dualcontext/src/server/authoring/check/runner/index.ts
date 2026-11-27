@@ -49,7 +49,8 @@ export const repeatsOf = (value: number | undefined) => Math.min(maxCheckRepeats
 
 /**
  * 시작 전 예상 호출 수(상한 근사). 임베딩 = 질의 벡터 + 캐시에 없는 후보 글(초안 포함) + R4 글 + 수집(질의마다 1, 벡터 조사원의 질의 임베딩).
- * 채팅 = LLM 단계 수 × 질의 × (반복 + 기준 1). 수집기의 질의 재작성 같은 부수 호출은 넣지 않는다.
+ * 채팅 = LLM 단계 수 × 질의 × (반복 + 기준 반복). 기준은 초안과 같은 반복 횟수로 판정하고, 초안 갈래가 저장된 상태와 라우팅상 같으면(plan.baseSame)
+ * 초안 판정을 그대로 써서 0 이다. 수집기의 질의 재작성 같은 부수 호출은 넣지 않는다.
  */
 export async function estimateCheck(deps: Deps, plan: CheckPlan, input: { queries: number; stages: Pick<RoutingCheckRequest, "stages">["stages"]; repeats: number; baseline: boolean; split: SplitConfig }): Promise<RoutingCheckEstimate> {
   const model = (await deps.model.settings()).embedding.model;
@@ -71,7 +72,7 @@ export async function estimateCheck(deps: Deps, plan: CheckPlan, input: { querie
   return {
     queries: input.queries,
     embeddingCalls: input.queries * (1 + splits) + uncached + r4Texts + collectCalls,
-    chatCalls: llm ? (llmSteps + llmParts * splits) * input.queries * (input.repeats + (input.baseline ? 1 : 0)) + (input.split.method === "llm" ? input.queries : 0) : 0
+    chatCalls: llm ? (llmSteps + llmParts * splits) * input.queries * (input.repeats + (input.baseline && !plan.baseSame ? input.repeats : 0)) + (input.split.method === "llm" ? input.queries : 0) : 0
   };
 }
 

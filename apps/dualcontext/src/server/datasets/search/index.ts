@@ -3,14 +3,14 @@
 // 질의 임베딩은 활성 빌드의 설정 스냅샷(모델 · 접두 · 차원)으로 만든다: 데이터셋 설정을 고쳐도 재빌드 전까지는 적재한 모델로 묻는다.
 // 기존 테이블 출처(옛 ds_* 테이블)는 doc_id · chunk_index 가 없어 행 하나를 문서 하나로 본다(doc_id = id, chunk_index = 0).
 import type pg from "pg";
-import { datasetSearchDefaults, type DatasetEmbedding, type DatasetResearcherConfig, type DatasetSearchHit, type DatasetSearchResponse } from "dualcontext_domain/common";
+import { datasetSearchDefaults, type DatasetEmbedding, type DatasetMapping, type DatasetResearcherConfig, type DatasetSource, type DatasetSearchHit, type DatasetSearchResponse } from "dualcontext_domain/common";
 import { raceAbort, throwIfAborted } from "../../collect/abort/index.js";
 import { extractIdentifiers, likePattern } from "../../collect/pgvector/identifiers.js";
 import { reduceMrl } from "../../collect/pgvector/index.js";
 import { datasetModel, embedQuery, resolvedModelName } from "../embedding/index.js";
 import { countRowsUpTo, isBuildTable } from "../store/index.js";
 import type { DatasetContext } from "../types.js";
-import { candidateCount, efSearchFor, identifierEnabled, maxLiteralHits, pickHits } from "./select.js";
+import { candidateCount, efSearchFor, identifierEnabled, maxLiteralHits, numberRefsEnabled, pickHits } from "./select.js";
 
 export type DatasetSearchOptions = Pick<DatasetResearcherConfig, "topK" | "perDoc" | "minScore" | "identifierSearch">;
 /** 검색은 DB 와 모델만 쓴다(허깅페이스 · 데이터 폴더는 필요 없다). 수집 경로가 전체 문맥 없이 부를 수 있게 좁힌다. */
@@ -18,17 +18,19 @@ export type SearchContext = Pick<DatasetContext, "pool" | "model">;
 
 export class DatasetNotReady extends Error {}
 
-type Target = { buildId: number; table: string; embedding: DatasetEmbedding };
+/** numberRefs: 번호 참조를 할지(select 의 numberRefsEnabled, 활성 빌드 스냅샷의 출처 · 매핑으로 정한다). */
+type Target = { buildId: number; table: string; embedding: DatasetEmbedding; numberRefs: boolean };
 
 /** 활성 빌드의 테이블과 설정 스냅샷. 활성 빌드 · 테이블이 없으면 DatasetNotReady. */
 async function activeTarget(pool: pg.Pool, datasetId: number): Promise<Target> {
-  const { rows } = await pool.query<{ id: number; table_name: string | null; embedding: DatasetEmbedding }>(
-    `select b.id, b.table_name, b.snapshot -> 'embedding' as embedding from datasets d join dataset_builds b on b.id = d.active_build_id where d.id = $1`,
+  const { rows } = await pool.query<{ id: number; table_name: string | null; embedding: DatasetEmbedding; source: DatasetSource | null; mapping: DatasetMapping | null }>(
+    `select b.id, b.table_name, b.snapshot -> 'embedding' as embedding, b.snapshot -> 'source' as source, b.snapshot -> 'mapping' as mapping
+       from datasets d join dataset_builds b on b.id = d.active_build_id where d.id = $1`,
     [datasetId]
   );
   const row = rows[0];
   if (!row || row.table_name === null) throw new DatasetNotReady(`dataset ${datasetId} has no active build`);
-  return { buildId: row.id, table: row.table_name, embedding: row.embedding };
+  return { buildId: row.id, table: row.table_name, embedding: row.embedding, numberRefs: numberRefsEnabled({ source: row.source, mapping: row.mapping }) };
 }
 
 /** 실행 하나 안에서 기억하는 질의 벡터 수. 넘으면 더 기억하지 않고 매번 임베딩한다(출발값). */
@@ -111,8 +113,11 @@ async function vectorCandidates(pool: pg.Pool, target: Target, vector: number[],
   }
 }
 
-/** 질의 속 식별자(CVE ID, 모델명, 「질문 61」)를 제목 · 본문 · 원본 ID 에서 문자열로 찾는다. 순차 스캔이라 큰 테이블은 기본으로 끈다. */
-async function identifierHits(pool: pg.Pool, table: string, query: string, signal?: AbortSignal): Promise<DatasetSearchHit[]> {
+/**
+ * 질의 속 식별자(CVE ID, 모델명)를 제목 · 본문에서, 번호 참조(「질문 61」)를 원본 ID 에서 문자열로 찾는다. 순차 스캔이라 큰 테이블은 기본으로 끈다.
+ * 번호 참조는 numberRefs(번호 열이 실제로 있음)일 때만: 행 번호 · HF 행 id 를 질의 속 번호와 맞추지 않는다.
+ */
+async function identifierHits(pool: pg.Pool, table: string, query: string, numberRefs: boolean, signal?: AbortSignal): Promise<DatasetSearchHit[]> {
   const { literals, refs } = extractIdentifiers(query);
   const select = `select * from (select ${columnsOf(table)} from "${table}") t`;
   const found: DatasetSearchHit[] = [];
@@ -121,7 +126,7 @@ async function identifierHits(pool: pg.Pool, table: string, query: string, signa
     const { rows } = await raceAbort(pool.query<Row>(`${select} where title ilike $1 or body ilike $1 order by id limit ${maxLiteralHits + 1}`, [likePattern(value)]), signal);
     if (rows.length <= maxLiteralHits) found.push(...rows.map((row) => toHit(row, "identifier")));
   }
-  for (const ref of refs) {
+  for (const ref of numberRefs ? refs : []) {
     throwIfAborted(signal);
     const { rows } = await raceAbort(pool.query<Row>(`${select} where source_id = $1 or source_id like $2 order by id limit 2`, [ref, `%/${ref}`]), signal);
     found.push(...rows.map((row) => toHit(row, "identifier")));
@@ -144,7 +149,7 @@ export async function searchDataset(ctx: SearchContext, datasetId: number, query
     options.identifierSearch === false
       ? false
       : identifierEnabled(options.identifierSearch, options.identifierSearch === true ? 0 : await raceAbort(countRowsUpTo(ctx.pool, target.table, datasetSearchDefaults.identifierRowThreshold), signal));
-  const exact = identifiers ? await identifierHits(ctx.pool, target.table, query, signal) : [];
+  const exact = identifiers ? await identifierHits(ctx.pool, target.table, query, target.numberRefs, signal) : [];
   return {
     hits: pickHits(exact, vectorHits, { topK, perDoc, minScore }),
     model: await resolvedModelName(ctx.model, target.embedding),

@@ -1379,5 +1379,7 @@
   "datasets.upload.delete.button": "حذف",
   "datasets.upload.kept.status": "يستخدم مجموعة بيانات محفوظة هذا الملف، لذا أُزيل من القائمة فقط وبقي على الخادم.",
   "datasets.upload.delete_failed.alert": "تعذّر حذف الملف.",
-  "researchers.routing.queries.new_text.label": "استعلام جديد"
+  "researchers.routing.queries.new_text.label": "استعلام جديد",
+  "researchers.routing.improve.none.status": "لا تحسن: لم يتحسن أي مقياس في مجموعتي الضبط والتحقق.",
+  "researchers.routing.improve.dataconflict.alert": "يستبعد هذا الاقتراح مواضيع تظهر في بيانات هذا الباحث. تحقق من الوصف مقابل البيانات قبل التطبيق. الكلمات"
 }

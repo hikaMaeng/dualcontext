@@ -1,0 +1,1095 @@
+{
+  "origin": "http://127.0.0.1:18092",
+  "out": [
+    {
+      "researcher": 2,
+      "query": "휴면예금",
+      "selected": true,
+      "embedding": 0.6785397993551884,
+      "http": {
+        "topScore": 0.8368,
+        "materials": 3
+      },
+      "old": {
+        "materials": 3,
+        "topScore": 0.8368
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "합병의 법률적 정의가 뭐야?",
+      "selected": true,
+      "embedding": 0.7774976572932242,
+      "http": {
+        "topScore": 0.8151,
+        "materials": 3
+      },
+      "old": {
+        "materials": 3,
+        "topScore": 0.8151
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "selected": true,
+      "embedding": 0.6317129878002176,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "RTX 4090 메모리 대역폭은?",
+      "selected": true,
+      "embedding": 0.5826137975098478,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "질문 61 답이 뭐야",
+      "selected": true,
+      "embedding": 0.5825569837784579,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "코스피가 오늘 하락한 원인",
+      "selected": true,
+      "embedding": 0.6288736996980768,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "아이 수면 습관 들이는 법",
+      "selected": true,
+      "embedding": 0.6078773156081542,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "selected": true,
+      "embedding": 0.5839087279362547,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 2,
+      "query": "Python asyncio gather 에서 예외 처리",
+      "selected": true,
+      "embedding": 0.6153240761825415,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "합병의 법률적 정의가 뭐야?",
+      "selected": true,
+      "embedding": 0.5790146510904579,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "selected": true,
+      "embedding": 0.8281567364879882,
+      "http": {
+        "topScore": 0.7868,
+        "materials": 3
+      },
+      "old": {
+        "materials": 3,
+        "topScore": 0.7868
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "RTX 4090 메모리 대역폭은?",
+      "selected": true,
+      "embedding": 0.5902791327772293,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "질문 61 답이 뭐야",
+      "selected": true,
+      "embedding": 0.5798860007180067,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "코스피가 오늘 하락한 원인",
+      "selected": true,
+      "embedding": 0.619978896416497,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "아이 수면 습관 들이는 법",
+      "selected": true,
+      "embedding": 0.6087737218596886,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "selected": true,
+      "embedding": 0.5797426030634819,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 11,
+      "query": "Python asyncio gather 에서 예외 처리",
+      "selected": true,
+      "embedding": 0.6735776610045123,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "일본 야스쿠니 신사의 신은 누구인가요? 아마테라스와 관련이 있나요?",
+      "selected": true,
+      "embedding": 0.6108317746218115,
+      "http": {
+        "topScore": 0.8878,
+        "materials": 1
+      },
+      "old": {
+        "materials": 1,
+        "topScore": 0.8878
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "합병의 법률적 정의가 뭐야?",
+      "selected": true,
+      "embedding": 0.6005979193358807,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "selected": true,
+      "embedding": 0.6450147272302493,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "RTX 4090 메모리 대역폭은?",
+      "selected": true,
+      "embedding": 0.5967104796147061,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "질문 61 답이 뭐야",
+      "selected": true,
+      "embedding": 0.6685411902430916,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "코스피가 오늘 하락한 원인",
+      "selected": true,
+      "embedding": 0.6735914816777352,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "아이 수면 습관 들이는 법",
+      "selected": true,
+      "embedding": 0.6813336789923835,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "selected": true,
+      "embedding": 0.5925140152698277,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 13,
+      "query": "Python asyncio gather 에서 예외 처리",
+      "selected": true,
+      "embedding": 0.5926906118026127,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "합병의 법률적 정의가 뭐야?",
+      "selected": true,
+      "embedding": 0.6024467337687254,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "selected": true,
+      "embedding": 0.6404234083726548,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "RTX 4090 메모리 대역폭은?",
+      "selected": true,
+      "embedding": 0.6138620396669641,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "질문 61 답이 뭐야",
+      "selected": true,
+      "embedding": 0.6674725723221638,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "코스피가 오늘 하락한 원인",
+      "selected": true,
+      "embedding": 0.6410136459041992,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "아이 수면 습관 들이는 법",
+      "selected": true,
+      "embedding": 0.6853284576073809,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "selected": true,
+      "embedding": 0.636525649792969,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    },
+    {
+      "researcher": 22,
+      "query": "Python asyncio gather 에서 예외 처리",
+      "selected": true,
+      "embedding": 0.6299375321528595,
+      "http": {
+        "topScore": null,
+        "materials": 0
+      },
+      "old": {
+        "materials": 0,
+        "topScore": null
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "R2 「휴면예금」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "휴면예금",
+        "selected": true,
+        "embedding": 0.6785397993551884,
+        "http": {
+          "topScore": 0.8368,
+          "materials": 3
+        },
+        "old": {
+          "materials": 3,
+          "topScore": 0.8368
+        }
+      }
+    },
+    {
+      "name": "R2 「합병의 법률적 정의가 뭐야?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "합병의 법률적 정의가 뭐야?",
+        "selected": true,
+        "embedding": 0.7774976572932242,
+        "http": {
+          "topScore": 0.8151,
+          "materials": 3
+        },
+        "old": {
+          "materials": 3,
+          "topScore": 0.8151
+        }
+      }
+    },
+    {
+      "name": "R2 「CVE-2021-44228 영향 받는 버전 알려줘」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+        "selected": true,
+        "embedding": 0.6317129878002176,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R2 「RTX 4090 메모리 대역폭은?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "RTX 4090 메모리 대역폭은?",
+        "selected": true,
+        "embedding": 0.5826137975098478,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R2 「질문 61 답이 뭐야」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "질문 61 답이 뭐야",
+        "selected": true,
+        "embedding": 0.5825569837784579,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R2 「코스피가 오늘 하락한 원인」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "코스피가 오늘 하락한 원인",
+        "selected": true,
+        "embedding": 0.6288736996980768,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R2 「아이 수면 습관 들이는 법」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "아이 수면 습관 들이는 법",
+        "selected": true,
+        "embedding": 0.6078773156081542,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R2 「전세 계약 갱신 청구권은 몇 번 쓸 수 있어?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+        "selected": true,
+        "embedding": 0.5839087279362547,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R2 「Python asyncio gather 에서 예외 처리」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 2,
+        "query": "Python asyncio gather 에서 예외 처리",
+        "selected": true,
+        "embedding": 0.6153240761825415,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R11 「합병의 법률적 정의가 뭐야?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "합병의 법률적 정의가 뭐야?",
+        "selected": true,
+        "embedding": 0.5790146510904579,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R11 「CVE-2021-44228 영향 받는 버전 알려줘」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+        "selected": true,
+        "embedding": 0.8281567364879882,
+        "http": {
+          "topScore": 0.7868,
+          "materials": 3
+        },
+        "old": {
+          "materials": 3,
+          "topScore": 0.7868
+        }
+      }
+    },
+    {
+      "name": "R11 「RTX 4090 메모리 대역폭은?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "RTX 4090 메모리 대역폭은?",
+        "selected": true,
+        "embedding": 0.5902791327772293,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R11 「질문 61 답이 뭐야」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "질문 61 답이 뭐야",
+        "selected": true,
+        "embedding": 0.5798860007180067,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R11 「코스피가 오늘 하락한 원인」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "코스피가 오늘 하락한 원인",
+        "selected": true,
+        "embedding": 0.619978896416497,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R11 「아이 수면 습관 들이는 법」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "아이 수면 습관 들이는 법",
+        "selected": true,
+        "embedding": 0.6087737218596886,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R11 「전세 계약 갱신 청구권은 몇 번 쓸 수 있어?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+        "selected": true,
+        "embedding": 0.5797426030634819,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R11 「Python asyncio gather 에서 예외 처리」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 11,
+        "query": "Python asyncio gather 에서 예외 처리",
+        "selected": true,
+        "embedding": 0.6735776610045123,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「일본 야스쿠니 신사의 신은 누구인가요? 아마테라스와 관」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "일본 야스쿠니 신사의 신은 누구인가요? 아마테라스와 관련이 있나요?",
+        "selected": true,
+        "embedding": 0.6108317746218115,
+        "http": {
+          "topScore": 0.8878,
+          "materials": 1
+        },
+        "old": {
+          "materials": 1,
+          "topScore": 0.8878
+        }
+      }
+    },
+    {
+      "name": "R13 「합병의 법률적 정의가 뭐야?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "합병의 법률적 정의가 뭐야?",
+        "selected": true,
+        "embedding": 0.6005979193358807,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「CVE-2021-44228 영향 받는 버전 알려줘」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+        "selected": true,
+        "embedding": 0.6450147272302493,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「RTX 4090 메모리 대역폭은?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "RTX 4090 메모리 대역폭은?",
+        "selected": true,
+        "embedding": 0.5967104796147061,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「질문 61 답이 뭐야」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "질문 61 답이 뭐야",
+        "selected": true,
+        "embedding": 0.6685411902430916,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「코스피가 오늘 하락한 원인」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "코스피가 오늘 하락한 원인",
+        "selected": true,
+        "embedding": 0.6735914816777352,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「아이 수면 습관 들이는 법」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "아이 수면 습관 들이는 법",
+        "selected": true,
+        "embedding": 0.6813336789923835,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「전세 계약 갱신 청구권은 몇 번 쓸 수 있어?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+        "selected": true,
+        "embedding": 0.5925140152698277,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R13 「Python asyncio gather 에서 예외 처리」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 13,
+        "query": "Python asyncio gather 에서 예외 처리",
+        "selected": true,
+        "embedding": 0.5926906118026127,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「합병의 법률적 정의가 뭐야?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "합병의 법률적 정의가 뭐야?",
+        "selected": true,
+        "embedding": 0.6024467337687254,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「CVE-2021-44228 영향 받는 버전 알려줘」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+        "selected": true,
+        "embedding": 0.6404234083726548,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「RTX 4090 메모리 대역폭은?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "RTX 4090 메모리 대역폭은?",
+        "selected": true,
+        "embedding": 0.6138620396669641,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「질문 61 답이 뭐야」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "질문 61 답이 뭐야",
+        "selected": true,
+        "embedding": 0.6674725723221638,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「코스피가 오늘 하락한 원인」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "코스피가 오늘 하락한 원인",
+        "selected": true,
+        "embedding": 0.6410136459041992,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「아이 수면 습관 들이는 법」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "아이 수면 습관 들이는 법",
+        "selected": true,
+        "embedding": 0.6853284576073809,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「전세 계약 갱신 청구권은 몇 번 쓸 수 있어?」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+        "selected": true,
+        "embedding": 0.636525649792969,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    },
+    {
+      "name": "R22 「Python asyncio gather 에서 예외 처리」 자료 수 · 최고 점수 = 옛 코드",
+      "ok": true,
+      "detail": {
+        "researcher": 22,
+        "query": "Python asyncio gather 에서 예외 처리",
+        "selected": true,
+        "embedding": 0.6299375321528595,
+        "http": {
+          "topScore": null,
+          "materials": 0
+        },
+        "old": {
+          "materials": 0,
+          "topScore": null
+        }
+      }
+    }
+  ]
+}

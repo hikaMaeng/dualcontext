@@ -1,0 +1,26 @@
+2|법률 용어 사전|{"topK": 3, "table": "ds_legal_terms", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+3|판례·법령 질의응답|{"topK": 3, "table": "ds_legal_cases", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+4|의학 문제은행|{"topK": 3, "table": "ds_medical_exam", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+5|산업 뉴스(합성)|{"topK": 3, "table": "ds_industry_news", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+6|금융 시황 리포트(합성)|{"topK": 3, "table": "ds_finance_reports", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+8|AI 머신러닝 연구 논문 초록|{"topK": 3, "table": "ds_ai_research", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+9|GPU Ark 그래픽카드 사양|{"topK": 3, "table": "ds_gpu_hardware", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+10|미국 기업 산업 동향 기사|{"topK": 3, "table": "ds_industry_tech", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+11|CVE 취약점과 영향 정보|{"topK": 3, "table": "ds_it_security", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+12|소프트웨어 개발 질의응답|{"topK": 3, "table": "ds_software_dev", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+13|역사·문화·언어 상식 Q&A|{"topK": 3, "table": "ds_culture_history", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+14|생활 건강 상담 Q&A|{"topK": 3, "table": "ds_health_life", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+15|농업·작물 문제은행|{"topK": 3, "table": "ds_kmmlu_agriculture", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+16|경제·회계·금융 제도 문제은행|{"topK": 3, "table": "ds_kmmlu_economics", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+17|에너지 관리·발전 문제은행|{"topK": 3, "table": "ds_kmmlu_energy", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+18|환경 과학·공학 문제은행|{"topK": 3, "table": "ds_kmmlu_environment", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+19|한국사 시험 문제은행|{"topK": 3, "table": "ds_kmmlu_korean_history", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+20|심리·상담 이론 문제은행|{"topK": 3, "table": "ds_kmmlu_psychology", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+21|부동산·공인중개 문제은행|{"topK": 3, "table": "ds_kmmlu_real_estate", "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+22|요리·제빵·식품 생활 Q&A|{"topK": 3, "table": "ds_life_cooking", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+23|생활·노동 법률 상담 Q&A|{"topK": 3, "table": "ds_life_law", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+24|재테크·세금 생활 Q&A|{"topK": 3, "table": "ds_money_basics", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+25|육아·청소년 양육 Q&A|{"topK": 3, "table": "ds_parenting_teen", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+26|PC·스마트폰 사용법 Q&A|{"topK": 3, "table": "ds_pc_howto", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+27|과학 원리 상식 Q&A|{"topK": 3, "table": "ds_science_general", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}
+28|여행·여가 Q&A|{"topK": 3, "table": "ds_travel_leisure", "idColumn": "source_id", "minScore": 0.76, "reducedDim": 256, "textColumn": "body", "titleColumn": "title", "vectorColumn": "embedding", "reducedColumn": "embedding_mrl"}

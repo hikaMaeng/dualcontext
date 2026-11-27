@@ -53,6 +53,14 @@ export function verifyWorsened(before: MetricsSet, after: MetricsSet): MetricKey
   return compareMetrics(before.verify, after.verify).filter((delta) => delta.change === "worse").map((delta) => delta.key);
 }
 
+/**
+ * 개선 없음: 조정용 · 확인용 어느 지표도 좋아지지 않았다(같음 · 비교 불가 · 나빠짐뿐). 전 · 후가 모두 0 이라 나빠짐이 잡히지 않는 경우도
+ * 화면이 「개선 없음」으로 말하게 한다.
+ */
+export function noImprovement(before: MetricsSet, after: MetricsSet): boolean {
+  return !(["tune", "verify"] as const).some((scope) => compareMetrics(before[scope], after[scope]).some((delta) => delta.change === "better"));
+}
+
 /** 지표 값을 글로(비율은 백분율, 빼앗긴 질의는 개수). */
 export function formatMetric(key: MetricKey, value: number | null): string {
   if (value === null) return "-";

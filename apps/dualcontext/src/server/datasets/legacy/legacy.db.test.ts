@@ -175,6 +175,35 @@ test("준비 상태: 데이터셋 조사원만 datasetReadiness 를 갖고, read
   assert.deepEqual((await excludeUnready(pool, researchers)).map((researcher) => researcher.id), [1, 2, 5]);
 });
 
+test("행 0개 기존 테이블: 등록은 하되 empty(라우팅 후보 제외), 나중에 행이 적재되면 재시작 · 재빌드 없이 ready", { skip: skipWithoutDatabase }, async () => {
+  await registerLegacyTables(pool);
+  const ids = await legacyDatasetIds(pool);
+  const emptyId = ids.get("ds_empty_news")!;
+  const empty = (await getDataset(pool, emptyId))!;
+  assert.equal(empty.readiness, "empty");
+  assert.notEqual(empty.activeBuildId, null);
+  assert.equal(empty.latestBuild?.counts.vectorsStored, 0);
+  const researchers: Researcher[] = [
+    { ...legacyResearcher(), id: 2, name: "행 있음", config: { datasetId: ids.get("ds_legal_terms"), topK: 3 } },
+    { ...legacyResearcher(), id: 3, name: "행 없음", config: { datasetId: emptyId, topK: 3 } },
+    { ...legacyResearcher(), id: 4, name: "옛 빈 테이블", config: { ...legacyResearcher().config, table: "ds_empty_news" } }
+  ];
+  assert.deepEqual((await withReadiness(pool, researchers)).map((researcher) => researcher.datasetReadiness), ["ready", "empty", undefined]);
+  // 옛 config.table 조사원은 행 수와 무관하게 이전과 같이 후보다(데이터셋 준비 상태를 보지 않는다).
+  assert.deepEqual((await excludeUnready(pool, researchers)).map((researcher) => researcher.id), [2, 4]);
+  // 옛 적재 스크립트처럼 테이블에 직접 행을 넣는다: 빌드 기록은 그대로(0)여도 다음 읽기부터 ready.
+  const vector = unit(Array.from({ length: dims }, (_, index) => index + 1));
+  await pool.query("insert into ds_empty_news (source_id, title, body, embedding, embedding_mrl) values ('n1', '뉴스', '본문', $1, $2)", [`[${vector.join(",")}]`, `[${reduceMrl(vector, mrl).join(",")}]`]);
+  try {
+    assert.equal((await getDataset(pool, emptyId))!.readiness, "ready");
+    assert.equal((await listDatasets(pool)).find((dataset) => dataset.id === emptyId)!.readiness, "ready");
+    assert.deepEqual((await excludeUnready(pool, researchers)).map((researcher) => researcher.id), [2, 3, 4]);
+  } finally {
+    await pool.query("delete from ds_empty_news");
+  }
+  assert.equal((await getDataset(pool, emptyId))!.readiness, "empty");
+});
+
 test("프리셋: 새 설치는 등록된 기존 테이블 데이터셋을 가리키고(옛 기준 0.72 유지), 데이터셋이 없으면 옛 설정 그대로", () => {
   const terms = researcherPresets.find((preset) => preset.config.table === "ds_legal_terms")!;
   assert.deepEqual(presetConfig(terms, new Map([["ds_legal_terms", 7]])), { datasetId: 7, topK: 3, minScore: 0.72 });

@@ -19,7 +19,7 @@ const source = z.discriminatedUnion("kind", [
     revision: z.string().trim().min(1).max(100).refine((value) => value !== "." && value !== "..", "revision must not be . or ..").optional()
   }),
   z.object({ kind: z.literal("folder"), path: relativePath, include: z.array(z.string().min(1)).default([]), exclude: z.array(z.string().min(1)).default([]) }),
-  z.object({ kind: z.literal("table"), table: identifier })
+  z.object({ kind: z.literal("table"), table: identifier, idColumn: z.boolean().optional() })
 ]);
 
 const mapping = z.object({ title: z.string(), body: z.string(), embedText: z.string(), sourceId: z.string() });

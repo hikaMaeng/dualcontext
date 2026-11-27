@@ -5,7 +5,7 @@ import { useModel } from "../kit/use-model";
 import { RSC as CARD } from "../resource";
 import { EvidenceList, Section, StatusLine } from "../section/index";
 import type { RoutingStore } from "../store/index";
-import { compareMetrics, formatMetric, proposalPatch, type DraftPatch, type MetricKey, type MetricsSet } from "./model";
+import { compareMetrics, formatMetric, noImprovement, proposalPatch, type DraftPatch, type MetricKey, type MetricsSet } from "./model";
 import { RSC } from "./resource";
 
 const diagnosisText: Record<ImprovementDiagnosis, RSC> = {
@@ -98,6 +98,11 @@ export function ImproveSection({ store, onApply, t }: { store: RoutingStore; onA
                 {suggestion.proposal.keywords !== undefined && <p className="font-mono text-muted">{suggestion.proposal.keywords.join(", ")}</p>}
                 {suggestion.proposal.routing && <p className="font-mono text-muted">{JSON.stringify(suggestion.proposal.routing)}</p>}
                 {suggestion.proposal.note && <p><span className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_NOTE_LABEL]}: </span>{suggestion.proposal.note}</p>}
+                {suggestion.dataConflict && (
+                  <p role="alert" data-testid="routing-improvement-data-conflict" data-terms={suggestion.dataConflict.terms.join(",")} className="text-danger">
+                    {t[RSC.RESEARCHERS_ROUTING_IMPROVE_DATACONFLICT_ALERT]}: {suggestion.dataConflict.terms.join(", ")}
+                  </p>
+                )}
                 <EvidenceList evidence={suggestion.evidence} testId="routing-improvement-evidence" t={t} />
                 {patch && (
                   <div className="flex flex-wrap items-center gap-2">
@@ -140,6 +145,9 @@ export function ImproveSection({ store, onApply, t }: { store: RoutingStore; onA
                   <>
                     <Compare before={measure.before} after={measure.after} testId="routing-improvement-compare" t={t} />
                     {measure.mode === "embedding" && <p className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_MEASURE_NOTE_MESSAGE]}</p>}
+                    {measure.status === "done" && noImprovement(measure.before, measure.after) && (
+                      <p role="status" data-testid="routing-improvement-none" className="font-semibold text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_NONE_STATUS]}</p>
+                    )}
                     {measure.worsened.length > 0 && (
                       <p role="alert" data-testid="routing-improvement-worsened" data-metrics={measure.worsened.join(",")} className="text-danger">
                         {t[RSC.RESEARCHERS_ROUTING_IMPROVE_WORSENED_ALERT]}: {measure.worsened.map((key) => t[metricText[key]]).join(", ")}

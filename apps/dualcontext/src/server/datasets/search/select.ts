@@ -1,6 +1,6 @@
 // 데이터셋 검색의 순수 규칙(담당 D): 후보 수 · ef_search · 식별자 검색 켜기 · 행 id 중복 제거 + 문서당 perDoc + minScore + topK.
 // 옛 테이블 조사원(collect/pgvector)은 제목으로 중복을 없애 같은 문서의 청크가 하나만 남았다. 여기서는 행 id 로 없애고 문서당 perDoc 개까지 둔다.
-import { datasetSearchDefaults, type DatasetSearchHit } from "dualcontext_domain/common";
+import { datasetSearchDefaults, type DatasetMapping, type DatasetSearchHit, type DatasetSource } from "dualcontext_domain/common";
 
 /** pgvector 의 hnsw.ef_search 최대값. */
 const maxEfSearch = 1000;
@@ -19,6 +19,18 @@ export const efSearchFor = (topK: number): number => Math.min(maxEfSearch, Math.
 
 /** 식별자 검색: 명시값이 있으면 그것, 없으면 행 수가 임계(5,000) 이하일 때만(순차 스캔이라). */
 export const identifierEnabled = (option: boolean | undefined, rows: number): boolean => option ?? rows <= datasetSearchDefaults.identifierRowThreshold;
+
+/**
+ * 번호 참조(「질문 61」 → source_id)를 할지. 옛 경로(collect/pgvector)처럼 번호 열이 실제로 있을 때만 한다:
+ * - 빌드 테이블: 매핑의 원본 ID(sourceId) 템플릿을 채운 표 출처만. 비우면 source_id 는 행 번호 · 파일 경로라 번호 열이 아니다.
+ * - 기존 테이블: 출처에 idColumn: true 를 선언한 경우만(옛 조사원의 idColumn 과 같다. 등록 때 기본은 꺼짐).
+ * 활성 빌드의 설정 스냅샷으로 판단한다(설정을 고쳐도 재빌드 전까지는 적재한 설정).
+ */
+export function numberRefsEnabled(snapshot: { source?: DatasetSource | null; mapping?: DatasetMapping | null } | null): boolean {
+  if (!snapshot) return false;
+  if (snapshot.source?.kind === "table") return snapshot.source.idColumn === true;
+  return (snapshot.mapping?.sourceId ?? "").trim() !== "";
+}
 
 type Hit = DatasetSearchHit;
 

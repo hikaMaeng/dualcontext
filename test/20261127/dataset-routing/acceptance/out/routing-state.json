@@ -1,0 +1,13 @@
+{
+  "router": 2,
+  "group": 2,
+  "groupName": "dsacc 그룹",
+  "ids": {
+    "법률 용어 사전 (dsacc)": 7,
+    "의학 문제은행 (dsacc)": 8,
+    "산업 뉴스 (dsacc)": 9,
+    "행사 게시판 자료": 10
+  },
+  "bad": 10,
+  "webDisabled": 6
+}

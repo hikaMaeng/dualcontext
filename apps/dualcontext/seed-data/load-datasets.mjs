@@ -287,9 +287,13 @@ async function admin(method, route, body) {
   return response.status === 204 ? null : response.json();
 }
 
-/** 「기존 테이블」 데이터셋을 테이블 이름으로 찾거나 만들고, 빌드(행 수 · 차원 기록)를 돌려 끝날 때까지 기다린다. 데이터셋 id 를 돌려준다. */
+/**
+ * 「기존 테이블」 데이터셋을 테이블 이름으로 찾거나 만들고, 빌드(행 수 · 차원 기록)를 돌려 끝날 때까지 기다린다. 데이터셋 id 를 돌려준다.
+ * 이 스크립트의 source_id 는 원본 데이터의 번호라서 idColumn: true(옛 조사원 설정의 idColumn: "source_id" 와 같다: 「질문 61」 번호 참조).
+ * 빌드가 끝나면 행 수가 기록되고 준비 상태가 ready 가 된다(행 0개 테이블은 empty 로 라우팅 후보에서 빠진다).
+ */
 async function registerDataset(spec) {
-  const source = { kind: "table", table: spec.table };
+  const source = { kind: "table", table: spec.table, idColumn: true };
   const embedding = { model: EMBED_MODEL, dimensions: null, mrlDimensions: null, documentPrefix: "", queryPrefix: "", inputLimit: null };
   let dataset = (await admin("GET", "/datasets")).find((item) => item.source.kind === "table" && item.source.table === spec.table);
   if (!dataset) {
@@ -302,8 +306,8 @@ async function registerDataset(spec) {
       embedding,
       license: spec.license
     });
-  } else if (dataset.embedding.model !== EMBED_MODEL) {
-    // 이 스크립트가 실제로 쓴 임베딩 모델을 기록한다(질의도 같은 모델로 해야 한다).
+  } else if (dataset.embedding.model !== EMBED_MODEL || dataset.source.idColumn !== true) {
+    // 이 스크립트가 실제로 쓴 임베딩 모델과 번호 열 선언을 기록한다(질의도 같은 모델로 해야 한다).
     const { name, description, mapping, chunking, limits, license } = dataset;
     dataset = await admin("PUT", `/datasets/${dataset.id}`, { name, description, source, mapping, chunking, embedding: { ...dataset.embedding, model: EMBED_MODEL }, limits, license });
   }

@@ -150,11 +150,11 @@ test("목록 갱신은 같은 id 를 바꾸고 이름 순을 지킨다", () => {
   assert.deepEqual(upsertDataset(list, { ...dataset, id: 1, name: "라" }).map((item) => item.id), [3, 2, 1]);
 });
 
-const build = (status: "queued" | "embedding" | "ready" | "failed" | "cancelled") => ({
+const build = (status: "queued" | "embedding" | "ready" | "failed" | "cancelled", vectorsStored = 3) => ({
   id: 9,
   datasetId: 4,
   status,
-  counts: { documentsRead: 0, chunksMade: 0, vectorsStored: 0, vectorsCopied: 0, documentsSkipped: 0 },
+  counts: { documentsRead: 0, chunksMade: 0, vectorsStored, vectorsCopied: 0, documentsSkipped: 0 },
   expectedDocuments: null,
   error: null,
   errorCode: null,
@@ -172,7 +172,14 @@ test("빌드 상태에 따른 화면 준비 상태: 활성 빌드가 있으면 �
   assert.equal(readinessAfter(dataset, build("ready")), "ready");
   assert.equal(readinessAfter(dataset, build("failed")), "failed");
   assert.equal(readinessAfter(dataset, build("cancelled")), "empty");
-  assert.equal(readinessAfter({ ...dataset, activeBuildId: 3 }, build("failed")), "ready");
+  assert.equal(readinessAfter({ ...dataset, activeBuildId: 3, readiness: "ready" }, build("failed")), "ready");
+});
+
+test("행 0개 빌드는 성공해도 empty(서버 readinessFrom 과 같은 규칙), 행 0개 활성 빌드만 있으면 재빌드 실패가 그대로 보인다", () => {
+  assert.equal(readinessAfter(dataset, build("ready", 0)), "empty");
+  assert.equal(readinessAfter({ ...dataset, activeBuildId: 3, readiness: "ready" }, build("ready", 0)), "empty");
+  assert.equal(readinessAfter({ ...dataset, activeBuildId: 3, readiness: "empty" }, build("failed")), "failed");
+  assert.equal(readinessAfter({ ...dataset, activeBuildId: 3, readiness: "empty" }, build("embedding")), "building");
 });
 
 test("목록에 빌드를 반영하면 그 데이터셋만 latestBuild · readiness 가 바뀐다", () => {

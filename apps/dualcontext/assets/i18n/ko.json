@@ -1379,5 +1379,7 @@
   "datasets.upload.delete.button": "삭제",
   "datasets.upload.kept.status": "저장된 데이터셋이 쓰는 파일이라 목록에서만 빼고 서버에는 남겼습니다.",
   "datasets.upload.delete_failed.alert": "파일을 지우지 못했습니다.",
-  "researchers.routing.queries.new_text.label": "새 질의"
+  "researchers.routing.queries.new_text.label": "새 질의",
+  "researchers.routing.improve.none.status": "개선 없음: 조정용 · 확인용 어느 지표도 좋아지지 않았습니다.",
+  "researchers.routing.improve.dataconflict.alert": "이 제안은 이 조사원의 데이터에 나오는 주제를 제외합니다. 적용하기 전에 설명이 데이터와 맞는지 확인하세요. 해당 낱말"
 }

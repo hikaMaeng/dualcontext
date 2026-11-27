@@ -10,7 +10,7 @@ import {
   type DatasetReadiness,
   type Researcher
 } from "dualcontext_domain/common";
-import { describeVectorTable, dropBuildTable } from "../store/index.js";
+import { describeVectorTable, dropBuildTable, hasEmbeddedRow } from "../store/index.js";
 
 /** 이름 중복(라우터가 409). */
 export class DatasetNameTaken extends Error {}
@@ -70,12 +70,34 @@ export function toBuild(row: BuildRow): DatasetBuild {
 export const buildColumns = `b.id, b.dataset_id, b.status, b.documents_read, b.chunks_made, b.vectors_stored, b.vectors_copied, b.documents_skipped,
   b.expected_documents, b.error, b.error_code, b.usage, b.snapshot, b.revision, b.table_name, b.created_at, b.started_at, b.finished_at`;
 
-/** 준비 상태: 활성 빌드가 있으면 ready(재빌드 중이어도), 없으면 열린 빌드 → building, 마지막 빌드 실패 → failed, 그 밖(빌드 없음 · 취소) → empty. */
-export function readinessFrom(activeBuildId: number | null, latestStatus: DatasetBuildStatus | null, hasOpenBuild: boolean): DatasetReadiness {
-  if (activeBuildId !== null) return "ready";
+/**
+ * 준비 상태: 행이 있는 활성 빌드가 있으면 ready(재빌드 중이어도). 활성 빌드가 없거나 행이 0개면 열린 빌드 → building,
+ * 마지막 빌드 실패 → failed, 그 밖(빌드 없음 · 취소 · 행 0개 활성 빌드) → empty.
+ * activeHasRows: 활성 빌드 없음 = null, 있으면 그 테이블에 임베딩된 행이 있는지(activeRows 가 정한다).
+ */
+export function readinessFrom(activeHasRows: boolean | null, latestStatus: DatasetBuildStatus | null, hasOpenBuild: boolean): DatasetReadiness {
+  if (activeHasRows === true) return "ready";
   if (hasOpenBuild) return "building";
   if (latestStatus === "failed") return "failed";
   return "empty";
+}
+
+/** 활성 빌드의 행 정보(질의 열 active_vectors · active_table). */
+type ActiveRow = { active_build_id: number | null; active_vectors: number | null; active_table: string | null };
+
+const activeColumns = `(select b.vectors_stored + b.vectors_copied from dataset_builds b where b.id = d.active_build_id) as active_vectors,
+         (select b.table_name from dataset_builds b where b.id = d.active_build_id) as active_table`;
+
+/**
+ * 활성 빌드에 행이 있는지. 빌드가 센 벡터 수가 0보다 크면 그대로 true(질의 없음).
+ * 0이면 테이블을 직접 본다(limit 1): 기존 테이블 출처는 등록 · 빌드 뒤에 옛 적재 스크립트가 행을 넣을 수 있어서,
+ * 재시작 · 재빌드 없이 다음 읽기부터 ready 가 된다. 빌드 테이블은 바뀌지 않으므로 같은 결과(0행)다. 테이블이 없거나 읽기 실패 → false.
+ */
+async function activeRows(pool: pg.Pool, row: ActiveRow): Promise<boolean | null> {
+  if (row.active_build_id === null) return null;
+  if (Number(row.active_vectors ?? 0) > 0) return true;
+  if (!row.active_table) return false;
+  return hasEmbeddedRow(pool, row.active_table).catch(() => false);
 }
 
 // 조사원이 데이터셋을 가리키는 조건(pgvector 타입의 config.datasetId). 숫자가 아닌 값은 참조로 보지 않는다.
@@ -85,6 +107,7 @@ const datasetSelect = `
   select d.*,
          (select row_to_json(x) from (select ${buildColumns} from dataset_builds b where b.dataset_id = d.id order by b.id desc limit 1) x) as latest,
          exists (select 1 from dataset_builds b where b.dataset_id = d.id and b.status not in ('ready', 'failed', 'cancelled')) as open_build,
+         ${activeColumns},
          coalesce((select json_agg(json_build_object('id', r.id, 'name', r.name) order by r.id) from researchers r
                     where ${referencing} and (r.config ->> 'datasetId')::numeric = d.id), '[]') as used_by
     from datasets d`;
@@ -106,9 +129,9 @@ type DatasetRow = {
   latest: (Omit<BuildRow, "created_at" | "started_at" | "finished_at"> & { created_at: string; started_at: string | null; finished_at: string | null }) | null;
   open_build: boolean;
   used_by: { id: number; name: string }[];
-};
+} & ActiveRow;
 
-function toDataset(row: DatasetRow): Dataset {
+async function toDataset(pool: pg.Pool, row: DatasetRow): Promise<Dataset> {
   // row_to_json 은 시각을 문자열로 준다: Date 로 되돌려 toBuild 를 같이 쓴다.
   const latest = row.latest
     ? toBuild({ ...row.latest, created_at: new Date(row.latest.created_at), started_at: row.latest.started_at ? new Date(row.latest.started_at) : null, finished_at: row.latest.finished_at ? new Date(row.latest.finished_at) : null })
@@ -125,7 +148,7 @@ function toDataset(row: DatasetRow): Dataset {
     license: row.license,
     activeBuildId: row.active_build_id,
     previousBuildId: row.previous_build_id,
-    readiness: readinessFrom(row.active_build_id, latest?.status ?? null, row.open_build),
+    readiness: readinessFrom(await activeRows(pool, row), latest?.status ?? null, row.open_build),
     latestBuild: latest,
     usedBy: row.used_by,
     createdAt: row.created_at.toISOString(),
@@ -135,13 +158,13 @@ function toDataset(row: DatasetRow): Dataset {
 
 export async function listDatasets(pool: pg.Pool): Promise<Dataset[]> {
   const { rows } = await pool.query<DatasetRow>(`${datasetSelect} order by d.id`);
-  return rows.map(toDataset);
+  return Promise.all(rows.map((row) => toDataset(pool, row)));
 }
 
 export async function getDataset(pool: pg.Pool, id: number): Promise<Dataset | null> {
   if (!Number.isInteger(id)) return null;
   const { rows } = await pool.query<DatasetRow>(`${datasetSelect} where d.id = $1`, [id]);
-  return rows[0] ? toDataset(rows[0]) : null;
+  return rows[0] ? toDataset(pool, rows[0]) : null;
 }
 
 /** 이름 중복은 오류(라우터가 409). 기존 테이블 출처는 차원을 DB 에서 읽어 embedding.dimensions 에 채운다. */
@@ -206,14 +229,14 @@ export async function readinessOf(pool: pg.Pool, datasetIds: number[]): Promise<
   const ids = [...new Set(datasetIds.filter(Number.isInteger))];
   const readiness = new Map<number, DatasetReadiness>();
   if (ids.length === 0) return readiness;
-  const { rows } = await pool.query<{ id: number; active_build_id: number | null; latest: DatasetBuildStatus | null; open_build: boolean }>(
-    `select d.id, d.active_build_id,
+  const { rows } = await pool.query<{ id: number; latest: DatasetBuildStatus | null; open_build: boolean } & ActiveRow>(
+    `select d.id, d.active_build_id, ${activeColumns},
             (select b.status from dataset_builds b where b.dataset_id = d.id order by b.id desc limit 1) as latest,
             exists (select 1 from dataset_builds b where b.dataset_id = d.id and b.status not in ('ready', 'failed', 'cancelled')) as open_build
        from datasets d where d.id = any($1::int[])`,
     [ids]
   );
-  for (const row of rows) readiness.set(row.id, readinessFrom(row.active_build_id, row.latest, row.open_build));
+  for (const row of rows) readiness.set(row.id, readinessFrom(await activeRows(pool, row), row.latest, row.open_build));
   return readiness;
 }
 
@@ -237,7 +260,7 @@ export async function withReadiness(pool: pg.Pool, researchers: Researcher[]): P
   });
 }
 
-/** 라우팅 후보: 데이터셋 조사원 중 ready 가 아닌 것(활성 빌드 없음)을 뺀다. 증강 경로(augment/base 의 listResearchers 포트)가 부른다. */
+/** 라우팅 후보: 데이터셋 조사원 중 ready 가 아닌 것(활성 빌드 없음 · 활성 빌드 행 0개)을 뺀다. 증강 경로(augment/base 의 listResearchers 포트)가 부른다. */
 export async function excludeUnready(pool: pg.Pool, researchers: Researcher[]): Promise<Researcher[]> {
   return (await withReadiness(pool, researchers)).filter((researcher) => researcher.datasetReadiness === undefined || researcher.datasetReadiness === "ready");
 }

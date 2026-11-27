@@ -27,8 +27,11 @@ export type HuggingFaceSource = {
 /** 폴더: 데이터 볼륨 안의 상대 경로(예: `workspace/<project>/docs`)와 포함 · 제외 glob(그 폴더 기준). */
 export type FolderSource = { kind: "folder"; path: string; include: string[]; exclude: string[] };
 
-/** 기존 테이블: 고정 컬럼 형태(id, source_id, title, body, embedding, embedding_mrl)의 테이블. 차원은 DB 에서 읽고 모델만 사용자가 선언한다. */
-export type TableSource = { kind: "table"; table: string };
+/**
+ * 기존 테이블: 고정 컬럼 형태(id, source_id, title, body, embedding, embedding_mrl)의 테이블. 차원은 DB 에서 읽고 모델만 사용자가 선언한다.
+ * idColumn: source_id 가 질의의 번호 참조(「질문 61」)로 찾을 만한 번호 열인지(옛 config.table 조사원의 idColumn 과 같은 뜻). 생략 = 아님(번호 참조를 하지 않는다).
+ */
+export type TableSource = { kind: "table"; table: string; idColumn?: boolean };
 
 export type DatasetSource = UploadSource | HuggingFaceSource | FolderSource | TableSource;
 export type DatasetSourceKind = DatasetSource["kind"];

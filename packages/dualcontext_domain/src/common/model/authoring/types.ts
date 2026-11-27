@@ -246,12 +246,16 @@ export type NeighborComparison = {
 export type DraftSuggestion = { description: string; keywords: string[]; routing?: ResearcherRoutingProfile; rationale: string; evidence: Evidence[] };
 
 export type ImprovementDiagnosis = "below-min-score" | "margin-or-topk" | "llm-rejected" | "false-select" | "no-material";
-/** 진단별 개선 제안. 라우터 설정 변경은 다른 조사원에 영향이 있어 note 로 제안만 한다. */
+/**
+ * 진단별 개선 제안. 라우터 설정 변경은 다른 조사원에 영향이 있어 note 로 제안만 한다.
+ * dataConflict: 제안의 제외 조건 · 제외 문장이 이 조사원의 데이터 표본에 여러 번 나오는 낱말을 담는다(데이터가 다루는 주제를 빼려는 제안). 화면이 경고한다.
+ */
 export type ImprovementSuggestion = {
   diagnosis: ImprovementDiagnosis;
   queries: string[];
   proposal: { description?: string; keywords?: string[]; routing?: ResearcherRoutingProfile; note?: string };
   evidence: Evidence[];
+  dataConflict?: { terms: string[] };
 };
 
 // ── 운영 통계(server/authoring/stats) ────────────────────────────

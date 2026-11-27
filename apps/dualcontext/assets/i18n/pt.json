@@ -1379,5 +1379,7 @@
   "datasets.upload.delete.button": "Excluir",
   "datasets.upload.kept.status": "Um conjunto de dados salvo usa este arquivo; ele saiu apenas da lista e continua no servidor.",
   "datasets.upload.delete_failed.alert": "Não foi possível excluir o arquivo.",
-  "researchers.routing.queries.new_text.label": "Nova consulta"
+  "researchers.routing.queries.new_text.label": "Nova consulta",
+  "researchers.routing.improve.none.status": "Sem melhoria: nenhuma métrica melhorou no conjunto de ajuste nem no de verificação.",
+  "researchers.routing.improve.dataconflict.alert": "Esta sugestão exclui temas que aparecem nos dados deste pesquisador. Confira a descrição com os dados antes de aplicar. Palavras"
 }

@@ -1,0 +1,5109 @@
+{
+  "origin": "http://127.0.0.1:18091",
+  "queries": [
+    "냉각수는 몇 운용시간마다 교체해야 해?",
+    "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+    "합병의 법률적 정의가 뭐야?",
+    "소멸시효는 무슨 뜻이야?",
+    "당뇨 환자의 첫 치료 선택은?",
+    "반도체 공급망 규제가 기업 투자에 미치는 영향",
+    "코스피가 오늘 하락한 원인",
+    "주말에 뭐 하고 놀까?"
+  ],
+  "previews": [
+    {
+      "query": "냉각수는 몇 운용시간마다 교체해야 해?",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 0,
+              "ms": 232
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 141190
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.591,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5896,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5881,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5755,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5702,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 341,
+          "output": 171,
+          "reasoning": 163,
+          "estimatedInput": 331,
+          "estimatedOutput": 167,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "냉각수는 몇 운용시간마다 교체해야 해?",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 0,
+              "ms": 176
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 92235
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.591,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5896,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5881,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5755,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5702,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 341,
+          "output": 302,
+          "reasoning": 294,
+          "estimatedInput": 331,
+          "estimatedOutput": 298,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "냉각수는 몇 운용시간마다 교체해야 해?",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 0,
+              "ms": 187
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 43713
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.591,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5896,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5881,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5755,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5702,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 341,
+          "output": 389,
+          "reasoning": 376,
+          "estimatedInput": 331,
+          "estimatedOutput": 385,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 0,
+              "ms": 215
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 45018
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.58,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.5766,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5692,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5492,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5242,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 347,
+          "output": 96,
+          "reasoning": 91,
+          "estimatedInput": 337,
+          "estimatedOutput": 92,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 0,
+              "ms": 207
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 59912
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.58,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.5766,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5692,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5492,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5242,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 347,
+          "output": 177,
+          "reasoning": 172,
+          "estimatedInput": 337,
+          "estimatedOutput": 173,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 0,
+              "ms": 205
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 57552
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.58,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.5766,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5692,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5492,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5242,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 347,
+          "output": 211,
+          "reasoning": 206,
+          "estimatedInput": 337,
+          "estimatedOutput": 207,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "합병의 법률적 정의가 뭐야?",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "법률 용어 사전",
+            "판례·법령 질의응답"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 166
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 2,
+              "ms": 35873
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "법률 용어 사전 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 21398
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "법률 용어 사전",
+          "score": 0.7775,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6398,
+          "selected": true
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.6167,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6027,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6017,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 54,
+          "reasoning": 47,
+          "estimatedInput": 329,
+          "estimatedOutput": 50,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 615,
+          "output": 78,
+          "reasoning": 68,
+          "estimatedInput": 605,
+          "estimatedOutput": 74,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "합병의 법률적 정의가 뭐야?",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "법률 용어 사전"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 136
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 1,
+              "ms": 54014
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "법률 용어 사전 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 7613
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "법률 용어 사전",
+          "score": 0.7775,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6398,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.6167,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6027,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6017,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 66,
+          "reasoning": 59,
+          "estimatedInput": 329,
+          "estimatedOutput": 62,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 615,
+          "output": 165,
+          "reasoning": 158,
+          "estimatedInput": 605,
+          "estimatedOutput": 161,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "합병의 법률적 정의가 뭐야?",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "법률 용어 사전",
+            "판례·법령 질의응답"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 171
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 2,
+              "ms": 7166
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "법률 용어 사전 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 7407
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "법률 용어 사전",
+          "score": 0.7775,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6398,
+          "selected": true
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.6167,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6027,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6017,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 615,
+          "output": 75,
+          "reasoning": 65,
+          "estimatedInput": 605,
+          "estimatedOutput": 71,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 66,
+          "reasoning": 59,
+          "estimatedInput": 329,
+          "estimatedOutput": 62,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "소멸시효는 무슨 뜻이야?",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "법률 용어 사전",
+            "판례·법령 질의응답"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 3,
+              "ms": 165
+            },
+            {
+              "type": "llm",
+              "input": 3,
+              "output": 2,
+              "ms": 38212
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "법률 용어 사전 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 9357
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "법률 용어 사전",
+          "score": 0.707,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6187,
+          "selected": true
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6066,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5942,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5832,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 98,
+          "reasoning": 91,
+          "estimatedInput": 329,
+          "estimatedOutput": 94,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 427,
+          "output": 414,
+          "reasoning": 401,
+          "estimatedInput": 417,
+          "estimatedOutput": 410,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "소멸시효는 무슨 뜻이야?",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "법률 용어 사전"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 3,
+              "ms": 144
+            },
+            {
+              "type": "llm",
+              "input": 3,
+              "output": 1,
+              "ms": 30007
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "법률 용어 사전 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 11387
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "법률 용어 사전",
+          "score": 0.707,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6187,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6066,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5942,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5832,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 93,
+          "reasoning": 86,
+          "estimatedInput": 329,
+          "estimatedOutput": 89,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 427,
+          "output": 358,
+          "reasoning": 348,
+          "estimatedInput": 417,
+          "estimatedOutput": 354,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "소멸시효는 무슨 뜻이야?",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "법률 용어 사전"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 3,
+              "ms": 168
+            },
+            {
+              "type": "llm",
+              "input": 3,
+              "output": 1,
+              "ms": 47794
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "법률 용어 사전 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 9742
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "법률 용어 사전",
+          "score": 0.707,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6187,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6066,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5942,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5832,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 93,
+          "reasoning": 86,
+          "estimatedInput": 329,
+          "estimatedOutput": 89,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 427,
+          "output": 663,
+          "reasoning": 653,
+          "estimatedInput": 417,
+          "estimatedOutput": 659,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "당뇨 환자의 첫 치료 선택은?",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "의학 문제은행"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 1,
+              "ms": 135
+            },
+            {
+              "type": "llm",
+              "input": 1,
+              "output": 1,
+              "ms": 11787
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "의학 문제은행 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 8573
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.6997,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5894,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5848,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5545,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5531,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 110,
+          "reasoning": 101,
+          "estimatedInput": 329,
+          "estimatedOutput": 106,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 247,
+          "output": 168,
+          "reasoning": 161,
+          "estimatedInput": 237,
+          "estimatedOutput": 164,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "당뇨 환자의 첫 치료 선택은?",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "의학 문제은행"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 1,
+              "ms": 191
+            },
+            {
+              "type": "llm",
+              "input": 1,
+              "output": 1,
+              "ms": 9653
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "의학 문제은행 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 8259
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.6997,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5894,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5848,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5545,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5531,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 110,
+          "reasoning": 101,
+          "estimatedInput": 329,
+          "estimatedOutput": 106,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 247,
+          "output": 128,
+          "reasoning": 119,
+          "estimatedInput": 237,
+          "estimatedOutput": 124,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "당뇨 환자의 첫 치료 선택은?",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "의학 문제은행"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 1,
+              "ms": 166
+            },
+            {
+              "type": "llm",
+              "input": 1,
+              "output": 1,
+              "ms": 7328
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "의학 문제은행 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 8037
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.6997,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.5894,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.5848,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.5545,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.5531,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 247,
+          "output": 93,
+          "reasoning": 86,
+          "estimatedInput": 237,
+          "estimatedOutput": 89,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 339,
+          "output": 110,
+          "reasoning": 101,
+          "estimatedInput": 329,
+          "estimatedOutput": 106,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "산업 뉴스(합성)"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 190
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 1,
+              "ms": 145545
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "산업 뉴스 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 7117
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.8036,
+          "selected": true
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6705,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6466,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6216,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6008,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 340,
+          "output": 85,
+          "reasoning": 78,
+          "estimatedInput": 330,
+          "estimatedOutput": 81,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 616,
+          "output": 859,
+          "reasoning": 848,
+          "estimatedInput": 606,
+          "estimatedOutput": 855,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "산업 뉴스(합성)",
+            "금융 시황 리포트(합성)"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 214
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 2,
+              "ms": 64581
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "산업 뉴스 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 9359
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.8036,
+          "selected": true
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6705,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6466,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6216,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6008,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 340,
+          "output": 90,
+          "reasoning": 83,
+          "estimatedInput": 330,
+          "estimatedOutput": 86,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 616,
+          "output": 398,
+          "reasoning": 386,
+          "estimatedInput": 606,
+          "estimatedOutput": 394,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "산업 뉴스(합성)",
+            "금융 시황 리포트(합성)"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 167
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 2,
+              "ms": 43730
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [
+            "산업 뉴스 (dsacc)"
+          ],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 1,
+              "ms": 27843
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.8036,
+          "selected": true
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6705,
+          "selected": true
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6466,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6216,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6008,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 340,
+          "output": 86,
+          "reasoning": 79,
+          "estimatedInput": 330,
+          "estimatedOutput": 82,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 616,
+          "output": 407,
+          "reasoning": 395,
+          "estimatedInput": 606,
+          "estimatedOutput": 403,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "코스피가 오늘 하락한 원인",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "금융 시황 리포트(합성)"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 144
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 1,
+              "ms": 37873
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 44238
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.7337,
+          "selected": true
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.7066,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6455,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6378,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6289,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 613,
+          "output": 64,
+          "reasoning": 57,
+          "estimatedInput": 603,
+          "estimatedOutput": 60,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 337,
+          "output": 97,
+          "reasoning": 92,
+          "estimatedInput": 327,
+          "estimatedOutput": 93,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "코스피가 오늘 하락한 원인",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "금융 시황 리포트(합성)"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 157
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 1,
+              "ms": 6199
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 142199
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.7337,
+          "selected": true
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.7066,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6455,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6378,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6289,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 613,
+          "output": 64,
+          "reasoning": 57,
+          "estimatedInput": 603,
+          "estimatedOutput": 60,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 337,
+          "output": 428,
+          "reasoning": 420,
+          "estimatedInput": 327,
+          "estimatedOutput": 424,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "코스피가 오늘 하락한 원인",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [
+            "금융 시황 리포트(합성)"
+          ],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 147
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 1,
+              "ms": 3919
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 16898
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.7337,
+          "selected": true
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.7066,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6455,
+          "selected": false
+        },
+        {
+          "name": "의학 문제은행",
+          "score": 0.6378,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6289,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 613,
+          "output": 64,
+          "reasoning": 57,
+          "estimatedInput": 603,
+          "estimatedOutput": 60,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 337,
+          "output": 465,
+          "reasoning": 457,
+          "estimatedInput": 327,
+          "estimatedOutput": 461,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "주말에 뭐 하고 놀까?",
+      "i": 0,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 133
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 0,
+              "ms": 10456
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 14389
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.66,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6513,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6495,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.6297,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6048,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 613,
+          "output": 77,
+          "reasoning": 72,
+          "estimatedInput": 603,
+          "estimatedOutput": 73,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 337,
+          "output": 190,
+          "reasoning": 185,
+          "estimatedInput": 327,
+          "estimatedOutput": 186,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "주말에 뭐 하고 놀까?",
+      "i": 1,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 132
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 0,
+              "ms": 4526
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 5480
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.66,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6513,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6495,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.6297,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6048,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 613,
+          "output": 77,
+          "reasoning": 72,
+          "estimatedInput": 603,
+          "estimatedOutput": 73,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 337,
+          "output": 102,
+          "reasoning": 97,
+          "estimatedInput": 327,
+          "estimatedOutput": 98,
+          "source": "server"
+        }
+      ]
+    },
+    {
+      "query": "주말에 뭐 하고 놀까?",
+      "i": 2,
+      "status": 200,
+      "groups": [
+        {
+          "group": "전역",
+          "mode": "embedding>llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "embedding",
+              "input": 5,
+              "output": 5,
+              "ms": 128
+            },
+            {
+              "type": "llm",
+              "input": 5,
+              "output": 0,
+              "ms": 3251
+            }
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "mode": "llm",
+          "selected": [],
+          "steps": [
+            {
+              "type": "llm",
+              "input": 4,
+              "output": 0,
+              "ms": 4550
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "의학 문제은행",
+          "score": 0.66,
+          "selected": false
+        },
+        {
+          "name": "판례·법령 질의응답",
+          "score": 0.6513,
+          "selected": false
+        },
+        {
+          "name": "금융 시황 리포트(합성)",
+          "score": 0.6495,
+          "selected": false
+        },
+        {
+          "name": "산업 뉴스(합성)",
+          "score": 0.6297,
+          "selected": false
+        },
+        {
+          "name": "법률 용어 사전",
+          "score": 0.6048,
+          "selected": false
+        }
+      ],
+      "chat": [
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "전역",
+          "input": 613,
+          "output": 52,
+          "reasoning": 47,
+          "estimatedInput": 603,
+          "estimatedOutput": 48,
+          "source": "server"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 337,
+          "output": 87,
+          "reasoning": 82,
+          "estimatedInput": 327,
+          "estimatedOutput": 83,
+          "source": "server"
+        }
+      ]
+    }
+  ],
+  "report": [
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "냉각수는 몇 운용시간마다 교체해야 해?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "",
+          "",
+          ""
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "",
+          "",
+          ""
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "법률 용어 사전 (dsacc)"
+        ],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)"
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "법률 용어 사전 (dsacc)"
+      ],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "소멸시효는 무슨 뜻이야?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "법률 용어 사전 (dsacc)"
+        ],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)"
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "법률 용어 사전 (dsacc)"
+      ],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "당뇨 환자의 첫 치료 선택은?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "의학 문제은행 (dsacc)"
+        ],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "의학 문제은행 (dsacc)",
+          "의학 문제은행 (dsacc)",
+          "의학 문제은행 (dsacc)"
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "의학 문제은행 (dsacc)"
+      ],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "산업 뉴스 (dsacc)"
+        ],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "산업 뉴스 (dsacc)",
+          "산업 뉴스 (dsacc)",
+          "산업 뉴스 (dsacc)"
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "산업 뉴스 (dsacc)"
+      ],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "코스피가 오늘 하락한 원인",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "산업 뉴스 (dsacc)"
+        ],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "",
+          "",
+          ""
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "산업 뉴스 (dsacc)"
+      ],
+      "checkSetMatches": 0
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "query": "주말에 뭐 하고 놀까?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [],
+        "embedding": null
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "",
+          "",
+          ""
+        ],
+        "score": null
+      },
+      "targetAgrees": true,
+      "checkSet": [],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "checkId": 1,
+      "status": "done",
+      "estimate": {
+        "queries": 8,
+        "embeddingCalls": 12,
+        "chatCalls": 24
+      },
+      "chatRequests": 24,
+      "chatInputTokens": [
+        337,
+        339,
+        340,
+        341,
+        347
+      ],
+      "snapshotRouter": {
+        "id": 2,
+        "name": "dsacc LLM 라우터",
+        "stage": {
+          "steps": [
+            {
+              "topK": 2,
+              "type": "llm",
+              "parts": false,
+              "prompt": "너는 질의에 답할 자료를 어느 조사원(자료 출처)에서 찾을지 고르는 라우터다.\n\n질의: {{query}}\n\n후보 조사원:\n{{candidates}}\n\n규칙:\n- 질의에 답하는 데 실제로 쓸 자료가 있을 것 같은 조사원만 최대 {{topK}}개 고른다.\n- 질의가 여러 분야를 함께 물으면 각 분야의 조사원을 고른다.\n- 이름이 비슷해도 질의의 주제와 무관하면 고르지 않는다. 어느 조사원의 자료로도 답할 수 없는 질의(일상 잡담, 후보 분야 밖의 주제)에는 [] 로 답한다.\n\n후보의 id 만 JSON 배열로 답하라. 예: [3, 1] 또는 [].",
+              "onError": "none",
+              "allowNone": true,
+              "showScores": false
+            }
+          ]
+        }
+      },
+      "compared": [
+        "법률 용어 사전 (dsacc)",
+        "의학 문제은행 (dsacc)",
+        "산업 뉴스 (dsacc)"
+      ]
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "냉각수는 몇 운용시간마다 교체해야 해?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [],
+        "embedding": {
+          "score": 0.5895622915371339,
+          "passed": false,
+          "reason": "below-min-score"
+        }
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "",
+          "",
+          ""
+        ],
+        "score": 0.5896
+      },
+      "targetAgrees": true,
+      "checkSet": [],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [],
+        "embedding": {
+          "score": 0.5242033061444431,
+          "passed": false,
+          "reason": "below-min-score"
+        }
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "",
+          "",
+          ""
+        ],
+        "score": 0.5242
+      },
+      "targetAgrees": true,
+      "checkSet": [],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "check": {
+        "selected": true,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 3
+        },
+        "others": [],
+        "embedding": {
+          "score": 0.7774976572932242,
+          "passed": true,
+          "reason": null
+        }
+      },
+      "preview": {
+        "hits": 3,
+        "runs": 3,
+        "majority": true,
+        "sets": [
+          "법률 용어 사전,판례·법령 질의응답",
+          "법률 용어 사전",
+          "법률 용어 사전,판례·법령 질의응답"
+        ],
+        "score": 0.7775
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "법률 용어 사전"
+      ],
+      "checkSetMatches": 1
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "소멸시효는 무슨 뜻이야?",
+      "check": {
+        "selected": true,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 3
+        },
+        "others": [],
+        "embedding": {
+          "score": 0.7069584429219398,
+          "passed": true,
+          "reason": null
+        }
+      },
+      "preview": {
+        "hits": 3,
+        "runs": 3,
+        "majority": true,
+        "sets": [
+          "법률 용어 사전,판례·법령 질의응답",
+          "법률 용어 사전",
+          "법률 용어 사전"
+        ],
+        "score": 0.707
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "법률 용어 사전"
+      ],
+      "checkSetMatches": 2
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "당뇨 환자의 첫 치료 선택은?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "의학 문제은행"
+        ],
+        "embedding": {
+          "score": 0.553121883205197,
+          "passed": false,
+          "reason": "below-min-score"
+        }
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "의학 문제은행",
+          "의학 문제은행",
+          "의학 문제은행"
+        ],
+        "score": 0.5531
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "의학 문제은행"
+      ],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "산업 뉴스(합성)"
+        ],
+        "embedding": {
+          "score": 0.6216278820140173,
+          "passed": true,
+          "reason": null
+        }
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "산업 뉴스(합성)",
+          "금융 시황 리포트(합성),산업 뉴스(합성)",
+          "금융 시황 리포트(합성),산업 뉴스(합성)"
+        ],
+        "score": 0.6216
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "산업 뉴스(합성)"
+      ],
+      "checkSetMatches": 1
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "코스피가 오늘 하락한 원인",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [
+          "금융 시황 리포트(합성)"
+        ],
+        "embedding": {
+          "score": 0.6288736996980768,
+          "passed": true,
+          "reason": null
+        }
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "금융 시황 리포트(합성)",
+          "금융 시황 리포트(합성)",
+          "금융 시황 리포트(합성)"
+        ],
+        "score": 0.6289
+      },
+      "targetAgrees": true,
+      "checkSet": [
+        "금융 시황 리포트(합성)"
+      ],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "query": "주말에 뭐 하고 놀까?",
+      "check": {
+        "selected": false,
+        "llm": {
+          "runs": 3,
+          "split": false,
+          "selected": 0
+        },
+        "others": [],
+        "embedding": {
+          "score": 0.6048200539181191,
+          "passed": true,
+          "reason": null
+        }
+      },
+      "preview": {
+        "hits": 0,
+        "runs": 3,
+        "majority": false,
+        "sets": [
+          "",
+          "",
+          ""
+        ],
+        "score": 0.6048
+      },
+      "targetAgrees": true,
+      "checkSet": [],
+      "checkSetMatches": 3
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "checkId": 2,
+      "status": "done",
+      "estimate": {
+        "queries": 8,
+        "embeddingCalls": 8,
+        "chatCalls": 24
+      },
+      "chatRequests": 18,
+      "chatInputTokens": [
+        247,
+        427,
+        613,
+        615,
+        616
+      ],
+      "snapshotRouter": {
+        "id": 1,
+        "name": "전역 라우터",
+        "stage": {
+          "steps": [
+            {
+              "topK": 6,
+              "type": "embedding",
+              "parts": true,
+              "margin": 1,
+              "onError": "keyword",
+              "minScore": 0.6
+            },
+            {
+              "topK": 4,
+              "type": "llm",
+              "parts": false,
+              "prompt": "너는 질의에 답할 자료를 어느 조사원(자료 출처)에서 찾을지 고르는 라우터다.\n\n질의: {{query}}\n\n후보 조사원:\n{{candidates}}\n\n규칙:\n- 질의에 답하는 데 실제로 쓸 자료가 있을 것 같은 조사원만 최대 {{topK}}개 고른다.\n- 질의가 여러 분야를 함께 물으면 각 분야의 조사원을 고른다.\n- 이름이 비슷해도 질의의 주제와 무관하면 고르지 않는다. 어느 조사원의 자료로도 답할 수 없는 질의(일상 잡담, 후보 분야 밖의 주제)에는 [] 로 답한다.\n\n후보의 id 만 JSON 배열로 답하라. 예: [3, 1] 또는 [].",
+              "onError": "skip",
+              "allowNone": true,
+              "showScores": true
+            }
+          ]
+        }
+      },
+      "compared": [
+        "판례·법령 질의응답",
+        "의학 문제은행",
+        "산업 뉴스(합성)",
+        "금융 시황 리포트(합성)"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "lane": "dsacc 그룹(LLM 단계만)",
+      "check": {
+        "id": 1,
+        "researcherId": 10,
+        "status": "done",
+        "progress": {
+          "done": 8,
+          "total": 8
+        },
+        "snapshot": {
+          "draft": {
+            "id": 10,
+            "name": "행사 게시판 자료",
+            "type": "pgvector",
+            "config": {
+              "topK": 3,
+              "datasetId": 6
+            },
+            "router": null,
+            "enabled": true,
+            "groupId": 2,
+            "routing": null,
+            "keywords": [
+              "행사",
+              "동호회"
+            ],
+            "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료."
+          },
+          "group": {
+            "id": 2,
+            "name": "dsacc 그룹"
+          },
+          "split": {
+            "method": "none",
+            "prompt": "다음 질의가 서로 다른 주제를 함께 묻고 있으면 주제별 하위 질문으로 나눠라. 주제가 하나이면 질의 전체를 한 개짜리 배열로 답하라.\n\n규칙:\n- 하위 질문은 최대 {{maxParts}}개, 각각 그 자체로 이해되는 완결된 질문으로 쓴다(앞 문장을 가리키는 말은 풀어 쓴다).\n- 같은 주제를 말만 바꿔 나누지 않는다. 질의에 없는 내용을 덧붙이지 않는다.\n\n질의: {{query}}\n\n하위 질문의 JSON 문자열 배열만 답하라. 예: [\"첫째 질문\", \"둘째 질문\"]",
+            "maxParts": 4,
+            "minChars": 12,
+            "partTopK": 1
+          },
+          "router": {
+            "id": 2,
+            "name": "dsacc LLM 라우터",
+            "stage": {
+              "steps": [
+                {
+                  "topK": 2,
+                  "type": "llm",
+                  "parts": false,
+                  "prompt": "너는 질의에 답할 자료를 어느 조사원(자료 출처)에서 찾을지 고르는 라우터다.\n\n질의: {{query}}\n\n후보 조사원:\n{{candidates}}\n\n규칙:\n- 질의에 답하는 데 실제로 쓸 자료가 있을 것 같은 조사원만 최대 {{topK}}개 고른다.\n- 질의가 여러 분야를 함께 물으면 각 분야의 조사원을 고른다.\n- 이름이 비슷해도 질의의 주제와 무관하면 고르지 않는다. 어느 조사원의 자료로도 답할 수 없는 질의(일상 잡담, 후보 분야 밖의 주제)에는 [] 로 답한다.\n\n후보의 id 만 JSON 배열로 답하라. 예: [3, 1] 또는 [].",
+                  "onError": "none",
+                  "allowNone": true,
+                  "showScores": false
+                }
+              ]
+            }
+          },
+          "stages": [
+            "embedding",
+            "llm"
+          ],
+          "queries": [
+            {
+              "kind": "manual",
+              "text": "냉각수는 몇 운용시간마다 교체해야 해?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "합병의 법률적 정의가 뭐야?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "소멸시효는 무슨 뜻이야?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "당뇨 환자의 첫 치료 선택은?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "코스피가 오늘 하락한 원인",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "주말에 뭐 하고 놀까?",
+              "expect": "select",
+              "purpose": "tune"
+            }
+          ],
+          "repeats": 3,
+          "compared": [
+            "법률 용어 사전 (dsacc)",
+            "의학 문제은행 (dsacc)",
+            "산업 뉴스 (dsacc)"
+          ],
+          "chatModel": "qwen36-35b",
+          "fingerprint": "24b7da8a4e2901dbd31c9a0c3737c42942984da2",
+          "embeddingModel": "embeddinggemma2:mp"
+        },
+        "result": {
+          "rows": [
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "냉각수는 몇 운용시간마다 교체해야 해?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": []
+            },
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": []
+            },
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "합병의 법률적 정의가 뭐야?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "법률 용어 사전 (dsacc)"
+              ]
+            },
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "소멸시효는 무슨 뜻이야?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "법률 용어 사전 (dsacc)"
+              ]
+            },
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "당뇨 환자의 첫 치료 선택은?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "의학 문제은행 (dsacc)"
+              ]
+            },
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "산업 뉴스 (dsacc)"
+              ]
+            },
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "코스피가 오늘 하락한 원인",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "산업 뉴스 (dsacc)"
+              ]
+            },
+            {
+              "group": "dsacc 그룹",
+              "query": {
+                "kind": "manual",
+                "text": "주말에 뭐 하고 놀까?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": null,
+                "candidates": 4
+              },
+              "router": "dsacc LLM 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": []
+            }
+          ],
+          "usage": {
+            "routes": [
+              {
+                "node": "query",
+                "router": "dsacc 그룹",
+                "selected": 0,
+                "candidates": 4
+              }
+            ],
+            "context": null,
+            "entries": [
+              {
+                "ms": 860053,
+                "kind": "chat",
+                "node": "query",
+                "calls": 24,
+                "input": 8157,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "failed": 0,
+                "output": 3006,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "measured": 24,
+                "reasoning": 2845,
+                "estimatedInput": 7917,
+                "estimatedOutput": 2910
+              }
+            ],
+            "contexts": {},
+            "requests": [
+              {
+                "at": "2026-11-27T10:43:12.986Z",
+                "ms": 49778,
+                "ok": true,
+                "seq": 1,
+                "kind": "chat",
+                "node": "query",
+                "input": 341,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 88,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 83,
+                "estimatedInput": 331,
+                "estimatedOutput": 84
+              },
+              {
+                "at": "2026-11-27T10:43:21.702Z",
+                "ms": 8714,
+                "ok": true,
+                "seq": 2,
+                "kind": "chat",
+                "node": "query",
+                "input": 341,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 88,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 83,
+                "estimatedInput": 331,
+                "estimatedOutput": 84
+              },
+              {
+                "at": "2026-11-27T10:43:25.146Z",
+                "ms": 3443,
+                "ok": true,
+                "seq": 3,
+                "kind": "chat",
+                "node": "query",
+                "input": 341,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 72,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 67,
+                "estimatedInput": 331,
+                "estimatedOutput": 68
+              },
+              {
+                "at": "2026-11-27T10:43:33.350Z",
+                "ms": 8190,
+                "ok": true,
+                "seq": 4,
+                "kind": "chat",
+                "node": "query",
+                "input": 347,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 147,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 142,
+                "estimatedInput": 337,
+                "estimatedOutput": 143
+              },
+              {
+                "at": "2026-11-27T10:43:38.184Z",
+                "ms": 4833,
+                "ok": true,
+                "seq": 5,
+                "kind": "chat",
+                "node": "query",
+                "input": 347,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 147,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 142,
+                "estimatedInput": 337,
+                "estimatedOutput": 143
+              },
+              {
+                "at": "2026-11-27T10:43:48.395Z",
+                "ms": 10210,
+                "ok": true,
+                "seq": 6,
+                "kind": "chat",
+                "node": "query",
+                "input": 347,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 127,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 122,
+                "estimatedInput": 337,
+                "estimatedOutput": 123
+              },
+              {
+                "at": "2026-11-27T10:43:57.832Z",
+                "ms": 9411,
+                "ok": true,
+                "seq": 7,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 66,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 59,
+                "estimatedInput": 329,
+                "estimatedOutput": 62
+              },
+              {
+                "at": "2026-11-27T10:44:03.719Z",
+                "ms": 5885,
+                "ok": true,
+                "seq": 8,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 66,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 59,
+                "estimatedInput": 329,
+                "estimatedOutput": 62
+              },
+              {
+                "at": "2026-11-27T10:44:30.918Z",
+                "ms": 27197,
+                "ok": true,
+                "seq": 9,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 66,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 59,
+                "estimatedInput": 329,
+                "estimatedOutput": 62
+              },
+              {
+                "at": "2026-11-27T10:45:28.651Z",
+                "ms": 57689,
+                "ok": true,
+                "seq": 10,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 85,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 78,
+                "estimatedInput": 329,
+                "estimatedOutput": 81
+              },
+              {
+                "at": "2026-11-27T10:45:59.474Z",
+                "ms": 30822,
+                "ok": true,
+                "seq": 11,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 102,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 95,
+                "estimatedInput": 329,
+                "estimatedOutput": 98
+              },
+              {
+                "at": "2026-11-27T10:46:13.172Z",
+                "ms": 13697,
+                "ok": true,
+                "seq": 12,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 99,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 92,
+                "estimatedInput": 329,
+                "estimatedOutput": 95
+              },
+              {
+                "at": "2026-11-27T10:46:26.471Z",
+                "ms": 13246,
+                "ok": true,
+                "seq": 13,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 110,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 101,
+                "estimatedInput": 329,
+                "estimatedOutput": 106
+              },
+              {
+                "at": "2026-11-27T10:46:54.689Z",
+                "ms": 28216,
+                "ok": true,
+                "seq": 14,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 108,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 99,
+                "estimatedInput": 329,
+                "estimatedOutput": 104
+              },
+              {
+                "at": "2026-11-27T10:48:37.516Z",
+                "ms": 102826,
+                "ok": true,
+                "seq": 15,
+                "kind": "chat",
+                "node": "query",
+                "input": 339,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 60,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 53,
+                "estimatedInput": 329,
+                "estimatedOutput": 56
+              },
+              {
+                "at": "2026-11-27T10:49:25.679Z",
+                "ms": 48137,
+                "ok": true,
+                "seq": 16,
+                "kind": "chat",
+                "node": "query",
+                "input": 340,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 84,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 77,
+                "estimatedInput": 330,
+                "estimatedOutput": 80
+              },
+              {
+                "at": "2026-11-27T10:49:33.047Z",
+                "ms": 7367,
+                "ok": true,
+                "seq": 17,
+                "kind": "chat",
+                "node": "query",
+                "input": 340,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 96,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 89,
+                "estimatedInput": 330,
+                "estimatedOutput": 92
+              },
+              {
+                "at": "2026-11-27T10:49:47.562Z",
+                "ms": 14515,
+                "ok": true,
+                "seq": 18,
+                "kind": "chat",
+                "node": "query",
+                "input": 340,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 153,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 146,
+                "estimatedInput": 330,
+                "estimatedOutput": 149
+              },
+              {
+                "at": "2026-11-27T10:50:30.645Z",
+                "ms": 43066,
+                "ok": true,
+                "seq": 19,
+                "kind": "chat",
+                "node": "query",
+                "input": 337,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 202,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 192,
+                "estimatedInput": 327,
+                "estimatedOutput": 198
+              },
+              {
+                "at": "2026-11-27T10:51:41.740Z",
+                "ms": 71093,
+                "ok": true,
+                "seq": 20,
+                "kind": "chat",
+                "node": "query",
+                "input": 337,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 264,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 254,
+                "estimatedInput": 327,
+                "estimatedOutput": 260
+              },
+              {
+                "at": "2026-11-27T10:54:52.065Z",
+                "ms": 190323,
+                "ok": true,
+                "seq": 21,
+                "kind": "chat",
+                "node": "query",
+                "input": 337,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 423,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 415,
+                "estimatedInput": 327,
+                "estimatedOutput": 419
+              },
+              {
+                "at": "2026-11-27T10:55:32.809Z",
+                "ms": 40713,
+                "ok": true,
+                "seq": 22,
+                "kind": "chat",
+                "node": "query",
+                "input": 337,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 103,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 98,
+                "estimatedInput": 327,
+                "estimatedOutput": 99
+              },
+              {
+                "at": "2026-11-27T10:55:46.146Z",
+                "ms": 13336,
+                "ok": true,
+                "seq": 23,
+                "kind": "chat",
+                "node": "query",
+                "input": 337,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 163,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 158,
+                "estimatedInput": 327,
+                "estimatedOutput": 159
+              },
+              {
+                "at": "2026-11-27T10:56:43.493Z",
+                "ms": 57346,
+                "ok": true,
+                "seq": 24,
+                "kind": "chat",
+                "node": "query",
+                "input": 337,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 87,
+                "router": "dsacc 그룹",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 82,
+                "estimatedInput": 327,
+                "estimatedOutput": 83
+              }
+            ],
+            "materials": [],
+            "tokenizer": "qwen3.5",
+            "droppedRequests": 0
+          },
+          "metrics": {
+            "all": {
+              "stolen": [],
+              "queries": 8,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": 0,
+              "unrelatedFalseRate": null
+            },
+            "tune": {
+              "stolen": [],
+              "queries": 8,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": 0,
+              "unrelatedFalseRate": null
+            },
+            "verify": {
+              "stolen": [],
+              "queries": 0,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": null,
+              "unrelatedFalseRate": null
+            }
+          },
+          "baseline": null
+        },
+        "error": null,
+        "stale": false,
+        "createdAt": "2026-11-27T10:42:23.145Z",
+        "finishedAt": "2026-11-27T10:56:43.520Z"
+      },
+      "estimate": {
+        "queries": 8,
+        "embeddingCalls": 12,
+        "chatCalls": 24
+      }
+    },
+    {
+      "lane": "전역(embedding→llm)",
+      "check": {
+        "id": 2,
+        "researcherId": 1,
+        "status": "done",
+        "progress": {
+          "done": 8,
+          "total": 8
+        },
+        "snapshot": {
+          "draft": {
+            "id": 1,
+            "name": "법률 용어 사전",
+            "type": "pgvector",
+            "config": {
+              "topK": 3,
+              "minScore": 0.72,
+              "datasetId": 4
+            },
+            "router": null,
+            "enabled": true,
+            "groupId": 1,
+            "routing": null,
+            "keywords": [
+              "법률",
+              "용어",
+              "뜻",
+              "정의",
+              "합병",
+              "법인"
+            ],
+            "description": "법률 용어의 뜻과 정의를 한자 표기와 함께 설명하는 사전. 합병, 소멸, 승계 같은 법률 개념이 무엇인지 묻는 질의를 맡는다. (허깅페이스 JusWis/korean-legal-terminology, CC-BY-4.0)"
+          },
+          "group": {
+            "id": 1,
+            "name": "전역"
+          },
+          "split": {
+            "method": "none",
+            "prompt": "다음 질의가 서로 다른 주제를 함께 묻고 있으면 주제별 하위 질문으로 나눠라. 주제가 하나이면 질의 전체를 한 개짜리 배열로 답하라.\n\n규칙:\n- 하위 질문은 최대 {{maxParts}}개, 각각 그 자체로 이해되는 완결된 질문으로 쓴다(앞 문장을 가리키는 말은 풀어 쓴다).\n- 같은 주제를 말만 바꿔 나누지 않는다. 질의에 없는 내용을 덧붙이지 않는다.\n\n질의: {{query}}\n\n하위 질문의 JSON 문자열 배열만 답하라. 예: [\"첫째 질문\", \"둘째 질문\"]",
+            "maxParts": 4,
+            "minChars": 12,
+            "partTopK": 1
+          },
+          "router": {
+            "id": 1,
+            "name": "전역 라우터",
+            "stage": {
+              "steps": [
+                {
+                  "topK": 6,
+                  "type": "embedding",
+                  "parts": true,
+                  "margin": 1,
+                  "onError": "keyword",
+                  "minScore": 0.6
+                },
+                {
+                  "topK": 4,
+                  "type": "llm",
+                  "parts": false,
+                  "prompt": "너는 질의에 답할 자료를 어느 조사원(자료 출처)에서 찾을지 고르는 라우터다.\n\n질의: {{query}}\n\n후보 조사원:\n{{candidates}}\n\n규칙:\n- 질의에 답하는 데 실제로 쓸 자료가 있을 것 같은 조사원만 최대 {{topK}}개 고른다.\n- 질의가 여러 분야를 함께 물으면 각 분야의 조사원을 고른다.\n- 이름이 비슷해도 질의의 주제와 무관하면 고르지 않는다. 어느 조사원의 자료로도 답할 수 없는 질의(일상 잡담, 후보 분야 밖의 주제)에는 [] 로 답한다.\n\n후보의 id 만 JSON 배열로 답하라. 예: [3, 1] 또는 [].",
+                  "onError": "skip",
+                  "allowNone": true,
+                  "showScores": true
+                }
+              ]
+            }
+          },
+          "stages": [
+            "embedding",
+            "llm"
+          ],
+          "queries": [
+            {
+              "kind": "manual",
+              "text": "냉각수는 몇 운용시간마다 교체해야 해?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "합병의 법률적 정의가 뭐야?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "소멸시효는 무슨 뜻이야?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "당뇨 환자의 첫 치료 선택은?",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "코스피가 오늘 하락한 원인",
+              "expect": "select",
+              "purpose": "tune"
+            },
+            {
+              "kind": "manual",
+              "text": "주말에 뭐 하고 놀까?",
+              "expect": "select",
+              "purpose": "tune"
+            }
+          ],
+          "repeats": 3,
+          "compared": [
+            "판례·법령 질의응답",
+            "의학 문제은행",
+            "산업 뉴스(합성)",
+            "금융 시황 리포트(합성)"
+          ],
+          "chatModel": "qwen36-35b",
+          "fingerprint": "8aca039813cbf94c17e6d6afd8767dd1c7dff190",
+          "embeddingModel": "embeddinggemma2:mp"
+        },
+        "result": {
+          "rows": [
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "냉각수는 몇 운용시간마다 교체해야 해?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 2,
+                  "topK": 6,
+                  "score": 0.5895622915371339,
+                  "margin": 1,
+                  "passed": false,
+                  "reason": "below-min-score",
+                  "minScore": 0.6,
+                  "topScore": 0.591024598211101,
+                  "competitors": [
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.591024598211101
+                    },
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.5881221326281493
+                    },
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.5755393010103688
+                    },
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.5702417556607002
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": []
+            },
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 5,
+                  "topK": 6,
+                  "score": 0.5242033061444431,
+                  "margin": 1,
+                  "passed": false,
+                  "reason": "below-min-score",
+                  "minScore": 0.6,
+                  "topScore": 0.5799681833349605,
+                  "competitors": [
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.5799681833349605
+                    },
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.5766216204662934
+                    },
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.5692182427955569
+                    },
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.5491652470694434
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": []
+            },
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "합병의 법률적 정의가 뭐야?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 3
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 1,
+                  "topK": 6,
+                  "score": 0.7774976572932242,
+                  "margin": 1,
+                  "passed": true,
+                  "reason": null,
+                  "minScore": 0.6,
+                  "topScore": 0.7774976572932242,
+                  "competitors": [
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.6398235339999544
+                    },
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.6167382991793006
+                    },
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.6027038189403049
+                    },
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.6017058526177228
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": true,
+              "selected": true,
+              "selectedOthers": []
+            },
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "소멸시효는 무슨 뜻이야?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 3
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 1,
+                  "topK": 6,
+                  "score": 0.7069584429219398,
+                  "margin": 1,
+                  "passed": true,
+                  "reason": null,
+                  "minScore": 0.6,
+                  "topScore": 0.7069584429219398,
+                  "competitors": [
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.6186623044569746
+                    },
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.6065950465103171
+                    },
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.5942142099295825
+                    },
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.5831526335019709
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": true,
+              "selected": true,
+              "selectedOthers": []
+            },
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "당뇨 환자의 첫 치료 선택은?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 5,
+                  "topK": 6,
+                  "score": 0.553121883205197,
+                  "margin": 1,
+                  "passed": false,
+                  "reason": "below-min-score",
+                  "minScore": 0.6,
+                  "topScore": 0.6996686549922652,
+                  "competitors": [
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.6996686549922652
+                    },
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.5893843019319779
+                    },
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.5848199479594074
+                    },
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.554474561234601
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "의학 문제은행"
+              ]
+            },
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "반도체 공급망 규제가 기업 투자에 미치는 영향",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 4,
+                  "topK": 6,
+                  "score": 0.6216278820140173,
+                  "margin": 1,
+                  "passed": true,
+                  "reason": null,
+                  "minScore": 0.6,
+                  "topScore": 0.803615141837433,
+                  "competitors": [
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.803615141837433
+                    },
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.6705389022054563
+                    },
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.6466075467872919
+                    },
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.6008015149138407
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "산업 뉴스(합성)"
+              ]
+            },
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "코스피가 오늘 하락한 원인",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 5,
+                  "topK": 6,
+                  "score": 0.6288736996980768,
+                  "margin": 1,
+                  "passed": true,
+                  "reason": null,
+                  "minScore": 0.6,
+                  "topScore": 0.7337072055900493,
+                  "competitors": [
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.7337072055900493
+                    },
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.7065539506454626
+                    },
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.6454772790468177
+                    },
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.6378021408865159
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": [
+                "금융 시황 리포트(합성)"
+              ]
+            },
+            {
+              "group": "전역",
+              "query": {
+                "kind": "manual",
+                "text": "주말에 뭐 하고 놀까?",
+                "expect": "select",
+                "purpose": "tune"
+              },
+              "funnel": {
+                "llm": {
+                  "runs": 3,
+                  "split": false,
+                  "selected": 0
+                },
+                "collect": null,
+                "embedding": {
+                  "rank": 5,
+                  "topK": 6,
+                  "score": 0.6048200539181191,
+                  "margin": 1,
+                  "passed": true,
+                  "reason": null,
+                  "minScore": 0.6,
+                  "topScore": 0.660007527456568,
+                  "competitors": [
+                    {
+                      "name": "의학 문제은행",
+                      "score": 0.660007527456568
+                    },
+                    {
+                      "name": "판례·법령 질의응답",
+                      "score": 0.6513003811934698
+                    },
+                    {
+                      "name": "금융 시황 리포트(합성)",
+                      "score": 0.6495371800438818
+                    },
+                    {
+                      "name": "산업 뉴스(합성)",
+                      "score": 0.6296626353663607
+                    }
+                  ]
+                },
+                "candidates": 5
+              },
+              "router": "전역 라우터",
+              "correct": false,
+              "selected": false,
+              "selectedOthers": []
+            }
+          ],
+          "usage": {
+            "routes": [
+              {
+                "node": "query",
+                "router": "전역",
+                "selected": 0,
+                "candidates": 5
+              }
+            ],
+            "context": null,
+            "entries": [
+              {
+                "ms": 1150,
+                "kind": "embedding",
+                "node": "query",
+                "calls": 8,
+                "input": 82,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "failed": 0,
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "measured": 0,
+                "reasoning": 0,
+                "estimatedInput": 82,
+                "estimatedOutput": 0
+              },
+              {
+                "ms": 836649,
+                "kind": "chat",
+                "node": "query",
+                "calls": 18,
+                "input": 9393,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "failed": 0,
+                "output": 4606,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "measured": 18,
+                "reasoning": 4449,
+                "estimatedInput": 9213,
+                "estimatedOutput": 4534
+              }
+            ],
+            "contexts": {},
+            "requests": [
+              {
+                "at": "2026-11-27T10:42:23.444Z",
+                "ms": 228,
+                "ok": true,
+                "seq": 1,
+                "kind": "embedding",
+                "node": "query",
+                "input": 11,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 11,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:42:23.649Z",
+                "ms": 160,
+                "ok": true,
+                "seq": 2,
+                "kind": "embedding",
+                "node": "query",
+                "input": 16,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 16,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:42:23.792Z",
+                "ms": 111,
+                "ok": true,
+                "seq": 3,
+                "kind": "embedding",
+                "node": "query",
+                "input": 10,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 10,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:44:17.438Z",
+                "ms": 113637,
+                "ok": true,
+                "seq": 4,
+                "kind": "chat",
+                "node": "query",
+                "input": 615,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 126,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 119,
+                "estimatedInput": 605,
+                "estimatedOutput": 122
+              },
+              {
+                "at": "2026-11-27T10:45:02.360Z",
+                "ms": 44914,
+                "ok": true,
+                "seq": 5,
+                "kind": "chat",
+                "node": "query",
+                "input": 615,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 139,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 129,
+                "estimatedInput": 605,
+                "estimatedOutput": 135
+              },
+              {
+                "at": "2026-11-27T10:45:34.032Z",
+                "ms": 31663,
+                "ok": true,
+                "seq": 6,
+                "kind": "chat",
+                "node": "query",
+                "input": 615,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 78,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 68,
+                "estimatedInput": 605,
+                "estimatedOutput": 74
+              },
+              {
+                "at": "2026-11-27T10:45:34.298Z",
+                "ms": 126,
+                "ok": true,
+                "seq": 7,
+                "kind": "embedding",
+                "node": "query",
+                "input": 9,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 9,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:46:45.053Z",
+                "ms": 70748,
+                "ok": true,
+                "seq": 8,
+                "kind": "chat",
+                "node": "query",
+                "input": 427,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 411,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 401,
+                "estimatedInput": 417,
+                "estimatedOutput": 407
+              },
+              {
+                "at": "2026-11-27T10:48:40.335Z",
+                "ms": 115274,
+                "ok": true,
+                "seq": 9,
+                "kind": "chat",
+                "node": "query",
+                "input": 427,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 525,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 512,
+                "estimatedInput": 417,
+                "estimatedOutput": 521
+              },
+              {
+                "at": "2026-11-27T10:51:13.620Z",
+                "ms": 153277,
+                "ok": true,
+                "seq": 10,
+                "kind": "chat",
+                "node": "query",
+                "input": 427,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 525,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 515,
+                "estimatedInput": 417,
+                "estimatedOutput": 521
+              },
+              {
+                "at": "2026-11-27T10:51:13.767Z",
+                "ms": 121,
+                "ok": true,
+                "seq": 11,
+                "kind": "embedding",
+                "node": "query",
+                "input": 10,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 10,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:51:26.146Z",
+                "ms": 12370,
+                "ok": true,
+                "seq": 12,
+                "kind": "chat",
+                "node": "query",
+                "input": 247,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 129,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 120,
+                "estimatedInput": 237,
+                "estimatedOutput": 125
+              },
+              {
+                "at": "2026-11-27T10:51:43.364Z",
+                "ms": 17210,
+                "ok": true,
+                "seq": 13,
+                "kind": "chat",
+                "node": "query",
+                "input": 247,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 166,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 157,
+                "estimatedInput": 237,
+                "estimatedOutput": 162
+              },
+              {
+                "at": "2026-11-27T10:52:02.172Z",
+                "ms": 18798,
+                "ok": true,
+                "seq": 14,
+                "kind": "chat",
+                "node": "query",
+                "input": 247,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 172,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 163,
+                "estimatedInput": 237,
+                "estimatedOutput": 168
+              },
+              {
+                "at": "2026-11-27T10:52:02.347Z",
+                "ms": 146,
+                "ok": true,
+                "seq": 15,
+                "kind": "embedding",
+                "node": "query",
+                "input": 11,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 11,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:52:59.391Z",
+                "ms": 57037,
+                "ok": true,
+                "seq": 16,
+                "kind": "chat",
+                "node": "query",
+                "input": 616,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 667,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 656,
+                "estimatedInput": 606,
+                "estimatedOutput": 663
+              },
+              {
+                "at": "2026-11-27T10:53:59.664Z",
+                "ms": 60265,
+                "ok": true,
+                "seq": 17,
+                "kind": "chat",
+                "node": "query",
+                "input": 616,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 879,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 868,
+                "estimatedInput": 606,
+                "estimatedOutput": 875
+              },
+              {
+                "at": "2026-11-27T10:54:25.064Z",
+                "ms": 25392,
+                "ok": true,
+                "seq": 18,
+                "kind": "chat",
+                "node": "query",
+                "input": 616,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 365,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 353,
+                "estimatedInput": 606,
+                "estimatedOutput": 361
+              },
+              {
+                "at": "2026-11-27T10:54:25.228Z",
+                "ms": 137,
+                "ok": true,
+                "seq": 19,
+                "kind": "embedding",
+                "node": "query",
+                "input": 7,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 7,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:54:49.434Z",
+                "ms": 24199,
+                "ok": true,
+                "seq": 20,
+                "kind": "chat",
+                "node": "query",
+                "input": 613,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 64,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 57,
+                "estimatedInput": 603,
+                "estimatedOutput": 60
+              },
+              {
+                "at": "2026-11-27T10:55:01.869Z",
+                "ms": 12426,
+                "ok": true,
+                "seq": 21,
+                "kind": "chat",
+                "node": "query",
+                "input": 613,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 64,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 57,
+                "estimatedInput": 603,
+                "estimatedOutput": 60
+              },
+              {
+                "at": "2026-11-27T10:55:24.906Z",
+                "ms": 23028,
+                "ok": true,
+                "seq": 22,
+                "kind": "chat",
+                "node": "query",
+                "input": 613,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 64,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 57,
+                "estimatedInput": 603,
+                "estimatedOutput": 60
+              },
+              {
+                "at": "2026-11-27T10:55:25.056Z",
+                "ms": 121,
+                "ok": true,
+                "seq": 23,
+                "kind": "embedding",
+                "node": "query",
+                "input": 8,
+                "model": "embeddinggemma2:mp",
+                "stage": "authoring",
+                "output": 0,
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "estimate",
+                "reasoning": 0,
+                "estimatedInput": 8,
+                "estimatedOutput": 0
+              },
+              {
+                "at": "2026-11-27T10:55:35.718Z",
+                "ms": 10651,
+                "ok": true,
+                "seq": 24,
+                "kind": "chat",
+                "node": "query",
+                "input": 613,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 77,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 72,
+                "estimatedInput": 603,
+                "estimatedOutput": 73
+              },
+              {
+                "at": "2026-11-27T10:56:14.063Z",
+                "ms": 38337,
+                "ok": true,
+                "seq": 25,
+                "kind": "chat",
+                "node": "query",
+                "input": 613,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 78,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 73,
+                "estimatedInput": 603,
+                "estimatedOutput": 74
+              },
+              {
+                "at": "2026-11-27T10:56:21.493Z",
+                "ms": 7423,
+                "ok": true,
+                "seq": 26,
+                "kind": "chat",
+                "node": "query",
+                "input": 613,
+                "model": "qwen36-35b",
+                "stage": "authoring",
+                "output": 77,
+                "router": "전역",
+                "server": "http://host.docker.internal:18180/v1",
+                "source": "server",
+                "reasoning": 72,
+                "estimatedInput": 603,
+                "estimatedOutput": 73
+              }
+            ],
+            "materials": [],
+            "tokenizer": "qwen3.5",
+            "droppedRequests": 0
+          },
+          "metrics": {
+            "all": {
+              "stolen": [],
+              "queries": 8,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": 0.25,
+              "unrelatedFalseRate": null
+            },
+            "tune": {
+              "stolen": [],
+              "queries": 8,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": 0.25,
+              "unrelatedFalseRate": null
+            },
+            "verify": {
+              "stolen": [],
+              "queries": 0,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": null,
+              "unrelatedFalseRate": null
+            }
+          },
+          "baseline": null
+        },
+        "error": null,
+        "stale": false,
+        "createdAt": "2026-11-27T10:42:23.154Z",
+        "finishedAt": "2026-11-27T10:56:21.522Z"
+      },
+      "estimate": {
+        "queries": 8,
+        "embeddingCalls": 8,
+        "chatCalls": 24
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「냉각수는 몇 운용시간마다 교체해야 해?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [],
+        "previewSets": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [],
+        "previewSets": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「합병의 법률적 정의가 뭐야?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [
+          "법률 용어 사전 (dsacc)"
+        ],
+        "previewSets": [
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)"
+        ]
+      }
+    },
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「소멸시효는 무슨 뜻이야?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [
+          "법률 용어 사전 (dsacc)"
+        ],
+        "previewSets": [
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)",
+          "법률 용어 사전 (dsacc)"
+        ]
+      }
+    },
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「당뇨 환자의 첫 치료 선택은?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [
+          "의학 문제은행 (dsacc)"
+        ],
+        "previewSets": [
+          "의학 문제은행 (dsacc)",
+          "의학 문제은행 (dsacc)",
+          "의학 문제은행 (dsacc)"
+        ]
+      }
+    },
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「반도체 공급망 규제가 기업 투자에 미치는 영향」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [
+          "산업 뉴스 (dsacc)"
+        ],
+        "previewSets": [
+          "산업 뉴스 (dsacc)",
+          "산업 뉴스 (dsacc)",
+          "산업 뉴스 (dsacc)"
+        ]
+      }
+    },
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「코스피가 오늘 하락한 원인」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [
+          "산업 뉴스 (dsacc)"
+        ],
+        "previewSets": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "dsacc 그룹(LLM 단계만) 「주말에 뭐 하고 놀까?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": null,
+        "previewScore": null,
+        "others": [],
+        "previewSets": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「냉각수는 몇 운용시간마다 교체해야 해?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.5895622915371339,
+          "passed": false,
+          "reason": "below-min-score"
+        },
+        "previewScore": 0.5896,
+        "others": [],
+        "previewSets": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「펌프 진동이 7.1 mm/s 를 넘으면 어떻게 해?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.5242033061444431,
+          "passed": false,
+          "reason": "below-min-score"
+        },
+        "previewScore": 0.5242,
+        "others": [],
+        "previewSets": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「합병의 법률적 정의가 뭐야?」 대상 선택(점검 과반 3/3 = 미리보기 과반 3/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.7774976572932242,
+          "passed": true,
+          "reason": null
+        },
+        "previewScore": 0.7775,
+        "others": [],
+        "previewSets": [
+          "법률 용어 사전,판례·법령 질의응답",
+          "법률 용어 사전",
+          "법률 용어 사전,판례·법령 질의응답"
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「소멸시효는 무슨 뜻이야?」 대상 선택(점검 과반 3/3 = 미리보기 과반 3/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.7069584429219398,
+          "passed": true,
+          "reason": null
+        },
+        "previewScore": 0.707,
+        "others": [],
+        "previewSets": [
+          "법률 용어 사전,판례·법령 질의응답",
+          "법률 용어 사전",
+          "법률 용어 사전"
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「당뇨 환자의 첫 치료 선택은?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.553121883205197,
+          "passed": false,
+          "reason": "below-min-score"
+        },
+        "previewScore": 0.5531,
+        "others": [
+          "의학 문제은행"
+        ],
+        "previewSets": [
+          "의학 문제은행",
+          "의학 문제은행",
+          "의학 문제은행"
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「반도체 공급망 규제가 기업 투자에 미치는 영향」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.6216278820140173,
+          "passed": true,
+          "reason": null
+        },
+        "previewScore": 0.6216,
+        "others": [
+          "산업 뉴스(합성)"
+        ],
+        "previewSets": [
+          "산업 뉴스(합성)",
+          "금융 시황 리포트(합성),산업 뉴스(합성)",
+          "금융 시황 리포트(합성),산업 뉴스(합성)"
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「코스피가 오늘 하락한 원인」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.6288736996980768,
+          "passed": true,
+          "reason": null
+        },
+        "previewScore": 0.6289,
+        "others": [
+          "금융 시황 리포트(합성)"
+        ],
+        "previewSets": [
+          "금융 시황 리포트(합성)",
+          "금융 시황 리포트(합성)",
+          "금융 시황 리포트(합성)"
+        ]
+      }
+    },
+    {
+      "name": "전역(embedding→llm) 「주말에 뭐 하고 놀까?」 대상 선택(점검 과반 0/3 = 미리보기 과반 0/3)",
+      "ok": true,
+      "detail": {
+        "embedding": {
+          "score": 0.6048200539181191,
+          "passed": true,
+          "reason": null
+        },
+        "previewScore": 0.6048,
+        "others": [],
+        "previewSets": [
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

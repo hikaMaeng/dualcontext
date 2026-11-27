@@ -3,6 +3,7 @@
 // 규칙: 항목 수 · 선언 비압축 합 · 실제 해제 합(전체) · XML 로 보이는 항목의 실제 해제 합에 상한. zip64 · 저장/deflate 외 압축은 거부.
 // "XML 로 보이는 항목" = 풀린 첫 바이트가 (BOM · 공백 뒤) `<` 인 것. 이름이 아니라 내용으로 고른다: 관계(.rels)가 가리키는 본문 이름은 아무것이나 될 수 있다.
 // 그림 · 글꼴 · 내장 개체처럼 XML 이 아닌 항목은 mammoth 가 XML 로 읽지 않으므로(읽으려 하면 첫 바이트에서 실패) 전체 상한만 받는다.
+import { inflateRawSync } from "node:zlib";
 import { meterInflate } from "../inflate/index.js";
 
 export type ZipLimits = {
@@ -85,6 +86,30 @@ async function inflatedSize(data: Uint8Array, method: number, totalLimit: number
   // 깨진 deflate 는 mammoth 도 읽지 못한다(형식 오류는 mammoth 가 낸다): 센 만큼만 쓴다.
   const metered = await meterInflate(data, { raw: true, limit: (head) => (looksLikeXml(head) ? Math.min(totalLimit, xmlLimit) : totalLimit) });
   return { bytes: metered.bytes, xml: metered.head.length > 0 && looksLikeXml(metered.head) };
+}
+
+/**
+ * 이름이 name 인 항목을 풀어 돌려준다(없으면 null). checkZip 을 통과한 파일에만 쓴다. maxBytes 를 넘게 풀리면 ZipRejected(작은 메타데이터 읽기용).
+ */
+export async function readEntry(bytes: Uint8Array, name: string, maxBytes: number): Promise<Uint8Array | null> {
+  const entry = centralDirectory(bytes).find((item) => item.name === name);
+  if (!entry) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const local = entry.localOffset;
+  if (local + 30 > bytes.byteLength || u32(view, local) !== 0x04034b50) throw new ZipRejected(`broken local header: ${entry.name}`);
+  const start = local + 30 + u16(view, local + 26) + u16(view, local + 28);
+  if (start + entry.compressedSize > bytes.byteLength) throw new ZipRejected(`entry data out of range: ${entry.name}`);
+  const data = bytes.subarray(start, start + entry.compressedSize);
+  if (entry.method === 0) {
+    if (data.byteLength > maxBytes) throw new ZipRejected(`${name} is larger than ${maxBytes} bytes`);
+    return data;
+  }
+  if (entry.method !== 8) throw new ZipRejected(`unsupported zip compression method ${entry.method}`);
+  try {
+    return new Uint8Array(inflateRawSync(data, { maxOutputLength: maxBytes }));
+  } catch (error) {
+    throw new ZipRejected(`${name} could not be read (${error instanceof Error ? error.message : String(error)})`);
+  }
 }
 
 /** 검사를 통과하면 아무것도 돌려주지 않고, 상한을 넘거나 구조가 이상하면 ZipRejected. */

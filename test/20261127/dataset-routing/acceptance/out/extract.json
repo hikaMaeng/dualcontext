@@ -1,0 +1,951 @@
+{
+  "origin": "http://127.0.0.1:18091",
+  "uploadId": "c37a87c61066769ff4ea940108e96c2f",
+  "hfModel": "intfloat/multilingual-e5-small",
+  "preview": {
+    "tabular": false,
+    "columns": [],
+    "rows": [],
+    "files": [
+      {
+        "path": "sample-chromium.pdf",
+        "size": 182107,
+        "format": "pdf"
+      },
+      {
+        "path": "sample-pymupdf.pdf",
+        "size": 88022,
+        "format": "pdf"
+      },
+      {
+        "path": "sample.docx",
+        "size": 3196,
+        "format": "docx"
+      }
+    ],
+    "totalFiles": 3,
+    "totalRows": null,
+    "suggestedMapping": null,
+    "documents": [
+      {
+        "docId": "sample-chromium.pdf",
+        "sourceId": "sample-chromium.pdf",
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "embedText": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern."
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "sourceId": "sample-pymupdf.pdf",
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "embedText": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern."
+      },
+      {
+        "docId": "sample.docx",
+        "sourceId": "sample.docx",
+        "title": "1. 개요",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n\n# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.\n\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n\n| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |\n| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |\n\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern.",
+        "embedText": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n\n# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.\n\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n\n| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |\n| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |\n\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "approximate-tokenizer"
+      }
+    ],
+    "chunks": [
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 0,
+        "text": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.",
+        "tokens": 125
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 1,
+        "text": "2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고",
+        "tokens": 127
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 2,
+        "text": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지",
+        "tokens": 99
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 3,
+        "text": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokens": 78
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 0,
+        "text": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.",
+        "tokens": 125
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 1,
+        "text": "2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고",
+        "tokens": 128
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 2,
+        "text": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지",
+        "tokens": 100
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 3,
+        "text": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokens": 78
+      },
+      {
+        "docId": "sample.docx",
+        "index": 0,
+        "text": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.",
+        "tokens": 125
+      },
+      {
+        "docId": "sample.docx",
+        "index": 1,
+        "text": "# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.\n\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.",
+        "tokens": 114
+      },
+      {
+        "docId": "sample.docx",
+        "index": 2,
+        "text": "| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |",
+        "tokens": 104
+      },
+      {
+        "docId": "sample.docx",
+        "index": 3,
+        "text": "| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |\n\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern.",
+        "tokens": 100
+      }
+    ],
+    "stats": {
+      "documents": 3,
+      "chunks": 12,
+      "tokens": {
+        "min": 78,
+        "max": 128,
+        "mean": 108.6,
+        "p50": 104,
+        "p95": 128
+      },
+      "oversized": 0
+    },
+    "tokenizer": {
+      "name": "qwen3.5",
+      "approximate": true
+    },
+    "estimatedChunks": 12
+  },
+  "previewHf": {
+    "tabular": false,
+    "columns": [],
+    "rows": [],
+    "files": [
+      {
+        "path": "sample-chromium.pdf",
+        "size": 182107,
+        "format": "pdf"
+      },
+      {
+        "path": "sample-pymupdf.pdf",
+        "size": 88022,
+        "format": "pdf"
+      },
+      {
+        "path": "sample.docx",
+        "size": 3196,
+        "format": "docx"
+      }
+    ],
+    "totalFiles": 3,
+    "totalRows": null,
+    "suggestedMapping": null,
+    "documents": [
+      {
+        "docId": "sample-chromium.pdf",
+        "sourceId": "sample-chromium.pdf",
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "embedText": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern."
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "sourceId": "sample-pymupdf.pdf",
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "embedText": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern."
+      },
+      {
+        "docId": "sample.docx",
+        "sourceId": "sample.docx",
+        "title": "1. 개요",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n\n# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.\n\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n\n| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |\n| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |\n\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern.",
+        "embedText": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n\n# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.\n\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n\n| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |\n| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |\n\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "approximate-tokenizer"
+      }
+    ],
+    "chunks": [
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 0,
+        "text": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가",
+        "tokens": 110
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 1,
+        "text": "1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.",
+        "tokens": 123
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 2,
+        "text": "3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지",
+        "tokens": 123
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "index": 3,
+        "text": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokens": 72
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 0,
+        "text": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가",
+        "tokens": 110
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 1,
+        "text": "1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.",
+        "tokens": 123
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 2,
+        "text": "3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지",
+        "tokens": 123
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "index": 3,
+        "text": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokens": 72
+      },
+      {
+        "docId": "sample.docx",
+        "index": 0,
+        "text": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.",
+        "tokens": 81
+      },
+      {
+        "docId": "sample.docx",
+        "index": 1,
+        "text": "냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n\n# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.",
+        "tokens": 109
+      },
+      {
+        "docId": "sample.docx",
+        "index": 2,
+        "text": "Record every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n\n| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |",
+        "tokens": 94
+      },
+      {
+        "docId": "sample.docx",
+        "index": 3,
+        "text": "| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |\n| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |",
+        "tokens": 125
+      },
+      {
+        "docId": "sample.docx",
+        "index": 4,
+        "text": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern.",
+        "tokens": 72
+      }
+    ],
+    "stats": {
+      "documents": 3,
+      "chunks": 13,
+      "tokens": {
+        "min": 72,
+        "max": 125,
+        "mean": 102.8,
+        "p50": 110,
+        "p95": 125
+      },
+      "oversized": 0
+    },
+    "tokenizer": {
+      "name": "huggingface:intfloat/multilingual-e5-small",
+      "approximate": true
+    },
+    "estimatedChunks": 13
+  },
+  "builtin": {
+    "id": 6,
+    "build": {
+      "id": 6,
+      "datasetId": 6,
+      "status": "ready",
+      "counts": {
+        "documentsRead": 3,
+        "chunksMade": 12,
+        "vectorsStored": 12,
+        "vectorsCopied": 0,
+        "documentsSkipped": 0
+      },
+      "expectedDocuments": 3,
+      "error": null,
+      "errorCode": null,
+      "usage": {
+        "routes": [],
+        "context": null,
+        "entries": [
+          {
+            "ms": 1324,
+            "kind": "embedding",
+            "node": "query",
+            "calls": 2,
+            "input": 1305,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "failed": 0,
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 1305,
+            "estimatedOutput": 0
+          }
+        ],
+        "contexts": {},
+        "requests": [
+          {
+            "at": "2026-11-27T10:37:44.645Z",
+            "ms": 89,
+            "ok": true,
+            "seq": 1,
+            "kind": "embedding",
+            "node": "query",
+            "input": 2,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 2,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-27T10:37:46.234Z",
+            "ms": 1235,
+            "ok": true,
+            "seq": 2,
+            "kind": "embedding",
+            "node": "query",
+            "input": 1303,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 1303,
+            "estimatedOutput": 0
+          }
+        ],
+        "materials": [],
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
+      },
+      "snapshot": {
+        "limits": {
+          "maxChunks": 200000,
+          "maxFileBytes": 104857600,
+          "maxFolderFiles": 20000
+        },
+        "source": {
+          "kind": "upload",
+          "files": [
+            "sample-pymupdf.pdf",
+            "sample-chromium.pdf",
+            "sample.docx"
+          ],
+          "uploadId": "c37a87c61066769ff4ea940108e96c2f"
+        },
+        "mapping": null,
+        "chunking": {
+          "method": "recursive",
+          "maxTokens": 128,
+          "minTokens": 0,
+          "tokenizer": {
+            "kind": "builtin"
+          },
+          "headingPrefix": false,
+          "overlapTokens": 0,
+          "stripFrontMatter": true
+        },
+        "embedding": {
+          "model": "",
+          "dimensions": 768,
+          "inputLimit": null,
+          "queryPrefix": "",
+          "mrlDimensions": null,
+          "documentPrefix": ""
+        },
+        "tokenizer": "qwen3.5"
+      },
+      "revision": {
+        "kind": "files",
+        "files": [
+          {
+            "path": "sample-chromium.pdf",
+            "size": 182107,
+            "sha256": "15b8bb098a13d503811fe833bf81c304fee4fee09c413ba62d3d98d44981d9e9"
+          },
+          {
+            "path": "sample-pymupdf.pdf",
+            "size": 88022,
+            "sha256": "a4cbcfc132acbf42be1826e45332d64d298b509a559d3e2085cf06f5b7bb6aa9"
+          },
+          {
+            "path": "sample.docx",
+            "size": 3196,
+            "sha256": "c7aa1b71af9a607b3467eb6c40abd4364dbf401bbdf6633c7b82c33b6291fd0f"
+          }
+        ]
+      },
+      "table": "ds_u6_b6",
+      "createdAt": "2026-11-27T10:37:44.444Z",
+      "startedAt": "2026-11-27T10:37:44.474Z",
+      "finishedAt": "2026-11-27T10:37:46.374Z"
+    },
+    "table": "ds_u6_b6",
+    "chunks": [
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 0,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.",
+        "tokenCount": 125
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 1,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고",
+        "tokenCount": 127
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 2,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지",
+        "tokenCount": 99
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 3,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokenCount": 78
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 0,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가\n1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.",
+        "tokenCount": 125
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 1,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고",
+        "tokenCount": 128
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 2,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지",
+        "tokenCount": 100
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 3,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokenCount": 78
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 0,
+        "title": "1. 개요",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.",
+        "tokenCount": 125
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 1,
+        "title": "1. 개요",
+        "body": "# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.\n\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.",
+        "tokenCount": 114
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 2,
+        "title": "1. 개요",
+        "body": "| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |",
+        "tokenCount": 104
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 3,
+        "title": "1. 개요",
+        "body": "| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |\n\n4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern.",
+        "tokenCount": 100
+      }
+    ]
+  },
+  "hf": {
+    "id": 7,
+    "build": {
+      "id": 7,
+      "datasetId": 7,
+      "status": "ready",
+      "counts": {
+        "documentsRead": 3,
+        "chunksMade": 13,
+        "vectorsStored": 13,
+        "vectorsCopied": 0,
+        "documentsSkipped": 0
+      },
+      "expectedDocuments": 3,
+      "error": null,
+      "errorCode": null,
+      "usage": {
+        "routes": [],
+        "context": null,
+        "entries": [
+          {
+            "ms": 1260,
+            "kind": "embedding",
+            "node": "query",
+            "calls": 2,
+            "input": 1304,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "failed": 0,
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "measured": 0,
+            "reasoning": 0,
+            "estimatedInput": 1304,
+            "estimatedOutput": 0
+          }
+        ],
+        "contexts": {},
+        "requests": [
+          {
+            "at": "2026-11-27T10:37:47.301Z",
+            "ms": 69,
+            "ok": true,
+            "seq": 1,
+            "kind": "embedding",
+            "node": "query",
+            "input": 2,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 2,
+            "estimatedOutput": 0
+          },
+          {
+            "at": "2026-11-27T10:37:48.892Z",
+            "ms": 1191,
+            "ok": true,
+            "seq": 2,
+            "kind": "embedding",
+            "node": "query",
+            "input": 1302,
+            "model": "embeddinggemma2:mp",
+            "stage": "dataset-build",
+            "output": 0,
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "estimate",
+            "reasoning": 0,
+            "estimatedInput": 1302,
+            "estimatedOutput": 0
+          }
+        ],
+        "materials": [],
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
+      },
+      "snapshot": {
+        "limits": {
+          "maxChunks": 200000,
+          "maxFileBytes": 104857600,
+          "maxFolderFiles": 20000
+        },
+        "source": {
+          "kind": "upload",
+          "files": [
+            "sample-pymupdf.pdf",
+            "sample-chromium.pdf",
+            "sample.docx"
+          ],
+          "uploadId": "c37a87c61066769ff4ea940108e96c2f"
+        },
+        "mapping": null,
+        "chunking": {
+          "method": "recursive",
+          "maxTokens": 128,
+          "minTokens": 0,
+          "tokenizer": {
+            "kind": "huggingface",
+            "model": "intfloat/multilingual-e5-small"
+          },
+          "headingPrefix": false,
+          "overlapTokens": 0,
+          "stripFrontMatter": true
+        },
+        "embedding": {
+          "model": "",
+          "dimensions": 768,
+          "inputLimit": null,
+          "queryPrefix": "",
+          "mrlDimensions": null,
+          "documentPrefix": ""
+        },
+        "tokenizer": "huggingface:intfloat/multilingual-e5-small"
+      },
+      "revision": {
+        "kind": "files",
+        "files": [
+          {
+            "path": "sample-chromium.pdf",
+            "size": 182107,
+            "sha256": "15b8bb098a13d503811fe833bf81c304fee4fee09c413ba62d3d98d44981d9e9"
+          },
+          {
+            "path": "sample-pymupdf.pdf",
+            "size": 88022,
+            "sha256": "a4cbcfc132acbf42be1826e45332d64d298b509a559d3e2085cf06f5b7bb6aa9"
+          },
+          {
+            "path": "sample.docx",
+            "size": 3196,
+            "sha256": "c7aa1b71af9a607b3467eb6c40abd4364dbf401bbdf6633c7b82c33b6291fd0f"
+          }
+        ]
+      },
+      "table": "ds_u7_b7",
+      "createdAt": "2026-11-27T10:37:47.119Z",
+      "startedAt": "2026-11-27T10:37:47.151Z",
+      "finishedAt": "2026-11-27T10:37:49.024Z"
+    },
+    "table": "ds_u7_b7",
+    "chunks": [
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 0,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가",
+        "tokenCount": 110
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 1,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.",
+        "tokenCount": 123
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 2,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기 담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지",
+        "tokenCount": 123
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 3,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokenCount": 72
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 0,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection\nGuide)\n1. 개요\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환\n기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.\n냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가",
+        "tokenCount": 110
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 1,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "1,800 μS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n2. Scope and responsibilities\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the\nweekly walk-down, while the maintenance planner schedules the quarterly teardown of the\nplate heat exchanger.\nRecord every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s\nRMS, stop the pump, tag it out, and notify the reliability engineer before restarting.",
+        "tokenCount": 123
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 2,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "3. 점검 주기표\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n설비 (Equipment) 점검 주\n기\n담당 비고\n냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지",
+        "tokenCount": 123
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 3,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기\n한다.\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m,\ntightened in a star pattern.",
+        "tokenCount": 72
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 0,
+        "title": "1. 개요",
+        "body": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)\n\n# 1. 개요\n\n이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.",
+        "tokenCount": 81
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 1,
+        "title": "1. 개요",
+        "body": "냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다.\n\n# 2. Scope and responsibilities\n\nThis guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.",
+        "tokenCount": 109
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 2,
+        "title": "1. 개요",
+        "body": "Record every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting.\n\n# 3. 점검 주기표\n\n아래 표는 설비별 점검 주기와 담당을 정리한 것이다.\n\n| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |",
+        "tokenCount": 94
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 3,
+        "title": "1. 개요",
+        "body": "| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |\n| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |",
+        "tokenCount": 125
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 4,
+        "title": "1. 개요",
+        "body": "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.\n\nAppendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern.",
+        "tokenCount": 72
+      }
+    ]
+  },
+  "search": {
+    "hits": [
+      {
+        "id": 11,
+        "docId": "sample.docx",
+        "sourceId": "sample.docx",
+        "chunkIndex": 2,
+        "title": "1. 개요",
+        "body": "| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |\n| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |\n| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |",
+        "score": 0.7099
+      },
+      {
+        "id": 3,
+        "docId": "sample-chromium.pdf",
+        "sourceId": "sample-chromium.pdf",
+        "chunkIndex": 2,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger E-\n310 분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid Weekly Chemist pH 7.8–8.4 유지",
+        "score": 0.6952
+      },
+      {
+        "id": 7,
+        "docId": "sample-pymupdf.pdf",
+        "sourceId": "sample-pymupdf.pdf",
+        "chunkIndex": 2,
+        "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+        "body": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exchanger\nE-310\n분기 Maintenance\nplanner\nGasket replacement every 2\nyears\n냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검\nWater treatment dosing\nskid\nWeekly Chemist pH 7.8–8.4 유지",
+        "score": 0.6866
+      }
+    ],
+    "model": "embeddinggemma2:mp",
+    "dimensions": 768,
+    "mrlDimensions": null,
+    "buildId": 6,
+    "ms": 171
+  },
+  "results": [
+    {
+      "name": "업로드 sample-pymupdf.pdf",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "file": {
+          "name": "sample-pymupdf.pdf",
+          "originalName": "sample-pymupdf.pdf",
+          "size": 88022,
+          "sha256": "a4cbcfc132acbf42be1826e45332d64d298b509a559d3e2085cf06f5b7bb6aa9",
+          "format": "pdf"
+        }
+      }
+    },
+    {
+      "name": "업로드 sample-chromium.pdf",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "file": {
+          "name": "sample-chromium.pdf",
+          "originalName": "sample-chromium.pdf",
+          "size": 182107,
+          "sha256": "15b8bb098a13d503811fe833bf81c304fee4fee09c413ba62d3d98d44981d9e9",
+          "format": "pdf"
+        }
+      }
+    },
+    {
+      "name": "업로드 sample.docx",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "file": {
+          "name": "sample.docx",
+          "originalName": "sample.docx",
+          "size": 3196,
+          "sha256": "c7aa1b71af9a607b3467eb6c40abd4364dbf401bbdf6633c7b82c33b6291fd0f",
+          "format": "docx"
+        }
+      }
+    },
+    {
+      "name": "미리보기",
+      "ok": true,
+      "detail": {
+        "documents": 3,
+        "warnings": [
+          {
+            "code": "approximate-tokenizer"
+          }
+        ],
+        "tokenizer": {
+          "name": "qwen3.5",
+          "approximate": true
+        },
+        "stats": {
+          "documents": 3,
+          "chunks": 12,
+          "tokens": {
+            "min": 78,
+            "max": 128,
+            "mean": 108.6,
+            "p50": 104,
+            "p95": 128
+          },
+          "oversized": 0
+        }
+      }
+    },
+    {
+      "name": "미리보기(HF intfloat/multilingual-e5-small)",
+      "ok": true,
+      "detail": {
+        "warnings": [
+          {
+            "code": "approximate-tokenizer"
+          }
+        ],
+        "tokenizer": {
+          "name": "huggingface:intfloat/multilingual-e5-small",
+          "approximate": true
+        },
+        "stats": {
+          "documents": 3,
+          "chunks": 13,
+          "tokens": {
+            "min": 72,
+            "max": 125,
+            "mean": 102.8,
+            "p50": 110,
+            "p95": 125
+          },
+          "oversized": 0
+        }
+      }
+    },
+    {
+      "name": "빌드 dsacc-docs-builtin",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "counts": {
+          "documentsRead": 3,
+          "chunksMade": 12,
+          "vectorsStored": 12,
+          "vectorsCopied": 0,
+          "documentsSkipped": 0
+        },
+        "errorCode": null,
+        "error": null
+      }
+    },
+    {
+      "name": "빌드 dsacc-docs-hf",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "counts": {
+          "documentsRead": 3,
+          "chunksMade": 13,
+          "vectorsStored": 13,
+          "vectorsCopied": 0,
+          "documentsSkipped": 0
+        },
+        "errorCode": null,
+        "error": null
+      }
+    },
+    {
+      "name": "시험 검색(표 셀 내용)",
+      "ok": true,
+      "detail": [
+        {
+          "doc": "sample.docx",
+          "score": 0.7099,
+          "head": "| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |\n| 냉각수 순환 펌프 P-201 | 매주 "
+        },
+        {
+          "doc": "sample-chromium.pdf",
+          "score": 0.6952,
+          "head": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exc"
+        },
+        {
+          "doc": "sample-pymupdf.pdf",
+          "score": 0.6866,
+          "head": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지\nPlate heat exc"
+        }
+      ]
+    }
+  ]
+}

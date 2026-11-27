@@ -1379,5 +1379,7 @@
   "datasets.upload.delete.button": "Supprimer",
   "datasets.upload.kept.status": "Un jeu de données enregistré utilise ce fichier : il a seulement été retiré de la liste et reste sur le serveur.",
   "datasets.upload.delete_failed.alert": "Impossible de supprimer le fichier.",
-  "researchers.routing.queries.new_text.label": "Nouvelle requête"
+  "researchers.routing.queries.new_text.label": "Nouvelle requête",
+  "researchers.routing.improve.none.status": "Aucune amélioration : aucune mesure ne progresse dans le jeu de réglage ni dans le jeu de vérification.",
+  "researchers.routing.improve.dataconflict.alert": "Cette suggestion exclut des sujets présents dans les données de ce chercheur. Comparez la description aux données avant de l'appliquer. Mots"
 }

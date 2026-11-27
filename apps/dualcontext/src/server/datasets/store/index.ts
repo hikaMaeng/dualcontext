@@ -107,6 +107,13 @@ export async function countRows(pool: pg.Pool, table: string): Promise<number> {
   return Number(rows[0]?.count ?? 0);
 }
 
+/** 임베딩이 채워진 행이 하나라도 있는지(준비 상태 판정: 행 0개 활성 빌드는 empty). limit 1 이라 큰 테이블에서도 싸다. */
+export async function hasEmbeddedRow(pool: pg.Pool, table: string): Promise<boolean> {
+  if (!identifier.test(table)) throw new Error(`invalid table name: ${table}`);
+  const { rows } = await pool.query(`select 1 from "${table}" where embedding is not null limit 1`);
+  return rows.length > 0;
+}
+
 /** 행 수가 limit 를 넘는지만 본다(큰 테이블에서 count(*) 전체를 돌지 않는다). limit + 1 이상이면 limit + 1 을 돌려준다. */
 export async function countRowsUpTo(pool: pg.Pool, table: string, limit: number): Promise<number> {
   if (!identifier.test(table)) throw new Error(`invalid table name: ${table}`);

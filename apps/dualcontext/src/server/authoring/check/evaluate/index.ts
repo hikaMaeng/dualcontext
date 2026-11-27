@@ -12,6 +12,7 @@ import { readRouting, type Routing } from "../../../routing/groups/index.js";
 import { createSelectors, type Lane, type ResearcherEnv } from "../../../routing/index.js";
 import { researcherLanes } from "../../../routing/lanes/index.js";
 import { createDraftVectors, draftResearcherId, withDraft } from "../../draft/index.js";
+import { majorityIds, sameRouting } from "./baseline.js";
 import { embeddingStage, embeddingVerdicts, scoringRule } from "./verdict.js";
 
 /** 점검이 바깥에서 얻는 것. 기본은 DB · 실제 수집기이고, 시험은 바꿔 끼운다. */
@@ -49,6 +50,8 @@ export type CheckPlan = {
   baseLane: Lane;
   routerId: number | null;
   compared: Researcher[];
+  /** 초안 갈래와 기준 갈래가 라우팅상 같은가(baseline 의 sameRouting). 같으면 기준 판정은 초안 판정을 그대로 쓴다(모델 호출 없음). */
+  baseSame: boolean;
 };
 
 /**
@@ -67,7 +70,16 @@ export async function planCheck(ports: CheckPorts, draft: ResearcherDraft): Prom
     : byGroup(lanes.groups);
   const baseLane = draft.router ? (baseLanes.individual.find((entry) => entry.candidates[0]?.id === targetId) ?? { ...lane, candidates: [] }) : byGroup(baseLanes.groups);
   const group = routing.groups.find((entry) => entry.id === lane.groupId);
-  return { draft, targetId, saved: draft.id !== null && saved.some((researcher) => researcher.id === draft.id), lane, baseLane, routerId: lane.kind === "group" ? (group?.routerId ?? null) : null, compared: lane.candidates.filter((researcher) => researcher.id !== targetId) };
+  return {
+    draft,
+    targetId,
+    saved: draft.id !== null && saved.some((researcher) => researcher.id === draft.id),
+    lane,
+    baseLane,
+    routerId: lane.kind === "group" ? (group?.routerId ?? null) : null,
+    compared: lane.candidates.filter((researcher) => researcher.id !== targetId),
+    baseSame: sameRouting(lane, baseLane)
+  };
 }
 
 export type EvaluateInput = {
@@ -119,7 +131,8 @@ function embeddingOf(selection: Selection<Researcher>, stage: StageConfig, lane:
  * 갈래 하나에서 질의 하나를 판정한다(대상 조사원 기준). 실제 라우팅(selectForQuery)과 같이 통째 질의와 하위 질문(part 규칙: parts 단계만,
  * partTopK 로 자름)을 각각 돌려 선택의 합집합을 쓴다.
  * - LLM 을 돌리지 않으면 「임베딩 단계」(첫 LLM 단계 앞까지)만 돈다. 갈래의 첫 단계가 LLM 이면 판정할 수 없다(undecided).
- * - LLM 을 돌리면 갈래 전체를 repeats 번 돌려 과반이면 선택, 갈리면 split. 하위 질문 선택 · 다른 선택 기록은 첫 회의 것이다.
+ * - LLM 을 돌리면 갈래 전체를 repeats 번 돌려 과반이면 선택, 갈리면 split. 하위 질문 선택 · 다른 조사원 선택도 같은 반복의 과반이다
+ *   (첫 회만 쓰면 같은 입력에서도 LLM 출력이 갈려 빼앗기 지표가 흔들린다).
  */
 async function judge(selectors: Selectors, lane: Lane, asked: Asked, targetId: number, input: { llm: boolean; repeats: number; partTopK: number }): Promise<Judged> {
   const firstStage = embeddingStage(lane.stage);
@@ -147,16 +160,19 @@ async function judge(selectors: Selectors, lane: Lane, asked: Asked, targetId: n
     return { embedding, llm: input.llm ? { runs: 0, selected: 0, split: false, note: "no-llm-step" } : null, parts, selected: stageIds.has(targetId), others: [...stageIds].filter((id) => id !== targetId).map(nameOf) };
   }
   let hits = 0;
-  let others: string[] = [];
+  const runIds: Set<number>[] = [];
+  const partHits = parts.map(() => 0);
   for (let run = 0; run < input.repeats; run += 1) {
     const selections = await Promise.all(asked.map((entry, index) => selectors.runLane(lane, entry.env, index === 0 ? {} : { part: { topK: input.partTopK } })));
     const ids = union(selections);
+    runIds.push(ids);
     if (ids.has(targetId)) hits += 1;
-    if (run === 0) {
-      others = [...ids].filter((id) => id !== targetId).map(nameOf);
-      parts = parts.map((part, index) => ({ ...part, selected: selections[index + 1].selected.some((researcher) => researcher.id === targetId) }));
-    }
+    selections.slice(1).forEach((selection, index) => {
+      if (selection.selected.some((researcher) => researcher.id === targetId)) partHits[index] = (partHits[index] ?? 0) + 1;
+    });
   }
+  const others = majorityIds(runIds, input.repeats).filter((id) => id !== targetId).map(nameOf);
+  parts = parts.map((part, index) => ({ ...part, selected: (partHits[index] ?? 0) * 2 > input.repeats }));
   return { embedding, llm: { runs: input.repeats, selected: hits, split: hits > 0 && hits < input.repeats }, parts, selected: hits * 2 > input.repeats, others };
 }
 
@@ -210,8 +226,10 @@ export async function evaluateQueries(deps: Deps, ports: CheckPorts, input: Eval
     }
     rows.push(rowOf(query, plan.lane, judged, collected));
     if (input.baseline) {
-      // 같은 물음(같은 질의 임베딩)을 함께 쓴다. 기준 판정의 LLM 은 한 번만 돈다(비용 상한).
-      baselineRows.push(rowOf(query, plan.baseLane, await judge(selectors, plan.baseLane, asked, plan.targetId, { llm, repeats: 1, partTopK: config.split.partTopK }), null));
+      // 초안 갈래 = 기준 갈래(라우팅상 같음)면 같은 판정을 그대로 쓴다: 다시 물으면 LLM 비결정성만 「빼앗기」로 잡힌다.
+      // 다르면 같은 물음(같은 질의 임베딩)으로 초안과 같은 반복 횟수 · 과반 규칙으로 판정한다.
+      const base = plan.baseSame ? judged : await judge(selectors, plan.baseLane, asked, plan.targetId, { llm, repeats: input.repeats, partTopK: config.split.partTopK });
+      baselineRows.push(rowOf(query, plan.baseLane, base, null));
     }
     await input.onProgress?.(index + 1);
   }

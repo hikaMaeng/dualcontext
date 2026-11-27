@@ -1,0 +1,1831 @@
+{
+  "source": {
+    "id": 4,
+    "researcherId": 10,
+    "status": "done",
+    "progress": {
+      "done": 8,
+      "total": 8
+    },
+    "snapshot": {
+      "draft": {
+        "id": 10,
+        "name": "행사 게시판 자료",
+        "type": "pgvector",
+        "config": {
+          "topK": 3,
+          "datasetId": 6
+        },
+        "router": null,
+        "enabled": true,
+        "groupId": 2,
+        "routing": null,
+        "keywords": [
+          "행사",
+          "동호회"
+        ],
+        "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료."
+      },
+      "group": {
+        "id": 2,
+        "name": "dsacc 그룹"
+      },
+      "split": {
+        "method": "none",
+        "prompt": "다음 질의가 서로 다른 주제를 함께 묻고 있으면 주제별 하위 질문으로 나눠라. 주제가 하나이면 질의 전체를 한 개짜리 배열로 답하라.\n\n규칙:\n- 하위 질문은 최대 {{maxParts}}개, 각각 그 자체로 이해되는 완결된 질문으로 쓴다(앞 문장을 가리키는 말은 풀어 쓴다).\n- 같은 주제를 말만 바꿔 나누지 않는다. 질의에 없는 내용을 덧붙이지 않는다.\n\n질의: {{query}}\n\n하위 질문의 JSON 문자열 배열만 답하라. 예: [\"첫째 질문\", \"둘째 질문\"]",
+        "maxParts": 4,
+        "minChars": 12,
+        "partTopK": 1
+      },
+      "router": {
+        "id": 2,
+        "name": "dsacc LLM 라우터",
+        "stage": {
+          "steps": [
+            {
+              "topK": 2,
+              "type": "llm",
+              "parts": false,
+              "prompt": "너는 질의에 답할 자료를 어느 조사원(자료 출처)에서 찾을지 고르는 라우터다.\n\n질의: {{query}}\n\n후보 조사원:\n{{candidates}}\n\n규칙:\n- 질의에 답하는 데 실제로 쓸 자료가 있을 것 같은 조사원만 최대 {{topK}}개 고른다.\n- 질의가 여러 분야를 함께 물으면 각 분야의 조사원을 고른다.\n- 이름이 비슷해도 질의의 주제와 무관하면 고르지 않는다. 어느 조사원의 자료로도 답할 수 없는 질의(일상 잡담, 후보 분야 밖의 주제)에는 [] 로 답한다.\n\n후보의 id 만 JSON 배열로 답하라. 예: [3, 1] 또는 [].",
+              "onError": "none",
+              "allowNone": true,
+              "showScores": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        "embedding",
+        "llm"
+      ],
+      "queries": [
+        {
+          "kind": "manual",
+          "text": "냉각수 교체 주기가 어떻게 돼?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "열교환기 개스킷은 얼마마다 갈아?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "플랜지 볼트 M20 조임 토크 알려줘",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "neighbor",
+          "text": "승계의 법률적 의미는?",
+          "expect": "avoid",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "펌프 진동이 한계치를 넘으면 어떤 조치를 해?",
+          "expect": "select",
+          "purpose": "verify"
+        },
+        {
+          "kind": "manual",
+          "text": "설비 점검 기록은 몇 년 보관해?",
+          "expect": "select",
+          "purpose": "verify"
+        },
+        {
+          "kind": "unrelated",
+          "text": "오늘 점심 메뉴 추천해줘",
+          "expect": "avoid",
+          "purpose": "verify"
+        }
+      ],
+      "repeats": 1,
+      "compared": [
+        "법률 용어 사전 (dsacc)",
+        "의학 문제은행 (dsacc)",
+        "산업 뉴스 (dsacc)"
+      ],
+      "chatModel": "qwen36-35b",
+      "fingerprint": "24b7da8a4e2901dbd31c9a0c3737c42942984da2",
+      "embeddingModel": "embeddinggemma2:mp"
+    },
+    "result": {
+      "rows": [
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "냉각수 교체 주기가 어떻게 돼?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "열교환기 개스킷은 얼마마다 갈아?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "플랜지 볼트 M20 조임 토크 알려줘",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "neighbor",
+            "text": "승계의 법률적 의미는?",
+            "expect": "avoid",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": true,
+          "selected": false,
+          "selectedOthers": [
+            "법률 용어 사전 (dsacc)"
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "펌프 진동이 한계치를 넘으면 어떤 조치를 해?",
+            "expect": "select",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": [
+            "산업 뉴스 (dsacc)"
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "설비 점검 기록은 몇 년 보관해?",
+            "expect": "select",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "unrelated",
+            "text": "오늘 점심 메뉴 추천해줘",
+            "expect": "avoid",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": true,
+          "selected": false,
+          "selectedOthers": []
+        }
+      ],
+      "usage": {
+        "routes": [
+          {
+            "node": "query",
+            "router": "dsacc 그룹",
+            "selected": 0,
+            "candidates": 4
+          }
+        ],
+        "context": null,
+        "entries": [
+          {
+            "ms": 488988,
+            "kind": "chat",
+            "node": "query",
+            "calls": 16,
+            "input": 5458,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "failed": 0,
+            "output": 3348,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "measured": 16,
+            "reasoning": 3246,
+            "estimatedInput": 5298,
+            "estimatedOutput": 3284
+          }
+        ],
+        "contexts": {},
+        "requests": [
+          {
+            "at": "2026-11-27T11:06:40.542Z",
+            "ms": 6918,
+            "ok": true,
+            "seq": 1,
+            "kind": "chat",
+            "node": "query",
+            "input": 339,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 74,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 69,
+            "estimatedInput": 329,
+            "estimatedOutput": 70
+          },
+          {
+            "at": "2026-11-27T11:06:49.129Z",
+            "ms": 8586,
+            "ok": true,
+            "seq": 2,
+            "kind": "chat",
+            "node": "query",
+            "input": 339,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 75,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 70,
+            "estimatedInput": 329,
+            "estimatedOutput": 71
+          },
+          {
+            "at": "2026-11-27T11:06:56.732Z",
+            "ms": 7556,
+            "ok": true,
+            "seq": 3,
+            "kind": "chat",
+            "node": "query",
+            "input": 342,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 90,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 85,
+            "estimatedInput": 332,
+            "estimatedOutput": 86
+          },
+          {
+            "at": "2026-11-27T11:07:05.737Z",
+            "ms": 9003,
+            "ok": true,
+            "seq": 4,
+            "kind": "chat",
+            "node": "query",
+            "input": 342,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 139,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 134,
+            "estimatedInput": 332,
+            "estimatedOutput": 135
+          },
+          {
+            "at": "2026-11-27T11:07:10.269Z",
+            "ms": 4504,
+            "ok": true,
+            "seq": 5,
+            "kind": "chat",
+            "node": "query",
+            "input": 344,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 82,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 77,
+            "estimatedInput": 334,
+            "estimatedOutput": 78
+          },
+          {
+            "at": "2026-11-27T11:07:40.607Z",
+            "ms": 30337,
+            "ok": true,
+            "seq": 6,
+            "kind": "chat",
+            "node": "query",
+            "input": 344,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 127,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 122,
+            "estimatedInput": 334,
+            "estimatedOutput": 123
+          },
+          {
+            "at": "2026-11-27T11:07:46.163Z",
+            "ms": 5541,
+            "ok": true,
+            "seq": 7,
+            "kind": "chat",
+            "node": "query",
+            "input": 347,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 67,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 62,
+            "estimatedInput": 337,
+            "estimatedOutput": 63
+          },
+          {
+            "at": "2026-11-27T11:07:50.985Z",
+            "ms": 4821,
+            "ok": true,
+            "seq": 8,
+            "kind": "chat",
+            "node": "query",
+            "input": 347,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 66,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 61,
+            "estimatedInput": 337,
+            "estimatedOutput": 62
+          },
+          {
+            "at": "2026-11-27T11:08:16.591Z",
+            "ms": 25590,
+            "ok": true,
+            "seq": 9,
+            "kind": "chat",
+            "node": "query",
+            "input": 337,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 84,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 77,
+            "estimatedInput": 327,
+            "estimatedOutput": 80
+          },
+          {
+            "at": "2026-11-27T11:08:56.096Z",
+            "ms": 39503,
+            "ok": true,
+            "seq": 10,
+            "kind": "chat",
+            "node": "query",
+            "input": 337,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 82,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 75,
+            "estimatedInput": 327,
+            "estimatedOutput": 78
+          },
+          {
+            "at": "2026-11-27T11:09:40.357Z",
+            "ms": 44214,
+            "ok": true,
+            "seq": 11,
+            "kind": "chat",
+            "node": "query",
+            "input": 344,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 351,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 341,
+            "estimatedInput": 334,
+            "estimatedOutput": 347
+          },
+          {
+            "at": "2026-11-27T11:10:47.909Z",
+            "ms": 67551,
+            "ok": true,
+            "seq": 12,
+            "kind": "chat",
+            "node": "query",
+            "input": 344,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 522,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 514,
+            "estimatedInput": 334,
+            "estimatedOutput": 518
+          },
+          {
+            "at": "2026-11-27T11:11:55.855Z",
+            "ms": 67921,
+            "ok": true,
+            "seq": 13,
+            "kind": "chat",
+            "node": "query",
+            "input": 340,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 491,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 482,
+            "estimatedInput": 330,
+            "estimatedOutput": 487
+          },
+          {
+            "at": "2026-11-27T11:13:27.182Z",
+            "ms": 91326,
+            "ok": true,
+            "seq": 14,
+            "kind": "chat",
+            "node": "query",
+            "input": 340,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 866,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 855,
+            "estimatedInput": 330,
+            "estimatedOutput": 862
+          },
+          {
+            "at": "2026-11-27T11:14:33.736Z",
+            "ms": 66525,
+            "ok": true,
+            "seq": 15,
+            "kind": "chat",
+            "node": "query",
+            "input": 336,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 117,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 112,
+            "estimatedInput": 326,
+            "estimatedOutput": 113
+          },
+          {
+            "at": "2026-11-27T11:14:42.829Z",
+            "ms": 9092,
+            "ok": true,
+            "seq": 16,
+            "kind": "chat",
+            "node": "query",
+            "input": 336,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 115,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 110,
+            "estimatedInput": 326,
+            "estimatedOutput": 111
+          }
+        ],
+        "materials": [],
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
+      },
+      "metrics": {
+        "all": {
+          "stolen": [
+            {
+              "from": "법률 용어 사전 (dsacc)",
+              "query": "설비 점검 기록은 몇 년 보관해?"
+            }
+          ],
+          "queries": 8,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        },
+        "tune": {
+          "stolen": [],
+          "queries": 5,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": null
+        },
+        "verify": {
+          "stolen": [
+            {
+              "from": "법률 용어 사전 (dsacc)",
+              "query": "설비 점검 기록은 몇 년 보관해?"
+            }
+          ],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        }
+      },
+      "baseline": {
+        "all": {
+          "stolen": [],
+          "queries": 8,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        },
+        "tune": {
+          "stolen": [],
+          "queries": 5,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": null
+        },
+        "verify": {
+          "stolen": [],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        }
+      }
+    },
+    "error": null,
+    "stale": false,
+    "createdAt": "2026-11-27T11:06:33.479Z",
+    "finishedAt": "2026-11-27T11:14:42.857Z"
+  },
+  "before": {
+    "id": 5,
+    "researcherId": 10,
+    "status": "done",
+    "progress": {
+      "done": 8,
+      "total": 8
+    },
+    "snapshot": {
+      "draft": {
+        "id": 10,
+        "name": "행사 게시판 자료",
+        "type": "pgvector",
+        "config": {
+          "topK": 3,
+          "datasetId": 6
+        },
+        "router": null,
+        "enabled": true,
+        "groupId": 2,
+        "routing": null,
+        "keywords": [
+          "행사",
+          "동호회"
+        ],
+        "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료."
+      },
+      "group": {
+        "id": 2,
+        "name": "dsacc 그룹"
+      },
+      "split": {
+        "method": "none",
+        "prompt": "다음 질의가 서로 다른 주제를 함께 묻고 있으면 주제별 하위 질문으로 나눠라. 주제가 하나이면 질의 전체를 한 개짜리 배열로 답하라.\n\n규칙:\n- 하위 질문은 최대 {{maxParts}}개, 각각 그 자체로 이해되는 완결된 질문으로 쓴다(앞 문장을 가리키는 말은 풀어 쓴다).\n- 같은 주제를 말만 바꿔 나누지 않는다. 질의에 없는 내용을 덧붙이지 않는다.\n\n질의: {{query}}\n\n하위 질문의 JSON 문자열 배열만 답하라. 예: [\"첫째 질문\", \"둘째 질문\"]",
+        "maxParts": 4,
+        "minChars": 12,
+        "partTopK": 1
+      },
+      "router": {
+        "id": 2,
+        "name": "dsacc LLM 라우터",
+        "stage": {
+          "steps": [
+            {
+              "topK": 2,
+              "type": "llm",
+              "parts": false,
+              "prompt": "너는 질의에 답할 자료를 어느 조사원(자료 출처)에서 찾을지 고르는 라우터다.\n\n질의: {{query}}\n\n후보 조사원:\n{{candidates}}\n\n규칙:\n- 질의에 답하는 데 실제로 쓸 자료가 있을 것 같은 조사원만 최대 {{topK}}개 고른다.\n- 질의가 여러 분야를 함께 물으면 각 분야의 조사원을 고른다.\n- 이름이 비슷해도 질의의 주제와 무관하면 고르지 않는다. 어느 조사원의 자료로도 답할 수 없는 질의(일상 잡담, 후보 분야 밖의 주제)에는 [] 로 답한다.\n\n후보의 id 만 JSON 배열로 답하라. 예: [3, 1] 또는 [].",
+              "onError": "none",
+              "allowNone": true,
+              "showScores": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        "embedding",
+        "llm"
+      ],
+      "queries": [
+        {
+          "kind": "manual",
+          "text": "냉각수 교체 주기가 어떻게 돼?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "열교환기 개스킷은 얼마마다 갈아?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "플랜지 볼트 M20 조임 토크 알려줘",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "neighbor",
+          "text": "승계의 법률적 의미는?",
+          "expect": "avoid",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "펌프 진동이 한계치를 넘으면 어떤 조치를 해?",
+          "expect": "select",
+          "purpose": "verify"
+        },
+        {
+          "kind": "manual",
+          "text": "설비 점검 기록은 몇 년 보관해?",
+          "expect": "select",
+          "purpose": "verify"
+        },
+        {
+          "kind": "unrelated",
+          "text": "오늘 점심 메뉴 추천해줘",
+          "expect": "avoid",
+          "purpose": "verify"
+        }
+      ],
+      "repeats": 1,
+      "compared": [
+        "법률 용어 사전 (dsacc)",
+        "의학 문제은행 (dsacc)",
+        "산업 뉴스 (dsacc)"
+      ],
+      "chatModel": "qwen36-35b",
+      "fingerprint": "24b7da8a4e2901dbd31c9a0c3737c42942984da2",
+      "embeddingModel": "embeddinggemma2:mp"
+    },
+    "result": {
+      "rows": [
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "냉각수 교체 주기가 어떻게 돼?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "열교환기 개스킷은 얼마마다 갈아?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "플랜지 볼트 M20 조임 토크 알려줘",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "neighbor",
+            "text": "승계의 법률적 의미는?",
+            "expect": "avoid",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": true,
+          "selected": false,
+          "selectedOthers": [
+            "법률 용어 사전 (dsacc)"
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "펌프 진동이 한계치를 넘으면 어떤 조치를 해?",
+            "expect": "select",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": [
+            "산업 뉴스 (dsacc)"
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "설비 점검 기록은 몇 년 보관해?",
+            "expect": "select",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": [
+            "법률 용어 사전 (dsacc)"
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "unrelated",
+            "text": "오늘 점심 메뉴 추천해줘",
+            "expect": "avoid",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": true,
+          "selected": false,
+          "selectedOthers": []
+        }
+      ],
+      "usage": {
+        "routes": [
+          {
+            "node": "query",
+            "router": "dsacc 그룹",
+            "selected": 0,
+            "candidates": 4
+          }
+        ],
+        "context": null,
+        "entries": [
+          {
+            "ms": 281051,
+            "kind": "chat",
+            "node": "query",
+            "calls": 8,
+            "input": 2729,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "failed": 0,
+            "output": 1590,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "measured": 8,
+            "reasoning": 1533,
+            "estimatedInput": 2649,
+            "estimatedOutput": 1558
+          }
+        ],
+        "contexts": {},
+        "requests": [
+          {
+            "at": "2026-11-27T11:18:15.584Z",
+            "ms": 6366,
+            "ok": true,
+            "seq": 1,
+            "kind": "chat",
+            "node": "query",
+            "input": 339,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 81,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 76,
+            "estimatedInput": 329,
+            "estimatedOutput": 77
+          },
+          {
+            "at": "2026-11-27T11:18:26.514Z",
+            "ms": 10915,
+            "ok": true,
+            "seq": 2,
+            "kind": "chat",
+            "node": "query",
+            "input": 342,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 140,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 135,
+            "estimatedInput": 332,
+            "estimatedOutput": 136
+          },
+          {
+            "at": "2026-11-27T11:18:52.898Z",
+            "ms": 26366,
+            "ok": true,
+            "seq": 3,
+            "kind": "chat",
+            "node": "query",
+            "input": 344,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 89,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 84,
+            "estimatedInput": 334,
+            "estimatedOutput": 85
+          },
+          {
+            "at": "2026-11-27T11:19:08.918Z",
+            "ms": 16013,
+            "ok": true,
+            "seq": 4,
+            "kind": "chat",
+            "node": "query",
+            "input": 347,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 46,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 41,
+            "estimatedInput": 337,
+            "estimatedOutput": 42
+          },
+          {
+            "at": "2026-11-27T11:19:33.376Z",
+            "ms": 24432,
+            "ok": true,
+            "seq": 5,
+            "kind": "chat",
+            "node": "query",
+            "input": 337,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 179,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 168,
+            "estimatedInput": 327,
+            "estimatedOutput": 175
+          },
+          {
+            "at": "2026-11-27T11:20:17.087Z",
+            "ms": 43701,
+            "ok": true,
+            "seq": 6,
+            "kind": "chat",
+            "node": "query",
+            "input": 344,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 441,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 431,
+            "estimatedInput": 334,
+            "estimatedOutput": 437
+          },
+          {
+            "at": "2026-11-27T11:22:40.050Z",
+            "ms": 142910,
+            "ok": true,
+            "seq": 7,
+            "kind": "chat",
+            "node": "query",
+            "input": 340,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 478,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 467,
+            "estimatedInput": 330,
+            "estimatedOutput": 474
+          },
+          {
+            "at": "2026-11-27T11:22:50.412Z",
+            "ms": 10348,
+            "ok": true,
+            "seq": 8,
+            "kind": "chat",
+            "node": "query",
+            "input": 336,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 136,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 131,
+            "estimatedInput": 326,
+            "estimatedOutput": 132
+          }
+        ],
+        "materials": [],
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
+      },
+      "metrics": {
+        "all": {
+          "stolen": [],
+          "queries": 8,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        },
+        "tune": {
+          "stolen": [],
+          "queries": 5,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": null
+        },
+        "verify": {
+          "stolen": [],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        }
+      },
+      "baseline": null
+    },
+    "error": null,
+    "stale": false,
+    "createdAt": "2026-11-27T11:18:09.155Z",
+    "finishedAt": "2026-11-27T11:22:50.442Z"
+  },
+  "after": {
+    "id": 6,
+    "researcherId": 10,
+    "status": "done",
+    "progress": {
+      "done": 8,
+      "total": 8
+    },
+    "snapshot": {
+      "draft": {
+        "id": 10,
+        "name": "행사 게시판 자료",
+        "type": "pgvector",
+        "config": {
+          "topK": 3,
+          "datasetId": 6
+        },
+        "router": null,
+        "enabled": true,
+        "groupId": 2,
+        "routing": {
+          "scope": "사내 행사 및 동호회 관련 공지사항과 행사 사진",
+          "exclude": "설비·기계 유지보수, 기술 문의, 부품 교체 주기, 조임 토크 등 산업기술 주제"
+        },
+        "keywords": [
+          "행사",
+          "동호회",
+          "사내 공지",
+          "행사 사진"
+        ],
+        "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료. 본 자료는 사내 행사 및 동호회 활동 관련 공지·사진에 한정되며, 설비 유지보수·기술 문의 등 기타 주제는 포함하지 않습니다."
+      },
+      "group": {
+        "id": 2,
+        "name": "dsacc 그룹"
+      },
+      "split": {
+        "method": "none",
+        "prompt": "다음 질의가 서로 다른 주제를 함께 묻고 있으면 주제별 하위 질문으로 나눠라. 주제가 하나이면 질의 전체를 한 개짜리 배열로 답하라.\n\n규칙:\n- 하위 질문은 최대 {{maxParts}}개, 각각 그 자체로 이해되는 완결된 질문으로 쓴다(앞 문장을 가리키는 말은 풀어 쓴다).\n- 같은 주제를 말만 바꿔 나누지 않는다. 질의에 없는 내용을 덧붙이지 않는다.\n\n질의: {{query}}\n\n하위 질문의 JSON 문자열 배열만 답하라. 예: [\"첫째 질문\", \"둘째 질문\"]",
+        "maxParts": 4,
+        "minChars": 12,
+        "partTopK": 1
+      },
+      "router": {
+        "id": 2,
+        "name": "dsacc LLM 라우터",
+        "stage": {
+          "steps": [
+            {
+              "topK": 2,
+              "type": "llm",
+              "parts": false,
+              "prompt": "너는 질의에 답할 자료를 어느 조사원(자료 출처)에서 찾을지 고르는 라우터다.\n\n질의: {{query}}\n\n후보 조사원:\n{{candidates}}\n\n규칙:\n- 질의에 답하는 데 실제로 쓸 자료가 있을 것 같은 조사원만 최대 {{topK}}개 고른다.\n- 질의가 여러 분야를 함께 물으면 각 분야의 조사원을 고른다.\n- 이름이 비슷해도 질의의 주제와 무관하면 고르지 않는다. 어느 조사원의 자료로도 답할 수 없는 질의(일상 잡담, 후보 분야 밖의 주제)에는 [] 로 답한다.\n\n후보의 id 만 JSON 배열로 답하라. 예: [3, 1] 또는 [].",
+              "onError": "none",
+              "allowNone": true,
+              "showScores": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        "embedding",
+        "llm"
+      ],
+      "queries": [
+        {
+          "kind": "manual",
+          "text": "냉각수 교체 주기가 어떻게 돼?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "열교환기 개스킷은 얼마마다 갈아?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "플랜지 볼트 M20 조임 토크 알려줘",
+          "expect": "select",
+          "purpose": "tune"
+        },
+        {
+          "kind": "neighbor",
+          "text": "승계의 법률적 의미는?",
+          "expect": "avoid",
+          "purpose": "tune"
+        },
+        {
+          "kind": "manual",
+          "text": "펌프 진동이 한계치를 넘으면 어떤 조치를 해?",
+          "expect": "select",
+          "purpose": "verify"
+        },
+        {
+          "kind": "manual",
+          "text": "설비 점검 기록은 몇 년 보관해?",
+          "expect": "select",
+          "purpose": "verify"
+        },
+        {
+          "kind": "unrelated",
+          "text": "오늘 점심 메뉴 추천해줘",
+          "expect": "avoid",
+          "purpose": "verify"
+        }
+      ],
+      "repeats": 1,
+      "compared": [
+        "법률 용어 사전 (dsacc)",
+        "의학 문제은행 (dsacc)",
+        "산업 뉴스 (dsacc)"
+      ],
+      "chatModel": "qwen36-35b",
+      "fingerprint": "7b5ed6f64511ea27401e295ae7a309204c0977ce",
+      "embeddingModel": "embeddinggemma2:mp"
+    },
+    "result": {
+      "rows": [
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "냉각수 교체 주기가 어떻게 돼?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "열교환기 개스킷은 얼마마다 갈아?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "플랜지 볼트 M20 조임 토크 알려줘",
+            "expect": "select",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "neighbor",
+            "text": "승계의 법률적 의미는?",
+            "expect": "avoid",
+            "purpose": "tune"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": true,
+          "selected": false,
+          "selectedOthers": [
+            "법률 용어 사전 (dsacc)"
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "펌프 진동이 한계치를 넘으면 어떤 조치를 해?",
+            "expect": "select",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": []
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "manual",
+            "text": "설비 점검 기록은 몇 년 보관해?",
+            "expect": "select",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": false,
+          "selected": false,
+          "selectedOthers": [
+            "법률 용어 사전 (dsacc)"
+          ]
+        },
+        {
+          "group": "dsacc 그룹",
+          "query": {
+            "kind": "unrelated",
+            "text": "오늘 점심 메뉴 추천해줘",
+            "expect": "avoid",
+            "purpose": "verify"
+          },
+          "funnel": {
+            "llm": {
+              "runs": 1,
+              "split": false,
+              "selected": 0
+            },
+            "collect": null,
+            "embedding": null,
+            "candidates": 4
+          },
+          "router": "dsacc LLM 라우터",
+          "correct": true,
+          "selected": false,
+          "selectedOthers": []
+        }
+      ],
+      "usage": {
+        "routes": [
+          {
+            "node": "query",
+            "router": "dsacc 그룹",
+            "selected": 0,
+            "candidates": 4
+          }
+        ],
+        "context": null,
+        "entries": [
+          {
+            "ms": 283812,
+            "kind": "chat",
+            "node": "query",
+            "calls": 8,
+            "input": 3009,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "failed": 0,
+            "output": 2008,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "measured": 8,
+            "reasoning": 1947,
+            "estimatedInput": 2929,
+            "estimatedOutput": 1976
+          }
+        ],
+        "contexts": {},
+        "requests": [
+          {
+            "at": "2026-11-27T11:18:32.466Z",
+            "ms": 23206,
+            "ok": true,
+            "seq": 1,
+            "kind": "chat",
+            "node": "query",
+            "input": 374,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 202,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 193,
+            "estimatedInput": 364,
+            "estimatedOutput": 198
+          },
+          {
+            "at": "2026-11-27T11:18:41.428Z",
+            "ms": 8921,
+            "ok": true,
+            "seq": 2,
+            "kind": "chat",
+            "node": "query",
+            "input": 377,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 79,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 74,
+            "estimatedInput": 367,
+            "estimatedOutput": 75
+          },
+          {
+            "at": "2026-11-27T11:18:50.445Z",
+            "ms": 8997,
+            "ok": true,
+            "seq": 3,
+            "kind": "chat",
+            "node": "query",
+            "input": 379,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 82,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 77,
+            "estimatedInput": 369,
+            "estimatedOutput": 78
+          },
+          {
+            "at": "2026-11-27T11:20:42.590Z",
+            "ms": 112093,
+            "ok": true,
+            "seq": 4,
+            "kind": "chat",
+            "node": "query",
+            "input": 382,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 719,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 708,
+            "estimatedInput": 372,
+            "estimatedOutput": 715
+          },
+          {
+            "at": "2026-11-27T11:20:49.912Z",
+            "ms": 7299,
+            "ok": true,
+            "seq": 5,
+            "kind": "chat",
+            "node": "query",
+            "input": 372,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 85,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 78,
+            "estimatedInput": 362,
+            "estimatedOutput": 81
+          },
+          {
+            "at": "2026-11-27T11:21:28.620Z",
+            "ms": 38698,
+            "ok": true,
+            "seq": 6,
+            "kind": "chat",
+            "node": "query",
+            "input": 379,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 487,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 475,
+            "estimatedInput": 369,
+            "estimatedOutput": 483
+          },
+          {
+            "at": "2026-11-27T11:22:39.597Z",
+            "ms": 70961,
+            "ok": true,
+            "seq": 7,
+            "kind": "chat",
+            "node": "query",
+            "input": 375,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 237,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 230,
+            "estimatedInput": 365,
+            "estimatedOutput": 233
+          },
+          {
+            "at": "2026-11-27T11:22:53.276Z",
+            "ms": 13637,
+            "ok": true,
+            "seq": 8,
+            "kind": "chat",
+            "node": "query",
+            "input": 371,
+            "model": "qwen36-35b",
+            "stage": "authoring",
+            "output": 117,
+            "router": "dsacc 그룹",
+            "server": "http://host.docker.internal:18180/v1",
+            "source": "server",
+            "reasoning": 112,
+            "estimatedInput": 361,
+            "estimatedOutput": 113
+          }
+        ],
+        "materials": [],
+        "tokenizer": "qwen3.5",
+        "droppedRequests": 0
+      },
+      "metrics": {
+        "all": {
+          "stolen": [],
+          "queries": 8,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        },
+        "tune": {
+          "stolen": [],
+          "queries": 5,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": null
+        },
+        "verify": {
+          "stolen": [],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        }
+      },
+      "baseline": null
+    },
+    "error": null,
+    "stale": true,
+    "createdAt": "2026-11-27T11:18:09.155Z",
+    "finishedAt": "2026-11-27T11:22:53.296Z"
+  },
+  "finding": {
+    "id": 1,
+    "target": {
+      "kind": "researcher",
+      "id": 10
+    },
+    "observation": "improvement-measure llm-rejected: #5 -> #6",
+    "evidence": {
+      "runIds": [],
+      "queries": [],
+      "reports": []
+    },
+    "settings": {
+      "kind": "improvement-measure",
+      "stages": [
+        "embedding",
+        "llm"
+      ],
+      "verify": {
+        "after": {
+          "stolen": [],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        },
+        "before": {
+          "stolen": [],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        }
+      },
+      "proposal": {
+        "routing": {
+          "scope": "사내 행사 및 동호회 관련 공지사항과 행사 사진",
+          "exclude": "설비·기계 유지보수, 기술 문의, 부품 교체 주기, 조임 토크 등 산업기술 주제"
+        },
+        "keywords": [
+          "행사",
+          "동호회",
+          "사내 공지",
+          "행사 사진"
+        ],
+        "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료. 본 자료는 사내 행사 및 동호회 활동 관련 공지·사진에 한정되며, 설비 유지보수·기술 문의 등 기타 주제는 포함하지 않습니다."
+      },
+      "worsened": [],
+      "diagnosis": "llm-rejected",
+      "afterCheckId": 6,
+      "beforeCheckId": 5,
+      "sourceCheckId": 4
+    },
+    "author": "admin-ui:improve",
+    "status": "open",
+    "createdAt": "2026-11-27T11:22:54.505Z",
+    "updatedAt": "2026-11-27T11:22:54.505Z"
+  }
+}

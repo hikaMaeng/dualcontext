@@ -97,8 +97,9 @@ async function waitFor(runner: ReturnType<typeof createCheckRunner>, id: number,
 
 test("LLM 반복: 반복마다 판정이 갈리면 split, 과반이면 선택. 수집 단계는 자료 수 · 최고 점수. 설정 스냅샷이 남는다", async () => {
   const saved = [researcher(1, "기상", "날씨"), researcher(2, "법률", "법 판례"), researcher(3, "요리", "요리")];
-  // 「판례」 질의: 초안(2)을 세 번 중 두 번 고른다(갈림). 「법」 질의: 매번 고른다. 기준 판정(한 번)은 [1].
-  const answers = new Map<string, string[]>([["판례 해석", ["[2]", "[1]", "[2]", "[1]"]], ["법 조문", ["[2]", "[2]", "[2]", "[1]"]]]);
+  // 「판례」 질의: 초안(2)을 세 번 중 두 번 고른다(갈림). 「법」 질의: 매번 고른다. 기준 판정도 같은 세 번(과반)이고 [1] 이 과반.
+  // 초안 글(법 판례 해석)이 저장된 글(법 판례)과 달라 기준을 따로 돈다.
+  const answers = new Map<string, string[]>([["판례 해석", ["[2]", "[1]", "[2]", "[1]", "[1]", "[2]"]], ["법 조문", ["[2]", "[2]", "[2]", "[1]", "[]", "[1]"]]]);
   const used = new Map<string, number>();
   const { deps, bound } = fakeDeps({ saved, chat: (prompt) => {
     const key = [...answers.keys()].find((entry) => prompt.startsWith(entry)) as string;
@@ -118,9 +119,10 @@ test("LLM 반복: 반복마다 판정이 갈리면 split, 과반이면 선택. �
     }
   };
   const runner = createCheckRunner(deps, ports);
-  const estimate = await runner.estimate({ draft: draft(), queries: [query("판례 해석"), query("법 조문", "verify")], stages: ["embedding", "llm", "collect"], repeats: 3 });
-  assert.deepEqual(estimate, { queries: 2, embeddingCalls: 2 + 3 + 2, chatCalls: 1 * 2 * (3 + 1) }, "질의 벡터 2 + 캐시 없는 후보 3 + 수집 2, 채팅 = LLM 단계 1 × 질의 2 × (반복 3 + 기준 1)");
-  const started = await runner.start({ draft: draft(), queries: [query("판례 해석"), query("법 조문", "verify")], stages: ["embedding", "llm", "collect"], repeats: 3 });
+  const changed = draft({ description: "법 판례 해석" });
+  const estimate = await runner.estimate({ draft: changed, queries: [query("판례 해석"), query("법 조문", "verify")], stages: ["embedding", "llm", "collect"], repeats: 3 });
+  assert.deepEqual(estimate, { queries: 2, embeddingCalls: 2 + 3 + 2, chatCalls: 1 * 2 * (3 + 3) }, "질의 벡터 2 + 캐시 없는 후보 3 + 수집 2, 채팅 = LLM 단계 1 × 질의 2 × (반복 3 + 기준 반복 3)");
+  const started = await runner.start({ draft: changed, queries: [query("판례 해석"), query("법 조문", "verify")], stages: ["embedding", "llm", "collect"], repeats: 3 });
   assert.equal(started.status, "queued");
   const check = await waitFor(runner, started.id, (entry) => entry.status === "done" || entry.status === "failed");
   assert.equal(check.status, "done", check.error ?? "");
@@ -133,7 +135,9 @@ test("LLM 반복: 반복마다 판정이 갈리면 split, 과반이면 선택. �
   assert.deepEqual(steady.funnel.collect, { materials: 2, topScore: 0.81 });
   assert.equal(check.result?.metrics.all.materialReachRate, 0.5);
   assert.equal(check.result?.metrics.verify.queries, 1);
-  assert.equal(check.result?.baseline?.all.positiveSelectRate, 0, "기준 판정은 [1] 만 골랐다");
+  assert.equal(check.result?.baseline?.all.positiveSelectRate, 0, "기준 판정은 세 번 중 과반이 [1] 이다");
+  assert.deepEqual(check.result?.baseline?.all.stolen, []);
+  assert.equal(used.get("판례 해석"), 6, "초안 3 + 기준 3");
   assert.deepEqual(collected, ["2:판례 해석", "2:법 조문"]);
   assert.equal(bound[0].runKey, `check:${started.id}`, "모델 호출은 점검에 바인딩된 클라이언트로");
   const snapshot = check.snapshot;
@@ -141,11 +145,33 @@ test("LLM 반복: 반복마다 판정이 갈리면 split, 과반이면 선택. �
   assert.deepEqual(snapshot.compared, ["기상", "요리"]);
   assert.deepEqual(snapshot.queries.map((entry) => entry.text), ["판례 해석", "법 조문"]);
   assert.deepEqual(snapshot.router.stage, stage, "라우터 단계 · 프롬프트가 기록된다");
-  assert.equal(check.stale, false, "초안이 저장된 조사원과 같고 설정이 바뀌지 않았다");
+  assert.equal(check.stale, true, "초안 글이 저장된 글과 달라 지금 설정과 다르다");
   assert.ok(check.result?.usage, "점검 하나의 토큰 장부가 결과에 남는다");
   // 가짜 모델은 HTTP 계측(model/)을 지나지 않아 요청 기록은 비고, 갈래 판정(route)이 이 장부에 적힌 것으로 장부가 연결됐음을 본다.
   assert.ok((check.result?.usage?.routes?.length ?? 0) > 0, "갈래 판정이 점검의 장부에 적혔다");
   assert.deepEqual(snapshot.split, defaultRouterConfig().split, "질의 분해 설정이 스냅샷에 남는다");
+});
+
+test("초안이 저장된 상태와 라우팅상 같으면 기준 판정을 다시 돌리지 않고 초안 판정을 쓴다: stolen 없음, 예상 채팅 호출에 기준 몫 0", async () => {
+  const saved = [researcher(1, "기상", "날씨"), researcher(2, "법률", "법 판례"), researcher(3, "요리", "요리")];
+  // 회마다 다른 조사원 선택이 갈린다(LLM 비결정성). 기준을 따로 물으면 첫 판정과 다른 답이 나올 수 있다.
+  let calls = 0;
+  const replies = ["[2,1]", "[3]", "[2]", "[]", "[1]"];
+  const { deps } = fakeDeps({ saved, chat: () => replies[calls++ % replies.length] as string });
+  const runner = createCheckRunner(deps, { ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routing, config: async () => defaultRouterConfig() });
+  const request = { draft: draft(), queries: [query("판례 해석")], stages: ["embedding" as const, "llm" as const], repeats: 3 };
+  const estimate = await runner.estimate(request);
+  assert.equal(estimate.chatCalls, 1 * 1 * 3, "LLM 단계 1 × 질의 1 × 반복 3, 기준 0");
+  const started = await runner.start(request);
+  const check = await waitFor(runner, started.id, (entry) => entry.status === "done" || entry.status === "failed");
+  assert.equal(check.status, "done", check.error ?? "");
+  assert.equal(calls, 3, "기준 판정에 채팅을 쓰지 않았다");
+  const row = check.result?.rows[0];
+  assert.deepEqual(row?.funnel.llm, { runs: 3, selected: 2, split: true });
+  assert.deepEqual(row?.selectedOthers, [], "다른 조사원(1, 3)은 세 번 중 한 번씩만 → 과반 아님");
+  assert.deepEqual(check.result?.metrics.all.stolen, []);
+  assert.deepEqual(check.result?.baseline?.all.positiveSelectRate, check.result?.metrics.all.positiveSelectRate);
+  await runner.close();
 });
 
 test("오래됨: 저장된 조사원 · 비교 조사원 · 모델이 바뀌면 stale, 같으면 아님. rerun 은 같은 세트로 새 기록", async () => {

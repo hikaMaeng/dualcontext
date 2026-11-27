@@ -211,11 +211,13 @@ export function draftProblems(draft: DatasetDraft, tabular: boolean | null): Dra
 }
 
 /**
- * 새 빌드 상태를 받은 데이터셋의 준비 상태(서버가 다시 읽어 주기 전의 화면 값). 활성 빌드가 있으면 재빌드 중에도 ready.
- * 활성 빌드가 없을 때: 진행 중 → building, 성공 → ready, 실패 → failed, 취소 → empty.
+ * 새 빌드 상태를 받은 데이터셋의 준비 상태(서버가 다시 읽어 주기 전의 화면 값). 서버 규칙(datasets/model 의 readinessFrom)과 같다.
+ * 성공한 빌드: 벡터가 하나라도 있으면 ready, 0개면 empty. 그 밖에는 이미 ready(행 있는 활성 빌드)면 재빌드 중에도 ready,
+ * 아니면 진행 중 → building, 실패 → failed, 취소 → empty.
  */
 export function readinessAfter(dataset: Dataset, build: DatasetBuild): DatasetReadiness {
-  if (dataset.activeBuildId !== null || build.status === "ready") return "ready";
+  if (build.status === "ready") return build.counts.vectorsStored + build.counts.vectorsCopied > 0 ? "ready" : "empty";
+  if (dataset.readiness === "ready") return "ready";
   if (build.status === "failed") return "failed";
   if (build.status === "cancelled") return "empty";
   return "building";

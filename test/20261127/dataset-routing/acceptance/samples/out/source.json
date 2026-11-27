@@ -1,0 +1,63 @@
+{
+  "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+  "sections": [
+    {
+      "heading": "1. 개요",
+      "paragraphs": [
+        "이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수 순환 펌프, 판형 열교환기, 냉각탑 송풍기를 대상으로 하며 점검 주기와 기록 양식을 함께 정한다.",
+        "냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를 기록한다. 전도도가 1,800 µS/cm 를 넘으면 교체 시점과 관계없이 즉시 보충수를 넣는다."
+      ]
+    },
+    {
+      "heading": "2. Scope and responsibilities",
+      "paragraphs": [
+        "This guide applies to the closed-loop cooling system in Plant 2. The shift supervisor owns the weekly walk-down, while the maintenance planner schedules the quarterly teardown of the plate heat exchanger.",
+        "Record every reading in the CMMS within 24 hours. If a pump vibration exceeds 7.1 mm/s RMS, stop the pump, tag it out, and notify the reliability engineer before restarting."
+      ]
+    },
+    {
+      "heading": "3. 점검 주기표",
+      "paragraphs": [
+        "아래 표는 설비별 점검 주기와 담당을 정리한 것이다."
+      ]
+    }
+  ],
+  "table": {
+    "header": [
+      "설비 (Equipment)",
+      "점검 주기",
+      "담당",
+      "비고"
+    ],
+    "rows": [
+      [
+        "냉각수 순환 펌프 P-201",
+        "매주",
+        "교대 감독자",
+        "진동 7.1 mm/s 초과 시 정지"
+      ],
+      [
+        "Plate heat exchanger E-310",
+        "분기",
+        "Maintenance planner",
+        "Gasket replacement every 2 years"
+      ],
+      [
+        "냉각탑 송풍기 F-115",
+        "매월",
+        "설비 기사",
+        "벨트 장력 점검"
+      ],
+      [
+        "Water treatment dosing skid",
+        "Weekly",
+        "Chemist",
+        "pH 7.8–8.4 유지"
+      ]
+    ]
+  },
+  "after": [
+    "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 종이 기록은 스캔한 뒤 폐기한다.",
+    "Appendix A lists the torque values for flange bolts: M16 at 120 N·m and M20 at 230 N·m, tightened in a star pattern."
+  ]
+}

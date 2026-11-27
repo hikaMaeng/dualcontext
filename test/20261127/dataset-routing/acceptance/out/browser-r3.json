@@ -1,0 +1,304 @@
+{
+  "origin": "http://127.0.0.1:18091",
+  "id": 10,
+  "findingsBefore": 0,
+  "suggest": {
+    "status": 200,
+    "body": {
+      "drafts": [],
+      "improvements": [
+        {
+          "diagnosis": "llm-rejected",
+          "queries": [
+            "냉각수 교체 주기가 어떻게 돼?",
+            "열교환기 개스킷은 얼마마다 갈아?",
+            "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+            "플랜지 볼트 M20 조임 토크 알려줘"
+          ],
+          "proposal": {
+            "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료. 본 자료는 사내 행사 및 동호회 활동 관련 공지·사진에 한정되며, 설비 유지보수·기술 문의 등 기타 주제는 포함하지 않습니다.",
+            "keywords": [
+              "행사",
+              "동호회",
+              "사내 공지",
+              "행사 사진"
+            ],
+            "routing": {
+              "scope": "사내 행사 및 동호회 관련 공지사항과 행사 사진",
+              "exclude": "설비·기계 유지보수, 기술 문의, 부품 교체 주기, 조임 토크 등 산업기술 주제"
+            }
+          },
+          "evidence": [
+            {
+              "kind": "run",
+              "ref": "check:4/row:0",
+              "excerpt": "냉각수 교체 주기가 어떻게 돼?"
+            },
+            {
+              "kind": "run",
+              "ref": "check:4/row:1",
+              "excerpt": "열교환기 개스킷은 얼마마다 갈아?"
+            },
+            {
+              "kind": "run",
+              "ref": "check:4/row:2",
+              "excerpt": "냉각탑 송풍기 벨트는 몇 달마다 점검해?"
+            },
+            {
+              "kind": "run",
+              "ref": "check:4/row:3",
+              "excerpt": "플랜지 볼트 M20 조임 토크 알려줘"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "tokenizer": "qwen3.5",
+        "entries": [
+          {
+            "node": "query",
+            "stage": "authoring",
+            "kind": "chat",
+            "server": "http://host.docker.internal:18180/v1",
+            "model": "qwen36-35b",
+            "researcher": "행사 게시판 자료",
+            "calls": 1,
+            "failed": 0,
+            "measured": 1,
+            "input": 462,
+            "output": 1168,
+            "reasoning": 1017,
+            "estimatedInput": 452,
+            "estimatedOutput": 1164,
+            "ms": 202637
+          }
+        ],
+        "requests": [
+          {
+            "kind": "chat",
+            "server": "http://host.docker.internal:18180/v1",
+            "model": "qwen36-35b",
+            "ok": true,
+            "ms": 202637,
+            "node": "query",
+            "stage": "authoring",
+            "researcher": "행사 게시판 자료",
+            "input": 462,
+            "output": 1168,
+            "reasoning": 1017,
+            "estimatedInput": 452,
+            "estimatedOutput": 1164,
+            "source": "server",
+            "seq": 1,
+            "at": "2026-11-27T11:18:08.690Z"
+          }
+        ],
+        "droppedRequests": 0,
+        "materials": [],
+        "routes": [],
+        "contexts": {},
+        "context": null
+      }
+    }
+  },
+  "errors": [],
+  "results": [
+    {
+      "name": "화면에 점검 질의 8개",
+      "ok": true
+    },
+    {
+      "name": "점검 단계: LLM 켬 · 수집 끔",
+      "ok": true,
+      "detail": {
+        "llm": true,
+        "collect": false
+      }
+    },
+    {
+      "name": "예상 호출 수 표시",
+      "ok": true,
+      "detail": {
+        "embedding": "12",
+        "chat": "16"
+      }
+    },
+    {
+      "name": "점검 끝남(LLM 단계)",
+      "ok": true,
+      "detail": {
+        "checkId": 4
+      }
+    },
+    {
+      "name": "개선 제안 받음",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "diagnoses": [
+          "llm-rejected"
+        ]
+      }
+    },
+    {
+      "name": "제안이 확인용 질의를 보지 않음(조정용만)",
+      "ok": true,
+      "detail": [
+        {
+          "diagnosis": "llm-rejected",
+          "queries": [
+            "냉각수 교체 주기가 어떻게 돼?",
+            "열교환기 개스킷은 얼마마다 갈아?",
+            "냉각탑 송풍기 벨트는 몇 달마다 점검해?",
+            "플랜지 볼트 M20 조임 토크 알려줘"
+          ],
+          "evidence": 4
+        }
+      ]
+    },
+    {
+      "name": "모든 제안에 근거",
+      "ok": true
+    },
+    {
+      "name": "재측정: 전 · 후 점검 id 와 분석 기록 id 표시",
+      "ok": true,
+      "detail": {
+        "pick": 0,
+        "proposal": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료. 본 자료는 사내 행사 및 동호회 활동 관련 공지·사진에 한정되며, 설비 유지보수·기술 문의 등 기타 주제는 포함하지 않습니다.",
+        "beforeId": 5,
+        "afterId": 6,
+        "findingId": 1,
+        "worsened": null
+      }
+    },
+    {
+      "name": "전 · 후 점검 모두 done, 같은 질의 세트, LLM 단계 포함",
+      "ok": true,
+      "detail": {
+        "before": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료.",
+        "after": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료. 본 자료는 사내 행사 및 동호회 활동 관련 공지·사진에 한정되며, 설비 유지보수·기술 문의 등 기타 주제는 포함하지 않습니다."
+      }
+    },
+    {
+      "name": "확인용 세트의 전 · 후 지표가 점검 기록에 있음",
+      "ok": true,
+      "detail": {
+        "verifyBefore": {
+          "stolen": [],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        },
+        "verifyAfter": {
+          "stolen": [],
+          "queries": 3,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": null,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": 0
+        },
+        "tuneBefore": {
+          "stolen": [],
+          "queries": 5,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": null
+        },
+        "tuneAfter": {
+          "stolen": [],
+          "queries": 5,
+          "generatedOnly": false,
+          "materialReachRate": null,
+          "neighborFalseRate": 0,
+          "positiveSelectRate": 0,
+          "unrelatedFalseRate": null
+        }
+      }
+    },
+    {
+      "name": "분석 기록에 전 · 후 점검 id 와 확인용 지표",
+      "ok": true,
+      "detail": {
+        "id": 1,
+        "target": {
+          "kind": "researcher",
+          "id": 10
+        },
+        "observation": "improvement-measure llm-rejected: #5 -> #6",
+        "evidence": {
+          "runIds": [],
+          "queries": [],
+          "reports": []
+        },
+        "settings": {
+          "kind": "improvement-measure",
+          "stages": [
+            "embedding",
+            "llm"
+          ],
+          "verify": {
+            "after": {
+              "stolen": [],
+              "queries": 3,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": 0,
+              "unrelatedFalseRate": 0
+            },
+            "before": {
+              "stolen": [],
+              "queries": 3,
+              "generatedOnly": false,
+              "materialReachRate": null,
+              "neighborFalseRate": null,
+              "positiveSelectRate": 0,
+              "unrelatedFalseRate": 0
+            }
+          },
+          "proposal": {
+            "routing": {
+              "scope": "사내 행사 및 동호회 관련 공지사항과 행사 사진",
+              "exclude": "설비·기계 유지보수, 기술 문의, 부품 교체 주기, 조임 토크 등 산업기술 주제"
+            },
+            "keywords": [
+              "행사",
+              "동호회",
+              "사내 공지",
+              "행사 사진"
+            ],
+            "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료. 본 자료는 사내 행사 및 동호회 활동 관련 공지·사진에 한정되며, 설비 유지보수·기술 문의 등 기타 주제는 포함하지 않습니다."
+          },
+          "worsened": [],
+          "diagnosis": "llm-rejected",
+          "afterCheckId": 6,
+          "beforeCheckId": 5,
+          "sourceCheckId": 4
+        },
+        "author": "admin-ui:improve",
+        "status": "open",
+        "createdAt": "2026-11-27T11:22:54.505Z",
+        "updatedAt": "2026-11-27T11:22:54.505Z"
+      }
+    },
+    {
+      "name": "저장된 조사원은 그대로(자동 저장 없음)",
+      "ok": true,
+      "detail": {
+        "description": "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료."
+      }
+    },
+    {
+      "name": "콘솔 · 페이지 오류 없음",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

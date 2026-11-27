@@ -1,0 +1,6291 @@
+{
+  "summary": {
+    "researchers": 26,
+    "uniqueQueries": 86,
+    "pairs": 286,
+    "identical": 286,
+    "oldErrors": 0,
+    "newErrors": 0,
+    "materialsOld": 266,
+    "identifierHits": 4,
+    "datasetPairs": 286,
+    "datasetSameTitles": 280,
+    "datasetSameTop1": 284
+  },
+  "detail": [
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "row-title-5",
+      "query": "휴면예금",
+      "same": true,
+      "old": [
+        {
+          "title": "휴면예금",
+          "score": 0.8368,
+          "chars": 69,
+          "match": null
+        },
+        {
+          "title": "휴업수당",
+          "score": 0.7804,
+          "chars": 193,
+          "match": null
+        },
+        {
+          "title": "휴업보상",
+          "score": 0.7756,
+          "chars": 126,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "휴면예금",
+          "score": 0.8368,
+          "chars": 69,
+          "match": null
+        },
+        {
+          "title": "휴업수당",
+          "score": 0.7804,
+          "chars": 193,
+          "match": null
+        },
+        {
+          "title": "휴업보상",
+          "score": 0.7756,
+          "chars": 126,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "row-title-mid",
+      "query": "「산지관리법 시행령」 별표 4 제1호마목10)에 따른 기존 도로를 이용할 필요가 없는 경우로서 산림청장이 별도로 고시한 조건과 기준을 갖춘 경우",
+      "same": true,
+      "old": [
+        {
+          "title": "「산지관리법 시행령」 별표 4 제1호마목10)에 따른 기존 도로를 이용할 필요가 없는 경우로서 산림청장이 별도로 고시한 조건과 기준을 갖춘 경우의 의미(「산지관리법 시행령」 별표 4 등 관련)",
+          "score": 0.9143,
+          "chars": 1209,
+          "match": null
+        },
+        {
+          "title": "「산지관리법 시행령」 별표 4 제1호마목10)에 따른 기존 도로를 이용할 필요가 없는 경우로서 산림청장이 별도로 고시한 조건과 기준을 갖춘 경우의 의미(「산지관리법 시행령」 별표 4 등 관련)",
+          "score": 0.8864,
+          "chars": 1133,
+          "match": null
+        },
+        {
+          "title": "「산지관리법 시행령」 별표 4 제1호마목의 세부기준란 10)에 따른 “기존 도로”의 의미(「산지관리법 시행령」 별표 4 제1호마목 등 관련)",
+          "score": 0.8182,
+          "chars": 1207,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "「산지관리법 시행령」 별표 4 제1호마목10)에 따른 기존 도로를 이용할 필요가 없는 경우로서 산림청장이 별도로 고시한 조건과 기준을 갖춘 경우의 의미(「산지관리법 시행령」 별표 4 등 관련)",
+          "score": 0.9143,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "「산지관리법 시행령」 별표 4 제1호마목10)에 따른 기존 도로를 이용할 필요가 없는 경우로서 산림청장이 별도로 고시한 조건과 기준을 갖춘 경우의 의미(「산지관리법 시행령」 별표 4 등 관련)",
+          "score": 0.8864,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "「산지관리법 시행령」 별표 4 제1호마목의 세부기준란 10)에 따른 “기존 도로”의 의미(「산지관리법 시행령」 별표 4 제1호마목 등 관련)",
+          "score": 0.8182,
+          "chars": 1500,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "description",
+      "query": "법률 용어의 뜻과 정의를 한자 표기와 함께 설명하는 사전. 합병, 소멸, 승계 같은 법률 개념이 무엇인지 묻는 질의를 맡는다. (허깅페이스 Ju",
+      "same": true,
+      "old": [
+        {
+          "title": "혼화",
+          "score": 0.8193,
+          "chars": 127,
+          "match": null
+        },
+        {
+          "title": "흡수합병",
+          "score": 0.815,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "회사합병",
+          "score": 0.807,
+          "chars": 445,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "혼화",
+          "score": 0.8193,
+          "chars": 127,
+          "match": null
+        },
+        {
+          "title": "흡수합병",
+          "score": 0.815,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "회사합병",
+          "score": 0.807,
+          "chars": 445,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [
+        {
+          "title": "흡수합병",
+          "score": 0.8151,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "회사합병",
+          "score": 0.8027,
+          "chars": 445,
+          "match": null
+        },
+        {
+          "title": "혼화",
+          "score": 0.7812,
+          "chars": 127,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "흡수합병",
+          "score": 0.8151,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "회사합병",
+          "score": 0.8027,
+          "chars": 445,
+          "match": null
+        },
+        {
+          "title": "혼화",
+          "score": 0.7812,
+          "chars": 127,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 2,
+      "name": "법률 용어 사전",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "row-title-5",
+      "query": "'국가보안법제3조급법령제19호제4조나항각위반피고'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+      "same": true,
+      "old": [
+        {
+          "title": "'국가보안법제3조급법령제19호제4조나항각위반피고'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.9215,
+          "chars": 83,
+          "match": null
+        },
+        {
+          "title": "[형사소송법 제8조(사건의 직권이송)] 관련하여, 대법원 1950.11.20 선고 '국가보안법제3조급법령제19호제4조나항각위반피고' 사건에서 법원은 어떤 판단을 내렸는가?",
+          "score": 0.8453,
+          "chars": 302,
+          "match": null
+        },
+        {
+          "title": "'독직상해'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8003,
+          "chars": 158,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "'국가보안법제3조급법령제19호제4조나항각위반피고'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.9215,
+          "chars": 83,
+          "match": null
+        },
+        {
+          "title": "[형사소송법 제8조(사건의 직권이송)] 관련하여, 대법원 1950.11.20 선고 '국가보안법제3조급법령제19호제4조나항각위반피고' 사건에서 법원은 어떤 판단을 내렸는가?",
+          "score": 0.8453,
+          "chars": 302,
+          "match": null
+        },
+        {
+          "title": "'독직상해'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8003,
+          "chars": 158,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "row-title-mid",
+      "query": "'부동산소유권확인'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+      "same": true,
+      "old": [
+        {
+          "title": "'부동산소유권확인'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8755,
+          "chars": 614,
+          "match": null
+        },
+        {
+          "title": "'부동산소유권이전등기'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8497,
+          "chars": 229,
+          "match": null
+        },
+        {
+          "title": "'부동산소유권이전등기절차이행급가옥명도'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8488,
+          "chars": 193,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "'부동산소유권확인'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8755,
+          "chars": 614,
+          "match": null
+        },
+        {
+          "title": "'부동산소유권이전등기'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8497,
+          "chars": 229,
+          "match": null
+        },
+        {
+          "title": "'부동산소유권이전등기절차이행급가옥명도'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8488,
+          "chars": 193,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "description",
+      "query": "대법원 판례와 그 판례가 해석하는 법령 조문을 연결한 질의응답. 특정 조문을 법원이 어떻게 판단했는지, 사건의 쟁점과 판시사항을 묻는 질의를 맡",
+      "same": true,
+      "old": [
+        {
+          "title": "'국가보안법제3조급법령제19호제4조나항각위반피고'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8291,
+          "chars": 83,
+          "match": null
+        },
+        {
+          "title": "'농지위원회결정에대한이의'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8261,
+          "chars": 157,
+          "match": null
+        },
+        {
+          "title": "'독직상해'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8215,
+          "chars": 158,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "'국가보안법제3조급법령제19호제4조나항각위반피고'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8291,
+          "chars": 83,
+          "match": null
+        },
+        {
+          "title": "'농지위원회결정에대한이의'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8261,
+          "chars": 157,
+          "match": null
+        },
+        {
+          "title": "'독직상해'(대법원) 사건의 판결에서 법원이 판단의 근거로 삼은 법령 조문과 그 내용은 무엇인가?",
+          "score": 0.8215,
+          "chars": 158,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 3,
+      "name": "판례·법령 질의응답",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "row-title-5",
+      "query": "[내과] 78세 남자가 3일 전 병원에서 주사를 맞은 이후 팔에 큰 멍이 생겨 내원하였다. 환자는 5년 전 심방세동으로 진단받아 와파린을 꾸준히",
+      "same": true,
+      "old": [
+        {
+          "title": "[내과] 78세 남자가 3일 전 병원에서 주사를 맞은 이후 팔에 큰 멍이 생겨 내원하였다. 환자는 5년 전 심방세동으로 진단받아 와파린을 꾸준히 복용하고 있었다. 혈압은 120/70mmHg, 맥박은 80회/분, 호흡",
+          "score": 0.832,
+          "chars": 352,
+          "match": null
+        },
+        {
+          "title": "[내과] 58세 남자가 3시간 전부터 시작된 토혈로 응급실에 내원하였다. 환자는 5년 전 간경화증으로 진단받아 항바이러스제를 복용 중이다. 활력징후는 혈압 115/80mmHg, 맥박 85회/분, 호흡 18회/분, 체",
+          "score": 0.8127,
+          "chars": 412,
+          "match": null
+        },
+        {
+          "title": "[내과] 62세 여자가 양쪽 다리에 멍이 들어 내원했다. 평소에 코피가 잘 나는 편이라고 하며, 2주 전부터는 쉽게 피로하고 두통이 있다고 한다. 혈압 130/70mmHg, 맥박 85회/분, 호흡 18회/분, 체온 ",
+          "score": 0.8123,
+          "chars": 466,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "[내과] 78세 남자가 3일 전 병원에서 주사를 맞은 이후 팔에 큰 멍이 생겨 내원하였다. 환자는 5년 전 심방세동으로 진단받아 와파린을 꾸준히 복용하고 있었다. 혈압은 120/70mmHg, 맥박은 80회/분, 호흡",
+          "score": 0.832,
+          "chars": 352,
+          "match": null
+        },
+        {
+          "title": "[내과] 58세 남자가 3시간 전부터 시작된 토혈로 응급실에 내원하였다. 환자는 5년 전 간경화증으로 진단받아 항바이러스제를 복용 중이다. 활력징후는 혈압 115/80mmHg, 맥박 85회/분, 호흡 18회/분, 체",
+          "score": 0.8127,
+          "chars": 412,
+          "match": null
+        },
+        {
+          "title": "[내과] 62세 여자가 양쪽 다리에 멍이 들어 내원했다. 평소에 코피가 잘 나는 편이라고 하며, 2주 전부터는 쉽게 피로하고 두통이 있다고 한다. 혈압 130/70mmHg, 맥박 85회/분, 호흡 18회/분, 체온 ",
+          "score": 0.8123,
+          "chars": 466,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "row-title-mid",
+      "query": "[내과] 45세 남성이 천식 치료를 위해 내원하였습니다. 환자는 최근 천식 증상이 악화되어 야간 기침과 호흡 곤란을 호소하고 있습니다. 의사는 ",
+      "same": true,
+      "old": [
+        {
+          "title": "[내과] 35세 여성이 만성 천식으로 병원을 방문하였다. 현재 저용량 흡입 코르티코스테로이드(ICS)로 증상이 잘 조절되지 않고 있으며, 야간 증상이 지속되고 있다. 다음 중 이 환자에게 추가로 가장 적절한 치료는 ",
+          "score": 0.8887,
+          "chars": 276,
+          "match": null
+        },
+        {
+          "title": "[내과] 45세 남성이 천식 치료를 위해 내원하였습니다. 환자는 최근 천식 증상이 악화되어 야간 기침과 호흡 곤란을 호소하고 있습니다. 의사는 환자에게 흡입용 코르티코스테로이드(ICS)와 장시간 작용하는 베타작용제(",
+          "score": 0.8671,
+          "chars": 510,
+          "match": null
+        },
+        {
+          "title": "[내과] 25세 남자가 갑작스러운 호흡곤란으로 응급실에 내원하였다. 환자는 천식 병력이 있으며, 흡입용 베타-작용제와 경구 코르티코스테로이드를 사용 중이다. 신체 검진에서 천명이 관찰되며, 산소포화도는 88%로 측정",
+          "score": 0.8502,
+          "chars": 288,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "[내과] 35세 여성이 만성 천식으로 병원을 방문하였다. 현재 저용량 흡입 코르티코스테로이드(ICS)로 증상이 잘 조절되지 않고 있으며, 야간 증상이 지속되고 있다. 다음 중 이 환자에게 추가로 가장 적절한 치료는 ",
+          "score": 0.8887,
+          "chars": 276,
+          "match": null
+        },
+        {
+          "title": "[내과] 45세 남성이 천식 치료를 위해 내원하였습니다. 환자는 최근 천식 증상이 악화되어 야간 기침과 호흡 곤란을 호소하고 있습니다. 의사는 환자에게 흡입용 코르티코스테로이드(ICS)와 장시간 작용하는 베타작용제(",
+          "score": 0.8671,
+          "chars": 510,
+          "match": null
+        },
+        {
+          "title": "[내과] 25세 남자가 갑작스러운 호흡곤란으로 응급실에 내원하였다. 환자는 천식 병력이 있으며, 흡입용 베타-작용제와 경구 코르티코스테로이드를 사용 중이다. 신체 검진에서 천명이 관찰되며, 산소포화도는 88%로 측정",
+          "score": 0.8502,
+          "chars": 288,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "description",
+      "query": "내과 등 과목별 임상 의학 문제와 정답. 환자의 증상, 검사 소견, 진단과 치료 선택을 묻는 의학 질의를 맡는다. (허깅페이스 hcw0329/m",
+      "same": true,
+      "old": [
+        {
+          "title": "[내과] 28세 여자가 2일 전부터 숨이 차서 내원했다. 1주 전부터 기침이 있었으나 가래나 열감은 없었다. 기침완화제를 복용했으나 증상이 점차 악화되었다. 내원 당시 활력징후는 혈압 110/80mmHg, 맥박 98",
+          "score": 0.8148,
+          "chars": 512,
+          "match": null
+        },
+        {
+          "title": "[내과] 35세 여자가 3일 전부터 소변이 잘 나오지 않는다고 내원했다. 소변이 하루에 3-4차례 종이컵 반 컵 정도 분량으로 나온다고 한다. 환자는 췌장암으로 1주 전부터 항암화학요법을 받고 있다. 혈압은 110/",
+          "score": 0.8125,
+          "chars": 522,
+          "match": null
+        },
+        {
+          "title": "[내과] 62세 여자가 양쪽 다리에 멍이 들어 내원했다. 평소에 코피가 잘 나는 편이라고 하며, 2주 전부터는 쉽게 피로하고 두통이 있다고 한다. 혈압 130/70mmHg, 맥박 85회/분, 호흡 18회/분, 체온 ",
+          "score": 0.8119,
+          "chars": 466,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "[내과] 28세 여자가 2일 전부터 숨이 차서 내원했다. 1주 전부터 기침이 있었으나 가래나 열감은 없었다. 기침완화제를 복용했으나 증상이 점차 악화되었다. 내원 당시 활력징후는 혈압 110/80mmHg, 맥박 98",
+          "score": 0.8148,
+          "chars": 512,
+          "match": null
+        },
+        {
+          "title": "[내과] 35세 여자가 3일 전부터 소변이 잘 나오지 않는다고 내원했다. 소변이 하루에 3-4차례 종이컵 반 컵 정도 분량으로 나온다고 한다. 환자는 췌장암으로 1주 전부터 항암화학요법을 받고 있다. 혈압은 110/",
+          "score": 0.8125,
+          "chars": 522,
+          "match": null
+        },
+        {
+          "title": "[내과] 62세 여자가 양쪽 다리에 멍이 들어 내원했다. 평소에 코피가 잘 나는 편이라고 하며, 2주 전부터는 쉽게 피로하고 두통이 있다고 한다. 혈압 130/70mmHg, 맥박 85회/분, 호흡 18회/분, 체온 ",
+          "score": 0.8119,
+          "chars": 466,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 4,
+      "name": "의학 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "row-title-5",
+      "query": "일본 증권업계 수주 계약 감소, 매출 압박 가중",
+      "same": true,
+      "old": [
+        {
+          "title": "일본 증권업계 수주 계약 감소, 매출 압박 가중",
+          "score": 0.8821,
+          "chars": 225,
+          "match": null
+        },
+        {
+          "title": "일본 대형 건설기계 기업, 해외 매각 연기… 현지 생산 라인 정리 가속",
+          "score": 0.8032,
+          "chars": 220,
+          "match": null
+        },
+        {
+          "title": "일본 주요 농산물 원자재 수입 가격 급등… 국내 식품 제조업체 재고 부담 가중",
+          "score": 0.7821,
+          "chars": 210,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "일본 증권업계 수주 계약 감소, 매출 압박 가중",
+          "score": 0.8821,
+          "chars": 225,
+          "match": null
+        },
+        {
+          "title": "일본 대형 건설기계 기업, 해외 매각 연기… 현지 생산 라인 정리 가속",
+          "score": 0.8032,
+          "chars": 220,
+          "match": null
+        },
+        {
+          "title": "일본 주요 농산물 원자재 수입 가격 급등… 국내 식품 제조업체 재고 부담 가중",
+          "score": 0.7821,
+          "chars": 210,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "row-title-mid",
+      "query": "동남아 통화 완화, 우주발사 비용 하락·소설 플랫폼 투자 압박",
+      "same": true,
+      "old": [
+        {
+          "title": "동남아 통화 완화, 우주발사 비용 하락·소설 플랫폼 투자 압박",
+          "score": 0.9067,
+          "chars": 151,
+          "match": null
+        },
+        {
+          "title": "미국 연방준비제도 금리 인하, 우주항공 부문 성장 촉진",
+          "score": 0.7809,
+          "chars": 195,
+          "match": null
+        },
+        {
+          "title": "동남아 물류망 지연이 데이터 인프라 확장 비용 급등 유발",
+          "score": 0.7779,
+          "chars": 208,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "동남아 통화 완화, 우주발사 비용 하락·소설 플랫폼 투자 압박",
+          "score": 0.9067,
+          "chars": 151,
+          "match": null
+        },
+        {
+          "title": "미국 연방준비제도 금리 인하, 우주항공 부문 성장 촉진",
+          "score": 0.7809,
+          "chars": 195,
+          "match": null
+        },
+        {
+          "title": "동남아 물류망 지연이 데이터 인프라 확장 비용 급등 유발",
+          "score": 0.7779,
+          "chars": 208,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "description",
+      "query": "반도체, 클라우드, 에너지 등 산업 이슈를 다루는 한국어 뉴스. 기업과 공급망, 규제, 투자 동향이 산업에 미치는 영향을 묻는 질의를 맡는다. ",
+      "same": true,
+      "old": [
+        {
+          "title": "국내 대형 항법부품 회사, 신형 재활용 로켓 발사 장비 공개",
+          "score": 0.807,
+          "chars": 245,
+          "match": null
+        },
+        {
+          "title": "동남아 전력망 확대에 따른 핵연료 가공 부품·클라우드 서비스 비용 급등",
+          "score": 0.8039,
+          "chars": 274,
+          "match": null
+        },
+        {
+          "title": "미국 주요 클라우드 인프라 공급사, 반도체 부품 부족으로 서버 확장 연기",
+          "score": 0.8009,
+          "chars": 240,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "국내 대형 항법부품 회사, 신형 재활용 로켓 발사 장비 공개",
+          "score": 0.807,
+          "chars": 245,
+          "match": null
+        },
+        {
+          "title": "동남아 전력망 확대에 따른 핵연료 가공 부품·클라우드 서비스 비용 급등",
+          "score": 0.8039,
+          "chars": 274,
+          "match": null
+        },
+        {
+          "title": "미국 주요 클라우드 인프라 공급사, 반도체 부품 부족으로 서버 확장 연기",
+          "score": 0.8009,
+          "chars": 240,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [
+        {
+          "title": "정부, 사이버보안 솔루션 개발 기업에 대규모 인프라 지원 방안 발표",
+          "score": 0.7279,
+          "chars": 193,
+          "match": null
+        },
+        {
+          "title": "국내 대형 카드사, 5천만 건 거래 데이터 유출로 보안 리콜 발표",
+          "score": 0.7258,
+          "chars": 246,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "정부, 사이버보안 솔루션 개발 기업에 대규모 인프라 지원 방안 발표",
+          "score": 0.7279,
+          "chars": 193,
+          "match": null
+        },
+        {
+          "title": "국내 대형 카드사, 5천만 건 거래 데이터 유출로 보안 리콜 발표",
+          "score": 0.7258,
+          "chars": 246,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [
+        {
+          "title": "국내 신형 메모리 칩 출시, 공급 과잉 우려 증폭",
+          "score": 0.7329,
+          "chars": 148,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "국내 신형 메모리 칩 출시, 공급 과잉 우려 증폭",
+          "score": 0.7329,
+          "chars": 148,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [
+        {
+          "title": "원화 급등이 금속 가공 기업에 유리·섬유 수입업체에 불리",
+          "score": 0.7442,
+          "chars": 127,
+          "match": null
+        },
+        {
+          "title": "미국 규제 강화가 화장품 원료 수급 불안과 메모리 장비 부품 공급망에 파생적 충격",
+          "score": 0.7416,
+          "chars": 264,
+          "match": null
+        },
+        {
+          "title": "국내 대형 디지털 자산 거래소, 해외 파트너와의 데이터 전송 비용 급증… 거래량 감소 전망",
+          "score": 0.7354,
+          "chars": 167,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "원화 급등이 금속 가공 기업에 유리·섬유 수입업체에 불리",
+          "score": 0.7442,
+          "chars": 127,
+          "match": null
+        },
+        {
+          "title": "미국 규제 강화가 화장품 원료 수급 불안과 메모리 장비 부품 공급망에 파생적 충격",
+          "score": 0.7416,
+          "chars": 264,
+          "match": null
+        },
+        {
+          "title": "국내 대형 디지털 자산 거래소, 해외 파트너와의 데이터 전송 비용 급증… 거래량 감소 전망",
+          "score": 0.7354,
+          "chars": 167,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 5,
+      "name": "산업 뉴스(합성)",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "row-title-5",
+      "query": "[시황] ## 국내 및 글로벌 증시 동향\n\n### 미국 증시 동향\n- 지정학적 긴장이 심화되면서 투자자들이 위험 회피에 나섰고, 이로 인해 증시",
+      "same": true,
+      "old": [
+        {
+          "title": "[시황] ## 국내 및 글로벌 증시 동향 (휴장: 미국)\n\n### 미국 증시 동향\n- 미국 증시는 추수감사절로 인해 휴장 중입니다.\n\n### 중국 및 유럽 증시 동향\n- 중국 증시",
+          "score": 0.8684,
+          "chars": 560,
+          "match": null
+        },
+        {
+          "title": "[시황] ## 국내 및 글로벌 증시 동향\n\n### 미국 증시 동향\n- 스캇 베센트의 재무장관 지명 소식이 시장에 긍정적인 영향을 미쳤으며, 다우 지수와 러셀 2000 지수는 사상 ",
+          "score": 0.8678,
+          "chars": 936,
+          "match": null
+        },
+        {
+          "title": "[시황] ## 국내 및 글로벌 증시 동향\n\n### 미국 증시 동향\n- 추수감사절 연휴를 앞두고 거래량이 감소하면서 주요 3대 지수가 하락했습니다. 특히, 기술주에서 차익 실현이 증",
+          "score": 0.8647,
+          "chars": 1062,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "[시황] ## 국내 및 글로벌 증시 동향 (휴장: 미국)\n\n### 미국 증시 동향\n- 미국 증시는 추수감사절로 인해 휴장 중입니다.\n\n### 중국 및 유럽 증시 동향\n- 중국 증시",
+          "score": 0.8684,
+          "chars": 560,
+          "match": null
+        },
+        {
+          "title": "[시황] ## 국내 및 글로벌 증시 동향\n\n### 미국 증시 동향\n- 스캇 베센트의 재무장관 지명 소식이 시장에 긍정적인 영향을 미쳤으며, 다우 지수와 러셀 2000 지수는 사상 ",
+          "score": 0.8678,
+          "chars": 936,
+          "match": null
+        },
+        {
+          "title": "[시황] ## 국내 및 글로벌 증시 동향\n\n### 미국 증시 동향\n- 추수감사절 연휴를 앞두고 거래량이 감소하면서 주요 3대 지수가 하락했습니다. 특히, 기술주에서 차익 실현이 증",
+          "score": 0.8647,
+          "chars": 1062,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "row-title-mid",
+      "query": "[경제] 미국 경제에 대한 신중한 의구심이 필요하다. 금융시장에서는 7월에 연준이 금리를 인하할 가능성을 100%로 반영하고 있다. 무역 갈등과",
+      "same": true,
+      "old": [
+        {
+          "title": "[경제] 미국 경제에 대한 신중한 의구심이 필요하다. 금융시장에서는 7월에 연준이 금리를 인하할 가능성을 100%로 반영하고 있다. 무역 갈등과 재정 정책의 효과 감소로 인해 미국",
+          "score": 0.9183,
+          "chars": 233,
+          "match": null
+        },
+        {
+          "title": "[경제] 이번 주에는 6월 FOMC 회의가 예정되어 있으며, 시장은 이에 큰 관심을 기울이고 있다. 최근의 글로벌 채권시장 강세는 연준이 기준금리를 인하할 것이라는 기대감에서 비롯",
+          "score": 0.855,
+          "chars": 324,
+          "match": null
+        },
+        {
+          "title": "[기타] # \n\n## 1. Summary\n- 최근의 소매업 실적은 소비자 간의 명확한 차이를 드러내고 있다. 저소득 소비자들은 경영 압박을 받고 있으며, 여러 사람이 청구서 지급에",
+          "score": 0.8529,
+          "chars": 665,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "[경제] 미국 경제에 대한 신중한 의구심이 필요하다. 금융시장에서는 7월에 연준이 금리를 인하할 가능성을 100%로 반영하고 있다. 무역 갈등과 재정 정책의 효과 감소로 인해 미국",
+          "score": 0.9183,
+          "chars": 233,
+          "match": null
+        },
+        {
+          "title": "[경제] 이번 주에는 6월 FOMC 회의가 예정되어 있으며, 시장은 이에 큰 관심을 기울이고 있다. 최근의 글로벌 채권시장 강세는 연준이 기준금리를 인하할 것이라는 기대감에서 비롯",
+          "score": 0.855,
+          "chars": 324,
+          "match": null
+        },
+        {
+          "title": "[기타] # \n\n## 1. Summary\n- 최근의 소매업 실적은 소비자 간의 명확한 차이를 드러내고 있다. 저소득 소비자들은 경영 압박을 받고 있으며, 여러 사람이 청구서 지급에",
+          "score": 0.8529,
+          "chars": 665,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "description",
+      "query": "주식시장 시황, 코스피와 해외 증시, 금리와 환율, 증권사 리포트 형식의 금융 분석. 시장 방향과 원인, 지표 수치를 묻는 질의를 맡는다. 합성",
+      "same": true,
+      "old": [
+        {
+          "title": "[시황] - KOSPI는 2,455포인트로 1.95% 하락하였고, KOSDAQ은 678포인트로 2.33% 하락하였다.\n- 경기 우려가 커지고 외국인 매도가 계속되면서 두 시장 모두",
+          "score": 0.8142,
+          "chars": 931,
+          "match": null
+        },
+        {
+          "title": "[기타] 1. **시장 동향과 전망**  \n   최근 미국의 소비와 고용 지표는 긍정적인 결과를 보이며 증시가 고점을 형성하고 있습니다. 그러나 경기 침체의 가능성은 여전히 존재하",
+          "score": 0.8073,
+          "chars": 1061,
+          "match": null
+        },
+        {
+          "title": "[기타] # 투자 리포트 요약\n\n## 1. Summary\n- Hugo Boss는 럭셔리 소비 수준 저조로 연간 매출 전망을 하향 조정하였습니다. \n- Goldman Sachs는 C",
+          "score": 0.8024,
+          "chars": 1159,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "[시황] - KOSPI는 2,455포인트로 1.95% 하락하였고, KOSDAQ은 678포인트로 2.33% 하락하였다.\n- 경기 우려가 커지고 외국인 매도가 계속되면서 두 시장 모두",
+          "score": 0.8142,
+          "chars": 931,
+          "match": null
+        },
+        {
+          "title": "[기타] 1. **시장 동향과 전망**  \n   최근 미국의 소비와 고용 지표는 긍정적인 결과를 보이며 증시가 고점을 형성하고 있습니다. 그러나 경기 침체의 가능성은 여전히 존재하",
+          "score": 0.8073,
+          "chars": 1061,
+          "match": null
+        },
+        {
+          "title": "[기타] # 투자 리포트 요약\n\n## 1. Summary\n- Hugo Boss는 럭셔리 소비 수준 저조로 연간 매출 전망을 하향 조정하였습니다. \n- Goldman Sachs는 C",
+          "score": 0.8024,
+          "chars": 1159,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [
+        {
+          "title": "[시황] KOSPI와 KOSDAQ 지수는 각각 2.0%와 2.3% 하락했습니다. 미국 시장은 추수감사절로 인해 휴장했습니다. 시장 하락의 주요 원인은 1) 바이든 행정부의 중국 반",
+          "score": 0.8325,
+          "chars": 411,
+          "match": null
+        },
+        {
+          "title": "[시황] KOSPI는 1.8% 하락하여 2,459포인트에 거래되고 있습니다. 미국의 휴장에도 불구하고 한국 경제에 대한 우려와 엔화 강세 등 여러 가지 요인이 영향을 미쳤습니다.\n",
+          "score": 0.8167,
+          "chars": 840,
+          "match": null
+        },
+        {
+          "title": "[시황] - KOSPI는 2,503포인트로 0.69% 하락하였고, KOSDAQ은 692포인트로 0.17% 하락했습니다. \n- 트럼프의 2기 정책에 대한 우려와 기대가 업종별 차별화",
+          "score": 0.8138,
+          "chars": 727,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "[시황] KOSPI와 KOSDAQ 지수는 각각 2.0%와 2.3% 하락했습니다. 미국 시장은 추수감사절로 인해 휴장했습니다. 시장 하락의 주요 원인은 1) 바이든 행정부의 중국 반",
+          "score": 0.8325,
+          "chars": 411,
+          "match": null
+        },
+        {
+          "title": "[시황] KOSPI는 1.8% 하락하여 2,459포인트에 거래되고 있습니다. 미국의 휴장에도 불구하고 한국 경제에 대한 우려와 엔화 강세 등 여러 가지 요인이 영향을 미쳤습니다.\n",
+          "score": 0.8167,
+          "chars": 840,
+          "match": null
+        },
+        {
+          "title": "[시황] - KOSPI는 2,503포인트로 0.69% 하락하였고, KOSDAQ은 692포인트로 0.17% 하락했습니다. \n- 트럼프의 2기 정책에 대한 우려와 기대가 업종별 차별화",
+          "score": 0.8138,
+          "chars": 727,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 6,
+      "name": "금융 시황 리포트(합성)",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "row-title-5",
+      "query": "Multi-Attention Integrated Deep Learning Frameworks for Enhanced Breast\n  Cancer",
+      "same": true,
+      "old": [
+        {
+          "title": "Multi-Attention Integrated Deep Learning Frameworks for Enhanced Breast\n  Cancer Segmentation and Identification",
+          "chars": 1083,
+          "match": "identifier"
+        },
+        {
+          "title": "A Dual-Attention Aware Deep Convolutional Neural Network for Early\n  Alzheimer's Detection",
+          "score": 0.9113,
+          "chars": 1140,
+          "match": null
+        },
+        {
+          "title": "W-net: Simultaneous segmentation of multi-anatomical retinal structures\n  using a multi-task deep neural network",
+          "score": 0.902,
+          "chars": 1097,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Multi-Attention Integrated Deep Learning Frameworks for Enhanced Breast\n  Cancer Segmentation and Identification",
+          "chars": 1500,
+          "match": "identifier"
+        },
+        {
+          "title": "A Dual-Attention Aware Deep Convolutional Neural Network for Early\n  Alzheimer's Detection",
+          "score": 0.9113,
+          "chars": 1329,
+          "match": null
+        },
+        {
+          "title": "W-net: Simultaneous segmentation of multi-anatomical retinal structures\n  using a multi-task deep neural network",
+          "score": 0.902,
+          "chars": 1415,
+          "match": null
+        },
+        {
+          "title": "SSL-CPCD: Self-supervised learning with composite pretext-class\n  discrimination for improved generalisability in endoscopic image analysis",
+          "score": 0.8968,
+          "chars": 1500,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "row-title-mid",
+      "query": "Finite size scaling of the bayesian perceptron",
+      "same": true,
+      "old": [
+        {
+          "title": "Finite size scaling of the bayesian perceptron",
+          "score": 0.9034,
+          "chars": 857,
+          "match": null
+        },
+        {
+          "title": "Neural network integral representations with the ReLU activation\n  function",
+          "score": 0.8239,
+          "chars": 654,
+          "match": null
+        },
+        {
+          "title": "Information Bottlenecks, Causal States, and Statistical Relevance Bases:\n  How to Represent Relevant Information in Memoryless Transduction",
+          "score": 0.807,
+          "chars": 618,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Finite size scaling of the bayesian perceptron",
+          "score": 0.9034,
+          "chars": 857,
+          "match": null
+        },
+        {
+          "title": "Neural network integral representations with the ReLU activation\n  function",
+          "score": 0.8239,
+          "chars": 654,
+          "match": null
+        },
+        {
+          "title": "Information Bottlenecks, Causal States, and Statistical Relevance Bases:\n  How to Represent Relevant Information in Memoryless Transduction",
+          "score": 0.807,
+          "chars": 618,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "description",
+      "query": "머신러닝과 인공지능 연구 논문의 영문 초록 자료. LLM, 딥러닝, 강화학습의 제안 기법과 연구 주장, 벤치마크 평가 조건, 모델 효율 및 논문",
+      "same": true,
+      "old": [
+        {
+          "title": "MetaLLM: A High-performant and Cost-efficient Dynamic Framework for\n  Wrapping LLMs",
+          "score": 0.7546,
+          "chars": 1125,
+          "match": null
+        },
+        {
+          "title": "Data Manipulation: Towards Effective Instance Learning for Neural\n  Dialogue Generation via Learning to Augment and Reweight",
+          "score": 0.7465,
+          "chars": 1067,
+          "match": null
+        },
+        {
+          "title": "Cutting Through the Clutter: The Potential of LLMs for Efficient\n  Filtration in Systematic Literature Reviews",
+          "score": 0.7455,
+          "chars": 1009,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "MetaLLM: A High-performant and Cost-efficient Dynamic Framework for\n  Wrapping LLMs",
+          "score": 0.7546,
+          "chars": 1415,
+          "match": null
+        },
+        {
+          "title": "Data Manipulation: Towards Effective Instance Learning for Neural\n  Dialogue Generation via Learning to Augment and Reweight",
+          "score": 0.7465,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "Cutting Through the Clutter: The Potential of LLMs for Efficient\n  Filtration in Systematic Literature Reviews",
+          "score": 0.7455,
+          "chars": 1500,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 8,
+      "name": "AI 머신러닝 연구 논문 초록",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "row-title-5",
+      "query": "Intel HD Graphics P3000",
+      "same": true,
+      "old": [
+        {
+          "title": "Intel HD Graphics P3000",
+          "score": 0.8881,
+          "chars": 389,
+          "match": null
+        },
+        {
+          "title": "Intel HD Graphics 32EU Mobile",
+          "score": 0.8481,
+          "chars": 390,
+          "match": null
+        },
+        {
+          "title": "Intel Iris Pro Graphics P580",
+          "score": 0.8219,
+          "chars": 391,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Intel HD Graphics P3000",
+          "score": 0.8881,
+          "chars": 389,
+          "match": null
+        },
+        {
+          "title": "Intel HD Graphics 32EU Mobile",
+          "score": 0.8481,
+          "chars": 390,
+          "match": null
+        },
+        {
+          "title": "Intel Iris Pro Graphics P580",
+          "score": 0.8219,
+          "chars": 391,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "row-title-mid",
+      "query": "AMD Radeon RX 5500M",
+      "same": true,
+      "old": [
+        {
+          "title": "AMD Radeon RX 5500M",
+          "chars": 366,
+          "match": "identifier"
+        },
+        {
+          "title": "AMD Radeon Pro W5500M",
+          "score": 0.867,
+          "chars": 368,
+          "match": null
+        },
+        {
+          "title": "AMD Radeon RX 5300 OEM",
+          "score": 0.8599,
+          "chars": 391,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "AMD Radeon RX 5500M",
+          "chars": 366,
+          "match": "identifier"
+        },
+        {
+          "title": "AMD Radeon Pro W5500M",
+          "score": 0.867,
+          "chars": 368,
+          "match": null
+        },
+        {
+          "title": "AMD Radeon RX 5300 OEM",
+          "score": 0.8599,
+          "chars": 391,
+          "match": null
+        },
+        {
+          "title": "AMD Radeon HD 6570M GDDR5",
+          "score": 0.8435,
+          "chars": 373,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "description",
+      "query": "그래픽카드와 GPU 제품의 아키텍처, 출시일, VRAM, 메모리 대역폭, PCIe, TDP 및 권장 전원 사양을 비교하거나 게임·AI 용도와 P",
+      "same": true,
+      "old": [
+        {
+          "title": "Intel i752 Graphics",
+          "score": 0.7764,
+          "chars": 368,
+          "match": null
+        },
+        {
+          "title": "Intel i740 Graphics",
+          "score": 0.7757,
+          "chars": 358,
+          "match": null
+        },
+        {
+          "title": "NVIDIA ION",
+          "score": 0.7753,
+          "chars": 353,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Intel i752 Graphics",
+          "score": 0.7764,
+          "chars": 368,
+          "match": null
+        },
+        {
+          "title": "Intel i740 Graphics",
+          "score": 0.7757,
+          "chars": 358,
+          "match": null
+        },
+        {
+          "title": "NVIDIA ION",
+          "score": 0.7753,
+          "chars": 353,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [
+        {
+          "title": "NVIDIA RTX A5500 Max-Q",
+          "score": 0.7559,
+          "chars": 377,
+          "match": null
+        },
+        {
+          "title": "NVIDIA GeForce RTX 3080 Ti Mobile",
+          "score": 0.7481,
+          "chars": 389,
+          "match": null
+        },
+        {
+          "title": "WOLF RTX A4500E 3U VPX (WOLF-1448)",
+          "score": 0.7381,
+          "chars": 396,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "NVIDIA RTX A5500 Max-Q",
+          "score": 0.7559,
+          "chars": 377,
+          "match": null
+        },
+        {
+          "title": "NVIDIA GeForce RTX 3080 Ti Mobile",
+          "score": 0.7481,
+          "chars": 389,
+          "match": null
+        },
+        {
+          "title": "WOLF RTX A4500E 3U VPX (WOLF-1448)",
+          "score": 0.7381,
+          "chars": 396,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 9,
+      "name": "GPU Ark 그래픽카드 사양",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "row-title-5",
+      "query": "Neogen CEO touts deal with 3M's food-safety unit, says it improves blockchain in",
+      "same": true,
+      "old": [
+        {
+          "title": "Neogen CEO touts deal with 3M's food-safety unit, says it improves blockchain innovation",
+          "score": 0.9004,
+          "chars": 1113,
+          "match": null
+        },
+        {
+          "title": "3M will spin off its health-care business into a new public company",
+          "score": 0.7669,
+          "chars": 1159,
+          "match": null
+        },
+        {
+          "title": "Google parent company Alphabet held a secret 'logistics summit' last week with reps from FedEx and other shipping companies",
+          "score": 0.7364,
+          "chars": 1167,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Neogen CEO touts deal with 3M's food-safety unit, says it improves blockchain innovation",
+          "score": 0.9004,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "3M will spin off its health-care business into a new public company",
+          "score": 0.7669,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "Google parent company Alphabet held a secret 'logistics summit' last week with reps from FedEx and other shipping companies",
+          "score": 0.7364,
+          "chars": 1500,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "row-title-mid",
+      "query": "Allstate to Stop Selling New Homeowners' Insurance in California",
+      "same": true,
+      "old": [
+        {
+          "title": "Allstate to Stop Selling New Homeowners' Insurance in California",
+          "score": 0.8984,
+          "chars": 588,
+          "match": null
+        },
+        {
+          "title": "Allstate Cutting Exposure to Policies in Florida",
+          "score": 0.8282,
+          "chars": 555,
+          "match": null
+        },
+        {
+          "title": "Allstate Revenue Rises, but Earnings Miss Expectations",
+          "score": 0.8099,
+          "chars": 1116,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Allstate to Stop Selling New Homeowners' Insurance in California",
+          "score": 0.8984,
+          "chars": 588,
+          "match": null
+        },
+        {
+          "title": "Allstate Cutting Exposure to Policies in Florida",
+          "score": 0.8282,
+          "chars": 555,
+          "match": null
+        },
+        {
+          "title": "Allstate Revenue Rises, but Earnings Miss Expectations",
+          "score": 0.8099,
+          "chars": 1314,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "description",
+      "query": "미국 S&P 500 기업에 관한 영문 뉴스 기사 자료. 반도체, 제조, 자동차, 에너지와 기술 기업의 제품, 실적, 수요 변화, 규제 및 기업 ",
+      "same": true,
+      "old": [
+        {
+          "title": "20 Stocks with the Potential To Drop (Q1 2010)",
+          "score": 0.7347,
+          "chars": 1148,
+          "match": null
+        },
+        {
+          "title": "'20 Stocks To Drop' Underperforms S&P By 11%",
+          "score": 0.7276,
+          "chars": 1094,
+          "match": null
+        },
+        {
+          "title": "20 Stocks With the Potential to Drop - Q2 2010",
+          "score": 0.7271,
+          "chars": 1134,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "20 Stocks with the Potential To Drop (Q1 2010)",
+          "score": 0.7347,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "'20 Stocks To Drop' Underperforms S&P By 11%",
+          "score": 0.7276,
+          "chars": 1376,
+          "match": null
+        },
+        {
+          "title": "20 Stocks With the Potential to Drop - Q2 2010",
+          "score": 0.7271,
+          "chars": 1500,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Stocks making the biggest moves midday: Tesla, GE HealthCare, Coinbase and more",
+          "chars": 1500,
+          "match": "identifier"
+        }
+      ]
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 10,
+      "name": "미국 기업 산업 동향 기사",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "row-title-5",
+      "query": "Provide a comprehensive technical analysis of CVE-2019-8608, including exploitat",
+      "same": true,
+      "old": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2019-8608, including exploitation vectors, impact assessment, and remediation strategies.",
+          "chars": 1196,
+          "match": "identifier"
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2018-8090, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.8028,
+          "chars": 1057,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2018-9059, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7966,
+          "chars": 827,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2019-8608, including exploitation vectors, impact assessment, and remediation strategies.",
+          "chars": 1394,
+          "match": "identifier"
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2018-8090, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.8028,
+          "chars": 1057,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2018-9059, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7966,
+          "chars": 827,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2008-6307, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7895,
+          "chars": 858,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "row-title-mid",
+      "query": "Provide a comprehensive technical analysis of CVE-2013-5190, including exploitat",
+      "same": true,
+      "old": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2013-5190, including exploitation vectors, impact assessment, and remediation strategies.",
+          "chars": 762,
+          "match": "identifier"
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2023-51839, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7836,
+          "chars": 685,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2019-11316, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7824,
+          "chars": 342,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2013-5190, including exploitation vectors, impact assessment, and remediation strategies.",
+          "chars": 762,
+          "match": "identifier"
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2023-51839, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7836,
+          "chars": 685,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2019-11316, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7824,
+          "chars": 342,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2019-8879, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7812,
+          "chars": 291,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "description",
+      "query": "CVE 식별자, 취약점 설명, CVSS 심각도, 영향 제품과 버전, 공격 조건 및 참조 자료를 찾는 질의를 맡는다. 자동 구성된 합성 대화 형식",
+      "same": true,
+      "old": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2020-5746, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7647,
+          "chars": 653,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2020-13742, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7614,
+          "chars": 337,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2017-7239, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7545,
+          "chars": 923,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2020-5746, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7647,
+          "chars": 653,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2020-13742, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7614,
+          "chars": 337,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2017-7239, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7545,
+          "chars": 923,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2021-30622, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7868,
+          "chars": 766,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2021-44140, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7841,
+          "chars": 1070,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2021-0626, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7758,
+          "chars": 806,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2021-30622, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7868,
+          "chars": 766,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2021-44140, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7841,
+          "chars": 1070,
+          "match": null
+        },
+        {
+          "title": "Provide a comprehensive technical analysis of CVE-2021-0626, including exploitation vectors, impact assessment, and remediation strategies.",
+          "score": 0.7758,
+          "chars": 806,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 11,
+      "name": "CVE 취약점과 영향 정보",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "row-title-5",
+      "query": "Q: Difference between Math.Floor() and Math.Truncate() What is the difference be",
+      "same": true,
+      "old": [
+        {
+          "title": "Q: Difference between Math.Floor() and Math.Truncate() What is the difference between Math.Floor() and Math.Truncate() in .NET?\n\nA: Math.Floor() rounds toward negative infinity \nMath.Truncate rounds up or down towards zero.\nFor example:\nMath.Floor(-3.4)     = -4\nMath.Truncate(-3.4)  = -3\n\nwhile \nMat",
+          "score": 0.9598,
+          "chars": 1191,
+          "match": null
+        },
+        {
+          "title": "Q: How to convert Decimal to Double in C#? I want to assign the decimal variable \"trans\" to the double variable \"this.Opacity\".\ndecimal trans = trackBar1.Value / 5000;\nthis.Opacity = trans;\n\nWhen I build the app it gives the following error:\n\nCannot implicitly convert type decimal to double\n\n\nA: Why",
+          "score": 0.781,
+          "chars": 1173,
+          "match": null
+        },
+        {
+          "title": "Q: number of Saturdays and Sundays of a specific year and month Using Visual Basic .NET, how can you find the number of Saturdays and Sundays of a specific year and month?\n\nA: Try this:\n\n\n*\n\n*take a month and year.\n\n*get the first of the month for that month/year in a DateTime\n\n*find the 'end' of th",
+          "score": 0.7623,
+          "chars": 1108,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Q: Difference between Math.Floor() and Math.Truncate() What is the difference between Math.Floor() and Math.Truncate() in .NET?\n\nA: Math.Floor() rounds toward negative infinity \nMath.Truncate rounds up or down towards zero.\nFor example:\nMath.Floor(-3.4)     = -4\nMath.Truncate(-3.4)  = -3\n\nwhile \nMat",
+          "score": 0.9598,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "Q: How to convert Decimal to Double in C#? I want to assign the decimal variable \"trans\" to the double variable \"this.Opacity\".\ndecimal trans = trackBar1.Value / 5000;\nthis.Opacity = trans;\n\nWhen I build the app it gives the following error:\n\nCannot implicitly convert type decimal to double\n\n\nA: Why",
+          "score": 0.781,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "Q: number of Saturdays and Sundays of a specific year and month Using Visual Basic .NET, how can you find the number of Saturdays and Sundays of a specific year and month?\n\nA: Try this:\n\n\n*\n\n*take a month and year.\n\n*get the first of the month for that month/year in a DateTime\n\n*find the 'end' of th",
+          "score": 0.7623,
+          "chars": 1500,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "row-title-mid",
+      "query": "Q: Change the height of fullcalendar display? How do I change the height of the ",
+      "same": true,
+      "old": [
+        {
+          "title": "Q: Change the height of fullcalendar display? How do I change the height of the main fullcalendar and have everything else fit that calendar?\n\nA: You can set it at the initialization of the calendar or modify it dynamically using the setter.\nFrom the documentation\n$('#calendar').fullCalendar({\n    h",
+          "score": 0.9897,
+          "chars": 440,
+          "match": null
+        },
+        {
+          "title": "Q: form Panel layout issue in extjs2 I am new to extjs layouts. \nI have a Form panel with default layout.I am adding a fieldset which contains a grid and two buttons.  I am rendering a form Panel to div. \nDiv in JSP\n<div id=\"mydiv\"></div>\n\nFormPanel in JS\nvar fp = new Ext.FormPanel(\n                ",
+          "score": 0.7719,
+          "chars": 1196,
+          "match": null
+        },
+        {
+          "title": "Q: ExtJS: Preventing Checkboxes inheriting the hideLabel attribute of their parent CheckboxGroup I am trying to display checkboxes within checkboxgroups. To keep them lined up with the other fields in the form, I want to disable the group's fieldLabel, while keeping each checkbox's individual fieldL",
+          "score": 0.7314,
+          "chars": 1022,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Q: Change the height of fullcalendar display? How do I change the height of the main fullcalendar and have everything else fit that calendar?\n\nA: You can set it at the initialization of the calendar or modify it dynamically using the setter.\nFrom the documentation\n$('#calendar').fullCalendar({\n    h",
+          "score": 0.9897,
+          "chars": 440,
+          "match": null
+        },
+        {
+          "title": "Q: form Panel layout issue in extjs2 I am new to extjs layouts. \nI have a Form panel with default layout.I am adding a fieldset which contains a grid and two buttons.  I am rendering a form Panel to div. \nDiv in JSP\n<div id=\"mydiv\"></div>\n\nFormPanel in JS\nvar fp = new Ext.FormPanel(\n                ",
+          "score": 0.7719,
+          "chars": 1500,
+          "match": null
+        },
+        {
+          "title": "Q: ExtJS: Preventing Checkboxes inheriting the hideLabel attribute of their parent CheckboxGroup I am trying to display checkboxes within checkboxgroups. To keep them lined up with the other fields in the form, I want to disable the group's fieldLabel, while keeping each checkbox's individual fieldL",
+          "score": 0.7314,
+          "chars": 1458,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "description",
+      "query": "영문 자료인 Stack Overflow 개발 질문과 여러 답변을 바탕으로 프로그래밍 오류, 예외 메시지, 코드 동작, API 사용법, 언어와 프",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "Q: Microsoft Office 2007 file type, Mime types and identifying characters Where can I find a list of all of the MIME types and the identifying characters for Microsoft Office 2007 files?\nI have an upload form that is restricting uploads based on the extensions and identifying characters, but I canno",
+          "chars": 1500,
+          "match": "identifier"
+        }
+      ]
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 12,
+      "name": "소프트웨어 개발 질의응답",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "row-title-5",
+      "query": "고구려의 본래 이름이 고려가 아니라고 합니다. 이유가 무엇인가요?\n조선이 두 번, 고려가 세 번 세워졌다는데, 왜 고구려가 고려가 아닌 것인가요",
+      "same": true,
+      "old": [
+        {
+          "title": "고구려의 본래 이름이 고려가 아니라고 합니다. 이유가 무엇인가요?\n조선이 두 번, 고려가 세 번 세워졌다는데, 왜 고구려가 고려가 아닌 것인가요? 유튜브 동영상에서도 고구려 대신 고려라고 표기되어 있습니다.",
+          "score": 0.9402,
+          "chars": 723,
+          "match": null
+        },
+        {
+          "title": "왜 한국의 고조선은 후고구려나 후백제와는 다르게 고가 붙지 않고 그대로 '고조선'이라고 불리는 것일까요?\n백제나 고구려는 멸망한 이후에 궁예와 견훤이 다시 고구려와 백제를 계승한다는 의미에서 나라 이름을 백제와 고구려라고 지어서 후백제, 후고구려라고 부르는데, 조선과 고조선도 따지고보면 고조선이 진짜 조선이고 조선이 후조선인건데 왜 먼저 나온 고조선에 고 자가 붙은 걸까요?",
+          "score": 0.8648,
+          "chars": 387,
+          "match": null
+        },
+        {
+          "title": "고조선이 고조선이라 불리는 이유는 무엇인가요? 백과사전에서는 이성계의 조선과 구분하기 위해 고조선이라는 명칭을 사용하였다고 하지만, 역사선생님은 고조선은 단군조선과 위만조선을 구분하기 위해 붙인 것이라고 말했는데, 이게 맞는 건가요?",
+          "score": 0.8456,
+          "chars": 341,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "고구려의 본래 이름이 고려가 아니라고 합니다. 이유가 무엇인가요?\n조선이 두 번, 고려가 세 번 세워졌다는데, 왜 고구려가 고려가 아닌 것인가요? 유튜브 동영상에서도 고구려 대신 고려라고 표기되어 있습니다.",
+          "score": 0.9402,
+          "chars": 723,
+          "match": null
+        },
+        {
+          "title": "왜 한국의 고조선은 후고구려나 후백제와는 다르게 고가 붙지 않고 그대로 '고조선'이라고 불리는 것일까요?\n백제나 고구려는 멸망한 이후에 궁예와 견훤이 다시 고구려와 백제를 계승한다는 의미에서 나라 이름을 백제와 고구려라고 지어서 후백제, 후고구려라고 부르는데, 조선과 고조선도 따지고보면 고조선이 진짜 조선이고 조선이 후조선인건데 왜 먼저 나온 고조선에 고 자가 붙은 걸까요?",
+          "score": 0.8648,
+          "chars": 387,
+          "match": null
+        },
+        {
+          "title": "고조선이 고조선이라 불리는 이유는 무엇인가요? 백과사전에서는 이성계의 조선과 구분하기 위해 고조선이라는 명칭을 사용하였다고 하지만, 역사선생님은 고조선은 단군조선과 위만조선을 구분하기 위해 붙인 것이라고 말했는데, 이게 맞는 건가요?",
+          "score": 0.8456,
+          "chars": 341,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "row-title-mid",
+      "query": "일본 야스쿠니 신사의 신은 누구인가요? 아마테라스와 관련이 있나요?",
+      "same": true,
+      "old": [
+        {
+          "title": "일본 야스쿠니 신사의 신은 누구인가요? 아마테라스와 관련이 있나요?",
+          "score": 0.8878,
+          "chars": 248,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "일본 야스쿠니 신사의 신은 누구인가요? 아마테라스와 관련이 있나요?",
+          "score": 0.8878,
+          "chars": 248,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "description",
+      "query": "한국과 세계의 역사, 전통과 풍습, 말과 속담의 유래, 맞춤법과 어원 같은 인문 상식 질문에 사람이 답한 기록. 무엇이 언제 어떻게 생겼고 무슨",
+      "same": true,
+      "old": [
+        {
+          "title": "\"비오는날 먼지나게 맞는다\"는 속담인가요? 아니면 그냥 드립인가요? 그리고 추가로 드립이랑 속담 차이가 뭐가 있을까요? 또한 속담은 무슨 속담 사전 같은 곳에 등록이 되어있나요?",
+          "score": 0.7999,
+          "chars": 191,
+          "match": null
+        },
+        {
+          "title": "키스의 유래는 무엇인가요? 그 유래에 대해 자세히 알고 싶습니다.",
+          "score": 0.7945,
+          "chars": 415,
+          "match": null
+        },
+        {
+          "title": "전통과 인습의 차이는 무엇일까요?",
+          "score": 0.7935,
+          "chars": 213,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "\"비오는날 먼지나게 맞는다\"는 속담인가요? 아니면 그냥 드립인가요? 그리고 추가로 드립이랑 속담 차이가 뭐가 있을까요? 또한 속담은 무슨 속담 사전 같은 곳에 등록이 되어있나요?",
+          "score": 0.7999,
+          "chars": 191,
+          "match": null
+        },
+        {
+          "title": "키스의 유래는 무엇인가요? 그 유래에 대해 자세히 알고 싶습니다.",
+          "score": 0.7945,
+          "chars": 415,
+          "match": null
+        },
+        {
+          "title": "전통과 인습의 차이는 무엇일까요?",
+          "score": 0.7935,
+          "chars": 213,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 13,
+      "name": "역사·문화·언어 상식 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "row-title-5",
+      "query": "호르몬 분비 과다 혹은 결핍으로 인해 발생하는 증상에는 어떤 것이 있을까요?",
+      "same": true,
+      "old": [
+        {
+          "title": "호르몬 분비 과다 혹은 결핍으로 인해 발생하는 증상에는 어떤 것이 있을까요?",
+          "score": 0.8876,
+          "chars": 919,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "호르몬 분비 과다 혹은 결핍으로 인해 발생하는 증상에는 어떤 것이 있을까요?",
+          "score": 0.8876,
+          "chars": 919,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "row-title-mid",
+      "query": "MLB에서 투수가 스트라이크를 못 던지는 '증후군'은 무엇인가요? 해당 증후군의 배경과 대표적인 사례는 무엇인가요?",
+      "same": true,
+      "old": [
+        {
+          "title": "MLB에서 투수가 스트라이크를 못 던지는 '증후군'은 무엇인가요? 해당 증후군의 배경과 대표적인 사례는 무엇인가요?",
+          "score": 0.9233,
+          "chars": 431,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "MLB에서 투수가 스트라이크를 못 던지는 '증후군'은 무엇인가요? 해당 증후군의 배경과 대표적인 사례는 무엇인가요?",
+          "score": 0.9233,
+          "chars": 431,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "description",
+      "query": "일상에서 겪는 증상, 병원 진료 여부, 영양제와 식단, 수면과 운동 같은 생활 건강 질문에 사람이 답한 기록. 의학 시험이 아니라 일반인이 건강",
+      "same": true,
+      "old": [
+        {
+          "title": "스트레스를 받으면 어떤 신체적인 증상이 생길까요?",
+          "score": 0.7796,
+          "chars": 417,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "스트레스를 받으면 어떤 신체적인 증상이 생길까요?",
+          "score": 0.7796,
+          "chars": 417,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [
+        {
+          "title": "잠이 잘 오지 않아요. 잠을 잘 잘 수 있는 방법이 있을까요? \n\n피곤함은 느끼지만 잠이 오지 않는 일이 누구에게나 있을 수 있습니다. 그렇다면, 잠을 잘 자기 위해서 저희가 할 수 있는 방법에 대해서 알아보도록 하겠습니다.",
+          "score": 0.8151,
+          "chars": 548,
+          "match": null
+        },
+        {
+          "title": "학교 지각을 자주 하게 되는데, 잠을 줄이는 방법이 있을까요?",
+          "score": 0.8085,
+          "chars": 336,
+          "match": null
+        },
+        {
+          "title": "잠이 너무 많아서 공부도 못하고 걱정입니다. 잠을 이길 수 있는 방법이 있을까요?",
+          "score": 0.8084,
+          "chars": 632,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "잠이 잘 오지 않아요. 잠을 잘 잘 수 있는 방법이 있을까요? \n\n피곤함은 느끼지만 잠이 오지 않는 일이 누구에게나 있을 수 있습니다. 그렇다면, 잠을 잘 자기 위해서 저희가 할 수 있는 방법에 대해서 알아보도록 하겠습니다.",
+          "score": 0.8151,
+          "chars": 548,
+          "match": null
+        },
+        {
+          "title": "학교 지각을 자주 하게 되는데, 잠을 줄이는 방법이 있을까요?",
+          "score": 0.8085,
+          "chars": 336,
+          "match": null
+        },
+        {
+          "title": "잠이 너무 많아서 공부도 못하고 걱정입니다. 잠을 이길 수 있는 방법이 있을까요?",
+          "score": 0.8084,
+          "chars": 632,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 14,
+      "name": "생활 건강 상담 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "row-title-5",
+      "query": "연관과 교차에 관한 기술 중 옳지 않은 것은?",
+      "same": true,
+      "old": [
+        {
+          "title": "연관과 교차에 관한 기술 중 옳지 않은 것은?",
+          "score": 0.923,
+          "chars": 67,
+          "match": null
+        },
+        {
+          "title": "조합능력 검정과 관렴이 없는 교잡법은?",
+          "score": 0.7717,
+          "chars": 29,
+          "match": null
+        },
+        {
+          "title": "콜히친을 처리하여 배수체를 만드는 원리를 기술한 것 중 틀린 것은?",
+          "score": 0.7652,
+          "chars": 63,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "연관과 교차에 관한 기술 중 옳지 않은 것은?",
+          "score": 0.923,
+          "chars": 67,
+          "match": null
+        },
+        {
+          "title": "조합능력 검정과 관렴이 없는 교잡법은?",
+          "score": 0.7717,
+          "chars": 29,
+          "match": null
+        },
+        {
+          "title": "콜히친을 처리하여 배수체를 만드는 원리를 기술한 것 중 틀린 것은?",
+          "score": 0.7652,
+          "chars": 63,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "row-title-mid",
+      "query": "농림부장관은 과태료부과 징수권을 누구에게 위임하였는가?",
+      "same": true,
+      "old": [
+        {
+          "title": "농림부장관은 과태료부과 징수권을 누구에게 위임하였는가?",
+          "score": 0.9657,
+          "chars": 40,
+          "match": null
+        },
+        {
+          "title": "벼 종자를 수입하려 할 때 누구에게 수입신고서를 제출하여야 하는가?",
+          "score": 0.7613,
+          "chars": 48,
+          "match": null
+        },
+        {
+          "title": "농산물품질관리법령상 3년 이하의 징역 또는 3천만원 이하의 벌금에 해당되지 않는 경우는?",
+          "score": 0.7578,
+          "chars": 109,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "농림부장관은 과태료부과 징수권을 누구에게 위임하였는가?",
+          "score": 0.9657,
+          "chars": 40,
+          "match": null
+        },
+        {
+          "title": "벼 종자를 수입하려 할 때 누구에게 수입신고서를 제출하여야 하는가?",
+          "score": 0.7613,
+          "chars": 48,
+          "match": null
+        },
+        {
+          "title": "농산물품질관리법령상 3년 이하의 징역 또는 3천만원 이하의 벌금에 해당되지 않는 경우는?",
+          "score": 0.7578,
+          "chars": 109,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "description",
+      "query": "작물 재배, 토양과 비료, 병해충 방제, 농업 기술을 묻는 농학 시험 문제와 정답. 작물을 어떻게 기르고 관리하는지 묻는 질의를 맡는다. 해설이",
+      "same": true,
+      "old": [
+        {
+          "title": "비료를 뿌린 위에 흙을 넣어 종자가 비료에 직접 닽지 않게 하는 작업은?",
+          "score": 0.8304,
+          "chars": 47,
+          "match": null
+        },
+        {
+          "title": "보증종자에 대한 사후관리시험 대상작물로 맞는 것은?",
+          "score": 0.8281,
+          "chars": 34,
+          "match": null
+        },
+        {
+          "title": "식물체에서 영양번식의 이점이 아닌 것은?(오류 신고가 접수된 문제입니다. 반드시 정답과 해설을 확인하시기 바랍니다.)",
+          "score": 0.8276,
+          "chars": 82,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "비료를 뿌린 위에 흙을 넣어 종자가 비료에 직접 닽지 않게 하는 작업은?",
+          "score": 0.8304,
+          "chars": 47,
+          "match": null
+        },
+        {
+          "title": "보증종자에 대한 사후관리시험 대상작물로 맞는 것은?",
+          "score": 0.8281,
+          "chars": 34,
+          "match": null
+        },
+        {
+          "title": "식물체에서 영양번식의 이점이 아닌 것은?(오류 신고가 접수된 문제입니다. 반드시 정답과 해설을 확인하시기 바랍니다.)",
+          "score": 0.8276,
+          "chars": 82,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [
+        {
+          "title": "조합능력 검정과 관렴이 없는 교잡법은?",
+          "score": 0.7297,
+          "chars": 29,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "조합능력 검정과 관렴이 없는 교잡법은?",
+          "score": 0.7297,
+          "chars": 29,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [
+        {
+          "title": "삼성잡종의 F2 세대의 분리비 검정의 최소집단의 크기는?",
+          "score": 0.735,
+          "chars": 38,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "삼성잡종의 F2 세대의 분리비 검정의 최소집단의 크기는?",
+          "score": 0.735,
+          "chars": 38,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 15,
+      "name": "농업·작물 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "row-title-5",
+      "query": "(주)한공의 2014녀 12월 31일 현재 기말자산은 200,000원, 기말부채는 130,000원이며, 1년 동안에 발생한 당기순이익은 50,0",
+      "same": true,
+      "old": [
+        {
+          "title": "(주)한공의 2014녀 12월 31일 현재 기말자산은 200,000원, 기말부채는 130,000원이며, 1년 동안에 발생한 당기순이익은 50,000원이다. 2014년 1월 1일에 영업을 시작하였다고 가정할 때 출자한 자본금은 얼마인가? [2점]",
+          "score": 0.9853,
+          "chars": 148,
+          "match": null
+        },
+        {
+          "title": "(주)한공은 단기 시세차익을 목적으로 (주)공인의 시장성 있는 주식 100주를 1주당 8,000원(액면금액 5,000원)에 취득하고 이와 별도로 수수료 50,000원을 지출하였다. (주)한공의 재무상태표에 계상할 주식의 장부금액은 얼마인가?",
+          "score": 0.8549,
+          "chars": 147,
+          "match": null
+        },
+        {
+          "title": "(주)한공은 2015년 10월 1일 정기예금 7,000,000원(만기 2016년 9월 30일, 연이율 6%)을 예입하였다. 2015년 12월 31일의 결산분개로 옳은 것은?(단, 이자는 만기시 원금과 함께 수령하며 월할계산한다.)",
+          "score": 0.8464,
+          "chars": 173,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "(주)한공의 2014녀 12월 31일 현재 기말자산은 200,000원, 기말부채는 130,000원이며, 1년 동안에 발생한 당기순이익은 50,000원이다. 2014년 1월 1일에 영업을 시작하였다고 가정할 때 출자한 자본금은 얼마인가? [2점]",
+          "score": 0.9853,
+          "chars": 148,
+          "match": null
+        },
+        {
+          "title": "(주)한공은 단기 시세차익을 목적으로 (주)공인의 시장성 있는 주식 100주를 1주당 8,000원(액면금액 5,000원)에 취득하고 이와 별도로 수수료 50,000원을 지출하였다. (주)한공의 재무상태표에 계상할 주식의 장부금액은 얼마인가?",
+          "score": 0.8549,
+          "chars": 147,
+          "match": null
+        },
+        {
+          "title": "(주)한공은 2015년 10월 1일 정기예금 7,000,000원(만기 2016년 9월 30일, 연이율 6%)을 예입하였다. 2015년 12월 31일의 결산분개로 옳은 것은?(단, 이자는 만기시 원금과 함께 수령하며 월할계산한다.)",
+          "score": 0.8464,
+          "chars": 173,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "row-title-mid",
+      "query": "보험계약에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)",
+      "same": true,
+      "old": [
+        {
+          "title": "보험계약에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)",
+          "score": 0.963,
+          "chars": 58,
+          "match": null
+        },
+        {
+          "title": "보험계약에 관한 설명으로 옳지 않은 것은? (문제 오류로 실제 시험에서는 1, 4번이 정답처리 되었습니다. 여기서는 1번을 누르면 정답 처리 됩니다.)",
+          "score": 0.9035,
+          "chars": 159,
+          "match": null
+        },
+        {
+          "title": "타인을 위한 보험에 관한 설명으로 옳지 않은 것은?",
+          "score": 0.8973,
+          "chars": 86,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "보험계약에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)",
+          "score": 0.963,
+          "chars": 58,
+          "match": null
+        },
+        {
+          "title": "보험계약에 관한 설명으로 옳지 않은 것은? (문제 오류로 실제 시험에서는 1, 4번이 정답처리 되었습니다. 여기서는 1번을 누르면 정답 처리 됩니다.)",
+          "score": 0.9035,
+          "chars": 159,
+          "match": null
+        },
+        {
+          "title": "타인을 위한 보험에 관한 설명으로 옳지 않은 것은?",
+          "score": 0.8973,
+          "chars": 86,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "description",
+      "query": "회계의 정의와 원칙, 금융 거래 제도, 경제 개념을 묻는 시험 문제와 정답. 회계와 금융 제도가 무엇인지 묻는 질의를 맡는다. 해설이 없다.",
+      "same": true,
+      "old": [
+        {
+          "title": "도매업을 영위하는 ㈜한공은 업무에 사용하던 차량을 매각하고 대금은 30일 후에 수령하기로 하였다. 차변 계정과목으로 옳은 것은?",
+          "score": 0.7932,
+          "chars": 79,
+          "match": null
+        },
+        {
+          "title": "비용과 수익의 이연과 관련된 계정과목을 옳은 것은? (1점)",
+          "score": 0.7924,
+          "chars": 50,
+          "match": null
+        },
+        {
+          "title": "(주)한공이 주당 액면금액 5,000원의 보통주 100주를 주당 6,000원에 현금으로 발행하였다. 이 거래가 재무제표에 미치는 영향으로 옳지 않은 것은?",
+          "score": 0.7913,
+          "chars": 97,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "도매업을 영위하는 ㈜한공은 업무에 사용하던 차량을 매각하고 대금은 30일 후에 수령하기로 하였다. 차변 계정과목으로 옳은 것은?",
+          "score": 0.7932,
+          "chars": 79,
+          "match": null
+        },
+        {
+          "title": "비용과 수익의 이연과 관련된 계정과목을 옳은 것은? (1점)",
+          "score": 0.7924,
+          "chars": 50,
+          "match": null
+        },
+        {
+          "title": "(주)한공이 주당 액면금액 5,000원의 보통주 100주를 주당 6,000원에 현금으로 발행하였다. 이 거래가 재무제표에 미치는 영향으로 옳지 않은 것은?",
+          "score": 0.7913,
+          "chars": 97,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [
+        {
+          "title": "자산이 감소하는 거래가 발생한 경우 차변에 올 수 있는 거래요소로 옳은 것은?",
+          "score": 0.7669,
+          "chars": 54,
+          "match": null
+        },
+        {
+          "title": "(주)한공이 자금을 조달하기 위하여 주식을 할증 발행한 경우 나타나는 변화로 옳지 않은 것은?",
+          "score": 0.7462,
+          "chars": 65,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "자산이 감소하는 거래가 발생한 경우 차변에 올 수 있는 거래요소로 옳은 것은?",
+          "score": 0.7669,
+          "chars": 54,
+          "match": null
+        },
+        {
+          "title": "(주)한공이 자금을 조달하기 위하여 주식을 할증 발행한 경우 나타나는 변화로 옳지 않은 것은?",
+          "score": 0.7462,
+          "chars": 65,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 16,
+      "name": "경제·회계·금융 제도 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "row-title-5",
+      "query": "급수온도 20[℃], 실제 증발량 1,800[㎏/h], 최고 사용압력 10[㎏/㎝2·g]인 보일러에서 상당 증발량[㎏/h]의 값은? (단, 10",
+      "same": true,
+      "old": [
+        {
+          "title": "급수온도 20[℃], 실제 증발량 1,800[㎏/h], 최고 사용압력 10[㎏/㎝2·g]인 보일러에서 상당 증발량[㎏/h]의 값은? (단, 10[㎏/㎝2·a]에서 수증기의 엔탈피는 663.7[kcal/㎏]이다.)",
+          "score": 0.9767,
+          "chars": 127,
+          "match": null
+        },
+        {
+          "title": "어떤 보일러에서 30℃의 급수를 엔탈피 630kcal/kg 의 증기로 바꿀 때 증발계수는?",
+          "score": 0.8801,
+          "chars": 59,
+          "match": null
+        },
+        {
+          "title": "급수의 엔탈피 20 kcal/kg, 증기의 엔탈피 650 kcal/kg, 증발량이 1000 kg/h, 연료소모량이 75 kg/h 인 보일러의 효율은?(단, 연료의 저발열량은 10000 kcal/kg이다.)",
+          "score": 0.858,
+          "chars": 125,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "급수온도 20[℃], 실제 증발량 1,800[㎏/h], 최고 사용압력 10[㎏/㎝2·g]인 보일러에서 상당 증발량[㎏/h]의 값은? (단, 10[㎏/㎝2·a]에서 수증기의 엔탈피는 663.7[kcal/㎏]이다.)",
+          "score": 0.9767,
+          "chars": 127,
+          "match": null
+        },
+        {
+          "title": "어떤 보일러에서 30℃의 급수를 엔탈피 630kcal/kg 의 증기로 바꿀 때 증발계수는?",
+          "score": 0.8801,
+          "chars": 59,
+          "match": null
+        },
+        {
+          "title": "급수의 엔탈피 20 kcal/kg, 증기의 엔탈피 650 kcal/kg, 증발량이 1000 kg/h, 연료소모량이 75 kg/h 인 보일러의 효율은?(단, 연료의 저발열량은 10000 kcal/kg이다.)",
+          "score": 0.858,
+          "chars": 125,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "row-title-mid",
+      "query": "설계감리업무 수행지침에 따라 감리원이 발주자에게 제출하는 설계감리업무 수행계획서에 포함되지 않은 것은?",
+      "same": true,
+      "old": [
+        {
+          "title": "설계감리업무 수행지침에 따라 감리원이 발주자에게 제출하는 설계감리업무 수행계획서에 포함되지 않은 것은?",
+          "score": 0.9691,
+          "chars": 80,
+          "match": null
+        },
+        {
+          "title": "건축물의 설계도서 작성기준에 따른 설계도서 작성방법에서 계획설계의 도서내용 중 전기설비계획서의 내용에 해당하지 않는 것은?",
+          "score": 0.7905,
+          "chars": 85,
+          "match": null
+        },
+        {
+          "title": "지식경제부장관 또는 시·도지사의 업무 중 에너지관리공단에 위탁한 업무가 아닌 것은?",
+          "score": 0.7314,
+          "chars": 70,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "설계감리업무 수행지침에 따라 감리원이 발주자에게 제출하는 설계감리업무 수행계획서에 포함되지 않은 것은?",
+          "score": 0.9691,
+          "chars": 80,
+          "match": null
+        },
+        {
+          "title": "건축물의 설계도서 작성기준에 따른 설계도서 작성방법에서 계획설계의 도서내용 중 전기설비계획서의 내용에 해당하지 않는 것은?",
+          "score": 0.7905,
+          "chars": 85,
+          "match": null
+        },
+        {
+          "title": "지식경제부장관 또는 시·도지사의 업무 중 에너지관리공단에 위탁한 업무가 아닌 것은?",
+          "score": 0.7314,
+          "chars": 70,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "description",
+      "query": "에너지 절약과 관리, 발전과 열 설비, 신재생 에너지와 전력 효율을 묻는 시험 문제와 정답. 에너지 설비와 관리 개념이 무엇인지 묻는 질의를 맡",
+      "same": true,
+      "old": [
+        {
+          "title": "에너지이용 합리화 기본계획 내용이 아닌 것은?(오류 신고가 접수된 문제입니다. 반드시 정답과 해설을 확인하시기 바랍니다.)",
+          "score": 0.833,
+          "chars": 86,
+          "match": null
+        },
+        {
+          "title": "신에너지 및 재생에너지 개발·이용·보급 촉진법령에 따라 대통령령으로 정하는 신·재생에너지 품질검사기 관이 아닌 것은?",
+          "score": 0.8079,
+          "chars": 77,
+          "match": null
+        },
+        {
+          "title": "에너지이용합리화법의 검사대상기기 설치자 범주에 속하지 않는 자는?",
+          "score": 0.8051,
+          "chars": 55,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "에너지이용 합리화 기본계획 내용이 아닌 것은?(오류 신고가 접수된 문제입니다. 반드시 정답과 해설을 확인하시기 바랍니다.)",
+          "score": 0.833,
+          "chars": 86,
+          "match": null
+        },
+        {
+          "title": "신에너지 및 재생에너지 개발·이용·보급 촉진법령에 따라 대통령령으로 정하는 신·재생에너지 품질검사기 관이 아닌 것은?",
+          "score": 0.8079,
+          "chars": 77,
+          "match": null
+        },
+        {
+          "title": "에너지이용합리화법의 검사대상기기 설치자 범주에 속하지 않는 자는?",
+          "score": 0.8051,
+          "chars": 55,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 17,
+      "name": "에너지 관리·발전 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "row-title-5",
+      "query": "비소의 원자흡수분광광도법(원자흡광광도법)에 관한 설명으로 옳지 않는 것은?",
+      "same": true,
+      "old": [
+        {
+          "title": "비소의 원자흡수분광광도법(원자흡광광도법)에 관한 설명으로 옳지 않는 것은?",
+          "score": 0.9107,
+          "chars": 101,
+          "match": null
+        },
+        {
+          "title": "자외선/가시선 분광법에 의한 비소의 측정원리에 관한 설명으로 옳지 않은 것은?",
+          "score": 0.8782,
+          "chars": 75,
+          "match": null
+        },
+        {
+          "title": "자외선 가시선 분광법(흡광광도법)에 관한 설명으로 옳지 않은 것은?",
+          "score": 0.8416,
+          "chars": 80,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "비소의 원자흡수분광광도법(원자흡광광도법)에 관한 설명으로 옳지 않는 것은?",
+          "score": 0.9107,
+          "chars": 101,
+          "match": null
+        },
+        {
+          "title": "자외선/가시선 분광법에 의한 비소의 측정원리에 관한 설명으로 옳지 않은 것은?",
+          "score": 0.8782,
+          "chars": 75,
+          "match": null
+        },
+        {
+          "title": "자외선 가시선 분광법(흡광광도법)에 관한 설명으로 옳지 않은 것은?",
+          "score": 0.8416,
+          "chars": 80,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "row-title-mid",
+      "query": "2.2meq(milli-equivalent weight)의 HCO3- 농도를 ppm으로 환산하면 얼마인가?",
+      "same": true,
+      "old": [
+        {
+          "title": "2.2meq(milli-equivalent weight)의 HCO3- 농도를 ppm으로 환산하면 얼마인가?",
+          "score": 0.9595,
+          "chars": 67,
+          "match": null
+        },
+        {
+          "title": "0.3g/Sm3 인 HCI의 농도를 ppm으로 환산하면? (단, 표준상태 기준)",
+          "score": 0.7838,
+          "chars": 57,
+          "match": null
+        },
+        {
+          "title": "시판되고 있는 액상 표백제는 8W/W(%) 하이포아염소산나트륨(NaOCl)을 함유한다. 표백제 3,000mL 중의 NaOCl의 무게(g)는? (단, 표백제의 비중은 1.1이다.)",
+          "score": 0.7703,
+          "chars": 107,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "2.2meq(milli-equivalent weight)의 HCO3- 농도를 ppm으로 환산하면 얼마인가?",
+          "score": 0.9595,
+          "chars": 67,
+          "match": null
+        },
+        {
+          "title": "0.3g/Sm3 인 HCI의 농도를 ppm으로 환산하면? (단, 표준상태 기준)",
+          "score": 0.7838,
+          "chars": 57,
+          "match": null
+        },
+        {
+          "title": "시판되고 있는 액상 표백제는 8W/W(%) 하이포아염소산나트륨(NaOCl)을 함유한다. 표백제 3,000mL 중의 NaOCl의 무게(g)는? (단, 표백제의 비중은 1.1이다.)",
+          "score": 0.7703,
+          "chars": 107,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "description",
+      "query": "대기와 수질, 폐기물, 환경 규제와 측정, 오염 물질 처리를 묻는 환경 분야 시험 문제와 정답. 환경 오염과 처리 기술이 무엇인지 묻는 질의를 ",
+      "same": true,
+      "old": [
+        {
+          "title": "수질오염방지기술 중 화학적 처리시설에 해당되지 않는 것은?",
+          "score": 0.836,
+          "chars": 41,
+          "match": null
+        },
+        {
+          "title": "폐기물공정시험방법상 가스크로마토그래프법으로 측정하여야 하는 시험항목은?",
+          "score": 0.8256,
+          "chars": 47,
+          "match": null
+        },
+        {
+          "title": "1일 폐수배출량이 2,000m3 미만일 경우 청정지역에서의 부유물질 배출허용기준은?",
+          "score": 0.8241,
+          "chars": 60,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "수질오염방지기술 중 화학적 처리시설에 해당되지 않는 것은?",
+          "score": 0.836,
+          "chars": 41,
+          "match": null
+        },
+        {
+          "title": "폐기물공정시험방법상 가스크로마토그래프법으로 측정하여야 하는 시험항목은?",
+          "score": 0.8256,
+          "chars": 47,
+          "match": null
+        },
+        {
+          "title": "1일 폐수배출량이 2,000m3 미만일 경우 청정지역에서의 부유물질 배출허용기준은?",
+          "score": 0.8241,
+          "chars": 60,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [
+        {
+          "title": "CSPE 합성 차수막의 장ㆍ단점으로 옳지 않은 것은?",
+          "score": 0.7202,
+          "chars": 41,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "CSPE 합성 차수막의 장ㆍ단점으로 옳지 않은 것은?",
+          "score": 0.7202,
+          "chars": 41,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 18,
+      "name": "환경 과학·공학 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "row-title-5",
+      "query": "밑줄 친 ‘저’에 대한 설명으로 옳은 것은? 올해 초가을에 비로소 저는 책을 완성하여 그 이름을 성학집요 라고 하였습니다 . 이 책에는 임금이 ",
+      "same": true,
+      "old": [
+        {
+          "title": "밑줄 친 ‘저’에 대한 설명으로 옳은 것은? 올해 초가을에 비로소 저는 책을 완성하여 그 이름을 성학집요 라고 하였습니다 . 이 책에는 임금이 공부해야 할 내용과 방법, 정치하는 방법, 덕을 쌓아 실천하는 방법과 백성을 새롭게 하는 방법이 실려 있습니다 . 또한 작은 것을 미루어 큰 것을 알게 하고 이것을 미루어 저것을 밝혔으니 , 천하의 이치가 여기 에서 벗어나 지 않을 것입니다 . 따라서 이것은 저의 글이 아니라 성현의 글이 옵니다 .",
+          "score": 0.9831,
+          "chars": 266,
+          "match": null
+        },
+        {
+          "title": "밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 그가 왕에게 아뢰었다. “삼교는 솥의 발과 같아서 하나라도 없어서는 안 됩니다. 지금 유교와 불교는 모두 흥하는 데도교는 아직 번성하지 않으니, 소위 천하의 도술(道術)을 갖추었다고 할 수 없습니다.엎드려 청하오니 당에 사신을 보내도교를 구해와서 나라 사람들을 가르치게 하소서.”－삼국사기－",
+          "score": 0.7691,
+          "chars": 211,
+          "match": null
+        },
+        {
+          "title": "밑줄 친 ‘나’가 국왕으로 재위하던 기간에 있었던 일은? 팔순 동안 내가 한 일을 만약 나 자신에게 묻는다면 첫째는 탕평책인데 , 스스로 ‘탕평’이란 두 글자가 부끄럽 다 .둘째는 균역 법인데 , 그 효과가 승려에게까지 미쳤다 .셋째는 청계천 준설인데 , 만세에 이어질 업적이다 .…(하략) …－어제 문업 (御製問業 )－",
+          "score": 0.769,
+          "chars": 201,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "밑줄 친 ‘저’에 대한 설명으로 옳은 것은? 올해 초가을에 비로소 저는 책을 완성하여 그 이름을 성학집요 라고 하였습니다 . 이 책에는 임금이 공부해야 할 내용과 방법, 정치하는 방법, 덕을 쌓아 실천하는 방법과 백성을 새롭게 하는 방법이 실려 있습니다 . 또한 작은 것을 미루어 큰 것을 알게 하고 이것을 미루어 저것을 밝혔으니 , 천하의 이치가 여기 에서 벗어나 지 않을 것입니다 . 따라서 이것은 저의 글이 아니라 성현의 글이 옵니다 .",
+          "score": 0.9831,
+          "chars": 266,
+          "match": null
+        },
+        {
+          "title": "밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 그가 왕에게 아뢰었다. “삼교는 솥의 발과 같아서 하나라도 없어서는 안 됩니다. 지금 유교와 불교는 모두 흥하는 데도교는 아직 번성하지 않으니, 소위 천하의 도술(道術)을 갖추었다고 할 수 없습니다.엎드려 청하오니 당에 사신을 보내도교를 구해와서 나라 사람들을 가르치게 하소서.”－삼국사기－",
+          "score": 0.7691,
+          "chars": 211,
+          "match": null
+        },
+        {
+          "title": "밑줄 친 ‘나’가 국왕으로 재위하던 기간에 있었던 일은? 팔순 동안 내가 한 일을 만약 나 자신에게 묻는다면 첫째는 탕평책인데 , 스스로 ‘탕평’이란 두 글자가 부끄럽 다 .둘째는 균역 법인데 , 그 효과가 승려에게까지 미쳤다 .셋째는 청계천 준설인데 , 만세에 이어질 업적이다 .…(하략) …－어제 문업 (御製問業 )－",
+          "score": 0.769,
+          "chars": 201,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "row-title-mid",
+      "query": "밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 일제의 침략이 거세지자 그는 국외로 망명했다. 그는 의열단장 김원봉의 요청을 받아 ‘조선혁명 선언’",
+      "same": true,
+      "old": [
+        {
+          "title": "밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 일제의 침략이 거세지자 그는 국외로 망명했다. 그는 의열단장 김원봉의 요청을 받아 ‘조선혁명 선언’을 작성하였다.이 선언에는 외교운동에 주력하자는 주장에 반대하고 더욱 적극적인 독립운동을 추진하자는 내용이 담겨 있다.",
+          "score": 0.971,
+          "chars": 178,
+          "match": null
+        },
+        {
+          "title": "다음 글은 (가)의 부탁을 받고 (나)가 지은 것이 다 . (가)와 (나)에 대한 설명으로 옳은 것은? 우리는 ‘외교’, ‘준비’ 등의 미련한 꿈을 버리고 민중 직접 혁명의 수단을 취함을 선언하노라 . 조선 민족의 생존을 유지하자면 강도 일본을 쫓아내야 하고, 강도 일본을 쫓아내려면 오직 혁명으로써만 가능하니 , 혁명이 아니고는 강도 일본을 쫓아낼 방 법이 없는 바이다.",
+          "score": 0.8328,
+          "chars": 247,
+          "match": null
+        },
+        {
+          "title": "다음 설명에 해당하는 인물에 대한 설명으로 옳은 것은? ○항일민족교육의 요람인 서전 서숙을 설립하였다.○만국평화회의가 열린 헤이그에 특사로 파견되었다.",
+          "score": 0.7921,
+          "chars": 106,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 일제의 침략이 거세지자 그는 국외로 망명했다. 그는 의열단장 김원봉의 요청을 받아 ‘조선혁명 선언’을 작성하였다.이 선언에는 외교운동에 주력하자는 주장에 반대하고 더욱 적극적인 독립운동을 추진하자는 내용이 담겨 있다.",
+          "score": 0.971,
+          "chars": 178,
+          "match": null
+        },
+        {
+          "title": "다음 글은 (가)의 부탁을 받고 (나)가 지은 것이 다 . (가)와 (나)에 대한 설명으로 옳은 것은? 우리는 ‘외교’, ‘준비’ 등의 미련한 꿈을 버리고 민중 직접 혁명의 수단을 취함을 선언하노라 . 조선 민족의 생존을 유지하자면 강도 일본을 쫓아내야 하고, 강도 일본을 쫓아내려면 오직 혁명으로써만 가능하니 , 혁명이 아니고는 강도 일본을 쫓아낼 방 법이 없는 바이다.",
+          "score": 0.8328,
+          "chars": 247,
+          "match": null
+        },
+        {
+          "title": "다음 설명에 해당하는 인물에 대한 설명으로 옳은 것은? ○항일민족교육의 요람인 서전 서숙을 설립하였다.○만국평화회의가 열린 헤이그에 특사로 파견되었다.",
+          "score": 0.7921,
+          "chars": 106,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "description",
+      "query": "고려와 조선, 근현대사 사료를 보고 사건과 제도를 고르는 한국사 시험 문제와 정답. 어떤 제도나 사건이 무엇이었는지 묻는 한국사 질의를 맡는다.",
+      "same": true,
+      "old": [
+        {
+          "title": "(나) 시기에 일어난 사실로 옳은 것은? (가) 삼포 왜란이 발발하였다 .↓(나)↓(다) 임진왜란이 발발하였다 .",
+          "score": 0.8027,
+          "chars": 80,
+          "match": null
+        },
+        {
+          "title": "(나) 시기에 일어난 사실로 옳은 것은? (가) 삼포 왜란이 발발하였다 .↓(나)↓(다) 임진왜란이 발발하였다 .",
+          "score": 0.8027,
+          "chars": 80,
+          "match": null
+        },
+        {
+          "title": "다음 사건을 시기 순으로 바르게 나열한 것은? (가)신라의 한강 유역 확보 (나)관산성 전투(다) 백제의 웅진 천도 (라)고구려의 평양 천도",
+          "score": 0.7924,
+          "chars": 99,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "(나) 시기에 일어난 사실로 옳은 것은? (가) 삼포 왜란이 발발하였다 .↓(나)↓(다) 임진왜란이 발발하였다 .",
+          "score": 0.8027,
+          "chars": 80,
+          "match": null
+        },
+        {
+          "title": "(나) 시기에 일어난 사실로 옳은 것은? (가) 삼포 왜란이 발발하였다 .↓(나)↓(다) 임진왜란이 발발하였다 .",
+          "score": 0.8027,
+          "chars": 80,
+          "match": null
+        },
+        {
+          "title": "다음 사건을 시기 순으로 바르게 나열한 것은? (가)신라의 한강 유역 확보 (나)관산성 전투(다) 백제의 웅진 천도 (라)고구려의 평양 천도",
+          "score": 0.7924,
+          "chars": 99,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 19,
+      "name": "한국사 시험 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "row-title-5",
+      "query": "학자와 주요 이론(개념)의 연결이 옳은 것은?",
+      "same": true,
+      "old": [
+        {
+          "title": "학자와 주요 이론(개념)의 연결이 옳은 것은?",
+          "score": 0.8793,
+          "chars": 113,
+          "match": null
+        },
+        {
+          "title": "상담의 이론적 가정과 해당 이론에서 사용하는 주요기법의 연결이 옳은 것은?",
+          "score": 0.8003,
+          "chars": 69,
+          "match": null
+        },
+        {
+          "title": "수퍼(Super)의 발달이론에 관한 설명으로 옳은 것은?",
+          "score": 0.7675,
+          "chars": 62,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "학자와 주요 이론(개념)의 연결이 옳은 것은?",
+          "score": 0.8793,
+          "chars": 113,
+          "match": null
+        },
+        {
+          "title": "상담의 이론적 가정과 해당 이론에서 사용하는 주요기법의 연결이 옳은 것은?",
+          "score": 0.8003,
+          "chars": 69,
+          "match": null
+        },
+        {
+          "title": "수퍼(Super)의 발달이론에 관한 설명으로 옳은 것은?",
+          "score": 0.7675,
+          "chars": 62,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "row-title-mid",
+      "query": "직업상담사에게 요구되는 역할과 가장 거리가 먼 것은?",
+      "same": true,
+      "old": [
+        {
+          "title": "직업상담사에게 요구되는 역할과 가장 거리가 먼 것은?",
+          "score": 0.9511,
+          "chars": 62,
+          "match": null
+        },
+        {
+          "title": "직업상담시 흥미사정의 목적과 가장 거리가 먼 것은?",
+          "score": 0.8702,
+          "chars": 47,
+          "match": null
+        },
+        {
+          "title": "직업상담 시 흥미사정의 목적과 가장 거리가 먼 것은?",
+          "score": 0.8584,
+          "chars": 48,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "직업상담사에게 요구되는 역할과 가장 거리가 먼 것은?",
+          "score": 0.9511,
+          "chars": 62,
+          "match": null
+        },
+        {
+          "title": "직업상담시 흥미사정의 목적과 가장 거리가 먼 것은?",
+          "score": 0.8702,
+          "chars": 47,
+          "match": null
+        },
+        {
+          "title": "직업상담 시 흥미사정의 목적과 가장 거리가 먼 것은?",
+          "score": 0.8584,
+          "chars": 48,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "description",
+      "query": "진로이론, 상담이론, 발달과 학습, 심리검사 같은 심리학 시험 문제와 정답. 이론이나 학자의 주장이 무엇인지 묻는 심리학 질의를 맡는다. 해설이",
+      "same": true,
+      "old": [
+        {
+          "title": "직업상담의 이론 중 내담자에 대한 자료를 과학적으로 수집하고 분석하기 위해 흥미, 지능, 적성, 성격 등 표준화 검사의 실시와 결과의 해석을 중요시하는 직업상담은 ?",
+          "score": 0.805,
+          "chars": 107,
+          "match": null
+        },
+        {
+          "title": "청소년 진로상담에서 사용하는 심리검사와 사용목적과의 연결이 옳은 것은?",
+          "score": 0.8,
+          "chars": 78,
+          "match": null
+        },
+        {
+          "title": "학자와 주요 이론(개념)의 연결이 옳은 것은?",
+          "score": 0.7955,
+          "chars": 113,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "직업상담의 이론 중 내담자에 대한 자료를 과학적으로 수집하고 분석하기 위해 흥미, 지능, 적성, 성격 등 표준화 검사의 실시와 결과의 해석을 중요시하는 직업상담은 ?",
+          "score": 0.805,
+          "chars": 107,
+          "match": null
+        },
+        {
+          "title": "청소년 진로상담에서 사용하는 심리검사와 사용목적과의 연결이 옳은 것은?",
+          "score": 0.8,
+          "chars": 78,
+          "match": null
+        },
+        {
+          "title": "학자와 주요 이론(개념)의 연결이 옳은 것은?",
+          "score": 0.7955,
+          "chars": 113,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [
+        {
+          "title": "근로기준법상 경영상 이유에 의한 해고의 요건에 관한 설명으로 틀린 것은?",
+          "score": 0.7533,
+          "chars": 87,
+          "match": null
+        },
+        {
+          "title": "개인들은 조직, 집단 및 타인과의 서로 다른 이해와 선호체계를 갖고 있기 때문에 쌍방 간의 거래가 있는 노동계약에서는 완전한 계약이 일어나지 않는다. 이러한 현상이 일어나는 설명요인이 아닌 것은?",
+          "score": 0.7296,
+          "chars": 118,
+          "match": null
+        },
+        {
+          "title": "직업안정법령상 용어 정의로 틀린 것은?",
+          "score": 0.7228,
+          "chars": 113,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "근로기준법상 경영상 이유에 의한 해고의 요건에 관한 설명으로 틀린 것은?",
+          "score": 0.7533,
+          "chars": 87,
+          "match": null
+        },
+        {
+          "title": "개인들은 조직, 집단 및 타인과의 서로 다른 이해와 선호체계를 갖고 있기 때문에 쌍방 간의 거래가 있는 노동계약에서는 완전한 계약이 일어나지 않는다. 이러한 현상이 일어나는 설명요인이 아닌 것은?",
+          "score": 0.7296,
+          "chars": 118,
+          "match": null
+        },
+        {
+          "title": "직업안정법령상 용어 정의로 틀린 것은?",
+          "score": 0.7228,
+          "chars": 113,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [
+        {
+          "title": "임금이 하방경직적인 이유와 가장 거리가 먼 것은?",
+          "score": 0.7343,
+          "chars": 42,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "임금이 하방경직적인 이유와 가장 거리가 먼 것은?",
+          "score": 0.7343,
+          "chars": 42,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 20,
+      "name": "심리·상담 이론 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "row-title-5",
+      "query": "부동산중개업법령상의 과태료에 관한 설명 중 틀린 것은?",
+      "same": true,
+      "old": [
+        {
+          "title": "부동산중개업법령상의 과태료에 관한 설명 중 틀린 것은?",
+          "score": 0.9033,
+          "chars": 96,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령에서 규정한 과태료 부과처분대상자, 부과금액 기준, 부과권자가 바르게 연결된 것은?",
+          "score": 0.8616,
+          "chars": 98,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령상 중개사무소의 명칭 및 등록증 등의 게시에 관한 설명으로 틀린 것은? (다툼이 있으면 판례에 따름)",
+          "score": 0.8541,
+          "chars": 135,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "부동산중개업법령상의 과태료에 관한 설명 중 틀린 것은?",
+          "score": 0.9033,
+          "chars": 96,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령에서 규정한 과태료 부과처분대상자, 부과금액 기준, 부과권자가 바르게 연결된 것은?",
+          "score": 0.8616,
+          "chars": 98,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령상 중개사무소의 명칭 및 등록증 등의 게시에 관한 설명으로 틀린 것은? (다툼이 있으면 판례에 따름)",
+          "score": 0.8541,
+          "chars": 135,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "row-title-mid",
+      "query": "부동산 공급에 관한 설명으로 틀린 것은?",
+      "same": true,
+      "old": [
+        {
+          "title": "부동산 공급에 관한 설명으로 틀린 것은?",
+          "score": 0.9269,
+          "chars": 66,
+          "match": null
+        },
+        {
+          "title": "부동산 수요 및 공급에 관한 설명으로 틀린 것은?(단, 다른 조건은 일정하다고 가정함)",
+          "score": 0.8928,
+          "chars": 79,
+          "match": null
+        },
+        {
+          "title": "부동산 공급 및 공급곡선에 관한 설명으로 틀린 것은?(단, 다른 조건은 동일함)",
+          "score": 0.8651,
+          "chars": 97,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "부동산 공급에 관한 설명으로 틀린 것은?",
+          "score": 0.9269,
+          "chars": 66,
+          "match": null
+        },
+        {
+          "title": "부동산 수요 및 공급에 관한 설명으로 틀린 것은?(단, 다른 조건은 일정하다고 가정함)",
+          "score": 0.8928,
+          "chars": 79,
+          "match": null
+        },
+        {
+          "title": "부동산 공급 및 공급곡선에 관한 설명으로 틀린 것은?(단, 다른 조건은 동일함)",
+          "score": 0.8651,
+          "chars": 97,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "description",
+      "query": "부동산 거래와 공인중개, 등기와 임대차, 부동산 공법과 감정평가를 묻는 시험 문제와 정답. 부동산 제도와 절차를 묻는 질의를 맡는다. 해설이 없",
+      "same": true,
+      "old": [
+        {
+          "title": "부동산중개업에 대한 설명으로 틀린 것은?",
+          "score": 0.8169,
+          "chars": 83,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령상 중개대상물이 아닌 것은?(다툼이 있으면 판례에 의함)",
+          "score": 0.816,
+          "chars": 73,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령상 중개업자의 금지행위에 해당되지 않는 것은?",
+          "score": 0.811,
+          "chars": 84,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "부동산중개업에 대한 설명으로 틀린 것은?",
+          "score": 0.8169,
+          "chars": 83,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령상 중개대상물이 아닌 것은?(다툼이 있으면 판례에 의함)",
+          "score": 0.816,
+          "chars": 73,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령상 중개업자의 금지행위에 해당되지 않는 것은?",
+          "score": 0.811,
+          "chars": 84,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [
+        {
+          "title": "합동사무소에 관한 설명으로 옳은 것은?",
+          "score": 0.7531,
+          "chars": 71,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령에서 사용하는 용어의 정의로 옳은 것은?",
+          "score": 0.737,
+          "chars": 84,
+          "match": null
+        },
+        {
+          "title": "주택을 마련하기 위한 목적으로 설립된 A지역주택조합은 공개모집의 방법으로 조합원 甲등을 모집하여 관할 시장에게 설립인가를 신청하였다. 주택법령상 이에 관한 설명으로 옳은 것은?",
+          "score": 0.7305,
+          "chars": 187,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "합동사무소에 관한 설명으로 옳은 것은?",
+          "score": 0.7531,
+          "chars": 71,
+          "match": null
+        },
+        {
+          "title": "공인중개사법령에서 사용하는 용어의 정의로 옳은 것은?",
+          "score": 0.737,
+          "chars": 84,
+          "match": null
+        },
+        {
+          "title": "주택을 마련하기 위한 목적으로 설립된 A지역주택조합은 공개모집의 방법으로 조합원 甲등을 모집하여 관할 시장에게 설립인가를 신청하였다. 주택법령상 이에 관한 설명으로 옳은 것은?",
+          "score": 0.7305,
+          "chars": 187,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [
+        {
+          "title": "어떤 지역의 아파트 시장균형가격을 하락시킬 수 있는 요인은?(단, 다른 조건은 불변이라고 가정)",
+          "score": 0.753,
+          "chars": 77,
+          "match": null
+        },
+        {
+          "title": "아파트 매매시장에서 수요 변화를 가져오는 요인으로 틀린 것은?",
+          "score": 0.7371,
+          "chars": 48,
+          "match": null
+        },
+        {
+          "title": "부동산 수요 및 공급에 관한 설명으로 틀린 것은?(단, 다른 조건은 일정하다고 가정함)",
+          "score": 0.7207,
+          "chars": 79,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "어떤 지역의 아파트 시장균형가격을 하락시킬 수 있는 요인은?(단, 다른 조건은 불변이라고 가정)",
+          "score": 0.753,
+          "chars": 77,
+          "match": null
+        },
+        {
+          "title": "아파트 매매시장에서 수요 변화를 가져오는 요인으로 틀린 것은?",
+          "score": 0.7371,
+          "chars": 48,
+          "match": null
+        },
+        {
+          "title": "부동산 수요 및 공급에 관한 설명으로 틀린 것은?(단, 다른 조건은 일정하다고 가정함)",
+          "score": 0.7207,
+          "chars": 79,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [
+        {
+          "title": "부동산거래신고에 관한 내용으로 틀린 것은?",
+          "score": 0.7229,
+          "chars": 96,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "부동산거래신고에 관한 내용으로 틀린 것은?",
+          "score": 0.7229,
+          "chars": 96,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 21,
+      "name": "부동산·공인중개 문제은행",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "row-title-5",
+      "query": "베이킹 소다와 베이킹 파우더, 이스트의 차이점과 부푼 원리에 대해 과학적으로 설명해 주세요. 또한, 빵, 쿠키, 달고나에 사용될 때의 차이점도 ",
+      "same": true,
+      "old": [
+        {
+          "title": "베이킹 소다와 베이킹 파우더, 이스트의 차이점과 부푼 원리에 대해 과학적으로 설명해 주세요. 또한, 빵, 쿠키, 달고나에 사용될 때의 차이점도 알려주세요.",
+          "score": 0.9577,
+          "chars": 740,
+          "match": null
+        },
+        {
+          "title": "베이킹 파우더와 이스트를 섞었을 때 차이점은 무엇인가요? \n밀가루 반죽에 베이킹 파우더를 섞는 것과 이스트를 섞는 것에는 어떤 차이가 있는지 궁금합니다. 이스트는 발효를 통해 부풀어 오르게 만들어지고, 베이킹 파우더는 반응을 통해 부풀어 오르게 만들어집니다. 이 둘을 혼합해서 사용하는 경우에도 각각의 역할은 무엇인가요?",
+          "score": 0.9212,
+          "chars": 504,
+          "match": null
+        },
+        {
+          "title": "베이킹 소다와 베이킹 파우더의 차이는 무엇인가요? 또한, 두 가지를 구분하는 방법과 소다가 청결제로 사용되는 이유와 달고나 제조 시에 소다를 사용하는 이유를 알고 싶습니다.",
+          "score": 0.8972,
+          "chars": 547,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "베이킹 소다와 베이킹 파우더, 이스트의 차이점과 부푼 원리에 대해 과학적으로 설명해 주세요. 또한, 빵, 쿠키, 달고나에 사용될 때의 차이점도 알려주세요.",
+          "score": 0.9577,
+          "chars": 740,
+          "match": null
+        },
+        {
+          "title": "베이킹 파우더와 이스트를 섞었을 때 차이점은 무엇인가요? \n밀가루 반죽에 베이킹 파우더를 섞는 것과 이스트를 섞는 것에는 어떤 차이가 있는지 궁금합니다. 이스트는 발효를 통해 부풀어 오르게 만들어지고, 베이킹 파우더는 반응을 통해 부풀어 오르게 만들어집니다. 이 둘을 혼합해서 사용하는 경우에도 각각의 역할은 무엇인가요?",
+          "score": 0.9212,
+          "chars": 504,
+          "match": null
+        },
+        {
+          "title": "베이킹 소다와 베이킹 파우더의 차이는 무엇인가요? 또한, 두 가지를 구분하는 방법과 소다가 청결제로 사용되는 이유와 달고나 제조 시에 소다를 사용하는 이유를 알고 싶습니다.",
+          "score": 0.8972,
+          "chars": 547,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "row-title-mid",
+      "query": "생새우 초밥을 먹을 때 꼬리도 먹는 것이 맞나요?\n생새우 초밥에서 꼬리도 포함되어 먹는 것이 일반적인지 궁금합니다. 제가 먹던 새우튀김이나 다른",
+      "same": true,
+      "old": [
+        {
+          "title": "생새우 초밥을 먹을 때 꼬리도 먹는 것이 맞나요?\n생새우 초밥에서 꼬리도 포함되어 먹는 것이 일반적인지 궁금합니다. 제가 먹던 새우튀김이나 다른 요리에서는 꼬리도 함께 먹는데, 생새우 초밥에서는 꼬리가 딱딱해 보여서 의아합니다.",
+          "score": 0.9812,
+          "chars": 306,
+          "match": null
+        },
+        {
+          "title": "곤충 중 식용으로 가장 알맞은 것은 무엇인가요? \n저는 곤충을 먹을 만한 모습을 상상하기 힘들어하는데요. 곤충 가운데 어떤 것이 가장 알맞은 식재료일까요?",
+          "score": 0.776,
+          "chars": 754,
+          "match": null
+        },
+        {
+          "title": "왜 일식 회 요리에서 밑에 무 채는 깔까요?\n여기저기 알아봤지만, 왜 일식 회 요리에서 밑에 무 채를 깔까요? 회와 무를 곁들여 먹는 것이 원칙인가요? 무채를 재활용하는 것은 위생상 걱정됩니다. 무채 대신 천사채보다 가늘게 생긴 이상한 것을 사용하는 곳도 있는데, 그게 무엇인지 궁금합니다.",
+          "score": 0.7746,
+          "chars": 655,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "생새우 초밥을 먹을 때 꼬리도 먹는 것이 맞나요?\n생새우 초밥에서 꼬리도 포함되어 먹는 것이 일반적인지 궁금합니다. 제가 먹던 새우튀김이나 다른 요리에서는 꼬리도 함께 먹는데, 생새우 초밥에서는 꼬리가 딱딱해 보여서 의아합니다.",
+          "score": 0.9812,
+          "chars": 306,
+          "match": null
+        },
+        {
+          "title": "곤충 중 식용으로 가장 알맞은 것은 무엇인가요? \n저는 곤충을 먹을 만한 모습을 상상하기 힘들어하는데요. 곤충 가운데 어떤 것이 가장 알맞은 식재료일까요?",
+          "score": 0.776,
+          "chars": 754,
+          "match": null
+        },
+        {
+          "title": "왜 일식 회 요리에서 밑에 무 채는 깔까요?\n여기저기 알아봤지만, 왜 일식 회 요리에서 밑에 무 채를 깔까요? 회와 무를 곁들여 먹는 것이 원칙인가요? 무채를 재활용하는 것은 위생상 걱정됩니다. 무채 대신 천사채보다 가늘게 생긴 이상한 것을 사용하는 곳도 있는데, 그게 무엇인지 궁금합니다.",
+          "score": 0.7746,
+          "chars": 655,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "description",
+      "query": "요리, 제빵, 반죽, 발효, 식재료 손질과 보관, 조리 방법 같은 가정 요리와 식품 생활 질문에 사람이 답한 기록. 어떻게 만드는지, 왜 그렇게",
+      "same": true,
+      "old": [
+        {
+          "title": "식빵을 만들 때 3등분하는 이유가 뭔가요? 인터넷 레시피들을 보면 항상 1차 발효 후에 3등분해서 휴지를 해야 한다는데, 그냥 하면 안되는 건가요?",
+          "score": 0.8234,
+          "chars": 253,
+          "match": null
+        },
+        {
+          "title": "쓰고 남은 당면을 보관하는데 어떤 방법이 좋을까요?\n요리 초보로서, 쓰고 남은 당면을 어떻게 보관해야 할지 모르겠습니다. 밀봉해서 보관하는 것이 좋을까요, 아니면 냉장고 야채 서랍에 보관하는 것이 좋을까요? 또한, 당면 포장용지에 구멍이 뚫려있기 때문에 그냥 보관해도 되는지 궁금합니다. 어떤 방법이 가장 좋을까요?",
+          "score": 0.7973,
+          "chars": 422,
+          "match": null
+        },
+        {
+          "title": "떠먹는 요구르트를 밥솥으로 만드는 방법을 자세히 알려주세요.",
+          "score": 0.7945,
+          "chars": 467,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "식빵을 만들 때 3등분하는 이유가 뭔가요? 인터넷 레시피들을 보면 항상 1차 발효 후에 3등분해서 휴지를 해야 한다는데, 그냥 하면 안되는 건가요?",
+          "score": 0.8234,
+          "chars": 253,
+          "match": null
+        },
+        {
+          "title": "쓰고 남은 당면을 보관하는데 어떤 방법이 좋을까요?\n요리 초보로서, 쓰고 남은 당면을 어떻게 보관해야 할지 모르겠습니다. 밀봉해서 보관하는 것이 좋을까요, 아니면 냉장고 야채 서랍에 보관하는 것이 좋을까요? 또한, 당면 포장용지에 구멍이 뚫려있기 때문에 그냥 보관해도 되는지 궁금합니다. 어떤 방법이 가장 좋을까요?",
+          "score": 0.7973,
+          "chars": 422,
+          "match": null
+        },
+        {
+          "title": "떠먹는 요구르트를 밥솥으로 만드는 방법을 자세히 알려주세요.",
+          "score": 0.7945,
+          "chars": 467,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 22,
+      "name": "요리·제빵·식품 생활 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "row-title-5",
+      "query": "아르바이트를 하고 있는데, 정해진 휴무 날짜가 없어요. 일주일에 얼마나 쉬어야 하나요? \n근로기준시간과 휴게시간에 대해서도 궁금합니다.",
+      "same": true,
+      "old": [
+        {
+          "title": "아르바이트를 하고 있는데, 정해진 휴무 날짜가 없어요. 일주일에 얼마나 쉬어야 하나요? \n근로기준시간과 휴게시간에 대해서도 궁금합니다.",
+          "score": 0.9503,
+          "chars": 668,
+          "match": null
+        },
+        {
+          "title": "휴일, 휴무일, 주휴일의 차이점이 무엇인가요?\n총무로 최근에 입사한 초보입니다. 동료들이 자주 사용하는 휴일, 휴무일, 주휴일의 차이점이 잘 이해되지 않습니다. 자세히 설명해주실 수 있을까요?",
+          "score": 0.8656,
+          "chars": 294,
+          "match": null
+        },
+        {
+          "title": "미국에서는 왜 일부 공휴일을 몇월 몇째주 무슨 요일로 정하는가요? 한국에서는 단순히 날짜로 공휴일을 지정하고 있었는데, 이 차이는 왜 생기는 걸까요?",
+          "score": 0.8268,
+          "chars": 417,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "아르바이트를 하고 있는데, 정해진 휴무 날짜가 없어요. 일주일에 얼마나 쉬어야 하나요? \n근로기준시간과 휴게시간에 대해서도 궁금합니다.",
+          "score": 0.9503,
+          "chars": 668,
+          "match": null
+        },
+        {
+          "title": "휴일, 휴무일, 주휴일의 차이점이 무엇인가요?\n총무로 최근에 입사한 초보입니다. 동료들이 자주 사용하는 휴일, 휴무일, 주휴일의 차이점이 잘 이해되지 않습니다. 자세히 설명해주실 수 있을까요?",
+          "score": 0.8656,
+          "chars": 294,
+          "match": null
+        },
+        {
+          "title": "미국에서는 왜 일부 공휴일을 몇월 몇째주 무슨 요일로 정하는가요? 한국에서는 단순히 날짜로 공휴일을 지정하고 있었는데, 이 차이는 왜 생기는 걸까요?",
+          "score": 0.8268,
+          "chars": 417,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "row-title-mid",
+      "query": "실평수와 전용면적의 차이에 대해 궁금합니다. 왜 매매 시 전용면적을 확인하라는 건가요?",
+      "same": true,
+      "old": [
+        {
+          "title": "실평수와 전용면적의 차이에 대해 궁금합니다. 왜 매매 시 전용면적을 확인하라는 건가요?",
+          "score": 0.9274,
+          "chars": 239,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "실평수와 전용면적의 차이에 대해 궁금합니다. 왜 매매 시 전용면적을 확인하라는 건가요?",
+          "score": 0.9274,
+          "chars": 239,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "description",
+      "query": "근로계약과 퇴직금, 해고와 휴업수당, 임대차와 전세 보증금, 상속과 이혼, 손해배상 같은 생활 속 법률 문제에 사람이 답한 기록. 내 경우에 어",
+      "same": true,
+      "old": [
+        {
+          "title": "주인도 없는 버려진 집에 거주하면 어떤 문제가 발생할까요? \n주인도 없는 버려진 집에 들어가 살면 어떤 문제가 발생할까요? 불법적인 행위일까요?",
+          "score": 0.7882,
+          "chars": 257,
+          "match": null
+        },
+        {
+          "title": "북한에 있는 가족에게 유산을 남길 수 있습니까?\n제목과 본문: 북한에 있는 가족에게 유산의 일부(절반정도)를 남기는 유언장을 작성 한다면 유효할까요? 북한에 가족이 생존해 있다는 사실은 알고 있는 상황입니다.",
+          "score": 0.7861,
+          "chars": 228,
+          "match": null
+        },
+        {
+          "title": "이혼한 여자의 본적은 어떻게 되나요?\n여자가 결혼 전에는 부모의 본적과 동일하고 결혼하면 남편의 본적으로 바뀌는 것으로 알고 있는데, 이혼을 했을 경우 본적은 어떻게 되는지 궁금합니다.",
+          "score": 0.7857,
+          "chars": 324,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "주인도 없는 버려진 집에 거주하면 어떤 문제가 발생할까요? \n주인도 없는 버려진 집에 들어가 살면 어떤 문제가 발생할까요? 불법적인 행위일까요?",
+          "score": 0.7882,
+          "chars": 257,
+          "match": null
+        },
+        {
+          "title": "북한에 있는 가족에게 유산을 남길 수 있습니까?\n제목과 본문: 북한에 있는 가족에게 유산의 일부(절반정도)를 남기는 유언장을 작성 한다면 유효할까요? 북한에 가족이 생존해 있다는 사실은 알고 있는 상황입니다.",
+          "score": 0.7861,
+          "chars": 228,
+          "match": null
+        },
+        {
+          "title": "이혼한 여자의 본적은 어떻게 되나요?\n여자가 결혼 전에는 부모의 본적과 동일하고 결혼하면 남편의 본적으로 바뀌는 것으로 알고 있는데, 이혼을 했을 경우 본적은 어떻게 되는지 궁금합니다.",
+          "score": 0.7857,
+          "chars": 324,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [
+        {
+          "title": "부동산 임대차 계약서와 전세계약서의 차이가 무엇인가요? 또한 전세 계약서로 계약을 할 경우 잔금을 지급한 뒤에도 다시 확정일자를 받아야 하는 건가요? 부동산 임대차 계약서와 전세계약서의 차이가 혼동되어 도움이 필요합니다.",
+          "score": 0.7927,
+          "chars": 341,
+          "match": null
+        },
+        {
+          "title": "계약이 끝난 후 왜 월세 계약서를 돌려달라는 요구가 있을까요? 전세계약서도 같은지요?",
+          "score": 0.7751,
+          "chars": 364,
+          "match": null
+        },
+        {
+          "title": "융자 있는 전세집 혹은 오피스텔을 안전하게 계약하기 위해서는 어떻게 해야 할까요? 여러 질문이 있어서, 융자건물이 경매에 넘어가면 제 돈의 얼마를 확보할 수 있는지, 전세집이 경매에 넘어가면 나라에서 얼마나 보조를 해줄까요? 그리고 건물주인이 마이너스가 있는 집을 계약해도 될까요?",
+          "score": 0.7741,
+          "chars": 608,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "부동산 임대차 계약서와 전세계약서의 차이가 무엇인가요? 또한 전세 계약서로 계약을 할 경우 잔금을 지급한 뒤에도 다시 확정일자를 받아야 하는 건가요? 부동산 임대차 계약서와 전세계약서의 차이가 혼동되어 도움이 필요합니다.",
+          "score": 0.7927,
+          "chars": 341,
+          "match": null
+        },
+        {
+          "title": "계약이 끝난 후 왜 월세 계약서를 돌려달라는 요구가 있을까요? 전세계약서도 같은지요?",
+          "score": 0.7751,
+          "chars": 364,
+          "match": null
+        },
+        {
+          "title": "융자 있는 전세집 혹은 오피스텔을 안전하게 계약하기 위해서는 어떻게 해야 할까요? 여러 질문이 있어서, 융자건물이 경매에 넘어가면 제 돈의 얼마를 확보할 수 있는지, 전세집이 경매에 넘어가면 나라에서 얼마나 보조를 해줄까요? 그리고 건물주인이 마이너스가 있는 집을 계약해도 될까요?",
+          "score": 0.7741,
+          "chars": 608,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 23,
+      "name": "생활·노동 법률 상담 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "row-title-5",
+      "query": "은행에서 적금을 일시불로 낼 수 있나요? 단, 적금의 이율이 높아서 정기예금보다 유리한 경우입니다.\n은행에서는 보통 3~5년 간 매월 일정 금액",
+      "same": true,
+      "old": [
+        {
+          "title": "은행에서 적금을 일시불로 낼 수 있나요? 단, 적금의 이율이 높아서 정기예금보다 유리한 경우입니다.\n은행에서는 보통 3~5년 간 매월 일정 금액을 적금으로 예치하도록 권유합니다. 하지만 적금의 이율이 높아서 일시불로 낼 경우에도 가능한지 궁금합니다.",
+          "score": 0.9558,
+          "chars": 472,
+          "match": null
+        },
+        {
+          "title": "예금과 적금의 차이점이 무엇인가요? 또한 3, 4개월 정도 예·적금 상품은 없는 건가요?",
+          "score": 0.8886,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "적금 예금 복리 계산법이 어떻게 되는지 궁금합니다. 또한, 월 복리 상품이 있는지도 알려주세요.",
+          "score": 0.8497,
+          "chars": 409,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "은행에서 적금을 일시불로 낼 수 있나요? 단, 적금의 이율이 높아서 정기예금보다 유리한 경우입니다.\n은행에서는 보통 3~5년 간 매월 일정 금액을 적금으로 예치하도록 권유합니다. 하지만 적금의 이율이 높아서 일시불로 낼 경우에도 가능한지 궁금합니다.",
+          "score": 0.9558,
+          "chars": 472,
+          "match": null
+        },
+        {
+          "title": "예금과 적금의 차이점이 무엇인가요? 또한 3, 4개월 정도 예·적금 상품은 없는 건가요?",
+          "score": 0.8886,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "적금 예금 복리 계산법이 어떻게 되는지 궁금합니다. 또한, 월 복리 상품이 있는지도 알려주세요.",
+          "score": 0.8497,
+          "chars": 409,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "row-title-mid",
+      "query": "외평채와 외환보유고의 차이점은 무엇인가요? 구체적으로 설명해주세요.",
+      "same": true,
+      "old": [
+        {
+          "title": "외평채와 외환보유고의 차이점은 무엇인가요? 구체적으로 설명해주세요.",
+          "score": 0.9191,
+          "chars": 355,
+          "match": null
+        },
+        {
+          "title": "역외펀드가 무엇인가요? 최근 뉴스에서 자주 보이는데요.",
+          "score": 0.7898,
+          "chars": 270,
+          "match": null
+        },
+        {
+          "title": "은행의 환율은 왜 차이가 나고, 어떤 경우에 환전상들이 더 유리할까요?",
+          "score": 0.7867,
+          "chars": 251,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "외평채와 외환보유고의 차이점은 무엇인가요? 구체적으로 설명해주세요.",
+          "score": 0.9191,
+          "chars": 355,
+          "match": null
+        },
+        {
+          "title": "역외펀드가 무엇인가요? 최근 뉴스에서 자주 보이는데요.",
+          "score": 0.7898,
+          "chars": 270,
+          "match": null
+        },
+        {
+          "title": "은행의 환율은 왜 차이가 나고, 어떤 경우에 환전상들이 더 유리할까요?",
+          "score": 0.7867,
+          "chars": 251,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "description",
+      "query": "주식, 채권, 펀드, 예적금, 대출과 금리, 환율, 연말정산과 세금 같은 개인 재테크 질문에 사람이 답한 기록. 개념이 무엇인지, 어떤 상품이 ",
+      "same": true,
+      "old": [
+        {
+          "title": "장내 거래되는 주식을 자사주 매입을 위해 일정 가격을 제시해서 장외에서 매입할 수 있을까요? 세금은 어떻게 처리되나요?\n회사가 시장 가격보다 낮은 가격으로 자사주를 매입하려고 할 때, 그 주식을 장외에서 매입할 수 있는 방법이 있는지 궁금합니다. 예를 들어, 현재 주가가 2000-2500원인 주식이 있다면, 회사가 2250원에 매입하겠다고 제시하여 장외에서 거래할 수 있을까요? 또한, 이 경우에는 어떤 세금이 적용될까요?",
+          "score": 0.8203,
+          "chars": 225,
+          "match": null
+        },
+        {
+          "title": "예금과 적금의 차이점이 무엇인가요? 또한 3, 4개월 정도 예·적금 상품은 없는 건가요?",
+          "score": 0.8077,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "펀드 기준가 조정은 왜 일어나는 건가요? 제가 들고 있는 적립식 펀드가 금일 800원 가량 하락하여 1000.00원으로 조정되었습니다. 이는 어떤 이유 때문인가요?",
+          "score": 0.807,
+          "chars": 270,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "장내 거래되는 주식을 자사주 매입을 위해 일정 가격을 제시해서 장외에서 매입할 수 있을까요? 세금은 어떻게 처리되나요?\n회사가 시장 가격보다 낮은 가격으로 자사주를 매입하려고 할 때, 그 주식을 장외에서 매입할 수 있는 방법이 있는지 궁금합니다. 예를 들어, 현재 주가가 2000-2500원인 주식이 있다면, 회사가 2250원에 매입하겠다고 제시하여 장외에서 거래할 수 있을까요? 또한, 이 경우에는 어떤 세금이 적용될까요?",
+          "score": 0.8203,
+          "chars": 225,
+          "match": null
+        },
+        {
+          "title": "예금과 적금의 차이점이 무엇인가요? 또한 3, 4개월 정도 예·적금 상품은 없는 건가요?",
+          "score": 0.8077,
+          "chars": 171,
+          "match": null
+        },
+        {
+          "title": "펀드 기준가 조정은 왜 일어나는 건가요? 제가 들고 있는 적립식 펀드가 금일 800원 가량 하락하여 1000.00원으로 조정되었습니다. 이는 어떤 이유 때문인가요?",
+          "score": 0.807,
+          "chars": 270,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [
+        {
+          "title": "코스피와 코스닥은 무엇이고 그 차이는 무엇인가요? \n\n우리나라 주식시장은 코스피와 코스닥으로 나뉩니다. 하지만 이 둘의 차이가 무엇인지 잘 모르겠습니다. 둘의 차이를 쉽게 설명해 주실 수 있을까요?",
+          "score": 0.776,
+          "chars": 578,
+          "match": null
+        },
+        {
+          "title": "이자율이 떨어지면 왜 환율이 상승하나요? 이해가 안 가서 이유를 알고 싶습니다.",
+          "score": 0.7668,
+          "chars": 386,
+          "match": null
+        },
+        {
+          "title": "펀드 기준가 조정은 왜 일어나는 건가요? 제가 들고 있는 적립식 펀드가 금일 800원 가량 하락하여 1000.00원으로 조정되었습니다. 이는 어떤 이유 때문인가요?",
+          "score": 0.7643,
+          "chars": 270,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "코스피와 코스닥은 무엇이고 그 차이는 무엇인가요? \n\n우리나라 주식시장은 코스피와 코스닥으로 나뉩니다. 하지만 이 둘의 차이가 무엇인지 잘 모르겠습니다. 둘의 차이를 쉽게 설명해 주실 수 있을까요?",
+          "score": 0.776,
+          "chars": 578,
+          "match": null
+        },
+        {
+          "title": "이자율이 떨어지면 왜 환율이 상승하나요? 이해가 안 가서 이유를 알고 싶습니다.",
+          "score": 0.7668,
+          "chars": 386,
+          "match": null
+        },
+        {
+          "title": "펀드 기준가 조정은 왜 일어나는 건가요? 제가 들고 있는 적립식 펀드가 금일 800원 가량 하락하여 1000.00원으로 조정되었습니다. 이는 어떤 이유 때문인가요?",
+          "score": 0.7643,
+          "chars": 270,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 24,
+      "name": "재테크·세금 생활 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "row-title-5",
+      "query": "찬 우유를 먹이면 아기의 장이 튼튼해질까요? \n10개월 된 아기를 키우는데, 주변에서 찬 우유를 먹이면 아기의 장이 튼튼해진다는 얘기를 들었습니",
+      "same": true,
+      "old": [
+        {
+          "title": "찬 우유를 먹이면 아기의 장이 튼튼해질까요? \n10개월 된 아기를 키우는데, 주변에서 찬 우유를 먹이면 아기의 장이 튼튼해진다는 얘기를 들었습니다. 찬 우유를 먹이는 것이 아기에게 좋은 영향을 미칠까요?",
+          "score": 0.9706,
+          "chars": 276,
+          "match": null
+        },
+        {
+          "title": "모유를 먹이는 중인데 양이 모자라서 분유를 보충하고 싶은데, 젖병을 안빨려고 해요. 한 달 정도 시도를 해봤는데 안되네요. 어떻게 해야되죠?",
+          "score": 0.8351,
+          "chars": 477,
+          "match": null
+        },
+        {
+          "title": "분유를 묽게 먹이면 아이의 소화에 도움이 될까요? \n아기에게 분유를 먹이던 중에 토하거나 게브게 되는 경우 분유를 묽게 타서 주면 더 나은 소화가 되는 것일까요?",
+          "score": 0.8328,
+          "chars": 361,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "찬 우유를 먹이면 아기의 장이 튼튼해질까요? \n10개월 된 아기를 키우는데, 주변에서 찬 우유를 먹이면 아기의 장이 튼튼해진다는 얘기를 들었습니다. 찬 우유를 먹이는 것이 아기에게 좋은 영향을 미칠까요?",
+          "score": 0.9706,
+          "chars": 276,
+          "match": null
+        },
+        {
+          "title": "모유를 먹이는 중인데 양이 모자라서 분유를 보충하고 싶은데, 젖병을 안빨려고 해요. 한 달 정도 시도를 해봤는데 안되네요. 어떻게 해야되죠?",
+          "score": 0.8351,
+          "chars": 477,
+          "match": null
+        },
+        {
+          "title": "분유를 묽게 먹이면 아이의 소화에 도움이 될까요? \n아기에게 분유를 먹이던 중에 토하거나 게브게 되는 경우 분유를 묽게 타서 주면 더 나은 소화가 되는 것일까요?",
+          "score": 0.8328,
+          "chars": 361,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "row-title-mid",
+      "query": "조선왕조 역사에서 초가집에 갇혀서 불에 뜨거워져 죽은 인물은 누구인가요? \n예전에 역사드라마에서 이 인물의 언급을 들었는데, 어린 세자가 초가집",
+      "same": true,
+      "old": [
+        {
+          "title": "조선왕조 역사에서 초가집에 갇혀서 불에 뜨거워져 죽은 인물은 누구인가요? \n예전에 역사드라마에서 이 인물의 언급을 들었는데, 어린 세자가 초가집에 갇혀서 신하들이 불을 계속 때워서 뜨거워져 질식사 한 이야기였습니다. 혜경궁홍씨와는 관련이 없었던 것 같은데, 이 인물은 누구인지 궁금합니다.",
+          "score": 0.9407,
+          "chars": 450,
+          "match": null
+        },
+        {
+          "title": "혜경궁 홍씨가 한중록을 쓴 이유는 무엇이었나요?",
+          "score": 0.7858,
+          "chars": 235,
+          "match": null
+        },
+        {
+          "title": "조선시대 최고의 로맨티스트 임제가 누구인지 궁금합니다. 그리고 그의 삶과 어떤 사랑을 했는지 자세히 알고 싶습니다.",
+          "score": 0.773,
+          "chars": 362,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "조선왕조 역사에서 초가집에 갇혀서 불에 뜨거워져 죽은 인물은 누구인가요? \n예전에 역사드라마에서 이 인물의 언급을 들었는데, 어린 세자가 초가집에 갇혀서 신하들이 불을 계속 때워서 뜨거워져 질식사 한 이야기였습니다. 혜경궁홍씨와는 관련이 없었던 것 같은데, 이 인물은 누구인지 궁금합니다.",
+          "score": 0.9407,
+          "chars": 450,
+          "match": null
+        },
+        {
+          "title": "혜경궁 홍씨가 한중록을 쓴 이유는 무엇이었나요?",
+          "score": 0.7858,
+          "chars": 235,
+          "match": null
+        },
+        {
+          "title": "조선시대 최고의 로맨티스트 임제가 누구인지 궁금합니다. 그리고 그의 삶과 어떤 사랑을 했는지 자세히 알고 싶습니다.",
+          "score": 0.773,
+          "chars": 362,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "description",
+      "query": "육아, 사춘기와 청소년 자녀와의 갈등, 훈육과 대화 방법, 학교와 학습 문제 같은 양육 질문에 사람이 답한 기록. 아이를 어떻게 대해야 하는지 ",
+      "same": true,
+      "old": [
+        {
+          "title": "자녀로서 좋은 모습을 보여주기 위해 부모님에게는 어떤 행동을 해야 할까요?",
+          "score": 0.8339,
+          "chars": 499,
+          "match": null
+        },
+        {
+          "title": "앵무새도 사춘기있나요? 소리가 많이 빽빽하고 물리는 경향이 있어서 걱정입니다.",
+          "score": 0.7731,
+          "chars": 336,
+          "match": null
+        },
+        {
+          "title": "사춘기는 왜 일어나는 걸까요? 그리고 왜 사춘기면 짜증이 나는 걸까요?",
+          "score": 0.7713,
+          "chars": 445,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "자녀로서 좋은 모습을 보여주기 위해 부모님에게는 어떤 행동을 해야 할까요?",
+          "score": 0.8339,
+          "chars": 499,
+          "match": null
+        },
+        {
+          "title": "앵무새도 사춘기있나요? 소리가 많이 빽빽하고 물리는 경향이 있어서 걱정입니다.",
+          "score": 0.7731,
+          "chars": 336,
+          "match": null
+        },
+        {
+          "title": "사춘기는 왜 일어나는 걸까요? 그리고 왜 사춘기면 짜증이 나는 걸까요?",
+          "score": 0.7713,
+          "chars": 445,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [
+        {
+          "title": "잠투정이 심한 2달 아기를 어떻게 재우면 좋을까요? \n밤에 잠투정이 심해서 새벽 1~2시에 잠을 드는데, 이런 상황에서 어떻게 대처해야 할 지 궁금합니다.",
+          "score": 0.8169,
+          "chars": 395,
+          "match": null
+        },
+        {
+          "title": "아이들 집중력 키워주는 방법은 무엇인가요? \n\n아이들의 집중력을 키울 수 있는 최소한의 방법은 있을까요?",
+          "score": 0.7694,
+          "chars": 777,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "잠투정이 심한 2달 아기를 어떻게 재우면 좋을까요? \n밤에 잠투정이 심해서 새벽 1~2시에 잠을 드는데, 이런 상황에서 어떻게 대처해야 할 지 궁금합니다.",
+          "score": 0.8169,
+          "chars": 395,
+          "match": null
+        },
+        {
+          "title": "아이들 집중력 키워주는 방법은 무엇인가요? \n\n아이들의 집중력을 키울 수 있는 최소한의 방법은 있을까요?",
+          "score": 0.7694,
+          "chars": 777,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 25,
+      "name": "육아·청소년 양육 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "row-title-5",
+      "query": "JPEG와 PSD의 차이점과 장단점을 설명해주세요.",
+      "same": true,
+      "old": [
+        {
+          "title": "JPEG와 PSD의 차이점과 장단점을 설명해주세요.",
+          "score": 0.9134,
+          "chars": 569,
+          "match": null
+        },
+        {
+          "title": "gif 파일과 jpg 파일의 차이점은 무엇인가요? \n인터넷에서 맘에 드는 사진을 다운로드 받아서 저장할 때, 파일 확장명이 gif나 jpg 등 다양한 것이 있다는데, gif와 jpg 파일에는 어떤 차이점이 있는 걸까요?",
+          "score": 0.8015,
+          "chars": 411,
+          "match": null
+        },
+        {
+          "title": "일러스트와 포토샵의 차이점은 무엇인가요?",
+          "score": 0.7798,
+          "chars": 192,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "JPEG와 PSD의 차이점과 장단점을 설명해주세요.",
+          "score": 0.9134,
+          "chars": 569,
+          "match": null
+        },
+        {
+          "title": "gif 파일과 jpg 파일의 차이점은 무엇인가요? \n인터넷에서 맘에 드는 사진을 다운로드 받아서 저장할 때, 파일 확장명이 gif나 jpg 등 다양한 것이 있다는데, gif와 jpg 파일에는 어떤 차이점이 있는 걸까요?",
+          "score": 0.8015,
+          "chars": 411,
+          "match": null
+        },
+        {
+          "title": "일러스트와 포토샵의 차이점은 무엇인가요?",
+          "score": 0.7798,
+          "chars": 192,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "row-title-mid",
+      "query": "x-ray 필름이 사진 필름보다 큰 이유는 무엇인가요?",
+      "same": true,
+      "old": [
+        {
+          "title": "x-ray 필름이 사진 필름보다 큰 이유는 무엇인가요?",
+          "score": 0.8906,
+          "chars": 530,
+          "match": null
+        },
+        {
+          "title": "치과나 외과에서 찍은 X레이, CT, MRI사진의 소유권은 누구에게 있나요?\n\n한 곳에서 찍은 X레이 사진을 내가 소유할 수 있다면, 다른 치과에 갔을 때 따로 X레이 현상비를 내지 않아도 됩니다. 그렇다면, 치과나 외과에서 찍은 X레이, CT, MRI사진의 소유권은 누구에게 있을까요?",
+          "score": 0.7823,
+          "chars": 413,
+          "match": null
+        },
+        {
+          "title": "사진 인화시 확대된 사진을 선명하게 하는 원리는 무엇인가요?\n사진을 확대하면 어떻게 인화시켜도 선명한 사진을 얻을 수 있을까요?",
+          "score": 0.7785,
+          "chars": 605,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "x-ray 필름이 사진 필름보다 큰 이유는 무엇인가요?",
+          "score": 0.8906,
+          "chars": 530,
+          "match": null
+        },
+        {
+          "title": "치과나 외과에서 찍은 X레이, CT, MRI사진의 소유권은 누구에게 있나요?\n\n한 곳에서 찍은 X레이 사진을 내가 소유할 수 있다면, 다른 치과에 갔을 때 따로 X레이 현상비를 내지 않아도 됩니다. 그렇다면, 치과나 외과에서 찍은 X레이, CT, MRI사진의 소유권은 누구에게 있을까요?",
+          "score": 0.7823,
+          "chars": 413,
+          "match": null
+        },
+        {
+          "title": "사진 인화시 확대된 사진을 선명하게 하는 원리는 무엇인가요?\n사진을 확대하면 어떻게 인화시켜도 선명한 사진을 얻을 수 있을까요?",
+          "score": 0.7785,
+          "chars": 605,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "description",
+      "query": "포토샵과 엑셀 같은 프로그램 사용법, 윈도우와 스마트폰 설정, 사진과 파일 다루기, 프린터와 인터넷 문제 해결 같은 일상 IT 사용 질문에 사람",
+      "same": true,
+      "old": [
+        {
+          "title": "컴퓨터 속도를 빠르게 하는 방법은 무엇인가요? \n컴퓨터를 오래 사용해보면 속도가 느려져 불편합니다. 어떻게 관리할 수 있을까요?",
+          "score": 0.7987,
+          "chars": 460,
+          "match": null
+        },
+        {
+          "title": "컴퓨터에서 스크린샷을 찍는 방법과 저장되는 위치는 어디인가요?\n안녕하세요. 컴퓨터에서 스크린샷을 찍는 방법과 스크린샷을 저장할 위치를 알려주세요.",
+          "score": 0.7958,
+          "chars": 287,
+          "match": null
+        },
+        {
+          "title": "컴퓨터 고수님들 필독(내공30!)\n인터넷이나 파일을 열 때마다 익스플로러 오류가 발생하고, \"닫기\"를 누르면 \"자세한 정보\"란이 나오며 컴퓨터를 재부팅해야 다시 사용할 수 있다면서, 이러한 현상이 지속적으로 발생합니다. 이 문제를 해결할 방법을 조언 부탁드립니다.",
+          "score": 0.7877,
+          "chars": 554,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "컴퓨터 속도를 빠르게 하는 방법은 무엇인가요? \n컴퓨터를 오래 사용해보면 속도가 느려져 불편합니다. 어떻게 관리할 수 있을까요?",
+          "score": 0.7987,
+          "chars": 460,
+          "match": null
+        },
+        {
+          "title": "컴퓨터에서 스크린샷을 찍는 방법과 저장되는 위치는 어디인가요?\n안녕하세요. 컴퓨터에서 스크린샷을 찍는 방법과 스크린샷을 저장할 위치를 알려주세요.",
+          "score": 0.7958,
+          "chars": 287,
+          "match": null
+        },
+        {
+          "title": "컴퓨터 고수님들 필독(내공30!)\n인터넷이나 파일을 열 때마다 익스플로러 오류가 발생하고, \"닫기\"를 누르면 \"자세한 정보\"란이 나오며 컴퓨터를 재부팅해야 다시 사용할 수 있다면서, 이러한 현상이 지속적으로 발생합니다. 이 문제를 해결할 방법을 조언 부탁드립니다.",
+          "score": 0.7877,
+          "chars": 554,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 26,
+      "name": "PC·스마트폰 사용법 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "row-title-5",
+      "query": "정전기는 왜 발생하나요? \n\n겨울철이 되면 많이 발생하는데, 이는 마찰로 인한 것인가요? 정전기 발생 원리를 자세히 알고 싶습니다.",
+      "same": true,
+      "old": [
+        {
+          "title": "정전기는 왜 발생하나요? \n\n겨울철이 되면 많이 발생하는데, 이는 마찰로 인한 것인가요? 정전기 발생 원리를 자세히 알고 싶습니다.",
+          "score": 0.9385,
+          "chars": 572,
+          "match": null
+        },
+        {
+          "title": "겨울철 쇠 것이나 옷, 사람을 만질 때 왜 정전기가 생길까요?\n한편, 정전기가 생기는 원리는 무엇일까요?",
+          "score": 0.922,
+          "chars": 297,
+          "match": null
+        },
+        {
+          "title": "겨울에 정전기가 많이 발생하는 이유는 무엇인가요?",
+          "score": 0.9002,
+          "chars": 234,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "정전기는 왜 발생하나요? \n\n겨울철이 되면 많이 발생하는데, 이는 마찰로 인한 것인가요? 정전기 발생 원리를 자세히 알고 싶습니다.",
+          "score": 0.9385,
+          "chars": 572,
+          "match": null
+        },
+        {
+          "title": "겨울철 쇠 것이나 옷, 사람을 만질 때 왜 정전기가 생길까요?\n한편, 정전기가 생기는 원리는 무엇일까요?",
+          "score": 0.922,
+          "chars": 297,
+          "match": null
+        },
+        {
+          "title": "겨울에 정전기가 많이 발생하는 이유는 무엇인가요?",
+          "score": 0.9002,
+          "chars": 234,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "row-title-mid",
+      "query": "만약 달이 사라진다면, 지구에 어떤 변화들이 일어날까요? 파도가 사라지거나 밤에는 아예 어두워지는 일이 생길까요? 지구 전체 생태계에는 어떤 영",
+      "same": true,
+      "old": [
+        {
+          "title": "만약 달이 사라진다면, 지구에 어떤 변화들이 일어날까요? 파도가 사라지거나 밤에는 아예 어두워지는 일이 생길까요? 지구 전체 생태계에는 어떤 영향이 있을까요? 또, 달이 파괴되어 산산조각이 나면, 일부가 계속 지구의 위성처럼 돌 수 있을까요?",
+          "score": 0.955,
+          "chars": 365,
+          "match": null
+        },
+        {
+          "title": "달이 사라지면 어떤 일이 일어날까요?",
+          "score": 0.8642,
+          "chars": 488,
+          "match": null
+        },
+        {
+          "title": "만약 지구 바닷물의 30%가 지구 밖으로 사라진다면 어떤 일이 생길까요?",
+          "score": 0.8262,
+          "chars": 325,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "만약 달이 사라진다면, 지구에 어떤 변화들이 일어날까요? 파도가 사라지거나 밤에는 아예 어두워지는 일이 생길까요? 지구 전체 생태계에는 어떤 영향이 있을까요? 또, 달이 파괴되어 산산조각이 나면, 일부가 계속 지구의 위성처럼 돌 수 있을까요?",
+          "score": 0.955,
+          "chars": 365,
+          "match": null
+        },
+        {
+          "title": "달이 사라지면 어떤 일이 일어날까요?",
+          "score": 0.8642,
+          "chars": 488,
+          "match": null
+        },
+        {
+          "title": "만약 지구 바닷물의 30%가 지구 밖으로 사라진다면 어떤 일이 생길까요?",
+          "score": 0.8262,
+          "chars": 325,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "description",
+      "query": "화학, 물리, 생물, 지구와 우주, 전기와 에너지, 기후 같은 과학 현상이 왜 일어나는지 사람이 풀어 쓴 질문과 답. 일상 속 현상의 원리를 묻",
+      "same": true,
+      "old": [
+        {
+          "title": "왜 버스를 타면 몸이 뒤로 기울어지나요? 그리고 왜 달리면 바람이 부나요?",
+          "score": 0.7922,
+          "chars": 432,
+          "match": null
+        },
+        {
+          "title": "물은 왜 위에서 아래로 흐를까요?\n제가 계곡에 놀러갔을 때, 물에서 신나게 놀다가 물이 흐르는 것을 보면서, 물은 어떻게 위에서 아래로 계속 흐르는 걸까요?",
+          "score": 0.7905,
+          "chars": 307,
+          "match": null
+        },
+        {
+          "title": "지구에서 보면 하늘은 파란색과 흰색인데, 우주는 까만가요? 이유가 무엇인가요?",
+          "score": 0.7894,
+          "chars": 401,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "왜 버스를 타면 몸이 뒤로 기울어지나요? 그리고 왜 달리면 바람이 부나요?",
+          "score": 0.7922,
+          "chars": 432,
+          "match": null
+        },
+        {
+          "title": "물은 왜 위에서 아래로 흐를까요?\n제가 계곡에 놀러갔을 때, 물에서 신나게 놀다가 물이 흐르는 것을 보면서, 물은 어떻게 위에서 아래로 계속 흐르는 걸까요?",
+          "score": 0.7905,
+          "chars": 307,
+          "match": null
+        },
+        {
+          "title": "지구에서 보면 하늘은 파란색과 흰색인데, 우주는 까만가요? 이유가 무엇인가요?",
+          "score": 0.7894,
+          "chars": 401,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 27,
+      "name": "과학 원리 상식 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "row-title-5",
+      "query": "혼자 여행 갈 때는 비동반 소아 서비스를 이용할 수 있나요? 그리고 그 비용과 절차는 어떻게 되나요?\n저는 중학생이고, 이번 겨울 방학때 미국에",
+      "same": true,
+      "old": [
+        {
+          "title": "혼자 여행 갈 때는 비동반 소아 서비스를 이용할 수 있나요? 그리고 그 비용과 절차는 어떻게 되나요?\n저는 중학생이고, 이번 겨울 방학때 미국에 혼자 여행을 가려고 합니다. 그런데 혼자 가는 건 처음이라 걱정이 많아서요. 승무원이 도착장소까지 보호자 대신 해준다는 이야기를 들었는데, 이게 정확히 무엇인가요? 그리고 그 비용과 수속 절차는 어떻게 되나요?",
+          "score": 0.9326,
+          "chars": 688,
+          "match": null
+        },
+        {
+          "title": "미국에서 사용하는 신용카드의 환가료는 어떤 것인가요? 환가료가 어떤 원리로 발생하는 건가요? 100달러짜리 물건을 샀다면 어느 정도 환가료가 붙을까요?",
+          "score": 0.8204,
+          "chars": 527,
+          "match": null
+        },
+        {
+          "title": "미국에서 무선 인터넷을 사용하는 방법과 비용은 어떻게 되나요?\n저는 이번에 미국으로 여행을 가는데, 노트북을 가지고 무선 인터넷을 사용하려고 합니다. 하지만 어떻게 사용하는지, 호텔과 대학에서 사용 가능한 것인가요? 비용은 어떻게 되나요?",
+          "score": 0.8174,
+          "chars": 57,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "혼자 여행 갈 때는 비동반 소아 서비스를 이용할 수 있나요? 그리고 그 비용과 절차는 어떻게 되나요?\n저는 중학생이고, 이번 겨울 방학때 미국에 혼자 여행을 가려고 합니다. 그런데 혼자 가는 건 처음이라 걱정이 많아서요. 승무원이 도착장소까지 보호자 대신 해준다는 이야기를 들었는데, 이게 정확히 무엇인가요? 그리고 그 비용과 수속 절차는 어떻게 되나요?",
+          "score": 0.9326,
+          "chars": 688,
+          "match": null
+        },
+        {
+          "title": "미국에서 사용하는 신용카드의 환가료는 어떤 것인가요? 환가료가 어떤 원리로 발생하는 건가요? 100달러짜리 물건을 샀다면 어느 정도 환가료가 붙을까요?",
+          "score": 0.8204,
+          "chars": 527,
+          "match": null
+        },
+        {
+          "title": "미국에서 무선 인터넷을 사용하는 방법과 비용은 어떻게 되나요?\n저는 이번에 미국으로 여행을 가는데, 노트북을 가지고 무선 인터넷을 사용하려고 합니다. 하지만 어떻게 사용하는지, 호텔과 대학에서 사용 가능한 것인가요? 비용은 어떻게 되나요?",
+          "score": 0.8174,
+          "chars": 57,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "row-title-mid",
+      "query": "비행기가 어떻게 경로를 결정하고 이를 어떻게 표시하나요?",
+      "same": true,
+      "old": [
+        {
+          "title": "비행기가 어떻게 경로를 결정하고 이를 어떻게 표시하나요?",
+          "score": 0.8734,
+          "chars": 250,
+          "match": null
+        },
+        {
+          "title": "비행기가 지나가는 길이 있다는데, 조종사들은 그 길을 어떻게 알까요? 어떤 표시가 해놓은 건가요?",
+          "score": 0.8538,
+          "chars": 538,
+          "match": null
+        },
+        {
+          "title": "하늘에 표지판이 없다면 비행기는 어떻게 항법을 할까요?",
+          "score": 0.8243,
+          "chars": 420,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "비행기가 어떻게 경로를 결정하고 이를 어떻게 표시하나요?",
+          "score": 0.8734,
+          "chars": 250,
+          "match": null
+        },
+        {
+          "title": "비행기가 지나가는 길이 있다는데, 조종사들은 그 길을 어떻게 알까요? 어떤 표시가 해놓은 건가요?",
+          "score": 0.8538,
+          "chars": 538,
+          "match": null
+        },
+        {
+          "title": "하늘에 표지판이 없다면 비행기는 어떻게 항법을 할까요?",
+          "score": 0.8243,
+          "chars": 420,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "description",
+      "query": "국내외 여행 일정, 항공과 숙소, 비자와 입국 준비, 캠핑과 등산 같은 여가 활동 질문에 사람이 답한 기록. 어디를 어떻게 다녀오면 좋은지, 무",
+      "same": true,
+      "old": [
+        {
+          "title": "배낭여행을 하려면 어떤 준비물이 필요한가요? 빠지기 쉬운 준비물도 알려주세요.",
+          "score": 0.8101,
+          "chars": 493,
+          "match": null
+        },
+        {
+          "title": "인도 여행을 하고 싶은데, 여권과 비자가 없어서 준비가 어려운데 어떻게 해야하나요? 또한 돈 문제와 혼자 여행하기도 처음이고, 코스를 어떻게 정해야할지 궁금합니다.",
+          "score": 0.805,
+          "chars": 602,
+          "match": null
+        },
+        {
+          "title": "신혼여행에 필요한 짐과 옷은 무엇이며, 몇 벌이 필요한가요? 공항에서 옷을 갈아입어야 할까요?",
+          "score": 0.7853,
+          "chars": 334,
+          "match": null
+        }
+      ],
+      "new": "same",
+      "viaDataset": [
+        {
+          "title": "배낭여행을 하려면 어떤 준비물이 필요한가요? 빠지기 쉬운 준비물도 알려주세요.",
+          "score": 0.8101,
+          "chars": 493,
+          "match": null
+        },
+        {
+          "title": "인도 여행을 하고 싶은데, 여권과 비자가 없어서 준비가 어려운데 어떻게 해야하나요? 또한 돈 문제와 혼자 여행하기도 처음이고, 코스를 어떻게 정해야할지 궁금합니다.",
+          "score": 0.805,
+          "chars": 602,
+          "match": null
+        },
+        {
+          "title": "신혼여행에 필요한 짐과 옷은 무엇이며, 몇 벌이 필요한가요? 공항에서 옷을 갈아입어야 할까요?",
+          "score": 0.7853,
+          "chars": 334,
+          "match": null
+        }
+      ]
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "합병의 법률적 정의가 뭐야?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "CVE-2021-44228 영향 받는 버전 알려줘",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "RTX 4090 메모리 대역폭은?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "질문 61 답이 뭐야",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "코스피가 오늘 하락한 원인",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "아이 수면 습관 들이는 법",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "전세 계약 갱신 청구권은 몇 번 쓸 수 있어?",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    },
+    {
+      "researcher": 28,
+      "name": "여행·여가 Q&A",
+      "kind": "common",
+      "query": "Python asyncio gather 에서 예외 처리",
+      "same": true,
+      "old": [],
+      "new": "same",
+      "viaDataset": []
+    }
+  ]
+}

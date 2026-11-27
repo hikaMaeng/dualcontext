@@ -1,0 +1,434 @@
+{
+  "quality": [
+    {
+      "docId": "sample-chromium.pdf",
+      "chunks": 4,
+      "chars": 1115,
+      "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+      "units": 31,
+      "exact": 28,
+      "ignoringSpace": 31,
+      "ordered": 31,
+      "compatChanged": [
+        "냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를"
+      ],
+      "bySource": {
+        "title": {
+          "total": 1,
+          "exact": 1,
+          "ignoringSpace": 1
+        },
+        "heading": {
+          "total": 3,
+          "exact": 3,
+          "ignoringSpace": 3
+        },
+        "paragraph": {
+          "total": 7,
+          "exact": 5,
+          "ignoringSpace": 7
+        },
+        "cell": {
+          "total": 20,
+          "exact": 19,
+          "ignoringSpace": 20
+        }
+      },
+      "similarityNoSpace": 1,
+      "tableRowsOnOneLine": 2,
+      "tableRows": [
+        {
+          "row": "설비 (Equipment)",
+          "oneLine": false,
+          "rendered": null
+        },
+        {
+          "row": "냉각수 순환 펌프 P-201",
+          "oneLine": true,
+          "rendered": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지"
+        },
+        {
+          "row": "Plate heat exchanger E-310",
+          "oneLine": false,
+          "rendered": null
+        },
+        {
+          "row": "냉각탑 송풍기 F-115",
+          "oneLine": true,
+          "rendered": "냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검"
+        },
+        {
+          "row": "Water treatment dosing skid",
+          "oneLine": false,
+          "rendered": null
+        }
+      ],
+      "spuriousBreaks": 3,
+      "spuriousExamples": [
+        "\"열교환\\n기\"",
+        "\"주\\n기\"",
+        "\"폐기\\n한다\""
+      ],
+      "missing": [],
+      "notExact": [
+        "이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수",
+        "Plate heat exchanger E-310",
+        "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 "
+      ]
+    },
+    {
+      "docId": "sample-pymupdf.pdf",
+      "chunks": 4,
+      "chars": 1114,
+      "title": "냉각 설비 점검 지침 (Cooling Plant Inspection Guide)",
+      "units": 31,
+      "exact": 29,
+      "ignoringSpace": 31,
+      "ordered": 31,
+      "compatChanged": [
+        "냉각수는 412 운용시간마다 교체하고, 교체 전후의 전기전도도와 pH 를"
+      ],
+      "bySource": {
+        "title": {
+          "total": 1,
+          "exact": 1,
+          "ignoringSpace": 1
+        },
+        "heading": {
+          "total": 3,
+          "exact": 3,
+          "ignoringSpace": 3
+        },
+        "paragraph": {
+          "total": 7,
+          "exact": 5,
+          "ignoringSpace": 7
+        },
+        "cell": {
+          "total": 20,
+          "exact": 20,
+          "ignoringSpace": 20
+        }
+      },
+      "similarityNoSpace": 1,
+      "tableRowsOnOneLine": 2,
+      "tableRows": [
+        {
+          "row": "설비 (Equipment)",
+          "oneLine": false,
+          "rendered": null
+        },
+        {
+          "row": "냉각수 순환 펌프 P-201",
+          "oneLine": true,
+          "rendered": "냉각수 순환 펌프 P-201 매주 교대 감독자 진동 7.1 mm/s 초과 시 정지"
+        },
+        {
+          "row": "Plate heat exchanger E-310",
+          "oneLine": false,
+          "rendered": null
+        },
+        {
+          "row": "냉각탑 송풍기 F-115",
+          "oneLine": true,
+          "rendered": "냉각탑 송풍기 F-115 매월 설비 기사 벨트 장력 점검"
+        },
+        {
+          "row": "Water treatment dosing skid",
+          "oneLine": false,
+          "rendered": null
+        }
+      ],
+      "spuriousBreaks": 3,
+      "spuriousExamples": [
+        "\"열교환\\n기\"",
+        "\"주\\n기\"",
+        "\"폐기\\n한다\""
+      ],
+      "missing": [],
+      "notExact": [
+        "이 지침은 제2공장 냉각 설비의 정기 점검 절차를 정리한 것이다. 냉각수",
+        "4. 기록과 보관: 점검 기록은 3년간 보관한다. 전자 기록이 원본이며 "
+      ]
+    },
+    {
+      "docId": "sample.docx",
+      "chunks": 4,
+      "chars": 1176,
+      "title": "1. 개요",
+      "units": 31,
+      "exact": 31,
+      "ignoringSpace": 31,
+      "ordered": 31,
+      "compatChanged": [],
+      "bySource": {
+        "title": {
+          "total": 1,
+          "exact": 1,
+          "ignoringSpace": 1
+        },
+        "heading": {
+          "total": 3,
+          "exact": 3,
+          "ignoringSpace": 3
+        },
+        "paragraph": {
+          "total": 7,
+          "exact": 7,
+          "ignoringSpace": 7
+        },
+        "cell": {
+          "total": 20,
+          "exact": 20,
+          "ignoringSpace": 20
+        }
+      },
+      "similarityNoSpace": 1,
+      "tableRowsOnOneLine": 5,
+      "tableRows": [
+        {
+          "row": "설비 (Equipment)",
+          "oneLine": true,
+          "rendered": "| 설비 (Equipment) | 점검 주기 | 담당 | 비고 |"
+        },
+        {
+          "row": "냉각수 순환 펌프 P-201",
+          "oneLine": true,
+          "rendered": "| 냉각수 순환 펌프 P-201 | 매주 | 교대 감독자 | 진동 7.1 mm/s 초과 시 정지 |"
+        },
+        {
+          "row": "Plate heat exchanger E-310",
+          "oneLine": true,
+          "rendered": "| Plate heat exchanger E-310 | 분기 | Maintenance planner | Gasket replacement every 2 years |"
+        },
+        {
+          "row": "냉각탑 송풍기 F-115",
+          "oneLine": true,
+          "rendered": "| 냉각탑 송풍기 F-115 | 매월 | 설비 기사 | 벨트 장력 점검 |"
+        },
+        {
+          "row": "Water treatment dosing skid",
+          "oneLine": true,
+          "rendered": "| Water treatment dosing skid | Weekly | Chemist | pH 7.8–8.4 유지 |"
+        }
+      ],
+      "spuriousBreaks": 0,
+      "spuriousExamples": [],
+      "missing": [],
+      "notExact": []
+    }
+  ],
+  "tokens": {
+    "dbEqualsBuiltin": true,
+    "summary": [
+      {
+        "name": "builtin (Qwen3.5 BPE)",
+        "total": 1303,
+        "max": 128,
+        "over128": 0,
+        "ratioToBuiltin": 1
+      },
+      {
+        "name": "google-bert/bert-base-multilingual-cased",
+        "total": 1384,
+        "max": 144,
+        "over128": 6,
+        "ratioToBuiltin": 1.062
+      },
+      {
+        "name": "intfloat/multilingual-e5-small",
+        "total": 1337,
+        "max": 137,
+        "over128": 5,
+        "ratioToBuiltin": 1.026
+      },
+      {
+        "name": "Qwen/Qwen3-Embedding-0.6B",
+        "total": 1541,
+        "max": 173,
+        "over128": 5,
+        "ratioToBuiltin": 1.183
+      },
+      {
+        "name": "Qwen/Qwen3.5-0.8B",
+        "total": 1303,
+        "max": 128,
+        "over128": 0,
+        "ratioToBuiltin": 1
+      }
+    ],
+    "byDoc": [
+      {
+        "docId": "sample-chromium.pdf",
+        "chunks": 4,
+        "chars": 1112,
+        "builtin": 429,
+        "google-bert/bert-base-multilingual-cased": 452,
+        "intfloat/multilingual-e5-small": 428,
+        "Qwen/Qwen3-Embedding-0.6B": 507,
+        "Qwen/Qwen3.5-0.8B": 429
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunks": 4,
+        "chars": 1111,
+        "builtin": 431,
+        "google-bert/bert-base-multilingual-cased": 452,
+        "intfloat/multilingual-e5-small": 428,
+        "Qwen/Qwen3-Embedding-0.6B": 509,
+        "Qwen/Qwen3.5-0.8B": 431
+      },
+      {
+        "docId": "sample.docx",
+        "chunks": 4,
+        "chars": 1173,
+        "builtin": 443,
+        "google-bert/bert-base-multilingual-cased": 480,
+        "intfloat/multilingual-e5-small": 481,
+        "Qwen/Qwen3-Embedding-0.6B": 525,
+        "Qwen/Qwen3.5-0.8B": 443
+      }
+    ],
+    "perChunk": [
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 0,
+        "chars": 242,
+        "db": 125,
+        "builtin": 125,
+        "google-bert/bert-base-multilingual-cased": 142,
+        "intfloat/multilingual-e5-small": 134,
+        "Qwen/Qwen3-Embedding-0.6B": 173,
+        "Qwen/Qwen3.5-0.8B": 125
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 1,
+        "chars": 476,
+        "db": 127,
+        "builtin": 127,
+        "google-bert/bert-base-multilingual-cased": 144,
+        "intfloat/multilingual-e5-small": 137,
+        "Qwen/Qwen3-Embedding-0.6B": 137,
+        "Qwen/Qwen3.5-0.8B": 127
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 2,
+        "chars": 218,
+        "db": 99,
+        "builtin": 99,
+        "google-bert/bert-base-multilingual-cased": 89,
+        "intfloat/multilingual-e5-small": 85,
+        "Qwen/Qwen3-Embedding-0.6B": 107,
+        "Qwen/Qwen3.5-0.8B": 99
+      },
+      {
+        "docId": "sample-chromium.pdf",
+        "chunkIndex": 3,
+        "chars": 176,
+        "db": 78,
+        "builtin": 78,
+        "google-bert/bert-base-multilingual-cased": 77,
+        "intfloat/multilingual-e5-small": 72,
+        "Qwen/Qwen3-Embedding-0.6B": 90,
+        "Qwen/Qwen3.5-0.8B": 78
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 0,
+        "chars": 242,
+        "db": 125,
+        "builtin": 125,
+        "google-bert/bert-base-multilingual-cased": 142,
+        "intfloat/multilingual-e5-small": 134,
+        "Qwen/Qwen3-Embedding-0.6B": 173,
+        "Qwen/Qwen3.5-0.8B": 125
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 1,
+        "chars": 476,
+        "db": 128,
+        "builtin": 128,
+        "google-bert/bert-base-multilingual-cased": 144,
+        "intfloat/multilingual-e5-small": 137,
+        "Qwen/Qwen3-Embedding-0.6B": 136,
+        "Qwen/Qwen3.5-0.8B": 128
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 2,
+        "chars": 217,
+        "db": 100,
+        "builtin": 100,
+        "google-bert/bert-base-multilingual-cased": 89,
+        "intfloat/multilingual-e5-small": 85,
+        "Qwen/Qwen3-Embedding-0.6B": 110,
+        "Qwen/Qwen3.5-0.8B": 100
+      },
+      {
+        "docId": "sample-pymupdf.pdf",
+        "chunkIndex": 3,
+        "chars": 176,
+        "db": 78,
+        "builtin": 78,
+        "google-bert/bert-base-multilingual-cased": 77,
+        "intfloat/multilingual-e5-small": 72,
+        "Qwen/Qwen3-Embedding-0.6B": 90,
+        "Qwen/Qwen3.5-0.8B": 78
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 0,
+        "chars": 246,
+        "db": 125,
+        "builtin": 125,
+        "google-bert/bert-base-multilingual-cased": 143,
+        "intfloat/multilingual-e5-small": 135,
+        "Qwen/Qwen3-Embedding-0.6B": 173,
+        "Qwen/Qwen3.5-0.8B": 125
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 1,
+        "chars": 456,
+        "db": 114,
+        "builtin": 114,
+        "google-bert/bert-base-multilingual-cased": 131,
+        "intfloat/multilingual-e5-small": 124,
+        "Qwen/Qwen3-Embedding-0.6B": 121,
+        "Qwen/Qwen3.5-0.8B": 114
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 2,
+        "chars": 227,
+        "db": 104,
+        "builtin": 104,
+        "google-bert/bert-base-multilingual-cased": 105,
+        "intfloat/multilingual-e5-small": 126,
+        "Qwen/Qwen3-Embedding-0.6B": 119,
+        "Qwen/Qwen3.5-0.8B": 104
+      },
+      {
+        "docId": "sample.docx",
+        "chunkIndex": 3,
+        "chars": 244,
+        "db": 100,
+        "builtin": 100,
+        "google-bert/bert-base-multilingual-cased": 101,
+        "intfloat/multilingual-e5-small": 96,
+        "Qwen/Qwen3-Embedding-0.6B": 112,
+        "Qwen/Qwen3.5-0.8B": 100
+      }
+    ]
+  },
+  "hfBuild": {
+    "model": "intfloat/multilingual-e5-small",
+    "chunks": 13,
+    "dbEqualsRecount": true,
+    "maxDb": 125,
+    "builtinChunks": 12
+  }
+}

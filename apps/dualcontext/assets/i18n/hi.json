@@ -1379,5 +1379,7 @@
   "datasets.upload.delete.button": "मिटाएँ",
   "datasets.upload.kept.status": "एक सहेजा गया डेटासेट इस फ़ाइल का उपयोग करता है, इसलिए इसे केवल सूची से हटाया गया और सर्वर पर रखा गया।",
   "datasets.upload.delete_failed.alert": "फ़ाइल मिटाई नहीं जा सकी।",
-  "researchers.routing.queries.new_text.label": "नई क्वेरी"
+  "researchers.routing.queries.new_text.label": "नई क्वेरी",
+  "researchers.routing.improve.none.status": "कोई सुधार नहीं: ट्यूनिंग या जाँच सेट में कोई भी मीट्रिक बेहतर नहीं हुआ।",
+  "researchers.routing.improve.dataconflict.alert": "यह सुझाव उन विषयों को बाहर करता है जो इस शोधकर्ता के डेटा में मौजूद हैं। लागू करने से पहले विवरण को डेटा से मिलाएँ। शब्द"
 }

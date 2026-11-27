@@ -1379,5 +1379,7 @@
   "datasets.upload.delete.button": "Delete",
   "datasets.upload.kept.status": "A saved dataset uses this file, so it was only removed from the list and kept on the server.",
   "datasets.upload.delete_failed.alert": "Could not delete the file.",
-  "researchers.routing.queries.new_text.label": "New query"
+  "researchers.routing.queries.new_text.label": "New query",
+  "researchers.routing.improve.none.status": "No improvement: no metric improved in the tuning or verification set.",
+  "researchers.routing.improve.dataconflict.alert": "This suggestion excludes topics that appear in this researcher's data. Check the description against the data before applying. Words"
 }

@@ -27,5 +27,7 @@ export enum RSC {
   RESEARCHERS_ROUTING_IMPROVE_RECORDED_STATUS = "researchers.routing.improve.recorded.status",
   RESEARCHERS_ROUTING_IMPROVE_RECORD_FAILED_ALERT = "researchers.routing.improve.record.failed.alert",
   RESEARCHERS_ROUTING_IMPROVE_UNRECORDED_MESSAGE = "researchers.routing.improve.unrecorded.message",
-  RESEARCHERS_ROUTING_IMPROVE_QUEUEFULL_ALERT = "researchers.routing.improve.queuefull.alert"
+  RESEARCHERS_ROUTING_IMPROVE_QUEUEFULL_ALERT = "researchers.routing.improve.queuefull.alert",
+  RESEARCHERS_ROUTING_IMPROVE_NONE_STATUS = "researchers.routing.improve.none.status",
+  RESEARCHERS_ROUTING_IMPROVE_DATACONFLICT_ALERT = "researchers.routing.improve.dataconflict.alert"
 }

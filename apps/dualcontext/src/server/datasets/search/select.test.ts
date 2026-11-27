@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { DatasetSearchHit } from "dualcontext_domain/common";
-import { candidateCount, efSearchFor, identifierEnabled, pickHits } from "./select.js";
+import { candidateCount, efSearchFor, identifierEnabled, numberRefsEnabled, pickHits } from "./select.js";
 
 const hit = (id: number, docId: string, score: number | null, title = `t${id}`): DatasetSearchHit => ({ id, docId, sourceId: docId, chunkIndex: id, title, body: `b${id}`, score, ...(score === null ? { match: "identifier" as const } : {}) });
 
@@ -44,4 +44,15 @@ test("식별자 검색: 명시값이 우선, 없으면 행 수 5,000 이하에�
   assert.equal(identifierEnabled(undefined, 5001), false);
   assert.equal(identifierEnabled(true, 1_000_000), true);
   assert.equal(identifierEnabled(false, 10), false);
+});
+
+test("번호 참조: 번호 열이 실제로 있을 때만(매핑의 원본 ID 템플릿 · 기존 테이블의 idColumn 선언)", () => {
+  assert.equal(numberRefsEnabled(null), false);
+  assert.equal(numberRefsEnabled({ mapping: null }), false);
+  assert.equal(numberRefsEnabled({ source: { kind: "upload", uploadId: "u", files: ["a.csv"] }, mapping: { title: "", body: "{a}", embedText: "", sourceId: "" } }), false);
+  assert.equal(numberRefsEnabled({ source: { kind: "upload", uploadId: "u", files: ["a.csv"] }, mapping: { title: "", body: "{a}", embedText: "", sourceId: " {id} " } }), true);
+  assert.equal(numberRefsEnabled({ source: { kind: "folder", path: "p", include: [], exclude: [] }, mapping: null }), false);
+  assert.equal(numberRefsEnabled({ source: { kind: "table", table: "ds_x" }, mapping: null }), false);
+  assert.equal(numberRefsEnabled({ source: { kind: "table", table: "ds_x", idColumn: false }, mapping: null }), false);
+  assert.equal(numberRefsEnabled({ source: { kind: "table", table: "ds_x", idColumn: true }, mapping: null }), true);
 });

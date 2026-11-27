@@ -118,6 +118,49 @@ test("개선 제안: 확인용 질의는 프롬프트에 들어가지 않고, �
   assert.ok(result.improvements.every((item) => item.evidence.length > 0));
 });
 
+test("개선 제안: 화면이 프로필을 보내지 않아도 서버가 데이터 표본을 읽어 인용 블록(S)으로 넣고, 데이터 주제를 제외하는 제안에는 dataConflict 를 붙인다", async () => {
+  const rows = [row("냉각탑 개스킷 교체 주기는?", "tune", { funnel: { candidates: 3, embedding: null, llm: { runs: 1, selected: 0, split: false }, collect: null } }), row("확인용 비밀 질의", "verify")];
+  const { deps, datasets, prompts } = setup(
+    JSON.stringify({
+      improvements: [
+        { diagnosis: "llm-rejected", description: "사내 행사 게시판 자료. 설비 유지보수 · 개스킷 교체는 포함하지 않습니다.", routing: { exclude: "설비 유지보수, 개스킷 교체 주기" }, evidence: ["Q1"] },
+        { diagnosis: "llm-rejected", description: "냉각 설비 개스킷 · 정비 주기 지침에 한정되며 사내 행사 공지는 포함하지 않습니다.", evidence: ["S1"] }
+      ]
+    })
+  );
+  const chunks = [
+    { id: 11, docId: "a", title: "냉각 설비 지침", body: "판형 열교환기 개스킷은 5년마다 교체한다. 설비 정비 기록을 남긴다." },
+    { id: 12, docId: "a", title: "냉각 설비 지침", body: "냉각탑 설비 점검 주기와 개스킷 상태 확인 절차." },
+    { id: 13, docId: "b", title: "조임 토크", body: "플랜지 볼트 조임 토크는 설비 사양을 따른다." }
+  ];
+  const asked: number[] = [];
+  const draftWrong = { ...draft, name: "행사 게시판 자료", description: "사내 행사 사진과 동호회 공지를 모아 둔 게시판 자료." };
+  const result = await suggest(deps, checkWith(rows), { mode: "improve", draft: draftWrong, checkId: 4 }, datasets, { sampleChunks: async (_ctx, datasetId, n) => (asked.push(datasetId, n), chunks) });
+  assert.deepEqual(asked, [1, 12], "초안의 데이터셋에서 표본 12개를 읽었다");
+  const prompt = prompts[0] as string;
+  assert.ok(prompt.includes('<data name="samples">') && prompt.includes("S1: ") && prompt.includes("판형 열교환기 개스킷"), "표본이 samples 인용 블록에 번호표와 함께 들어간다");
+  assert.ok(prompt.indexOf("인용 자료다") < prompt.indexOf('<data name="samples">'), "격리 규칙이 표본보다 먼저 온다");
+  assert.ok(prompt.includes("표본을 사실로 보고"), "설명이 표본과 어긋나면 표본 쪽으로 고치라는 규칙");
+  assert.ok(!prompt.includes("확인용 비밀 질의"), "확인용 질의는 여전히 넣지 않는다");
+  assert.equal(result.improvements.length, 2);
+  assert.deepEqual(result.improvements[0]?.dataConflict?.terms.slice(0, 2), ["설비", "개스킷"], "데이터가 다루는 주제를 제외하는 제안");
+  assert.equal(result.improvements[1]?.dataConflict, undefined, "범위 쪽에만 데이터 낱말이 있고 제외 쪽(행사 공지)은 데이터에 없다");
+  assert.deepEqual(result.improvements[1]?.evidence.map((item) => [item.kind, item.ref]), [["chunk", "11"]]);
+});
+
+test("개선 제안: 요청 프로필에 표본이 있으면 그것을 쓰고, 데이터가 없는 타입은 표본 없이 제외 조건을 만들지 말라고 한다", async () => {
+  const rows = [row("조정용 점수 미달 질의", "tune")];
+  const answer = JSON.stringify({ improvements: [{ diagnosis: "below-min-score", description: "OpenSSL 보안 공지", evidence: ["Q1"] }] });
+  const first = setup(answer);
+  let read = 0;
+  await suggest(first.deps, checkWith(rows), { mode: "improve", draft, checkId: 4, profile }, first.datasets, { sampleChunks: async () => (read += 1, []) });
+  assert.equal(read, 0, "요청 프로필의 표본을 쓰고 다시 읽지 않는다");
+  assert.ok(first.prompts[0]?.includes("OpenSSL 3.0.7 보안 업데이트"));
+  const web = setup(answer);
+  await suggest(web.deps, checkWith(rows), { mode: "improve", draft: { ...draft, type: "duckduckgo", config: {} }, checkId: 4 }, web.datasets);
+  assert.ok(web.prompts[0]?.includes("데이터 표본이 없다"));
+});
+
 test("개선 제안: 점검이 없으면 CheckNotFound, 끝나지 않았으면 CheckNotReady", async () => {
   const { deps, datasets } = setup("{}");
   await assert.rejects(suggest(deps, checkWith([]), { mode: "improve", draft, checkId: 99 }, datasets), CheckNotFound);

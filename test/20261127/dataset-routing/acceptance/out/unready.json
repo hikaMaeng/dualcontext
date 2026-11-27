@@ -1,0 +1,503 @@
+{
+  "origin": "http://127.0.0.1:18091",
+  "check": {
+    "rows": [
+      {
+        "query": {
+          "text": "냉각수는 몇 운용시간마다 교체해야 해?",
+          "kind": "manual",
+          "purpose": "tune",
+          "expect": "select"
+        },
+        "group": "전역",
+        "router": "전역 라우터",
+        "funnel": {
+          "candidates": 5,
+          "embedding": {
+            "score": null,
+            "rank": null,
+            "topScore": 0.591024598211101,
+            "minScore": 0.6,
+            "margin": 1,
+            "topK": 6,
+            "passed": false,
+            "reason": "not-candidate",
+            "competitors": [
+              {
+                "name": "의학 문제은행",
+                "score": 0.591024598211101
+              },
+              {
+                "name": "법률 용어 사전",
+                "score": 0.5895622915371339
+              },
+              {
+                "name": "산업 뉴스(합성)",
+                "score": 0.5881221326281493
+              },
+              {
+                "name": "금융 시황 리포트(합성)",
+                "score": 0.5755393010103688
+              },
+              {
+                "name": "판례·법령 질의응답",
+                "score": 0.5702417556607002
+              }
+            ]
+          },
+          "llm": null,
+          "collect": null
+        },
+        "selected": false,
+        "correct": false,
+        "selectedOthers": []
+      }
+    ],
+    "metrics": {
+      "all": {
+        "queries": 1,
+        "positiveSelectRate": 0,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "tune": {
+        "queries": 1,
+        "positiveSelectRate": 0,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "verify": {
+        "queries": 0,
+        "positiveSelectRate": null,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      }
+    },
+    "baseline": {
+      "all": {
+        "queries": 1,
+        "positiveSelectRate": 0,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "tune": {
+        "queries": 1,
+        "positiveSelectRate": 0,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "verify": {
+        "queries": 0,
+        "positiveSelectRate": null,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      }
+    },
+    "usage": {
+      "tokenizer": "qwen3.5",
+      "entries": [
+        {
+          "node": "query",
+          "stage": "authoring",
+          "kind": "embedding",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "embeddinggemma2:mp",
+          "calls": 1,
+          "failed": 0,
+          "measured": 0,
+          "input": 11,
+          "output": 0,
+          "reasoning": 0,
+          "estimatedInput": 11,
+          "estimatedOutput": 0,
+          "ms": 154
+        }
+      ],
+      "requests": [
+        {
+          "kind": "embedding",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "embeddinggemma2:mp",
+          "ok": true,
+          "ms": 154,
+          "node": "query",
+          "stage": "authoring",
+          "input": 11,
+          "output": 0,
+          "reasoning": 0,
+          "estimatedInput": 11,
+          "estimatedOutput": 0,
+          "source": "estimate",
+          "seq": 1,
+          "at": "2026-11-27T11:02:25.639Z"
+        }
+      ],
+      "droppedRequests": 0,
+      "materials": [],
+      "routes": [
+        {
+          "node": "query",
+          "router": "전역",
+          "candidates": 5,
+          "selected": 0
+        }
+      ],
+      "contexts": {},
+      "context": null
+    },
+    "ms": 166
+  },
+  "preview": {
+    "parts": [],
+    "mode": "embedding",
+    "selected": [],
+    "asked": [
+      {
+        "asked": "냉각수는 몇 운용시간마다 교체해야 해?",
+        "mode": "embedding",
+        "selected": [],
+        "steps": [
+          {
+            "type": "embedding",
+            "input": 5,
+            "output": 0,
+            "ms": 129
+          }
+        ],
+        "groups": [
+          {
+            "groupId": 1,
+            "group": "전역",
+            "router": "전역 라우터",
+            "mode": "embedding",
+            "steps": [
+              {
+                "type": "embedding",
+                "input": 5,
+                "output": 0,
+                "ms": 129
+              }
+            ],
+            "selected": []
+          },
+          {
+            "groupId": 2,
+            "group": "dsacc 그룹",
+            "router": "dsacc LLM 라우터",
+            "mode": "llm",
+            "steps": [
+              {
+                "type": "llm",
+                "input": 4,
+                "output": 0,
+                "ms": 8153
+              }
+            ],
+            "selected": []
+          }
+        ],
+        "individual": []
+      }
+    ],
+    "scores": [
+      {
+        "name": "의학 문제은행",
+        "score": 0.591,
+        "selected": false
+      },
+      {
+        "name": "법률 용어 사전",
+        "score": 0.5896,
+        "selected": false
+      },
+      {
+        "name": "산업 뉴스(합성)",
+        "score": 0.5881,
+        "selected": false
+      },
+      {
+        "name": "금융 시황 리포트(합성)",
+        "score": 0.5755,
+        "selected": false
+      },
+      {
+        "name": "판례·법령 질의응답",
+        "score": 0.5702,
+        "selected": false
+      }
+    ],
+    "procedures": [],
+    "candidates": [
+      {
+        "asked": "냉각수는 몇 운용시간마다 교체해야 해?",
+        "group": "전역",
+        "items": [
+          {
+            "name": "의학 문제은행",
+            "draft": false,
+            "score": 0.591,
+            "rank": 1,
+            "passed": false,
+            "reason": "below-min-score"
+          },
+          {
+            "name": "법률 용어 사전",
+            "draft": false,
+            "score": 0.5896,
+            "rank": 2,
+            "passed": false,
+            "reason": "below-min-score"
+          },
+          {
+            "name": "산업 뉴스(합성)",
+            "draft": false,
+            "score": 0.5881,
+            "rank": 3,
+            "passed": false,
+            "reason": "below-min-score"
+          },
+          {
+            "name": "금융 시황 리포트(합성)",
+            "draft": false,
+            "score": 0.5755,
+            "rank": 4,
+            "passed": false,
+            "reason": "below-min-score"
+          },
+          {
+            "name": "판례·법령 질의응답",
+            "draft": false,
+            "score": 0.5702,
+            "rank": 5,
+            "passed": false,
+            "reason": "below-min-score"
+          }
+        ]
+      },
+      {
+        "asked": "냉각수는 몇 운용시간마다 교체해야 해?",
+        "group": "dsacc 그룹",
+        "items": [
+          {
+            "name": "법률 용어 사전 (dsacc)",
+            "draft": false,
+            "score": null,
+            "rank": null,
+            "passed": false,
+            "reason": null
+          },
+          {
+            "name": "의학 문제은행 (dsacc)",
+            "draft": false,
+            "score": null,
+            "rank": null,
+            "passed": false,
+            "reason": null
+          },
+          {
+            "name": "산업 뉴스 (dsacc)",
+            "draft": false,
+            "score": null,
+            "rank": null,
+            "passed": false,
+            "reason": null
+          },
+          {
+            "name": "행사 게시판 자료",
+            "draft": false,
+            "score": null,
+            "rank": null,
+            "passed": false,
+            "reason": null
+          }
+        ]
+      }
+    ],
+    "researcherMs": 8157,
+    "usage": {
+      "tokenizer": "qwen3.5",
+      "entries": [
+        {
+          "node": "query",
+          "stage": "researcher-routing",
+          "kind": "embedding",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "embeddinggemma2:mp",
+          "calls": 1,
+          "failed": 0,
+          "measured": 0,
+          "input": 11,
+          "output": 0,
+          "reasoning": 0,
+          "estimatedInput": 11,
+          "estimatedOutput": 0,
+          "ms": 129
+        },
+        {
+          "node": "query",
+          "stage": "researcher-routing",
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "router": "dsacc 그룹",
+          "calls": 1,
+          "failed": 0,
+          "measured": 1,
+          "input": 341,
+          "output": 72,
+          "reasoning": 67,
+          "estimatedInput": 331,
+          "estimatedOutput": 68,
+          "ms": 8151
+        }
+      ],
+      "requests": [
+        {
+          "kind": "embedding",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "embeddinggemma2:mp",
+          "ok": true,
+          "ms": 129,
+          "node": "query",
+          "stage": "researcher-routing",
+          "input": 11,
+          "output": 0,
+          "reasoning": 0,
+          "estimatedInput": 11,
+          "estimatedOutput": 0,
+          "source": "estimate",
+          "seq": 1,
+          "at": "2026-11-27T11:02:25.798Z"
+        },
+        {
+          "kind": "chat",
+          "server": "http://host.docker.internal:18180/v1",
+          "model": "qwen36-35b",
+          "ok": true,
+          "ms": 8151,
+          "node": "query",
+          "stage": "researcher-routing",
+          "router": "dsacc 그룹",
+          "input": 341,
+          "output": 72,
+          "reasoning": 67,
+          "estimatedInput": 331,
+          "estimatedOutput": 68,
+          "source": "server",
+          "seq": 2,
+          "at": "2026-11-27T11:02:33.822Z"
+        }
+      ],
+      "droppedRequests": 0,
+      "materials": [],
+      "routes": [
+        {
+          "node": "query",
+          "router": "전역",
+          "candidates": 5,
+          "selected": 0
+        },
+        {
+          "node": "query",
+          "router": "dsacc 그룹",
+          "candidates": 4,
+          "selected": 0
+        }
+      ],
+      "contexts": {},
+      "context": null
+    },
+    "ms": 8158
+  },
+  "results": [
+    {
+      "name": "빌드 전 데이터셋 readiness = empty",
+      "ok": true,
+      "detail": {
+        "id": 8,
+        "readiness": "empty"
+      }
+    },
+    {
+      "name": "조사원 응답 datasetReadiness = empty",
+      "ok": true,
+      "detail": {
+        "id": 11,
+        "readiness": "empty"
+      }
+    },
+    {
+      "name": "임베딩 점검: 후보 아님(not-candidate)",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "embedding": {
+          "score": null,
+          "rank": null,
+          "topScore": 0.591024598211101,
+          "minScore": 0.6,
+          "margin": 1,
+          "topK": 6,
+          "passed": false,
+          "reason": "not-candidate",
+          "competitors": [
+            {
+              "name": "의학 문제은행",
+              "score": 0.591024598211101
+            },
+            {
+              "name": "법률 용어 사전",
+              "score": 0.5895622915371339
+            },
+            {
+              "name": "산업 뉴스(합성)",
+              "score": 0.5881221326281493
+            },
+            {
+              "name": "금융 시황 리포트(합성)",
+              "score": 0.5755393010103688
+            },
+            {
+              "name": "판례·법령 질의응답",
+              "score": 0.5702417556607002
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "미리보기(초안): 후보 목록에 없음 또는 통과 못 함",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "cand": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "정리(조사원 · 데이터셋 삭제)",
+      "ok": true,
+      "detail": {
+        "status": 204
+      }
+    }
+  ]
+}
