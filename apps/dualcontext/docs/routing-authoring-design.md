@@ -89,7 +89,7 @@
 - **분석 기록**: 대상(조사원 · 그룹 · 라우터), 관측, 근거(실행 id · 질의 · 보고서 경로), 작성 시점의 설정, 작성 주체, 상태(열림 · 반영 · 반증).
 - 에이전트 세션과 스크립트가 관리 API 로 기록과 평가 질의를 올리고, 작성 화면이 해당 조사원의 열린 기록을 보인다.
 - 기록은 작성자에게 보이는 **자료**다. 설명을 자동으로 바꾸지 않고, 초안 생성 프롬프트에 넣을 때도 지시가 아니라 인용으로 다룬다.
-- 기존 보고서는 위 표의 항목만 수동으로 옮긴다. 대화 기록 자동 수집은 하지 않는다.
+- 기존 보고서는 위 표의 항목만 수동으로 옮긴다. 대화 기록 자동 수집은 하지 않는다. 위 표의 여섯 관측은 `node test/20261127/routing-findings-seed.mjs` 로 올린다(같은 관측은 건너뛴다).
 
 ## 구현 영향
 
@@ -99,6 +99,7 @@
 | 임베딩 캐시 | `embeddingsFor` 는 계산 결과를 조사원 행에 쓴다. 초안 점검은 메모리에서만 계산해 저장 값을 오염시키지 않는다 |
 | DB | `routing_queries`(질의, 기대 · 금지 조사원, 출처, 조정/확인), `routing_checks`(설정 스냅샷, 결과, 조사원당 최근 N개), `routing_findings`(분석 기록) |
 | 폴더 | `server/authoring/{profile,queries,check,suggest,lint,findings}`, `front/features/researchers/routing/{draft,queries,funnel,findings}` |
+| 화면(구현) | 카드 폴더는 설계의 넷에 `lint` · `live`(임베딩 자동 재계산) · `profile`(R4 프로필) · `improve` · `stats` 를 더했다. 상태는 조사원별 상점(`store/`)이 갖고, 점검 시작은 예상 호출 수를 받은 뒤에만 열린다. 실행 로그 라벨은 `runs/.../parts/routing/label`, R4 단계 옵션은 `router/step/r4`. 사용법: [usage.md](usage.md#라우팅-카드편집-폼-아래) |
 | 비용 | 모델 호출은 `model/` 을 지나고 토큰 장부에 단계 꼬리표를 붙인다. 점검 전 예상 호출 수를 보인다 |
 
 ## 라우터 자체 변경(측정 후 결정)
@@ -109,6 +110,8 @@
 - **예시 질의를 라우팅 벡터로**: 점수 = 설명과 예시 질의 벡터 중 최댓값. 점수 분포가 바뀌어 `minScore` · `margin` 재보정이 필요하고, 예시가 많은 조사원이 유리해질 수 있다.
 
 두 안은 같은 질의 세트(확인용)에서 현재 방식과 비교해 채택한다.
+
+구현(2026-11-27): 두 안은 라우터 단계 옵션으로 들어갔고 **기본값은 꺼짐**이다 — 임베딩 단계 `text: "embedding-text"`(조사원 `routing.embeddingText`) · `examples: true`(`routing.examples`), LLM 단계 `scope: true`(`routing.scope` · `exclude`). 옵션을 생략하면 순위 · 점수 · LLM 프롬프트가 기존과 같다(`src/server/routing/r4.test.ts`). 비교는 `node test/20261127/r4-compare.mjs`: 현재 · r4a(글 분리, 프로필 파일 필요) · r4b(예시 = 평가 세트 calibration 질의) · r4b-recal(minScore 재보정)을 `POST /router/preview` 로 돌려 확인용(heldout · real)을 주 지표로 채점한다. 실행 · 채택 결정은 배포 뒤.
 
 ## 단계와 인수 기준
 

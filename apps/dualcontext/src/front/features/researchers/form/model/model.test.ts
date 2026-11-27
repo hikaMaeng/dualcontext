@@ -25,3 +25,20 @@ test("라우팅 프로필은 저장 본문과 초안에 같이 실린다", () =>
   assert.deepEqual(draft.routing, routing);
   assert.deepEqual(draft.config, { datasetId: 3, topK: 3 });
 });
+
+test("데이터셋 조사원: 검색 옵션(perDoc · minScore · identifierSearch)을 폼 값으로 읽고 고쳐 저장한다", () => {
+  const form = toForm({ ...base, config: { datasetId: 3, topK: 4, perDoc: 3, minScore: 0.5, identifierSearch: true } });
+  assert.deepEqual(form.dsSearch, { perDoc: "3", minScore: "0.5", identifierSearch: "on" });
+  assert.deepEqual(form.pgExtra, {});
+  const edited = { ...form, dsSearch: { perDoc: "", minScore: "0", identifierSearch: "auto" as const } };
+  assert.deepEqual(toBody(edited).config, { datasetId: 3, topK: 4, minScore: 0 });
+});
+
+test("옛 테이블 조사원을 데이터셋으로 바꾸면 옛 minScore · snippetChars 가 데이터셋 설정에 섞이지 않는다", () => {
+  const legacy = { table: "ds_legal_terms", vectorColumn: "embedding", textColumn: "body", snippetChars: 2000, minScore: 0.72, identifierSearch: false, topK: 4 };
+  const form = toForm({ ...base, config: legacy });
+  assert.deepEqual(form.dsSearch, { perDoc: "", minScore: "", identifierSearch: "auto" });
+  assert.deepEqual(toBody({ ...form, datasetId: "9" }).config, { datasetId: 9, topK: 4 });
+  // 다시 테이블 방식으로 두면 보존 값이 그대로 돌아간다.
+  assert.deepEqual(toBody(form).config, legacy);
+});

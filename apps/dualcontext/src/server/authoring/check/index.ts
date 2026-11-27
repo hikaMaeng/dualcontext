@@ -1,32 +1,30 @@
 // 점검(담당 E): 저장하지 않은 초안으로 그 그룹의 실제 라우터를 돌려 질의마다 깔때기(후보 → 임베딩 → LLM → 수집)를 만든다.
 // 임베딩 단계는 동기(runEmbeddingCheck), LLM · 수집 단계는 작업(CheckRunner: 진행률 · 취소, 결과는 routing_checks).
-// 상태: 진행 중 점검의 AbortController. 키 = checkId, 범위 · 수명 = 프로세스 · 점검 하나, 상한 = 동시 점검 2개(나머지 queued), 비우는 쪽 = 점검 종료 시 이 모듈.
-// 기록 보존: 조사원당 최근 retainedChecksPerResearcher 개(초과분은 새 기록을 넣을 때 이 모듈이 지운다).
-import type { EmbeddingCheckRequest, RoutingCheck, RoutingCheckEstimate, RoutingCheckRequest, RoutingCheckResult } from "dualcontext_domain/common";
+// 폴더: evaluate(갈래 실행 · 탈락 이유) · metrics(지표) · snapshot(설정 스냅샷 · 오래됨 키) · store(routing_checks) · runner(작업 대기열).
+import type { EmbeddingCheckRequest, RoutingCheckResult } from "dualcontext_domain/common";
 import type { Deps } from "../../augment/index.js";
+import { withUsage } from "../../tokens/scope/index.js";
+import { defaultCheckPorts, evaluateQueries, planCheck, type CheckPorts } from "./evaluate/index.js";
+import { checkResult } from "./metrics/index.js";
+import { createCheckRunner as createRunner, resolveQueries, type CheckRunner } from "./runner/index.js";
 
-/** 임베딩 단계만 계산한다(저장 값 · 임베딩 캐시 불변). 결과는 같은 설정의 실제 라우팅 임베딩 단계와 일치해야 한다. */
-export async function runEmbeddingCheck(deps: Deps, request: EmbeddingCheckRequest): Promise<RoutingCheckResult> {
-  throw new Error("not implemented: authoring/check/runEmbeddingCheck");
+export type { CheckRunner } from "./runner/index.js";
+export { defaultCheckPorts, type CheckPorts } from "./evaluate/index.js";
+
+/**
+ * 임베딩 단계만 계산한다(저장 값 · 임베딩 캐시 불변). 결과는 같은 설정의 실제 라우팅 임베딩 단계와 일치해야 한다.
+ * 저장된 상태의 같은 판정(baseline)도 함께 계산한다(임베딩만이라 싸다): 「다른 조사원이 잃은 질의」가 글을 고칠 때마다 보인다.
+ */
+export async function runEmbeddingCheck(deps: Deps, request: EmbeddingCheckRequest, ports: CheckPorts = defaultCheckPorts(deps)): Promise<RoutingCheckResult> {
+  return withUsage({ stage: "authoring" }, async () => {
+    const plan = await planCheck(ports, request.draft);
+    const queries = await resolveQueries(deps, plan.saved ? request.draft.id : null, request.queries);
+    const evaluation = await evaluateQueries(deps, ports, { plan, queries, stages: ["embedding"], repeats: 1, baseline: true });
+    return checkResult(evaluation.rows, evaluation.baselineRows);
+  });
 }
 
-export type CheckRunner = {
-  estimate: (request: RoutingCheckRequest) => Promise<RoutingCheckEstimate>;
-  start: (request: RoutingCheckRequest) => Promise<RoutingCheck>;
-  get: (id: number) => Promise<RoutingCheck | null>;
-  /** 조사원(null = 새 초안 기록)의 최근 점검. stale 은 지금 설정의 fingerprint 와 비교해 채운다. */
-  list: (researcherId: number | null) => Promise<RoutingCheck[]>;
-  cancel: (id: number) => Promise<RoutingCheck | null>;
-  /** 같은 질의 세트를 지금 설정으로 다시 돌린다(새 기록). */
-  rerun: (id: number) => Promise<RoutingCheck | null>;
-  /** 종료: 진행 중 점검을 취소(cancelled)하고 기다린다. */
-  close: () => Promise<void>;
-};
-
-/** 서버가 하나 만든다. 만들 때는 아무것도 시작하지 않는다. */
-export function createCheckRunner(deps: Deps): CheckRunner {
-  const pending = (name: string) => async (): Promise<never> => {
-    throw new Error(`not implemented: authoring/check/${name}`);
-  };
-  return { estimate: pending("estimate"), start: pending("start"), get: pending("get"), list: pending("list"), cancel: pending("cancel"), rerun: pending("rerun"), close: async () => undefined };
+/** 서버가 하나 만든다. 만들 때는 아무것도 시작하지 않는다. ports 는 시험이 바꿔 끼운다. */
+export function createCheckRunner(deps: Deps, ports: CheckPorts = defaultCheckPorts(deps)): CheckRunner {
+  return createRunner(deps, ports);
 }

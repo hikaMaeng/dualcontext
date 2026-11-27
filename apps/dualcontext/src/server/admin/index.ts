@@ -20,12 +20,12 @@ import { createCheckRunner, type CheckRunner } from "../authoring/check/index.js
 import { createDatasetBuilder, type DatasetBuilder } from "../datasets/build/index.js";
 import type { DatasetContext } from "../datasets/types.js";
 import { createHfClient, type HfClient } from "../huggingface/index.js";
-import { authoringRouter } from "./authoring/index.js";
+import { authoringBodyParser, authoringBodyPaths, authoringRouter } from "./authoring/index.js";
 import { authoringAssistRouter } from "./authoring-assist/index.js";
 import { datasetSourcesRouter } from "./dataset-sources/index.js";
 import { datasetUploadsRouter } from "./dataset-sources/uploads/index.js";
 import { datasetsRouter } from "./datasets/index.js";
-import { huggingfaceRouter } from "./huggingface/index.js";
+import { huggingfaceRouter, jsonBodyErrorHandler } from "./huggingface/index.js";
 
 /**
  * 서버에 하나씩 있는 장기 객체(만들 때는 아무것도 시작하지 않는다). 서버 진입점(index.ts)이 만들어 시작 · 종료를 맡고,
@@ -44,7 +44,9 @@ export function adminRouter(deps: Deps, services: AdminServices = createAdminSer
   const router = express.Router();
   // 원시 본문 업로드는 JSON 파서보다 먼저 붙인다(.json 파일을 application/json 으로 보내도 스트림이 그대로 남게).
   router.use(datasetUploadsRouter(services.datasets));
+  router.use(authoringBodyPaths, authoringBodyParser());
   router.use(express.json());
+  router.use(jsonBodyErrorHandler);
   router.use(researchersRouter(deps.pool));
   router.use(crawlRouter(deps));
   router.use(proceduresRouter(deps.pool));

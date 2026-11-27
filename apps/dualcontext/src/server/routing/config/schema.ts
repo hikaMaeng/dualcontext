@@ -4,10 +4,19 @@ const onError = z.enum(["skip", "keyword", "none"]);
 const base = { parts: z.boolean(), onError };
 const topK = z.number().int().min(1).max(20);
 
+// R4 옵션(text · examples · scope)은 생략 가능하고 생략하면 지금과 같다. 저장된 옛 단계는 이 필드가 없으므로 그대로 읽힌다.
 const step = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("embedding"), topK, minScore: z.number().min(0).max(1), margin: z.number().min(0).max(1), ...base }),
+  z.object({
+    type: z.literal("embedding"),
+    topK,
+    minScore: z.number().min(0).max(1),
+    margin: z.number().min(0).max(1),
+    text: z.enum(["combined", "embedding-text"]).optional(),
+    examples: z.boolean().optional(),
+    ...base
+  }),
   z.object({ type: z.literal("keyword"), topK, ...base }),
-  z.object({ type: z.literal("llm"), topK, prompt: z.string().min(1), showScores: z.boolean(), allowNone: z.boolean(), ...base })
+  z.object({ type: z.literal("llm"), topK, prompt: z.string().min(1), showScores: z.boolean(), allowNone: z.boolean(), scope: z.boolean().optional(), ...base })
 ]);
 
 const stage = z.object({ steps: z.array(step).min(1).max(6) });

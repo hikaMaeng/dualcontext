@@ -58,10 +58,11 @@ export function AiServerView({ t }: { t: Texts }) {
   ];
 
   return (
-    <section aria-labelledby="page-title" className="grid gap-4">
-      <h1 id="page-title" className="text-2xl font-semibold">{t[RSC.AISERVER_TITLE_TEXT]}</h1>
+    <section aria-labelledby="aiserver-title" className="grid gap-4">
+      {/* 「설정」 화면의 h1 아래 탭 패널이므로 h2. */}
+      <h2 id="aiserver-title" className="text-lg font-semibold">{t[RSC.AISERVER_TITLE_TEXT]}</h2>
       <p className="max-w-3xl text-sm text-muted">{t[RSC.AISERVER_HINT_MESSAGE]}</p>
-      <form onSubmit={submit} className="grid gap-4" aria-labelledby="page-title">
+      <form onSubmit={submit} className="grid gap-4" aria-labelledby="aiserver-title">
         {sections.map(({ kind, heading }) => (
           <Card key={kind} role="group" aria-labelledby={`${kind}-heading`}>
             <CardHeader><CardTitle id={`${kind}-heading`}>{heading}</CardTitle></CardHeader>

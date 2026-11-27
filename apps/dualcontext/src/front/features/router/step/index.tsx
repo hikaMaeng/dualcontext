@@ -4,6 +4,7 @@ import { Checkbox, Input, Select, Textarea } from "../../../components/ui/input"
 import { Field } from "../../../components/layout";
 import type { Texts } from "../../../i18n";
 import { RSC as SHARED } from "../../../resource";
+import { R4Options } from "./r4/index";
 import { RSC } from "./resource";
 
 type Props = {
@@ -24,7 +25,7 @@ const typeTexts = {
   llm: RSC.ROUTER_STEP_TYPE_LLM_TEXT
 } as const;
 
-/** 라우팅 단계 하나의 편집 폼. 종류마다 다른 항목(임베딩: 최소 유사도·마진, LLM: 프롬프트)을 보인다. */
+/** 라우팅 단계 하나의 편집 폼. 종류마다 다른 항목(임베딩: 최소 유사도·마진, LLM: 프롬프트)과 R4 실험 옵션(r4/, 기본 꺼짐)을 보인다. */
 export function StepEditor({ stage, index, total, step, t, onChange, onMove, onRemove }: Props) {
   const id = `${stage}-step-${index}`;
   const set = <K extends string>(field: K, value: unknown) => onChange({ ...step, [field]: value } as RouterStep);
@@ -77,6 +78,7 @@ export function StepEditor({ stage, index, total, step, t, onChange, onMove, onR
           </Field>
         </>
       )}
+      <R4Options id={id} step={step} onChange={onChange} t={t} />
       <label className="flex items-center gap-2 text-sm text-muted">
         <Checkbox data-testid={`${id}-parts`} checked={step.parts} onChange={(e) => set("parts", e.target.checked)} />
         {t[RSC.ROUTER_STEP_PARTS_LABEL]}

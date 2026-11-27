@@ -1,6 +1,7 @@
 import type { Researcher, ResearcherDraft, ResearcherRoutingProfile, ResearcherType, StageConfig } from "dualcontext_domain/common";
 import { splitList } from "../../../../lib/api";
 import { blankCrawler, toCrawlerConfig, toCrawlerForm, type CrawlerForm } from "../../crawler/index";
+import { blankSearchOptions, searchOptionKeys, searchOptionsFromConfig, searchOptionsToConfig, type SearchOptionsForm } from "../../../datasets/search-options/model";
 
 export type Form = {
   id: number | null;
@@ -22,8 +23,14 @@ export type Form = {
   /** 벡터 데이터(pgvector) 조사원의 데이터셋 id(문자열, 빈 문자열 = 없음: 옛 테이블 방식). */
   datasetId: string;
   /**
-   * 벡터 데이터 설정 중 폼이 직접 고치지 않는 값(snippetChars · minScore · idColumn · identifierSearch · perDoc 등). 저장할 때 그대로 되돌려 보내
-   * 화면에 입력란이 없는 값이 지워지지 않게 한다.
+   * 데이터셋 조사원의 검색 옵션(perDoc · minScore · identifierSearch). 데이터셋 조사원일 때만 저장 본문에 실린다.
+   * 옛 테이블 조사원에서 데이터셋으로 바꾸면 빈 값(서버 기본값)으로 시작한다: 옛 minScore(모델 종속 0.72 등)를 데이터셋으로 옮기지 않는다.
+   */
+  dsSearch: SearchOptionsForm;
+  /**
+   * 옛 테이블 조사원 설정 중 폼이 직접 고치지 않는 값(snippetChars · minScore · idColumn · identifierSearch 등). 테이블 방식으로 저장할 때만
+   * 그대로 되돌려 보내 화면에 입력란이 없는 값이 지워지지 않게 한다. 데이터셋 방식 본문에는 섞지 않는다(서버 스키마가 모르는 키라 버려지고,
+   * minScore · identifierSearch 는 dsSearch 와 이름이 겹친다).
    */
   pgExtra: Record<string, unknown>;
   path: string;
@@ -47,10 +54,12 @@ export type Form = {
 
 /** 폼이 직접 고치는 벡터 데이터 설정 키(나머지는 pgExtra 로 보존한다). */
 const pgEdited = new Set(["datasetId", "table", "vectorColumn", "textColumn", "titleColumn", "reducedColumn", "reducedDim", "topK"]);
+/** 데이터셋 조사원이면 검색 옵션도 폼이 고친다(pgExtra 에 넣지 않는다). */
+const datasetEdited = new Set<string>([...pgEdited, ...searchOptionKeys]);
 
 export const blank: Form = {
   id: null, name: "", description: "", keywords: "", enabled: true, type: "pgvector", procedureIds: [], defaultProcedureId: "", topK: "3",
-  table: "", vectorColumn: "embedding", reducedColumn: "", reducedDim: "", textColumn: "body", titleColumn: "title", datasetId: "", pgExtra: {}, path: "", cbSource: "git", cbUrl: "", cbRef: "", cbSubPath: "", cbTokenEnv: "", cbRefresh: "24", cbProjects: false, cbLimits: {}, crawler: blankCrawler, router: null, groupId: "1", routing: null
+  table: "", vectorColumn: "embedding", reducedColumn: "", reducedDim: "", textColumn: "body", titleColumn: "title", datasetId: "", dsSearch: blankSearchOptions, pgExtra: {}, path: "", cbSource: "git", cbUrl: "", cbRef: "", cbSubPath: "", cbTokenEnv: "", cbRefresh: "24", cbProjects: false, cbLimits: {}, crawler: blankCrawler, router: null, groupId: "1", routing: null
 };
 
 export function toForm(item: Researcher): Form {
@@ -61,7 +70,11 @@ export function toForm(item: Researcher): Form {
     table: String(c.table ?? ""), vectorColumn: String(c.vectorColumn ?? ""), reducedColumn: String(c.reducedColumn ?? ""),
     reducedDim: String(c.reducedDim ?? ""), textColumn: String(c.textColumn ?? ""), titleColumn: String(c.titleColumn ?? ""), path: String(c.path ?? ""), router: item.router ?? null, groupId: String(item.groupId),
     datasetId: item.type === "pgvector" && c.datasetId !== undefined ? String(c.datasetId) : "",
-    pgExtra: item.type === "pgvector" ? Object.fromEntries(Object.entries(item.config).filter(([key]) => !pgEdited.has(key))) : {},
+    dsSearch: item.type === "pgvector" && c.datasetId !== undefined ? searchOptionsFromConfig(item.config) : blankSearchOptions,
+    pgExtra:
+      item.type === "pgvector"
+        ? Object.fromEntries(Object.entries(item.config).filter(([key]) => !(c.datasetId !== undefined ? datasetEdited : pgEdited).has(key)))
+        : {},
     routing: item.routing ?? null,
     cbSource: c.source === "directory" ? "directory" : "git", cbUrl: String(c.url ?? ""), cbRef: String(c.ref ?? ""), cbSubPath: String(c.subPath ?? ""),
     cbTokenEnv: String(c.tokenEnv ?? ""), cbRefresh: String(c.refreshHours ?? 24), cbProjects: Boolean(c.projects),
@@ -86,7 +99,7 @@ export function toBody(form: Form) {
           : form.type === "crawler"
             ? toCrawlerConfig(form.crawler, Number(form.topK))
             : form.datasetId !== ""
-              ? { ...form.pgExtra, datasetId: Number(form.datasetId), topK: Number(form.topK) }
+              ? { datasetId: Number(form.datasetId), topK: Number(form.topK), ...searchOptionsToConfig(form.dsSearch) }
               : {
             ...form.pgExtra,
             table: form.table, vectorColumn: form.vectorColumn, textColumn: form.textColumn, topK: Number(form.topK),

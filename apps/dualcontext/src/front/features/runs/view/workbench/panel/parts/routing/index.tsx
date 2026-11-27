@@ -2,11 +2,12 @@ import { RoutingScores } from "../../../../../../../components/routing-scores";
 import { RoutingSteps } from "../../../../../../../components/routing-steps";
 import { RSC as ROOT } from "../../../../../../../resource";
 import type { PanelProps } from "../../../types";
+import { RunRoutingLabels } from "./label/index";
 import { RSC } from "./resource";
 
 /**
  * 라우팅 탭: 조사원 라우팅이 쓴 방법, 단계별 기록(RoutingSteps), 후보 점수표(RoutingScores),
- * 쌍마다의 프로시저 라우팅 기록. 시험 실행 화면이 쓰는 컴포넌트를 그대로 쓴다.
+ * 쌍마다의 프로시저 라우팅 기록. 시험 실행 화면이 쓰는 컴포넌트를 그대로 쓴다. 끝난 실행에는 조사원별 「골랐어야 함 / 고르지 말았어야 함」 라벨(label/)을 단다.
  */
 export function RoutingPanel({ detail, phase, t }: PanelProps) {
   const none = phase.augmentDone && detail.pairs.length === 0;
@@ -20,6 +21,7 @@ export function RoutingPanel({ detail, phase, t }: PanelProps) {
       {!phase.augmentDone && !detail.routing && <p role="status" data-testid="run-routing-empty" className="text-sm text-muted">{t[RSC.RUNS_ROUTING_EMPTY_MESSAGE]}</p>}
       <RoutingSteps routing={detail.routing} t={t} />
       <RoutingScores routing={detail.routing} t={t} />
+      <RunRoutingLabels detail={detail} t={t} />
       {detail.pairs.length > 0 && (
         <section aria-label={t[RSC.RUNS_ROUTING_PROCEDURE_LABEL]} className="grid gap-1">
           <h3 className="text-sm font-semibold text-muted">{t[RSC.RUNS_ROUTING_PROCEDURE_LABEL]}</h3>

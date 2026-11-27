@@ -1,6 +1,8 @@
 import type { ResearcherType, StageConfig } from "dualcontext_domain/common";
 
 // 사전 정의 조사원. 데이터셋은 허깅페이스에서 받아 ds_* 테이블에 적재한다(seed-data/load-datasets.mjs).
+// ds_* 테이블은 서버 시작 때 「기존 테이블」 데이터셋으로 등록되고(datasets/legacy), 새 설치의 프리셋 조사원은 그 데이터셋을 가리킨다(presetConfig).
+// 이미 설치된 프리셋 조사원(config.table)은 다시 넣지 않으므로 그대로 옛 테이블 경로로 동작한다.
 // description 은 임베딩 라우팅이 읽는 글이므로 어떤 질의를 맡는지 구체적으로 쓴다.
 export type ResearcherPreset = {
   name: string;
@@ -42,6 +44,17 @@ const table = (name: string) => ({
   titleColumn: "title",
   topK: 3
 });
+
+/**
+ * 새 설치에서 넣을 설정: 옛 테이블 설정(table)이고 그 테이블이 데이터셋으로 등록돼 있으면 데이터셋 조사원 설정으로 바꾼다.
+ * minScore 0.72 는 옛 경로의 기본값(embeddinggemma 측정값)을 그대로 옮긴 것이다: 같은 테이블 · 같은 모델이라 기준도 같다.
+ * 등록된 데이터셋이 없으면(테이블 형태가 아님) 옛 설정 그대로 둔다.
+ */
+export function presetConfig(preset: Pick<ResearcherPreset, "type" | "config">, datasetIds: Map<string, number>): Record<string, unknown> {
+  const table = preset.config.table;
+  const datasetId = preset.type === "pgvector" && typeof table === "string" ? datasetIds.get(table) : undefined;
+  return datasetId === undefined ? preset.config : { datasetId, topK: preset.config.topK ?? 3, minScore: 0.72 };
+}
 
 export const researcherPresets: ResearcherPreset[] = [
   {

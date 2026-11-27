@@ -7,6 +7,8 @@ import { collectCrawler } from "./crawler/index.js";
 import { collectDuckDuckGo } from "./duckduckgo/index.js";
 import { webSearchQuery } from "./duckduckgo/rewrite/index.js";
 import { collectFolder } from "./folder/index.js";
+import { datasetQueryVector } from "../datasets/search/index.js";
+import { collectDataset } from "./pgvector/dataset.js";
 import { collectPgvector } from "./pgvector/index.js";
 import type { CollectKind, CollectQueues } from "./queues/index.js";
 
@@ -35,6 +37,13 @@ export function collect(pool: pg.Pool, model: ModelClient, dataDir: string, rese
       return collectWeb(model, researcher.config, query, (searched) => queued("web", (signal) => collectDuckDuckGo(researcher.config, searched, signal)));
     case "pgvector":
       // 질의 임베딩(추론 서버 호출)은 store 큐 밖에서 임베딩 큐로 병렬 처리하고, DB 조회만 store 큐(한 번에 하나)에서 돈다.
+      // 데이터셋 조사원(config.datasetId)은 활성 빌드에 적재한 모델 · 질의 접두로 임베딩한다. 옛 테이블 조사원(config.table)은 AI 서버 설정 모델 그대로.
+      if (researcher.config.datasetId !== undefined) {
+        const datasetId = Number(researcher.config.datasetId);
+        return raceAbort(datasetQueryVector({ pool, model }, datasetId, query), options.signal).then((vector) =>
+          queued("store", (signal) => collectDataset({ pool, model }, researcher.config, query, signal, vector))
+        );
+      }
       return raceAbort(model.embed([query]), options.signal).then(([vector]) => queued("store", (signal) => collectPgvector(pool, model, researcher.config, query, signal, vector)));
     case "folder":
       return queued("store", (signal) => collectFolder(pool, dataDir, researcher.config, query, signal));

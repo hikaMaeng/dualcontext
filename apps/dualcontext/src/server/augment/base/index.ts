@@ -3,6 +3,7 @@ import { augmentQuery, inputShare, trimMaterials, type AugmentPorts, type Provid
 import { listProceduresOf } from "../../admin/procedures/index.js";
 import { listResearchers } from "../../admin/researchers/index.js";
 import { collect } from "../../collect/index.js";
+import { excludeUnready } from "../../datasets/model/index.js";
 import type { CollectQueues } from "../../collect/queues/index.js";
 import type { ModelClient } from "../../model/index.js";
 import { createSelectors } from "../../routing/index.js";
@@ -37,7 +38,8 @@ export async function augment(deps: Deps, query: string, writerId?: number, prov
   const selectors = createSelectors(deps.pool, deps.model);
   const writer = createWriter(deps.model, await loadWriter(deps.pool, writerId), deps.sources);
   const ports: AugmentPorts = {
-    listResearchers: () => listResearchers(deps.pool),
+    // 데이터셋 조사원 중 활성 빌드가 없는 것(준비 중 · 실패 · 빈 것)은 라우팅 후보에서 뺀다.
+    listResearchers: async () => excludeUnready(deps.pool, await listResearchers(deps.pool)),
     listProceduresOf: (researcher) => listProceduresOf(deps.pool, researcher.id),
     // 단계마다 계측 꼬리표를 단다: 그 안의 모델 요청이 어느 일에 쓰였는지 장부에 남는다.
     split: (text) => withUsage({ stage: "split" }, () => selectors.split(text)),

@@ -4,8 +4,8 @@
 //
 // 옵션
 //   --dry-run      데이터를 몇 행만 받아 매핑 결과와 검증 오류를 출력한다. 임베딩 · DB · API 는 건드리지 않는다.
-//   --no-register  적재만 하고 조사원/프로시저 등록(관리 API)은 하지 않는다.
-//   --register-only  적재는 건너뛰고 조사원/프로시저 등록만 한다(테이블이 이미 채워져 있을 때).
+//   --no-register  적재만 하고 데이터셋 · 조사원 · 프로시저 등록(관리 API)은 하지 않는다.
+//   --register-only  적재는 건너뛰고 데이터셋 · 조사원 · 프로시저 등록만 한다(테이블이 이미 채워져 있을 때).
 //
 // 대상: 내장 5개(법률 용어 · 판례 · 의학 · 산업 뉴스 · 금융)와 seed-data/domains/<이름>/domain.json 전부.
 // 이름을 주면 그 이름(domain.json 의 name 또는 테이블 이름)만 처리한다.
@@ -13,6 +13,11 @@
 //
 // domain.json 형식은 apps/dualcontext/docs/usage.md 의 「분야 추가」 절을 본다.
 // 같은 테이블을 다시 적재하면 비우고 새로 채운다(truncate).
+//
+// 데이터셋 체계(docs/dataset-design.md): 적재한 테이블은 관리 API 로 「기존 테이블」 출처 데이터셋에 등록하고(이미 있으면 그것을 쓴다)
+// 빌드를 한 번 돌려 행 수 · 임베딩 모델(EMBED_MODEL)을 기록한다. 새로 만드는 분야 조사원은 그 데이터셋을 가리킨다(config.datasetId).
+// 이미 있는 조사원이 옛 테이블 설정(config.table)이면 그 설정을 그대로 둔다(검색 결과가 바뀌지 않게). --no-register 면 등록하지 않는다
+// (서버가 다음 시작 때 ds_* 테이블을 데이터셋으로 등록하지만, 그때 모델은 빈 값 = AI 서버 설정 모델로 기록된다).
 import { spawn } from "node:child_process";
 import { Agent, fetch } from "undici";
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
@@ -187,7 +192,8 @@ async function scanAll(source) {
     const json = await fetchJson(`${base}/rows?dataset=${source.dataset}&config=${config}&split=${split}&offset=${offset}&length=${PAGE}`, 12);
     await new Promise((resolve) => setTimeout(resolve, 300));
     rows.push(...json.rows.map((entry) => entry.row));
-    if (offset % 2000 === 0) process.stdout.write(`  scanning ${rows.length}/${total}`);
+    if (offset % 2000 === 0) process.stdout.write(`
+  scanning ${rows.length}/${total}`);
   }
   process.stdout.write("done\n");
   const result = { rows, total };
@@ -281,8 +287,38 @@ async function admin(method, route, body) {
   return response.status === 204 ? null : response.json();
 }
 
+/** 「기존 테이블」 데이터셋을 테이블 이름으로 찾거나 만들고, 빌드(행 수 · 차원 기록)를 돌려 끝날 때까지 기다린다. 데이터셋 id 를 돌려준다. */
+async function registerDataset(spec) {
+  const source = { kind: "table", table: spec.table };
+  const embedding = { model: EMBED_MODEL, dimensions: null, mrlDimensions: null, documentPrefix: "", queryPrefix: "", inputLimit: null };
+  let dataset = (await admin("GET", "/datasets")).find((item) => item.source.kind === "table" && item.source.table === spec.table);
+  if (!dataset) {
+    dataset = await admin("POST", "/datasets", {
+      name: spec.table,
+      description: `${spec.dataset ?? spec.file}`,
+      source,
+      mapping: null,
+      chunking: { method: "none", maxTokens: 512, overlapTokens: 0, minTokens: 0, headingPrefix: false, stripFrontMatter: false, tokenizer: { kind: "builtin" } },
+      embedding,
+      license: spec.license
+    });
+  } else if (dataset.embedding.model !== EMBED_MODEL) {
+    // 이 스크립트가 실제로 쓴 임베딩 모델을 기록한다(질의도 같은 모델로 해야 한다).
+    const { name, description, mapping, chunking, limits, license } = dataset;
+    dataset = await admin("PUT", `/datasets/${dataset.id}`, { name, description, source, mapping, chunking, embedding: { ...dataset.embedding, model: EMBED_MODEL }, limits, license });
+  }
+  let build = await admin("POST", `/datasets/${dataset.id}/builds`, {});
+  for (let tries = 0; !["ready", "failed", "cancelled"].includes(build.status) && tries < 120; tries += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    build = await admin("GET", `/datasets/${dataset.id}/builds/${build.id}`);
+  }
+  if (build.status !== "ready") throw new Error(`dataset ${spec.table} build ${build.id} -> ${build.status} ${build.error ?? ""}`);
+  console.log(`  registered dataset #${dataset.id} ${dataset.name} (build #${build.id}, ${build.counts.vectorsStored} vectors)`);
+  return dataset.id;
+}
+
 /** 프로시저는 이름으로, 조사원은 이름으로 만들거나 갱신한다. 연결할 프로시저는 이름으로 찾는다. */
-async function registerDomain(spec) {
+async function registerDomain(spec, datasetId) {
   const existingProcedures = await admin("GET", "/procedures");
   const ids = new Map(existingProcedures.map((procedure) => [procedure.name, procedure.id]));
   const own = [];
@@ -296,12 +332,17 @@ async function registerDomain(spec) {
     if (!ids.has(name)) throw new Error(`link 의 프로시저가 없다: ${name}`);
     return ids.get(name);
   });
-  const config = { table: spec.table, vectorColumn: "embedding", reducedColumn: "embedding_mrl", reducedDim: MRL_DIM, textColumn: "body", titleColumn: "title", idColumn: "source_id", topK: spec.researcher.topK ?? 3, ...(spec.researcher.minScore === undefined ? {} : { minScore: spec.researcher.minScore }) };
+  const existing = (await admin("GET", "/researchers")).find((researcher) => researcher.name === spec.researcher.name);
+  // 이미 옛 테이블 설정으로 동작하는 조사원은 그 설정을 유지한다. 새 조사원(또는 이미 데이터셋 조사원)은 데이터셋을 가리킨다.
+  // minScore 를 적지 않으면 옛 경로의 기본값 0.72 를 그대로 쓴다(같은 테이블 · 같은 모델).
+  const legacy = existing && typeof existing.config?.table === "string";
+  const config = legacy
+    ? { table: spec.table, vectorColumn: "embedding", reducedColumn: "embedding_mrl", reducedDim: MRL_DIM, textColumn: "body", titleColumn: "title", idColumn: "source_id", topK: spec.researcher.topK ?? 3, ...(spec.researcher.minScore === undefined ? {} : { minScore: spec.researcher.minScore }) }
+    : { datasetId, topK: spec.researcher.topK ?? 3, minScore: spec.researcher.minScore ?? 0.72 };
   const body = {
     name: spec.researcher.name, description: spec.researcher.description, keywords: spec.researcher.keywords,
     enabled: true, type: "pgvector", config, procedureIds: [...own, ...linked]
   };
-  const existing = (await admin("GET", "/researchers")).find((researcher) => researcher.name === spec.researcher.name);
   const saved = existing ? await admin("PUT", `/researchers/${existing.id}`, body) : await admin("POST", "/researchers", body);
   console.log(`  registered researcher #${saved.id} ${saved.name} with ${saved.procedureIds.length} procedures`);
 }
@@ -340,8 +381,9 @@ async function dryRunOne(source) {
 async function loadOne(source) {
   // 테이블은 이미 적재됐고 조사원/프로시저 등록만 다시 하고 싶을 때.
   if (registerOnly) {
-    if (!source.domain) return console.log("  (내장 분야는 서버 시작 시 등록되므로 건너뜀)");
-    return registerDomain(source);
+    const datasetId = await registerDataset(source);
+    if (!source.domain) return console.log("  (내장 분야의 조사원은 서버 시작 시 등록되므로 데이터셋만 등록함)");
+    return registerDomain(source, datasetId);
   }
   const limit = source.limit ?? BUILTIN_LIMIT;
   const { rows } = await fetchSource(source, limit);
@@ -363,7 +405,9 @@ async function loadOne(source) {
   await psql(`truncate table ${source.table} restart identity`);
   await psql(`\\copy ${source.table} (source_id, title, body, embedding, embedding_mrl) from stdin with (format csv)`, lines.join("\n") + "\n");
   console.log(`  loaded ${lines.length} rows into ${source.table}`);
-  if (source.domain && register) await registerDomain(source);
+  if (!register) return;
+  const datasetId = await registerDataset(source);
+  if (source.domain) await registerDomain(source, datasetId);
 }
 
 const sources = [...builtins, ...(await loadDomains())].filter((source) => wanted.length === 0 || wanted.includes(source.name) || wanted.includes(source.table));

@@ -8,6 +8,8 @@ import type { Texts } from "../../../i18n";
 import { RSC as SHARED } from "../../../resource";
 import { StageEditor } from "../../router/stage/index";
 import { DatasetSection } from "../../datasets/index";
+import { DatasetSearchOptions } from "../../datasets/search-options";
+import { searchOptionProblems } from "../../datasets/search-options/model";
 import { CrawlerFields } from "../crawler/index";
 import { RSC } from "../resource";
 import { RoutingCard } from "../routing/index";
@@ -41,6 +43,11 @@ export function ResearcherForm({ item, procedures, groups, individualPrompt, onS
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    // 검색 옵션이 서버 범위를 벗어나면 보내지 않는다(칸 아래에 이유가 보인다).
+    if (form.type === "pgvector" && form.datasetId !== "" && searchOptionProblems(form.dsSearch).length > 0) {
+      setState("failed");
+      return;
+    }
     try {
       const saved = await api<Researcher>(form.id === null ? "/researchers" : `/researchers/${form.id}`, { method: form.id === null ? "POST" : "PUT", body: toBody(form) });
       setForm(toForm(saved));
@@ -83,16 +90,7 @@ export function ResearcherForm({ item, procedures, groups, individualPrompt, onS
           t={t}
         />
       )}
-      {form.type === "pgvector" && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={t[RSC.RESEARCHERS_PG_TABLE_LABEL]}><Input value={form.table} onChange={(e) => set("table", e.target.value)} /></Field>
-          <Field label={t[RSC.RESEARCHERS_PG_VECTOR_LABEL]}><Input value={form.vectorColumn} onChange={(e) => set("vectorColumn", e.target.value)} /></Field>
-          <Field label={t[RSC.RESEARCHERS_PG_REDUCED_LABEL]}><Input value={form.reducedColumn} onChange={(e) => set("reducedColumn", e.target.value)} /></Field>
-          <Field label={t[RSC.RESEARCHERS_PG_REDUCEDDIM_LABEL]}><Input type="number" value={form.reducedDim} onChange={(e) => set("reducedDim", e.target.value)} /></Field>
-          <Field label={t[RSC.RESEARCHERS_PG_TEXT_LABEL]}><Input value={form.textColumn} onChange={(e) => set("textColumn", e.target.value)} /></Field>
-          <Field label={t[RSC.RESEARCHERS_PG_TITLE_LABEL]}><Input value={form.titleColumn} onChange={(e) => set("titleColumn", e.target.value)} /></Field>
-        </div>
-      )}
+      {form.type === "pgvector" && form.datasetId !== "" && <DatasetSearchOptions value={form.dsSearch} onChange={(next) => set("dsSearch", next)} t={t} />}
       {form.type === "folder" && <Field label={t[RSC.RESEARCHERS_FOLDER_PATH_LABEL]}><Input value={form.path} onChange={(e) => set("path", e.target.value)} /></Field>}
       {form.type === "codebase" && (
         <div className="grid gap-3 sm:grid-cols-2">

@@ -237,12 +237,39 @@ snake_case 이름은 조각과 함께 밑줄로 이은 전체(`url_for`)도 색�
 
 * **조사원 타입은 늘리지 않았다.** 「벡터 데이터」는 기존 `pgvector` 이고 `config` 가 두 모양이다: `datasetId`(데이터셋) 또는 `table`(옛 방식, 그대로 동작). 타입을 늘리면 수집 큐 · 목록 필터 · 요약 · 프리셋이 모두 바뀌어야 해서다. 서버 검증은 `admin/researchers` 의 `z.union([dataset, table])`.
 * **폴더 사이 계약은 `server/datasets/types.ts` 하나**: 출처(`sources`) → 파서(`parse`) → 매핑(`mapping`)이 `DatasetDocument` 를 순서가 고정된 비동기 열로 내놓고, 빌드가 `datasets/chunk` 로 `DatasetChunk` 를 만들어 임베딩 · 저장한다. 재개 기준은 `docId` 순서다(출처가 같은 데이터면 같은 순서로 내놓아야 한다).
-* **청킹용 토크나이저 · 청크 변환은 `datasets/tokenizer` · `datasets/chunk`** 로 따로 둔다: 미리보기(출처 담당)와 빌드(빌드 담당)가 같이 쓰기 때문이다. 순수 로직은 `packages/chunking`(다른 워크스페이스에 의존하지 않고 `TokenCounter` 모양만 받는다).
+* **청킹용 토크나이저 · 청크 변환은 `datasets/tokenizer` · `datasets/chunk`** 로 따로 둔다: 미리보기(출처 담당)와 빌드(빌드 담당)가 같이 쓰기 때문이다. 순수 로직은 `packages/chunking`(다른 워크스페이스에 의존하지 않고 `TokenCounter` 모양만 받는다). `chunkDocument` 의 `DatasetChunk.tokenCount` 는 문서 접두를 뺀 청크 글의 토큰 수, `contentHash` 는 청크 단위 sha256(제목 · 본문 · 임베딩 글)이다. `counterFor` 의 HF 카운터 이름은 `huggingface:<모델>`, 내장은 `qwen3.5`(빌드 스냅샷 `tokenizer` 에 남는다).
 * **장기 객체는 `admin/index.ts#createAdminServices`** 가 만든다(`HfClient` · `DatasetContext` · `DatasetBuilder` · `CheckRunner`). 만들 때는 아무것도 시작하지 않고, 진입점이 `datasetBuilder.resume()` 을 기다리지 않고 부르며 종료 때 `close()` 한다.
 * **업로드 라우터는 `express.json` 앞**: `.json` 파일을 `application/json` 으로 보내도 JSON 파서(100kb 상한)가 본문을 먼저 읽지 않게. 300KB JSON 본문으로 501(413 아님)을 확인했다.
 * **R4 는 옵트인 필드다**: 라우터 단계의 `text` · `examples`(임베딩) · `scope`(LLM)를 켠 라우터만 조사원의 `routing` 프로필을 읽는다. 생략 = 지금 동작. 기본 라우터 설정은 바꾸지 않는다.
 * **토큰 장부 단계 `dataset-build` · `authoring`** 을 더했다(실행이 아닌 작업의 모델 호출 꼬리표).
 * **파서 라이브러리**(정확한 버전, 2주 이상 된 판): `csv-parse` 7.0.3, `hyparquet` 1.32.0 + `hyparquet-compressors` 1.1.3, `unpdf` 2.1.0(pdf.js 서버리스 빌드 내장), `mammoth` 1.13.0, `@huggingface/tokenizers` 0.2.0(`packages/chunking`). 시험 픽스처용 `hyparquet-writer` 0.18.0(개발 의존성). 앱의 `build:server` 와 같은 esbuild 옵션으로 묶은 번들을 node_modules 없는 폴더에서 돌려 CSV · Parquet(snappy · gzip) · PDF · DOCX · WordPiece · Qwen BPE 가 모두 읽혔다(번들 3.5MB, 대부분 pdf.js).
+
+## 데이터셋 출처 · 파서 · 매핑 결정
+
+폴더: `datasets/sources/{upload,folder,huggingface,table}`(출처 종류), `datasets/sources/{files,read,revision,preview}`(단계), `datasets/sources/{local,disk,errors}`(공용), `datasets/parse/<형식>`, `datasets/mapping`, `admin/dataset-sources`.
+
+* **문서 순서가 재개의 기준이다.** 파일 순서는 출처마다 고정(업로드 = 이름 코드 단위 순, 폴더 = 폴더마다 이름 순 깊이 우선, HF = 저장소 경로 순), 그 안은 레코드 index 순. `docId` = `<경로>#<index>`(표 행) · `<경로>`(글 문서). 재개는 `afterDocId` 가 속한 파일을 목록 뒤쪽부터 찾아 앞 파일은 열지 않고, 그 파일은 `startIndex` 부터 읽는다(Parquet 은 행 그룹을 건너뛴다). 못 찾으면 `source-changed`.
+* **큰 글 파일은 부분으로 나눈다**(100만 글자, `parse/text/parts`): 파일 하나를 문자열 하나로 쌓지 않으려고. 경계는 마크다운이면 코드 펜스 밖 제목 줄 → 빈 줄 → 줄바꿈 순이라 같은 내용이면 같은 경계다. 첫 부분의 `docId` 는 경로 그대로, 둘째부터 `경로#n`.
+* **스트리밍**: CSV(csv-parse 스트림) · JSONL(줄) · JSON(원소 단위 스캐너, `parse/json/scanner`) · TXT · MD 는 조각 단위, Parquet 은 끝의 메타데이터 + 행 그룹 구간 읽기. 통째로 읽는 것은 구조상 필요한 PDF · DOCX 뿐이고 256MB 바닥 상한을 둔다. 24MB 넘는 실제 파일에서 첫 레코드 전에 읽은 양으로 확인한다(`parse/streaming.test.ts`).
+* **JSON 레코드 배열** = 최상위 배열, 또는 최상위 객체에서 값이 배열인 **첫** 속성. 배열 뒤는 읽지 않는다. 배열이 없으면 값 하나가 행 하나.
+* **형식 오류와 입출력 오류를 나눈다**: 파서 안 오류는 `ParseError`(빌드는 그 파일을 `parse-error` 로 건너뜀), 출처 `stream` · `slice` 가 던진 오류(디스크 · 네트워크)와 취소 · `source-changed` 는 그대로 던져 빌드를 멈춘다. 끊긴 네트워크가 「형식 오류로 건너뜀」이 되면 데이터를 조용히 잃기 때문이다. 깨진 gzip 은 형식 오류다.
+* **revision 확인**: 파일 출처는 경로 · 크기 · sha256 을 고정하고, 다시 읽을 때 크기가 다르면 즉시, 내용이 다르면 그 파일을 다 읽은 순간 `source-changed`(Parquet 은 읽기 전에 해시). 형식 미지원 · 상한 초과 파일도 목록에는 남겨(sha256 빈 값) 건너뜀 계산이 같은 목록을 본다. HF 는 commit sha 와 파일 경로 목록.
+* **폴더 경로 검사는 두 번**: 글자 검사(`..` · 절대 경로 · `pgdata` 대소문자 무관) + 실제 경로 검사(링크 · 정션이 볼륨 밖이나 `pgdata` — 다른 곳으로 옮겨진 `pgdata` 포함 — 를 가리키면 거부 · 숨김 · `symlink-outside`). 같은 실제 폴더는 한 번만 들어가 링크 순환을 끊는다. 파일을 열 때 링크의 실제 경로를 다시 확인한다(목록 뒤 링크 교체 → `source-changed`). 경로 규칙은 호스트 OS 의 `path`(서버는 리눅스, 시험은 윈도우에서도 돈다).
+* **업로드 본문은 pipeline 에 넣지 않는다**: 넣으면 실패 때 요청 스트림(소켓)까지 부서 413 · 507 을 보낼 수 없다.
+* **매핑이 없는 표 행**의 본문은 `열: 값` 줄들이다(행을 버리지 않는다). 자동 추정은 열 이름 사전(id · 제목 · 본문) + 평균 길이이고, 질문 · 답 꼴이면 본문에 둘을 함께 넣는다.
+* **D(빌드)에 남긴 연결점**: `resolveRevision` · `countDocuments` 는 선택 4번째 인자로 데이터셋 `limits` 를 받는다(안 주면 출발값, 폴더 파일 20,000). `ensureFreeSpace(dir, bytes)` 를 빌드 전 디스크 검사에 쓸 수 있다.
+
+## 데이터셋 빌드 · 검색 · 이전 결정
+
+* **빌드는 문서 경계에서 배치 커밋한다**(`datasets/build`, 기본 64 청크를 넘는 문서까지 모아서). 삽입은 `(doc_id, chunk_index)` 충돌을 건너뛰는 한 문장이라, 커밋 뒤 cursor 기록 전에 프로세스가 죽어도 재개는 같은 배치를 0 행으로 다시 넣을 뿐이다. 개수(`documents_read` · `chunks_made`)는 cursor 와 한 문장에서 늘린다.
+* **취소 · 종료를 구분한다**: 종료(`close`)는 상태 · cursor 를 두고 다음 시작의 `resume` 이 잇는다. 취소는 `cancel_requested` 를 먼저 기록하고 진행 중이면 신호로 멈춘다(재시작 중 취소된 빌드도 시작하지 않고 닫는다). 실패 · 취소는 테이블을 먼저 지우고 상태 · `table_name` 을 한 문장으로 닫는다(최종 상태를 본 쪽이 지워질 테이블을 보지 않게).
+* **임베딩 클라이언트는 `forRun({ signal })` → `background()` → `pinned(데이터셋 모델)`**: 취소하면 큐에 남은 임베딩 요청도 빠지고, 실행 질의가 먼저 당겨진다.
+* **테이블 삭제는 이름 형태로 막는다**: `dropBuildTable` 은 `ds_u<숫자>_b<숫자>` 만 지운다. 기존 테이블 출처(옛 `ds_legal_terms` 등)는 데이터셋 삭제 · 보존 정리 · 실패 어디서도 지워지지 않는다.
+* **MRL 을 쓰지 않는 빌드 테이블의 `embedding_mrl` 은 차원 없는 `vector` 컬럼**(늘 null)이다: 컬럼 집합을 하나로 고정해 저장 · 복사 SQL 이 갈라지지 않게.
+* **검색은 활성 빌드의 설정 스냅샷으로 묻는다**: 데이터셋의 모델을 고쳐도 재빌드 전까지는 적재한 모델 · 접두로 질의를 임베딩한다. 수집 경로는 질의 벡터를 store 큐 밖에서 먼저 만들고(옛 경로와 같은 분업), 그 사이 빌드가 바뀌어 차원이 다르면 다시 만든다. 같은 실행의 다른 조사원과 질의 벡터를 공유하지는 않는다(옛 경로도 조사원마다 임베딩한다).
+* **기존 테이블 출처는 행 하나 = 문서 하나**(`doc_id = id`, `chunk_index = 0`)로 검색한다. 빌드 테이블과 컬럼 이름만 다르고 SQL 은 같다.
+* **6단계 이전은 등록만 하고 조사원을 바꾸지 않는다**(`datasets/legacy`, `seed/index.ts#ensureDefaults` 가 시작마다 부른다): 고정 형태의 `ds_*` 테이블마다 「기존 테이블」 데이터셋(이름 = 테이블 이름, 모델 빈 값 = AI 서버 설정 모델)과 그 테이블을 가리키는 ready 빌드를 만든다. 그 테이블을 출처로 하는 데이터셋이나 같은 이름이 이미 있으면 건너뛰므로 사용자가 고친 이름 · 모델을 덮지 않는다. 옛 `config.table` 조사원은 그대로 `collect/pgvector` 를 지나 결과가 같다(검색 규칙이 달라서 — 1,200자 발췌 · 제목 중복 제거 · 기본 기준 0.72 — 자동 전환하면 결과가 바뀐다). 새 설치의 프리셋만 그 데이터셋을 가리키며(`presetConfig`, 기준 0.72 유지), `seed-data/load-datasets.mjs` 는 적재 뒤 데이터셋 등록 · 빌드를 하고 새 분야 조사원을 데이터셋으로 만든다(이미 옛 설정인 조사원은 옛 설정 유지).
+* **테이블 형태 검사 `describeVectorTable` 은 `datasets/store` 에 있다**: 이전은 서버 시작의 시드 단계(풀만 있음)에서 돌아 `DatasetContext` 가 필요한 출처 모듈을 부를 수 없어서다. 출처 담당의 `describeTable` 과 같은 형태 규칙이다.
 
 ## 단일 컨테이너 결정(크롤러 병합)
 

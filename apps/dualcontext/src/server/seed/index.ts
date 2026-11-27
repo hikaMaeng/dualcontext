@@ -1,8 +1,9 @@
 import type pg from "pg";
 import { ensureRouterConfig } from "../routing/config/index.js";
 import { ensureRoutingDefaults } from "../routing/groups/index.js";
+import { legacyDatasetIds, registerLegacyTables } from "../datasets/legacy/index.js";
 import { procedurePresets } from "./presets/procedures.js";
-import { researcherPresets } from "./presets/researchers.js";
+import { presetConfig, researcherPresets } from "./presets/researchers.js";
 
 // 기본값은 SQL 이 아니라 여기서 넣는다. 긴 한국어 프롬프트를 SQL 문자열로 두지 않고,
 // 이미 있는 행(관리자가 고친 값)은 절대 덮어쓰지 않는다(ON CONFLICT DO NOTHING).
@@ -46,11 +47,12 @@ async function ensurePresets(pool: pg.Pool) {
       [preset.name, preset.appliesWhen, preset.steps, preset.impacts, preset.outputFormat]
     );
   }
+  const datasetIds = await legacyDatasetIds(pool);
   for (const preset of researcherPresets) {
     const { rows } = await pool.query<{ id: number }>(
       `insert into researchers (name, description, keywords, type, config, router) values ($1, $2, $3, $4, $5, $6)
        on conflict (name) do nothing returning id`,
-      [preset.name, preset.description, preset.keywords, preset.type, preset.config, preset.router ? JSON.stringify(preset.router) : null]
+      [preset.name, preset.description, preset.keywords, preset.type, presetConfig(preset, datasetIds), preset.router ? JSON.stringify(preset.router) : null]
     );
     if (rows.length === 0) continue;
     for (const [position, procedureName] of preset.procedures.entries()) {
@@ -86,5 +88,8 @@ export async function ensureDefaults(pool: pg.Pool) {
       [name, engine, mode, prompt, active]
     );
   }
+  // 옛 ds_* 테이블을 「기존 테이블」 데이터셋으로 등록한다(멱등, 테이블은 읽기만). 프리셋보다 먼저: 새 설치의 프리셋이 그 데이터셋을 가리킨다.
+  // 등록이 실패해도 서버는 뜬다(옛 조사원은 테이블을 직접 읽으므로 영향이 없다): 기록만 남긴다.
+  await registerLegacyTables(pool).catch((error: unknown) => console.error(`legacy table registration failed: ${error instanceof Error ? error.message : String(error)}`));
   await ensurePresets(pool);
 }

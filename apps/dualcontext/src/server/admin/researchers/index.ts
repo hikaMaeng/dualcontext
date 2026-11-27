@@ -3,6 +3,7 @@ import type pg from "pg";
 import { z } from "zod";
 import type { Researcher } from "dualcontext_domain/common";
 import { codebaseConfigSchema } from "../../collect/codebase/index.js";
+import { getDataset, withReadiness } from "../../datasets/model/index.js";
 import { crawlerConfigSchema } from "../../collect/crawler/config/index.js";
 import { stageSchema } from "../../routing/config/schema.js";
 import { defaultProcedureProblem } from "./default-procedure/index.js";
@@ -121,23 +122,34 @@ async function save(pool: pg.Pool, id: number | null, data: z.infer<typeof body>
   }
 }
 
+/** 데이터셋 조사원이 없는 데이터셋을 가리키면 오류 문구(저장하지 않는다). 데이터셋 삭제는 참조 중이면 막히므로 저장 뒤에는 끊기지 않는다. */
+async function missingDataset(pool: pg.Pool, data: z.infer<typeof body>): Promise<string | null> {
+  if (data.type !== "pgvector" || !("datasetId" in data.config)) return null;
+  return (await getDataset(pool, data.config.datasetId)) ? null : `dataset ${data.config.datasetId} not found`;
+}
+
 export function researchersRouter(pool: pg.Pool) {
   const router = express.Router();
 
+  // 데이터셋 조사원은 datasetReadiness(ready · building · failed · empty)를 함께 돌려준다.
   router.get("/researchers", async (_request, response) => {
-    response.json(await listResearchers(pool));
+    response.json(await withReadiness(pool, await listResearchers(pool)));
   });
 
   router.post("/researchers", async (request, response) => {
     const parsed = body.safeParse(request.body);
     if (!parsed.success) return void response.status(400).json({ error: parsed.error.message });
-    response.status(201).json(await save(pool, null, parsed.data));
+    const missing = await missingDataset(pool, parsed.data);
+    if (missing) return void response.status(400).json({ error: missing });
+    response.status(201).json((await withReadiness(pool, [await save(pool, null, parsed.data)]))[0]);
   });
 
   router.put("/researchers/:id", async (request, response) => {
     const parsed = body.safeParse(request.body);
     if (!parsed.success) return void response.status(400).json({ error: parsed.error.message });
-    response.json(await save(pool, Number(request.params.id), parsed.data));
+    const missing = await missingDataset(pool, parsed.data);
+    if (missing) return void response.status(400).json({ error: missing });
+    response.json((await withReadiness(pool, [await save(pool, Number(request.params.id), parsed.data)]))[0]);
   });
 
   router.delete("/researchers/:id", async (request, response) => {
