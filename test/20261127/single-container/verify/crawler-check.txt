@@ -1,0 +1,21 @@
+check name=single-container status=ok 
+check name=single-version-pin status=ok 
+check name=image-build status=ok 
+check name=container-healthy status=ok 
+check name=server-user status=ok 
+check name=database-user status=ok 
+check name=crawler-user status=ok 
+check name=crawler-no-db-socket status=ok 
+check name=crawler-no-db-tcp status=ok 
+check name=crawler-no-data-dir status=ok 
+check name=crawler-no-sudo status=ok 
+check name=server-sudo-only-start status=ok 
+check name=korean-search status=ok 
+check name=crawl-contract status=ok detail=title="Example Domain" markdown_chars=901
+check name=crawl-requires-token status=ok detail=http=401
+check name=crawler-blocks-internal-address status=ok detail=refused
+check name=server-survives-crawler-crash status=ok 
+check name=crawler-restarts status=ok detail=pid:210->646
+check name=no-orphan-processes status=ok 
+check name=clean-stop status=ok detail=seconds:17
+crawler-check status=ok violations=0 version=0.9.5 pinned=0.9.5

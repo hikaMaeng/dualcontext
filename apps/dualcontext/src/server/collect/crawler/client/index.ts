@@ -3,10 +3,8 @@ import { botToken } from "../robots/index.js";
 import { guardedGetText } from "../guard/index.js";
 import type { FetchedPage, WalkDeps } from "../walk/index.js";
 
-/** 크롤러 컨테이너(Crawl4AI REST API). compose 서비스 이름 `crawler` 로 프로젝트 네트워크 안에서만 닿는다. */
-const defaultUrl = "http://crawler:11235";
-/** 프로젝트 네트워크 안에서만 쓰는 값이라 비밀이 아니다(docker-compose.yml 의 CRAWL4AI_API_TOKEN 기본값과 같다). Crawl4AI 는 토큰이 있어야 컨테이너 밖 인터페이스에 바인딩한다. */
-const defaultToken = "dualcontext-internal-network-only";
+/** 같은 컨테이너에서 도는 크롤러(Crawl4AI REST API). 컨테이너 loopback 에서만 듣는다. 토큰은 entrypoint 가 시작할 때마다 만들어 `DUALCONTEXT_CRAWLER_TOKEN` 으로 넘긴다(docs/crawler.md). */
+const defaultUrl = "http://127.0.0.1:11235";
 
 export const userAgent = `Mozilla/5.0 (compatible; ${botToken}-crawler/1.0)`;
 
@@ -69,7 +67,7 @@ function sleepAbortable(ms: number, signal?: AbortSignal): Promise<void> {
 /** 실제 네트워크에 붙는 크롤 의존성. robots.txt 는 이 서버가 SSRF 방어 fetch 로 직접 받는다. */
 export function createWalkDeps(env: NodeJS.ProcessEnv = process.env): WalkDeps {
   const base = (env.DUALCONTEXT_CRAWLER_URL || defaultUrl).replace(/\/$/, "");
-  const token = env.DUALCONTEXT_CRAWLER_TOKEN || defaultToken;
+  const token = env.DUALCONTEXT_CRAWLER_TOKEN ?? "";
   return {
     now: () => Date.now(),
     sleep: (ms, signal) => sleepAbortable(ms, signal),

@@ -189,7 +189,7 @@
   "researchers.crawler.perpage.label": "الحد الأقصى للمقاطع المأخوذة من صفحة واحدة",
   "researchers.crawler.include.label": "أنماط المسارات المضمَّنة (regex، واحد في كل سطر)",
   "researchers.crawler.exclude.label": "أنماط المسارات المستبعدة (regex، واحد في كل سطر)",
-  "researchers.crawler.hint.message": "يعرض الموقع المحدد في حاوية زحف مستقلة ويستلمه بصيغة Markdown، ثم يقسمه إلى مقاطع ويحسب تضميناتها، ويعيد المقاطع الأقرب إلى الاستعلام. يلتزم بملف robots.txt ويحجب عناوين الشبكة الداخلية، ويزحف مرة واحدة عند أول استعلام ثم يعيد الزحف في الخلفية عند كل فترة تحديث.",
+  "researchers.crawler.hint.message": "يعرض الموقع المحدد باستخدام الزاحف المدمج (متصفح بلا واجهة) ويستلمه بصيغة Markdown، ثم يقسمه إلى مقاطع ويحسب تضميناتها، ويعيد المقاطع الأقرب إلى الاستعلام. يلتزم بملف robots.txt ويحجب عناوين الشبكة الداخلية، ويزحف مرة واحدة عند أول استعلام ثم يعيد الزحف في الخلفية عند كل فترة تحديث.",
   "researchers.crawler.status.label": "ذاكرة الزحف المؤقتة",
   "researchers.crawler.state.idle.status": "لم يتم الزحف بعد",
   "researchers.crawler.state.running.status": "جارٍ الزحف",

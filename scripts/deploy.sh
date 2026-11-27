@@ -399,7 +399,9 @@ if [[ ${#services_to_refresh[@]} -gt 0 ]]; then
     docker compose build "$service"
   done
 
-  docker compose up -d --no-deps --force-recreate "${services_to_refresh[@]}"
+  # --remove-orphans: a service dropped from the compose file (a merged or
+  # renamed container) must not keep running under this project.
+  docker compose up -d --no-deps --force-recreate --remove-orphans "${services_to_refresh[@]}"
   mkdir -p .docker
   for service in "${services_to_refresh[@]}"; do
     service_fingerprint "$service" > ".docker/deploy-$service.sha256"
@@ -413,6 +415,20 @@ compose_elapsed_ms="$(elapsed_ms "$compose_started_ms")"
 echo "deploy-phase phase=compose status=$compose_status elapsed_ms=$compose_elapsed_ms refresh_count=${#services_to_refresh[@]}"
 
 # ----------------------------------------------------------------- verify ----
+
+# The image's HEALTHCHECK covers more than the published HTTP path (every
+# process the container runs). Prints the final state; "none" without a check.
+wait_container_health() {
+  local container state attempt
+  container="$(docker compose ps -q "$1" 2>/dev/null | head -n 1)"
+  [[ -z "$container" ]] && { echo "missing"; return; }
+  for attempt in {1..120}; do
+    state="$(docker inspect "$container" --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' 2>/dev/null || echo unknown)"
+    [[ "$state" == "healthy" || "$state" == "none" ]] && break
+    sleep 1
+  done
+  echo "$state"
+}
 
 # Judge health by the HTTP status, not by whether a body came back. A healthy
 # endpoint is allowed to answer 204, or 200 with nothing in it; treating an
@@ -536,6 +552,10 @@ for service in "${services[@]}"; do
       fi
     done
   fi
+
+  container_health="$(wait_container_health "$service")"
+  health_report+=" container=$container_health"
+  [[ "$container_health" == "healthy" || "$container_health" == "none" ]] || verify_status="failed"
 
   echo "deploy-summary service=$service refresh=$refresh_status port=${port_target:-none} port_reason=$port_reason$health_report"
   deploy_report_lines+=("service=$service refresh=$refresh_status port=${port_target:-none} port_reason=$port_reason$health_report")

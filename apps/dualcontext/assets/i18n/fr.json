@@ -189,7 +189,7 @@
   "researchers.crawler.perpage.label": "Nombre maximal de fragments pris sur une page",
   "researchers.crawler.include.label": "Motifs de chemin à inclure (regex, un par ligne)",
   "researchers.crawler.exclude.label": "Motifs de chemin à exclure (regex, un par ligne)",
-  "researchers.crawler.hint.message": "Rend le site indiqué dans un conteneur d'exploration séparé, le reçoit en markdown, le découpe en fragments et les vectorise, puis renvoie les fragments les plus proches de la requête. Il respecte robots.txt, bloque les adresses du réseau interne, explore une fois à la première requête puis réexplore en arrière-plan à chaque intervalle d'actualisation.",
+  "researchers.crawler.hint.message": "Rend le site indiqué avec l'explorateur intégré (navigateur sans interface), le reçoit en markdown, le découpe en fragments et les vectorise, puis renvoie les fragments les plus proches de la requête. Il respecte robots.txt, bloque les adresses du réseau interne, explore une fois à la première requête puis réexplore en arrière-plan à chaque intervalle d'actualisation.",
   "researchers.crawler.status.label": "Cache d'exploration",
   "researchers.crawler.state.idle.status": "Pas encore exploré",
   "researchers.crawler.state.running.status": "Exploration en cours",

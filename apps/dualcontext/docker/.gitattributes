@@ -1,0 +1,3 @@
+# Files executed or parsed inside the Linux image must never get CRLF.
+*.sh text eol=lf
+crawler/sudoers text eol=lf

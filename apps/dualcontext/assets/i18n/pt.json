@@ -189,7 +189,7 @@
   "researchers.crawler.perpage.label": "Máximo de fragmentos tirados de uma página",
   "researchers.crawler.include.label": "Padrões de caminho a incluir (regex, um por linha)",
   "researchers.crawler.exclude.label": "Padrões de caminho a excluir (regex, um por linha)",
-  "researchers.crawler.hint.message": "Renderiza o site indicado em um contêiner de rastreamento separado, recebe-o como markdown, divide-o em fragmentos e gera seus embeddings, e devolve os fragmentos mais próximos da consulta. Respeita o robots.txt, bloqueia endereços da rede interna, rastreia uma vez na primeira consulta e volta a rastrear em segundo plano a cada intervalo de atualização.",
+  "researchers.crawler.hint.message": "Renderiza o site indicado no rastreador integrado (navegador headless), recebe-o como markdown, divide-o em fragmentos e gera seus embeddings, e devolve os fragmentos mais próximos da consulta. Respeita o robots.txt, bloqueia endereços da rede interna, rastreia uma vez na primeira consulta e volta a rastrear em segundo plano a cada intervalo de atualização.",
   "researchers.crawler.status.label": "Cache do rastreamento",
   "researchers.crawler.state.idle.status": "Ainda não rastreado",
   "researchers.crawler.state.running.status": "Rastreando",

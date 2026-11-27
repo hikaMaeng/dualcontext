@@ -1,0 +1,4 @@
+# The only privilege in this image: `postgres` may start the crawler as the
+# lower-trust `appuser`. Nothing else, and not the reverse direction.
+Defaults!/opt/dualcontext/crawler/start.sh env_keep += "CRAWL4AI_*"
+postgres ALL=(appuser) NOPASSWD: /opt/dualcontext/crawler/start.sh

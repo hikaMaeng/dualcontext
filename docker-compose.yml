@@ -1,5 +1,7 @@
 name: dualcontext
 
+# One service, one container: PostgreSQL, the server, and the crawler
+# (apps/dualcontext/docker). Do not add a second container for the crawler.
 services:
   dualcontext:
     build:
@@ -16,6 +18,13 @@ services:
       # carries its own defaults, so a missing file is not fatal.
       - path: apps/dualcontext/docker/.env
         required: false
+    # The embedded crawler's Chromium needs more shared memory than Docker's 64 MB
+    # default. The memory limit bounds a runaway browser; the crawler processes
+    # are marked to be OOM-killed before the database.
+    shm_size: "1gb"
+    mem_limit: ${DUALCONTEXT_MEM_LIMIT:-4g}
+    # Time for PostgreSQL's fast shutdown while the browser is also stopping.
+    stop_grace_period: 30s
     ports:
       # Loopback only: the admin site has no authentication yet.
       - "127.0.0.1:${DUALCONTEXT_HOST_PORT:-18081}:18081"
@@ -25,8 +34,8 @@ services:
       - "host.docker.internal:host-gateway"
     volumes:
       # The only volume. Each persisted concern is a subfolder of it
-      # (pgdata/ today); do not add a second volume. The target is the path the
-      # base image declares as VOLUME, so no anonymous volume is created.
+      # (pgdata/ today); do not add a second volume. The path is
+      # kept from the PostgreSQL image, so existing volumes keep working.
       - dualcontext_data:/var/lib/postgresql/data
       # Read-only view of host source trees for "codebase" researchers with a directory source
       # (path "workspace/<project>"). A bind mount, not a volume: nothing is written to it. Set
@@ -37,30 +46,6 @@ services:
         read_only: true
         bind:
           create_host_path: true
-    networks:
-      - dualcontext_internal
-
-  # Headless-browser crawler for the "crawler" researcher type. Stateless: no volume (the crawl
-  # cache lives in dualcontext's database). Reached by dualcontext as http://crawler:11235 on the
-  # project network; it publishes no host port.
-  crawler:
-    build:
-      context: .
-      dockerfile: apps/crawler/docker/Dockerfile
-    image: dualcontext-root-crawler:latest
-    container_name: crawler
-    init: true
-    restart: unless-stopped
-    env_file:
-      - path: apps/crawler/docker/.env
-        required: false
-    # No host port: only dualcontext reaches it, over the project network. deploy verifies
-    # health from inside the container, using the port declared here.
-    expose:
-      - "11235"
-    # Chromium needs more shared memory than Docker's 64 MB default.
-    shm_size: "1gb"
-    mem_limit: 3g
     networks:
       - dualcontext_internal
 
