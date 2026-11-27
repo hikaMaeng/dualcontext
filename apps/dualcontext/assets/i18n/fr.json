@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "Choisir des fichiers à téléverser",
   "datasets.upload.files.label": "Fichiers téléversés",
   "datasets.upload.empty.message": "Aucun fichier téléversé.",
-  "datasets.upload.remove.button": "Retirer",
   "datasets.upload.uploading.status": "Téléversement",
   "datasets.upload.done.status": "Téléversé",
   "datasets.upload.failed.alert": "Échec du téléversement",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "Utilisation du modèle",
   "researchers.routing.improve.queuefull.alert": "La file des contrôles est pleine : la remesure LLM n'a pas démarré. Réessayez plus tard.",
   "researchers.routing.live.usage.label": "Utilisation du modèle",
-  "datasets.errors.source.too_many_uploads.alert": "Trop de téléversements sont en cours en même temps. Attendez que certains se terminent, puis réessayez."
+  "datasets.errors.source.too_many_uploads.alert": "Trop de téléversements sont en cours en même temps. Attendez que certains se terminent, puis réessayez.",
+  "datasets.upload.delete.button": "Supprimer",
+  "datasets.upload.kept.status": "Un jeu de données enregistré utilise ce fichier : il a seulement été retiré de la liste et reste sur le serveur.",
+  "datasets.upload.delete_failed.alert": "Impossible de supprimer le fichier.",
+  "researchers.routing.queries.new_text.label": "Nouvelle requête"
 }

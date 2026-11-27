@@ -106,6 +106,17 @@ export function vectorsCompatible(previous: DatasetBuildSnapshot, next: DatasetB
   return JSON.stringify(previous.chunking) === JSON.stringify(next.chunking) && embeddingKey(previous.embedding) === embeddingKey(next.embedding) && previous.tokenizer === next.tokenizer;
 }
 
+/** 진행 단계 순서. 읽기 · 청킹 · 임베딩은 배치 단위로 함께 흐르므로 상태는 지금까지 도달한 가장 늦은 단계를 보인다. */
+const progressOrder: readonly DatasetBuildStatus[] = ["queued", "fetching", "parsing", "chunking", "embedding", "indexing"];
+
+/** 두 진행 상태 중 늦은 쪽(진행 표시가 뒤로 가지 않게). 진행 단계가 아닌 상태는 그대로 둔다. */
+export function laterStatus(current: DatasetBuildStatus, next: DatasetBuildStatus): DatasetBuildStatus {
+  const a = progressOrder.indexOf(current);
+  const b = progressOrder.indexOf(next);
+  if (a < 0) return current;
+  return b > a ? next : current;
+}
+
 /** 임베딩 설정 검사(HNSW 2,000 차원 한도). 차원을 아직 모르면 MRL 값만 본다. */
 export function embeddingProblem(embedding: Pick<DatasetEmbedding, "dimensions" | "mrlDimensions">): string | null {
   const { dimensions, mrlDimensions } = embedding;
@@ -230,9 +241,9 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     const cursor: Cursor = row.cursor ?? { resync: true };
     // 남은 디스크가 예비분보다 적으면 시작하지 않는다(적재 중 데이터베이스가 멈추지 않게).
     await ensureFreeSpace(ctx.dataDir, 0);
-    // revision 은 처음 실행 때 고정한다(재개는 같은 데이터를 읽는다).
+    // revision 은 처음 실행 때 고정한다(재개는 같은 데이터를 읽는다). 폴더 탐색은 여기서 한 번뿐: 예상 수 · 문서 읽기 · 재개는 revision 의 목록을 쓴다.
     const revision = row.revision ?? (await ports.resolveRevision(ctx, source, signal, snapshot.limits));
-    const expected = row.expected_documents ?? (await ports.countDocuments(ctx, source, signal, snapshot.limits).catch(() => null));
+    const expected = row.expected_documents ?? (await ports.countDocuments(ctx, source, signal, snapshot.limits, revision).catch(() => null));
     await pool.query("update dataset_builds set revision = $2, expected_documents = $3 where id = $1", [row.id, JSON.stringify(revision), expected]);
     throwIfAborted(signal);
 
@@ -265,14 +276,18 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     }
     const table = buildTableName(row.dataset_id, row.id);
     await createBuildTable(pool, table, dimensions, mrl);
-    await pool.query("update dataset_builds set snapshot = $2, table_name = $3, cursor = $4, status = 'parsing' where id = $1", [row.id, JSON.stringify(snapshot), table, JSON.stringify(cursor)]);
+    // 상태는 뒤로 가지 않는다(재개 때 embedding → parsing 으로 내려가 진행 표시가 줄지 않게): 지금보다 앞 단계일 때만 parsing 으로 올린다.
+    await pool.query(
+      `update dataset_builds set snapshot = $2, table_name = $3, cursor = $4, status = case when status in ('queued', 'fetching') then 'parsing' else status end where id = $1`,
+      [row.id, JSON.stringify(snapshot), table, JSON.stringify(cursor)]
+    );
 
     const model = await datasetModel(ctx.model.forRun({ runKey: `dataset-build-${row.id}`, signal }), embedding, { background: true });
     let chunksMade = row.chunks_made;
     let skipped = 0;
-    let status: DatasetBuildStatus = "parsing";
+    let status: DatasetBuildStatus = laterStatus(row.status, "parsing");
     const advance = async (next: DatasetBuildStatus) => {
-      if (status === next) return;
+      if (laterStatus(status, next) === status) return;
       status = next;
       await setStatus(row.id, next);
     };

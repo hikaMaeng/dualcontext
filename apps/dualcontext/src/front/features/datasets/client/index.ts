@@ -69,11 +69,18 @@ export const datasetsApi = {
   folders: (path: string) => call<DatasetFolderListing>(`/dataset-folders?${query({ path })}`),
   /** 파일 하나를 원시 본문으로 올린다. uploadId 가 있으면 같은 업로드에 더한다. */
   upload: (file: Blob, name: string, uploadId?: string) => call<DatasetUploadResponse>(`/dataset-uploads?${query({ name, uploadId })}`, { method: "PUT", raw: file }),
+  /** 업로드의 파일 하나를 서버에서 지운다(마지막 파일이면 업로드도). 데이터셋이 그 업로드를 가리키면 409 upload-in-use. */
+  deleteUploadFile: (uploadId: string, name: string) => call<void>(`/dataset-uploads/${encodeURIComponent(uploadId)}/files/${encodeURIComponent(name)}`, { method: "DELETE" }),
   hfSearch: (q: string, signal?: AbortSignal) => call<HfSearchResponse>(`/hf/search?${query({ q, limit: 20 })}`, { signal }),
   /** revision 을 주면 그 commit 기준의 분할(데이터셋에 고정한 revision). */
   hfSplits: (dataset: string, revision?: string) => call<HfSplitsResponse>(`/hf/splits?${query({ dataset, revision })}`),
   embeddingModels: () => call<{ models: string[] }>("/ai-server/models?kind=embedding")
 };
+
+/** 업로드 지우기의 409 upload-in-use(저장된 데이터셋이 그 업로드를 가리킨다)인가. */
+export function isUploadInUse(error: unknown): boolean {
+  return error instanceof ApiFailure && error.status === 409 && (error.body as { code?: unknown } | null)?.code === "upload-in-use";
+}
 
 /** 409 응답의 usedBy(참조 중인 조사원). 다른 실패면 null. */
 export function usedByOf(error: unknown): { id: number; name: string }[] | null {

@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "选择要上传的文件",
   "datasets.upload.files.label": "已上传文件",
   "datasets.upload.empty.message": "尚未上传文件。",
-  "datasets.upload.remove.button": "移除",
   "datasets.upload.uploading.status": "上传中",
   "datasets.upload.done.status": "已上传",
   "datasets.upload.failed.alert": "上传失败",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "模型用量",
   "researchers.routing.improve.queuefull.alert": "检查队列已满，未能开始 LLM 重新测量。请稍后重试。",
   "researchers.routing.live.usage.label": "模型用量",
-  "datasets.errors.source.too_many_uploads.alert": "同时进行的上传过多。请等部分上传完成后再试。"
+  "datasets.errors.source.too_many_uploads.alert": "同时进行的上传过多。请等部分上传完成后再试。",
+  "datasets.upload.delete.button": "删除",
+  "datasets.upload.kept.status": "已保存的数据集正在使用此文件，因此只从列表中移除，服务器上的文件保留。",
+  "datasets.upload.delete_failed.alert": "无法删除文件。",
+  "researchers.routing.queries.new_text.label": "新查询"
 }

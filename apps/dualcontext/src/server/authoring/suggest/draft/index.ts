@@ -5,6 +5,7 @@ import type { Deps } from "../../../augment/index.js";
 import type { DatasetContext } from "../../../datasets/types.js";
 import { readRouting, type Routing } from "../../../routing/groups/index.js";
 import { withUsage } from "../../../tokens/scope/index.js";
+import { askModel } from "../../quote/index.js";
 import { routableResearchers } from "../../draft/index.js";
 import { listFindings } from "../../findings/index.js";
 import { compareNeighbors, defaultSampleSize, profileDraft, type NeighborPorts, type ProfilePorts } from "../../profile/index.js";
@@ -48,6 +49,6 @@ export async function suggestDrafts(deps: Deps, datasets: DatasetContext, draft:
     (ports.findings ?? ((target, routerId) => openFindings(deps, target, routerId)))(draft, router?.id ?? null)
   ]);
   const { prompt, table, scoped } = draftPrompt({ draft, profile, router: router ? { name: router.name, stage: router.stage } : null, neighbors, findings: findings.slice(0, maxFindings) });
-  const answer = await withUsage({ stage: "authoring", researcher: draft.name }, () => deps.model.chat(prompt));
-  return parseDrafts(answer, table, profile.samples.length > 0, scoped);
+  const chat = (text: string) => withUsage({ stage: "authoring", researcher: draft.name }, () => deps.model.chat(text));
+  return askModel("suggest", "drafts", chat, prompt, (answer) => parseDrafts(answer, table, profile.samples.length > 0, scoped));
 }

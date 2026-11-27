@@ -1,5 +1,6 @@
 // 업로드 출처(담당 C): 볼륨 `datasets/uploads/<uploadId>/` 에 스트리밍 저장. 파일 이름은 정리해서 쓴다(경로 이탈 · 숨김 · 예약 이름 차단).
-// 상태: 디스크의 파일만(테이블 없음). 키 = uploadId(서버가 만든 무작위 id), 수명 = 데이터셋이 참조하는 동안. 참조 없는 업로드는 24시간 뒤 이 모듈이 지운다.
+// 상태: 디스크의 파일만(테이블 없음). 키 = uploadId(서버가 만든 무작위 id), 수명 = 데이터셋이 참조하는 동안. 참조 없는 업로드는 화면의 지우기 · 데이터셋 삭제(remove.ts)가
+// 바로 지우고, 남은 것은 24시간 뒤 이 모듈의 청소가 지운다.
 // 저장은 같은 폴더의 임시 파일(`.<무작위>.part`)에 쓰고 끝나면 이름을 바꾼다: 중간에 끊긴 업로드가 파일 목록에 섞이지 않는다.
 import { createHash, randomBytes } from "node:crypto";
 import { createWriteStream } from "node:fs";
@@ -27,7 +28,8 @@ export function uploadsRoot(dataDir: string): string {
   return path.join(dataDir, "datasets", "uploads");
 }
 
-function uploadDir(ctx: DatasetContext, uploadId: string): string {
+/** 업로드 폴더 절대 경로. uploadId 형식이 아니면 400 invalid-upload(경로 이탈 차단). */
+export function uploadDir(ctx: DatasetContext, uploadId: string): string {
   if (!uploadIdPattern.test(uploadId)) throw new SourceError("invalid-upload", 400, "uploadId must be 32 lowercase hex characters");
   return path.join(uploadsRoot(ctx.dataDir), uploadId);
 }

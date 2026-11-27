@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "اختر ملفات للرفع",
   "datasets.upload.files.label": "الملفات المرفوعة",
   "datasets.upload.empty.message": "لم تُرفع ملفات بعد.",
-  "datasets.upload.remove.button": "إزالة",
   "datasets.upload.uploading.status": "جارٍ الرفع",
   "datasets.upload.done.status": "تم الرفع",
   "datasets.upload.failed.alert": "فشل الرفع",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "استخدام النموذج",
   "researchers.routing.improve.queuefull.alert": "طابور الفحوص ممتلئ فلم تبدأ إعادة القياس بـLLM. حاول لاحقًا.",
   "researchers.routing.live.usage.label": "استخدام النموذج",
-  "datasets.errors.source.too_many_uploads.alert": "تجري عمليات رفع كثيرة في الوقت نفسه. انتظر حتى ينتهي بعضها ثم أعد المحاولة."
+  "datasets.errors.source.too_many_uploads.alert": "تجري عمليات رفع كثيرة في الوقت نفسه. انتظر حتى ينتهي بعضها ثم أعد المحاولة.",
+  "datasets.upload.delete.button": "حذف",
+  "datasets.upload.kept.status": "يستخدم مجموعة بيانات محفوظة هذا الملف، لذا أُزيل من القائمة فقط وبقي على الخادم.",
+  "datasets.upload.delete_failed.alert": "تعذّر حذف الملف.",
+  "researchers.routing.queries.new_text.label": "استعلام جديد"
 }

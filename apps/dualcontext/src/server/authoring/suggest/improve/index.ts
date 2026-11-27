@@ -3,6 +3,7 @@
 import type { DataProfile, ImprovementSuggestion, ResearcherDraft } from "dualcontext_domain/common";
 import type { Deps } from "../../../augment/index.js";
 import { withUsage } from "../../../tokens/scope/index.js";
+import { askModel } from "../../quote/index.js";
 import type { CheckRunner } from "../../check/index.js";
 import { diagnoseTune } from "./diagnose.js";
 import { improvementNotes } from "./notes.js";
@@ -21,8 +22,8 @@ export async function suggestImprovements(deps: Deps, checks: CheckRunner, check
   const improvements: ImprovementSuggestion[] = [];
   if (diagnosed.some((entry) => askedDiagnoses.includes(entry.diagnosis))) {
     const { prompt, table, diagnoses } = improvePrompt(checkId, draft, diagnosed, profile);
-    const answer = await withUsage({ stage: "authoring", researcher: draft.name }, () => deps.model.chat(prompt));
-    improvements.push(...parseImprove(answer, table, diagnoses, diagnosed, improvementNotes));
+    const chat = (text: string) => withUsage({ stage: "authoring", researcher: draft.name }, () => deps.model.chat(text));
+    improvements.push(...(await askModel("improve", "improvements", chat, prompt, (answer) => parseImprove(answer, table, diagnoses, diagnosed, improvementNotes))));
   }
   const noMaterial = diagnosed.filter((entry) => entry.diagnosis === "no-material");
   if (noMaterial.length > 0) {

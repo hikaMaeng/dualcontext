@@ -228,9 +228,9 @@ try {
     await card.scrollIntoViewIfNeeded();
     const queries = card.getByRole("region", { name: "점검 질의" });
     const add = async (text, expect) => {
-      // 목록 항목 입력란도 이름이 「질의」라 새 질의 입력은 test id 로 고른다.
-      await queries.getByTestId("routing-query-new-text").fill(text);
-      await queries.getByTestId("routing-query-new-expect").selectOption({ label: expect });
+      // 새 질의 입력은 「새 질의」 · 「기대」, 목록 항목은 「질의 n」 · 「기대 n」이라 이름이 겹치지 않는다(관찰 5 수정 뒤).
+      await queries.getByLabel("새 질의", { exact: true }).fill(text);
+      await queries.getByLabel("기대", { exact: true }).selectOption({ label: expect });
       const posted = page.waitForResponse((r) => r.url().endsWith("/routing-queries") && r.request().method() === "POST", { timeout: 15_000 }).catch(() => null);
       await queries.getByRole("button", { name: "질의 추가" }).click();
       const response = await posted;

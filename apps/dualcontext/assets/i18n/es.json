@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "Elegir archivos para subir",
   "datasets.upload.files.label": "Archivos subidos",
   "datasets.upload.empty.message": "Aún no hay archivos subidos.",
-  "datasets.upload.remove.button": "Quitar",
   "datasets.upload.uploading.status": "Subiendo",
   "datasets.upload.done.status": "Subido",
   "datasets.upload.failed.alert": "Error al subir",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "Uso del modelo",
   "researchers.routing.improve.queuefull.alert": "La cola de comprobaciones está llena y no se inició la nueva medición con LLM. Inténtalo más tarde.",
   "researchers.routing.live.usage.label": "Uso del modelo",
-  "datasets.errors.source.too_many_uploads.alert": "Hay demasiadas cargas en curso al mismo tiempo. Espera a que terminen algunas y vuelve a intentarlo."
+  "datasets.errors.source.too_many_uploads.alert": "Hay demasiadas cargas en curso al mismo tiempo. Espera a que terminen algunas y vuelve a intentarlo.",
+  "datasets.upload.delete.button": "Eliminar",
+  "datasets.upload.kept.status": "Un conjunto de datos guardado usa este archivo: se quitó solo de la lista y se conserva en el servidor.",
+  "datasets.upload.delete_failed.alert": "No se pudo eliminar el archivo.",
+  "researchers.routing.queries.new_text.label": "Nueva consulta"
 }

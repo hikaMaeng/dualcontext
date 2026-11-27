@@ -41,3 +41,16 @@ export class UploadsBusy extends Error {
     this.name = "UploadsBusy";
   }
 }
+
+/**
+ * 데이터셋이 가리키는 업로드를 지우려 함(upload/remove.ts): 409 `upload-in-use` + 참조하는 데이터셋. 지우기 경로에서만 나고 빌드 오류 코드가 아니므로
+ * UploadsBusy 처럼 SourceErrorCode 밖에 둔다. 화면은 이 응답이면 서버 파일을 남기고 목록에서만 뺀다.
+ */
+export class UploadInUse extends Error {
+  readonly status = 409;
+  readonly code = "upload-in-use";
+  constructor(readonly usedBy: { id: number; name: string }[]) {
+    super(`upload is used by datasets: ${usedBy.map((dataset) => dataset.name).join(", ")}`);
+    this.name = "UploadInUse";
+  }
+}

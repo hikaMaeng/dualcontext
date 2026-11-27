@@ -2,11 +2,12 @@
 import { HfError, httpStatusOf } from "../../huggingface/index.js";
 import type express from "express";
 import { isAbort } from "../../collect/abort/index.js";
-import { SourceError, UploadsBusy } from "../../datasets/sources/errors/index.js";
+import { SourceError, UploadInUse, UploadsBusy } from "../../datasets/sources/errors/index.js";
 
 export function sendSourceError(response: express.Response, error: unknown): void {
   if (response.headersSent || response.destroyed) return;
   if (error instanceof HfError) return void response.status(httpStatusOf(error.code)).json({ error: error.code, message: error.message });
+  if (error instanceof UploadInUse) return void response.status(error.status).json({ error: error.message, code: error.code, usedBy: error.usedBy });
   if (error instanceof SourceError || error instanceof UploadsBusy) return void response.status(error.status).json({ error: error.message, code: error.code });
   if (isAbort(error)) return void response.status(499).end();
   response.status(500).json({ error: error instanceof Error ? error.message : String(error) });

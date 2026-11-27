@@ -72,7 +72,7 @@
 - 카드 1 우상단 분절 탭이 출처를 바꾼다. 탭마다 입력을 따로 들고 있어 탭을 오가도 지워지지 않는다. HF 는 왼쪽 검색 드롭다운(combobox, `owner/name` 직접 입력 + Enter) · 오른쪽 접근/라이선스/변환본 정보 · 아래 하위 집합 · 분할 · 행 상한 · 「고급」(revision 고정). 업로드는 왼쪽 파일 목록 · 오른쪽 점선 끌어놓기 영역과 지원 형식.
 - 미리보기는 출처 · 매핑 · 청킹 · 접두 문구가 바뀌면 0.5초 뒤 한 번 요청하고, 표 형태면 매핑이 빈 경우에만 자동 추정을 받는다.
 - 임베딩 모델을 바꾸면 측정한 차원 · MRL 을 비워 다시 재게 한다. 기존 테이블은 차원을 DB 값으로 고정하고 측정은 모델 확인용이다(다르면 경고).
-- 진행 중 빌드는 1.5초마다 다시 읽고, 끝나면 데이터셋을 다시 읽어 준비 상태를 바꾼다. 진행률은 단계 구간(받기 0~5% · 파싱/청킹 5~40% 읽은 문서/예상 · 임베딩 40~95% 저장한 벡터/만든 청크 · 색인 95%)이며 비율을 모르면 값 없는 막대다.
+- 진행 중 빌드는 1.5초마다 다시 읽고, 끝나면 데이터셋을 다시 읽어 준비 상태를 바꾼다. 진행률은 단계 구간(받기 0~5% · 파싱/청킹 5~40% 읽은 문서/예상 · 임베딩 40~95% · 색인 95%)이며 비율을 모르면 값 없는 막대다. 임베딩은 읽기 · 청킹과 배치 단위로 함께 흐르므로 예상 문서 수를 알면 읽은 문서/예상을 5~95% 에 얹되 40% 아래로 내리지 않고, 모르면 저장한 벡터/만든 청크다.
 - 「다시 만들기」는 `{ resync: false }`(전체 다시 임베딩), 「다시 동기화」(폴더 · HF)는 `{ resync: true }`(내용 해시가 같은 청크 벡터 복사). 빌드 실패는 `errorCode` 를 문구로, `error` 는 운영자용 원문으로 작게 보인다. 카드 5 아래 빌드 이력(최근 10개).
 - HF 분할 목록은 고정 revision 을 따른다(`GET /hf/splits?revision=`): main 과 다르면 datasets-server 대신 그 commit 의 파일로 분할을 정한다(변환본 commit 이면 parquet=true).
 - 데이터셋 조사원이 ready 가 아니면 조사원 목록 행과 폼 머리에 준비 상태 배지를 붙인다.
@@ -84,7 +84,7 @@
 | --- | --- | --- |
 | 업로드 | 파일 끌어놓기(여러 개) | 볼륨 `datasets/uploads/<id>/` 에 스트리밍 저장. 파일 이름은 정리해서 쓴다 |
 | Hugging Face | 검색 또는 `owner/name` → 하위 집합 → 분할 → 행 상한 | 미리보기는 datasets-server, 전체 적재는 Parquet 변환본 내려받기. 변환본이 없으면 저장소의 원본 파일. revision sha 고정 |
-| 폴더 | 볼륨 안 경로(`workspace/<project>/docs`) + 포함 · 제외 glob | 읽기 전용 bind mount 재사용. 심볼릭 링크는 실제 경로를 다시 검사. 숨김 경로(점으로 시작)는 목록 · 탐색 · 미리보기에서 기본 제외, 포함 glob 이 점 조각을 적을 때(`.github/**`)만 넣는다 |
+| 폴더 | 볼륨 안 경로(`workspace/<project>/docs`) + 포함 · 제외 glob | 읽기 전용 bind mount 재사용. 심볼릭 링크는 실제 경로를 다시 검사. 숨김 경로(점으로 시작)는 목록 · 탐색 · 미리보기에서 기본 제외, 포함 glob 이 점 조각을 적을 때(`.github/**`)만 넣는다. 9p bind 에서 느리지 않게 항목마다 `stat` 하지 않고(링크 · 일치 파일만), 미리보기는 표본이 차면 멈추고, 빌드는 한 번만 탐색한다(revision 목록 재사용) |
 | 기존 테이블 | 고정 컬럼 형태의 테이블을 목록에서 선택 | 차원은 DB 에서 읽고 **모델만 사용자가 선언** |
 
 형식: 1차 CSV · JSONL · JSON · MD · TXT, 2차 PARQUET, 3차 PDF · DOCX(글 추출 품질을 따로 검증).
@@ -126,7 +126,7 @@
 
 ## 적재 작업
 
-상태: `queued → fetching → parsing → chunking → embedding → indexing → ready` / `failed` / `cancelled`.
+상태: `queued → fetching → parsing → chunking → embedding → indexing → ready` / `failed` / `cancelled`. 진행 상태는 뒤로 가지 않는다(지금까지 도달한 가장 늦은 단계, `build#laterStatus`): 재시작 뒤 이어 가도 embedding 이 parsing 으로 내려가지 않고, 같은 실행 안에서도 embedding 뒤에 chunking 으로 돌아가지 않는다.
 
 - 상태 · 개수 · 오류를 DB 에 남긴다. 개수는 `읽은 문서` · `만든 청크` · `저장한 벡터` 를 따로 센다.
 - 동시 빌드 1개, 나머지는 대기. 임베딩은 `model.background()` 로 보내 실행 질의가 먼저 처리되게 한다.
@@ -155,6 +155,7 @@
 | `GET/PUT /settings/huggingface`, `POST …/verify` | 토큰 |
 | `GET /hf/search`, `GET /hf/splits`, `GET /hf/preview` | 데이터셋 탐색 |
 | `PUT /dataset-uploads` | 원시 본문 스트리밍 업로드 |
+| `DELETE /dataset-uploads/:id`, `DELETE /dataset-uploads/:id/files/:name` | 업로드 지우기(데이터셋이 참조하면 409). 데이터셋 삭제도 참조 없는 업로드를 지운다 |
 | `GET /dataset-folders` | 볼륨 폴더 탐색 |
 | `POST /datasets/preview` | 파싱 · 매핑 · 청킹 표본 |
 | `GET/POST/PUT/DELETE /datasets` | 데이터셋 |

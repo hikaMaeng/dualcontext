@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useId, useState, type KeyboardEvent } from "react";
 import type { RoutingExpectation, RoutingQueryPurpose } from "dualcontext_domain/common";
 import { Button } from "../../../../components/ui/button";
 import { Input, Select } from "../../../../components/ui/input";
@@ -25,6 +25,9 @@ export function QueriesSection({ store, t }: { store: RoutingStore; t: Texts }) 
   const [expect, setExpect] = useState<RoutingExpectation>("select");
   const [purpose, setPurpose] = useState<RoutingQueryPurpose>("tune");
   const counts = countQueries(state.items);
+  // 새 질의 입력의 접근 이름: label 이 입력을 감싸지 않고 htmlFor 로 잇는다(선택지 글자가 이름에 섞이지 않게).
+  // 목록 항목 입력은 「질의 n」 · 「기대 n」 · 「목적 n」이라 이 이름(「새 질의」 · 「기대」 · 「목적」)과 겹치지 않는다.
+  const formId = useId();
 
   const add = () => {
     if (text.trim() === "") return;
@@ -49,22 +52,22 @@ export function QueriesSection({ store, t }: { store: RoutingStore; t: Texts }) 
       <StatusLine status={state.status} testId="routing-queries" t={t} />
       {state.writeFailed && <p role="alert" data-testid="routing-queries-write-failed" className="text-sm text-danger">{t[RSC.RESEARCHERS_ROUTING_QUERIES_WRITE_FAILED_ALERT]}</p>}
       <div className="flex flex-wrap items-end gap-2">
-        <label className="grid min-w-64 flex-1 gap-1 text-sm text-muted">
-          {t[RSC.RESEARCHERS_ROUTING_QUERIES_TEXT_LABEL]}
-          <Input data-testid="routing-query-new-text" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} />
-        </label>
-        <label className="grid gap-1 text-sm text-muted">
-          {t[CARD.RESEARCHERS_ROUTING_EXPECT_LABEL]}
-          <Select data-testid="routing-query-new-expect" className="w-auto" value={expect} onChange={(e) => setExpect(e.target.value as RoutingExpectation)}>
+        <div className="grid min-w-64 flex-1 gap-1 text-sm text-muted">
+          <label htmlFor={`${formId}-text`}>{t[RSC.RESEARCHERS_ROUTING_QUERIES_NEW_TEXT_LABEL]}</label>
+          <Input id={`${formId}-text`} data-testid="routing-query-new-text" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} />
+        </div>
+        <div className="grid gap-1 text-sm text-muted">
+          <label htmlFor={`${formId}-expect`}>{t[CARD.RESEARCHERS_ROUTING_EXPECT_LABEL]}</label>
+          <Select id={`${formId}-expect`} data-testid="routing-query-new-expect" className="w-auto" value={expect} onChange={(e) => setExpect(e.target.value as RoutingExpectation)}>
             {(["select", "avoid"] as const).map((value) => <option key={value} value={value}>{t[expectText[value]]}</option>)}
           </Select>
-        </label>
-        <label className="grid gap-1 text-sm text-muted">
-          {t[CARD.RESEARCHERS_ROUTING_PURPOSE_LABEL]}
-          <Select data-testid="routing-query-new-purpose" className="w-auto" value={purpose} onChange={(e) => setPurpose(e.target.value as RoutingQueryPurpose)}>
+        </div>
+        <div className="grid gap-1 text-sm text-muted">
+          <label htmlFor={`${formId}-purpose`}>{t[CARD.RESEARCHERS_ROUTING_PURPOSE_LABEL]}</label>
+          <Select id={`${formId}-purpose`} data-testid="routing-query-new-purpose" className="w-auto" value={purpose} onChange={(e) => setPurpose(e.target.value as RoutingQueryPurpose)}>
             {(["tune", "verify"] as const).map((value) => <option key={value} value={value}>{t[purposeText[value]]}</option>)}
           </Select>
-        </label>
+        </div>
         <Button type="button" size="sm" data-testid="routing-query-add" disabled={text.trim() === ""} onClick={add}>{t[RSC.RESEARCHERS_ROUTING_QUERIES_ADD_BUTTON]}</Button>
       </div>
       {state.items.length === 0 && state.status !== "running" ? (

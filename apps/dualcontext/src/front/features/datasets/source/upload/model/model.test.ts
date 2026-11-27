@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { acceptedExtensions, formatBytes, formatOfName, uploadProblem, withoutFile, withUploaded } from "./index";
+import { acceptedExtensions, formatBytes, formatOfName, uploadProblem, uploadTarget, withoutFile, withUploaded } from "./index";
 
 test("확장자로 형식을 정한다(대소문자 무관)", () => {
   assert.equal(formatOfName("a.CSV"), "csv");
@@ -33,4 +33,10 @@ test("크기 표기", () => {
   assert.equal(formatBytes(512), "512 B");
   assert.equal(formatBytes(2048), "2.0 KB");
   assert.equal(formatBytes(5 * 1024 * 1024), "5.0 MB");
+});
+
+test("다음 파일을 더할 업로드: 목록에 파일이 있으면 같은 업로드, 비었으면(마지막 파일을 지워 서버 폴더도 없음) 새 업로드", () => {
+  assert.equal(uploadTarget(null), undefined);
+  assert.equal(uploadTarget({ kind: "upload", uploadId: "u1", files: ["a.md"] }), "u1");
+  assert.equal(uploadTarget(withoutFile({ kind: "upload", uploadId: "u1", files: ["a.md"] }, "a.md")), undefined);
 });

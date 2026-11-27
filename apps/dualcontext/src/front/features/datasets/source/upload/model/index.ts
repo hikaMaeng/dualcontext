@@ -39,9 +39,16 @@ export function withUploaded(source: UploadSource | null, uploadId: string, file
   return { kind: "upload", uploadId, files: files.includes(fileName) ? files : [...files, fileName] };
 }
 
-/** 출처에서 파일 하나를 뺀다(서버 파일은 남고 데이터셋 대상에서만 빠진다). */
+/** 출처에서 파일 하나를 뺀다(서버 파일 지우기는 화면이 먼저 부르고, 이 함수는 데이터셋 대상 목록만 고친다). */
 export function withoutFile(source: UploadSource, fileName: string): UploadSource {
   return { ...source, files: source.files.filter((name) => name !== fileName) };
+}
+
+/**
+ * 다음 파일을 더할 uploadId. 목록이 비었으면 새 업로드로 시작한다(마지막 파일을 지우면 서버가 업로드 폴더도 지우므로 옛 id 로 보내면 404).
+ */
+export function uploadTarget(source: UploadSource | null): string | undefined {
+  return source !== null && source.files.length > 0 ? source.uploadId : undefined;
 }
 
 /** 바이트를 사람이 읽는 크기로(KB · MB 단위 기호는 국제 표기라 번역하지 않는다). */

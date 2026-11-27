@@ -43,6 +43,15 @@ test("진행률: 파싱은 읽은 문서 / 예상 문서, 임베딩은 저장한
   assert.equal(buildProgress(build({ status: "ready" })), 1);
 });
 
+test("진행률: 예상 문서 수를 알면 embedding 은 읽은 문서 비율로 0.4~0.95, chunking → embedding 으로 넘어가도 줄지 않는다", () => {
+  const at = (documentsRead: number, status: "chunking" | "embedding") =>
+    buildProgress(build({ status, expectedDocuments: 100, counts: { documentsRead, chunksMade: 500, vectorsStored: 480, vectorsCopied: 0, documentsSkipped: 0 } })) as number;
+  assert.equal(at(10, "embedding"), 0.4);
+  assert.equal(percent(at(50, "embedding")), 50);
+  assert.equal(at(100, "embedding"), 0.95);
+  for (const read of [0, 10, 30, 60, 100]) assert.ok(at(read, "embedding") >= at(read, "chunking"), `읽은 문서 ${read}`);
+});
+
 test("진행률: 비율을 셀 수 없거나 끝나지 않고 멈춘 빌드는 값이 없다", () => {
   assert.equal(buildProgress(build({ status: "parsing", expectedDocuments: null })), null);
   assert.equal(buildProgress(build({ status: "embedding" })), null);

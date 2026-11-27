@@ -142,16 +142,8 @@ async function estimateFile(file: SourceFile, signal?: AbortSignal): Promise<num
   }
 }
 
-/** 예상 문서 수(진행률 · 상한 사전 검사). 모르면 null. 테이블은 행 수, HF 는 datasets-server 의 분할 행 수(행 상한 적용). */
-export async function countDocuments(ctx: DatasetContext, source: DatasetSource, signal?: AbortSignal, limits: DatasetLimits = datasetLimitDefaults): Promise<number | null> {
-  if (source.kind === "table") return (await describeTable(ctx, source.table)).rows;
-  if (source.kind === "huggingface") {
-    const splits = await ctx.hf.splits(source.repo, source.revision);
-    const rows = splits.configs.find((c) => c.config === (source.config || "default"))?.splits.find((s) => s.split === source.split)?.rows ?? null;
-    if (rows === null) return null;
-    return source.maxRows === null ? rows : Math.min(rows, source.maxRows);
-  }
-  const { files } = await sourceFiles(ctx, source, { limits, signal });
+/** 이미 받은 파일 목록의 예상 문서 수(다시 탐색하지 않는다). 모르는 형식이 하나라도 있으면 null. */
+export async function estimateDocuments(files: SourceFile[], limits: DatasetLimits, signal?: AbortSignal): Promise<number | null> {
   let total = 0;
   for (const file of files) {
     if (!readable(file, limits)) continue;
@@ -160,4 +152,26 @@ export async function countDocuments(ctx: DatasetContext, source: DatasetSource,
     total += count;
   }
   return total;
+}
+
+/**
+ * 예상 문서 수(진행률 · 상한 사전 검사). 모르면 null. 테이블은 행 수, HF 는 datasets-server 의 분할 행 수(행 상한 적용).
+ * 파일 revision 을 주면 폴더를 다시 탐색하지 않고 그 목록으로 센다(빌드는 revision 을 고정한 뒤 부른다).
+ */
+export async function countDocuments(
+  ctx: DatasetContext,
+  source: DatasetSource,
+  signal?: AbortSignal,
+  limits: DatasetLimits = datasetLimitDefaults,
+  revision: SourceRevision | null = null
+): Promise<number | null> {
+  if (source.kind === "table") return (await describeTable(ctx, source.table)).rows;
+  if (source.kind === "huggingface") {
+    const splits = await ctx.hf.splits(source.repo, source.revision);
+    const rows = splits.configs.find((c) => c.config === (source.config || "default"))?.splits.find((s) => s.split === source.split)?.rows ?? null;
+    if (rows === null) return null;
+    return source.maxRows === null ? rows : Math.min(rows, source.maxRows);
+  }
+  const { files } = await sourceFiles(ctx, source, { limits, signal, revision });
+  return estimateDocuments(files, limits, signal);
 }

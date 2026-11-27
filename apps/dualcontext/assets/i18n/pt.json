@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "Escolher arquivos para enviar",
   "datasets.upload.files.label": "Arquivos enviados",
   "datasets.upload.empty.message": "Nenhum arquivo enviado ainda.",
-  "datasets.upload.remove.button": "Remover",
   "datasets.upload.uploading.status": "Enviando",
   "datasets.upload.done.status": "Enviado",
   "datasets.upload.failed.alert": "Falha no envio",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "Uso do modelo",
   "researchers.routing.improve.queuefull.alert": "A fila de verificações está cheia, então a nova medição com LLM não começou. Tente mais tarde.",
   "researchers.routing.live.usage.label": "Uso do modelo",
-  "datasets.errors.source.too_many_uploads.alert": "Há muitos envios em andamento ao mesmo tempo. Aguarde alguns terminarem e tente novamente."
+  "datasets.errors.source.too_many_uploads.alert": "Há muitos envios em andamento ao mesmo tempo. Aguarde alguns terminarem e tente novamente.",
+  "datasets.upload.delete.button": "Excluir",
+  "datasets.upload.kept.status": "Um conjunto de dados salvo usa este arquivo; ele saiu apenas da lista e continua no servidor.",
+  "datasets.upload.delete_failed.alert": "Não foi possível excluir o arquivo.",
+  "researchers.routing.queries.new_text.label": "Nova consulta"
 }

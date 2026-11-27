@@ -1,10 +1,10 @@
 // `POST /datasets/preview` 의 청킹 표본(담당 C): 출처 표본(datasets/sources) + 토크나이저(datasets/tokenizer) + 청킹(datasets/chunk).
 // 모델 토크나이저를 받지 못하면 경고와 함께 내장 토크나이저로 되돌린다(빌드는 이때 실패한다 — 미리보기만 되돌림).
 import { chunkOptionsProblem } from "chunking";
-import type { DatasetPreviewResponse, DatasetTokenizer } from "dualcontext_domain/common";
+import { datasetLimitDefaults, type DatasetPreviewResponse, type DatasetTokenizer } from "dualcontext_domain/common";
 import { isAbort } from "../../../collect/abort/index.js";
 import { chunkDocument, tokenStats } from "../../../datasets/chunk/index.js";
-import { countDocuments, previewSource } from "../../../datasets/sources/index.js";
+import { countDocuments, estimateDocuments, previewSource } from "../../../datasets/sources/index.js";
 import { SourceError } from "../../../datasets/sources/errors/index.js";
 import { counterFor, isApproximate } from "../../../datasets/tokenizer/index.js";
 import type { DatasetContext } from "../../../datasets/types.js";
@@ -19,7 +19,7 @@ export async function buildPreview(ctx: DatasetContext, request: DatasetPreviewI
     const problem = chunkOptionsProblem({ ...chunking, reservedTokens: 0 });
     if (problem !== null) throw new SourceError("invalid-request", 400, `chunking: ${problem}`);
   }
-  const { preview, documents } = await previewSource(ctx, request, signal);
+  const { preview, documents, allFiles } = await previewSource(ctx, request, signal);
   if (chunking === undefined || request.source.kind === "table") return { ...preview, chunks: [], stats: null, tokenizer: null, estimatedChunks: null };
 
   const warnings = [...preview.warnings];
@@ -56,10 +56,17 @@ export async function buildPreview(ctx: DatasetContext, request: DatasetPreviewI
   if (oversized > 0) warnings.push({ code: "oversized-chunks", detail: String(oversized) });
   if (failures.length > 0) warnings.push({ code: "input-limit-exceeded", detail: failures.slice(0, 3).join("; ") });
 
-  // 표본이 출처 전체면 청크 수 그대로, 아니면 표본 비율 × 예상 문서 수.
+  // 표본이 출처 전체면 청크 수 그대로, 아니면 표본 비율 × 예상 문서 수. 예상 수는 출처를 다시 탐색하지 않는다:
+  // 업로드 · 폴더는 미리보기가 끝까지 훑은 목록(allFiles)으로 세고, 폴더 탐색을 표본에서 멈췄으면(allFiles null) 모른다(null). HF 는 분할 행 수.
   let estimatedChunks: number | null = counts.length;
   if (preview.warnings.some((w) => w.code === "truncated-preview" || w.code === "too-many-files")) {
-    const total = await countDocuments(ctx, request.source, signal).catch((error: unknown) => {
+    const estimate =
+      request.source.kind === "huggingface"
+        ? countDocuments(ctx, request.source, signal)
+        : allFiles !== null && !preview.warnings.some((w) => w.code === "too-many-files")
+          ? estimateDocuments(allFiles, datasetLimitDefaults, signal)
+          : Promise.resolve(null);
+    const total = await estimate.catch((error: unknown) => {
       if (isAbort(error)) throw error;
       return null;
     });

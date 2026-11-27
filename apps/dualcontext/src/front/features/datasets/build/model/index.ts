@@ -21,8 +21,9 @@ export function pollDelay(build: DatasetBuild | null, ms = 1500): number | null 
 
 /**
  * 진행률(0~1). 단계 구간에 개수 비율을 얹는다: fetching 0~0.05, parsing · chunking 0.05~0.4(읽은 문서 / 예상 문서),
- * embedding 0.4~0.95(저장한 벡터 / 만든 청크), indexing 0.95, ready 1. 비율을 셀 수 없으면 null(진행률 막대가 값 없이 돈다).
- * 실패 · 취소 · 대기는 null.
+ * embedding 0.4~0.95, indexing 0.95, ready 1. 비율을 셀 수 없으면 null(진행률 막대가 값 없이 돈다). 실패 · 취소 · 대기는 null.
+ * embedding 은 읽기 · 청킹과 배치 단위로 함께 흐르므로(서버 상태는 뒤로 가지 않는다) 예상 문서 수를 알면 읽은 문서 / 예상 문서를
+ * 0.05~0.95 에 얹고 0.4 아래로는 내리지 않는다(chunking 에서 넘어올 때 줄지 않게). 모르면 저장한 벡터 / 만든 청크.
  */
 export function buildProgress(build: DatasetBuild | null): number | null {
   if (build === null) return null;
@@ -35,8 +36,10 @@ export function buildProgress(build: DatasetBuild | null): number | null {
     case "parsing":
     case "chunking":
       return between(0.05, 0.4, counts.documentsRead, expectedDocuments);
-    case "embedding":
-      return between(0.4, 0.95, counts.vectorsStored, counts.chunksMade);
+    case "embedding": {
+      const byDocuments = between(0.05, 0.95, counts.documentsRead, expectedDocuments);
+      return byDocuments === null ? between(0.4, 0.95, counts.vectorsStored, counts.chunksMade) : Math.max(0.4, byDocuments);
+    }
     case "indexing":
       return 0.95;
     case "ready":

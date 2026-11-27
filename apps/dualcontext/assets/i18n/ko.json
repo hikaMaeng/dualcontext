@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "올릴 파일 고르기",
   "datasets.upload.files.label": "올린 파일",
   "datasets.upload.empty.message": "아직 올린 파일이 없습니다.",
-  "datasets.upload.remove.button": "빼기",
   "datasets.upload.uploading.status": "올리는 중",
   "datasets.upload.done.status": "올림",
   "datasets.upload.failed.alert": "올리지 못함",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "모델 사용량",
   "researchers.routing.improve.queuefull.alert": "점검 대기열이 차서 LLM 재측정을 시작하지 못했습니다. 잠시 뒤 다시 시도하세요.",
   "researchers.routing.live.usage.label": "모델 사용량",
-  "datasets.errors.source.too_many_uploads.alert": "동시에 올리는 파일이 너무 많습니다. 일부가 끝난 뒤 다시 올려 주세요."
+  "datasets.errors.source.too_many_uploads.alert": "동시에 올리는 파일이 너무 많습니다. 일부가 끝난 뒤 다시 올려 주세요.",
+  "datasets.upload.delete.button": "삭제",
+  "datasets.upload.kept.status": "저장된 데이터셋이 쓰는 파일이라 목록에서만 빼고 서버에는 남겼습니다.",
+  "datasets.upload.delete_failed.alert": "파일을 지우지 못했습니다.",
+  "researchers.routing.queries.new_text.label": "새 질의"
 }

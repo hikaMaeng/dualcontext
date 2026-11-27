@@ -7,6 +7,7 @@ export enum RSC {
   RESEARCHERS_ROUTING_QUERIES_UNSAVED_MESSAGE = "researchers.routing.queries.unsaved.message",
   RESEARCHERS_ROUTING_QUERIES_WRITE_FAILED_ALERT = "researchers.routing.queries.write.failed.alert",
   RESEARCHERS_ROUTING_QUERIES_TEXT_LABEL = "researchers.routing.queries.text.label",
+  RESEARCHERS_ROUTING_QUERIES_NEW_TEXT_LABEL = "researchers.routing.queries.new_text.label",
   RESEARCHERS_ROUTING_QUERIES_ADD_BUTTON = "researchers.routing.queries.add.button",
   RESEARCHERS_ROUTING_QUERIES_REMOVE_BUTTON = "researchers.routing.queries.remove.button",
   RESEARCHERS_ROUTING_QUERIES_COMMON_TEXT = "researchers.routing.queries.common.text",

@@ -7,6 +7,7 @@ import { sampleChunks } from "../../datasets/search/index.js";
 import { routableResearchers } from "../draft/index.js";
 import type { DatasetContext } from "../../datasets/types.js";
 import { withUsage } from "../../tokens/scope/index.js";
+import { askModel } from "../quote/index.js";
 import { compareNeighbors, defaultSampleSize, type NeighborPorts } from "../profile/index.js";
 import { sampleDraft, type SourceContext } from "../profile/sources/index.js";
 import { neighborPrompt, neighborResearchers, parseNeighbor, parsePositive, positivePrompt, type GroundSample } from "./prompts.js";
@@ -37,7 +38,7 @@ export async function generateQueries(deps: Deps, datasets: DatasetContext, requ
     if (samples.length > 0) {
       // 베낌 · 근거 없음으로 버려질 몫을 감안해 조금 더 청하고 positive 개에서 자른다.
       const { prompt, table } = positivePrompt(draft, samples, Math.ceil(positive * 1.5));
-      for (const item of uniqueTexts(parsePositive(await chat(prompt), table, samples)).slice(0, positive)) {
+      for (const item of uniqueTexts(await askModel("generate", "queries", chat, prompt, (answer) => parsePositive(answer, table, samples))).slice(0, positive)) {
         queries.push({ researcherId: draft.id, text: item.text, kind: "positive", purpose: "tune", expect: "select", expectedOthers: [], source: { generator: "llm", evidence: item.evidence } });
       }
     }
@@ -49,7 +50,7 @@ export async function generateQueries(deps: Deps, datasets: DatasetContext, requ
     const close = neighborResearchers(comparison, researchers);
     if (close.length > 0) {
       const { prompt, labels } = neighborPrompt(draft, close, Math.ceil(neighbor * 1.5));
-      for (const item of uniqueTexts(parseNeighbor(await chat(prompt), labels)).slice(0, neighbor)) {
+      for (const item of uniqueTexts(await askModel("generate", "queries", chat, prompt, (answer) => parseNeighbor(answer, labels))).slice(0, neighbor)) {
         queries.push({ researcherId: draft.id, text: item.text, kind: "neighbor", purpose: "tune", expect: "avoid", expectedOthers: [item.neighbor.id], source: { generator: "llm", evidence: item.evidence } });
       }
     }

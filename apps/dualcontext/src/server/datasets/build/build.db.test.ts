@@ -9,7 +9,7 @@ import { deleteDataset, getBuild, getDataset, DatasetInvalid, saveDataset } from
 import { searchDataset } from "../search/index.js";
 import { createTestSchema, fakeChunk, mockModel, skipWithoutDatabase, testDocument } from "../testing/index.js";
 import type { DatasetContext, DatasetDocument, ReadOptions } from "../types.js";
-import { createDatasetBuilder, embeddingProblem, vectorsCompatible, type BuildPorts } from "./index.js";
+import { createDatasetBuilder, embeddingProblem, laterStatus, vectorsCompatible, type BuildPorts } from "./index.js";
 
 // 빌드 중단 · 재개 · 취소 · 전환 · 직전 테이블 보존 · 벡터 재사용(모의 임베딩 모델, 진짜 pgvector DB).
 let pool: pg.Pool;
@@ -187,6 +187,44 @@ test("중단 후 재개: 커밋한 배치는 다시 넣지 않고 개수를 두 
   assert.equal(duplicates.rows.length, 0);
   // 재개는 커밋한 36 청크를 다시 임베딩하지 않는다: 남은 8 문서 × 3 = 24 청크만.
   assert.equal(calls.texts.length - embeddedBefore, 24);
+  await second.close();
+});
+
+test("재개해도 상태가 뒤로 가지 않는다(결함: 재시작 직후 embedding → parsing 으로 내려가 진행률이 줄었다)", { skip: skipWithoutDatabase }, async () => {
+  const { model } = mockModel({ defaultModel: "ai-default", dims: { "mock-12": 12, "ai-default": 6 } });
+  const documents = corpus(20);
+  const dataset = await saveDataset(pool, null, input());
+  let first: ReturnType<typeof createDatasetBuilder> | null = null;
+  let closing: Promise<void> | null = null;
+  const firstStatuses: string[] = [];
+  const statusNow = async (id: number) => (await pool.query<{ status: string }>("select status from dataset_builds where id = $1", [id])).rows[0]!.status;
+  let buildId = 0;
+  first = createDatasetBuilder(context(model), {
+    ports: ports(documents, async (index) => {
+      if (buildId > 0) firstStatuses.push(await statusNow(buildId));
+      if (index === 12 && !closing) closing = first!.close();
+    }),
+    batchChunks: 9
+  });
+  buildId = (await first.start(dataset.id, {})).id;
+  await waitFor(async () => closing !== null);
+  await closing;
+  const interrupted = await statusNow(buildId);
+  assert.equal(interrupted, "embedding");
+  // 같은 실행 안에서도 embedding 뒤에 chunking 으로 돌아가지 않는다.
+  const order = ["queued", "fetching", "parsing", "chunking", "embedding", "indexing"];
+  for (let i = 1; i < firstStatuses.length; i += 1) assert.ok(order.indexOf(firstStatuses[i] as string) >= order.indexOf(firstStatuses[i - 1] as string), firstStatuses.join(" → "));
+
+  const resumed: string[] = [];
+  const second = createDatasetBuilder(context(model), { ports: ports(documents, async () => void resumed.push(await statusNow(buildId))), batchChunks: 9 });
+  await second.resume();
+  const build = await waitFinal(dataset.id, buildId);
+  assert.equal(build.status, "ready", build.error ?? "");
+  assert.ok(resumed.length > 0);
+  assert.deepEqual([...new Set(resumed)], ["embedding"], `재개 뒤 관측한 상태: ${resumed.join(", ")}`);
+  assert.equal(laterStatus("embedding", "parsing"), "embedding");
+  assert.equal(laterStatus("parsing", "chunking"), "chunking");
+  assert.equal(laterStatus("ready", "parsing"), "ready", "진행 단계가 아닌 상태는 그대로");
   await second.close();
 });
 

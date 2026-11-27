@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "Choose files to upload",
   "datasets.upload.files.label": "Uploaded files",
   "datasets.upload.empty.message": "No files uploaded yet.",
-  "datasets.upload.remove.button": "Remove",
   "datasets.upload.uploading.status": "Uploading",
   "datasets.upload.done.status": "Uploaded",
   "datasets.upload.failed.alert": "Upload failed",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "Model usage",
   "researchers.routing.improve.queuefull.alert": "The check queue is full, so the LLM re-measure did not start. Try again later.",
   "researchers.routing.live.usage.label": "Model usage",
-  "datasets.errors.source.too_many_uploads.alert": "Too many uploads are running at the same time. Wait for some to finish and try again."
+  "datasets.errors.source.too_many_uploads.alert": "Too many uploads are running at the same time. Wait for some to finish and try again.",
+  "datasets.upload.delete.button": "Delete",
+  "datasets.upload.kept.status": "A saved dataset uses this file, so it was only removed from the list and kept on the server.",
+  "datasets.upload.delete_failed.alert": "Could not delete the file.",
+  "researchers.routing.queries.new_text.label": "New query"
 }

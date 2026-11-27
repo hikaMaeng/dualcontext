@@ -6,6 +6,7 @@ import type { Deps } from "../../augment/index.js";
 import { sampleChunks } from "../../datasets/search/index.js";
 import type { DatasetContext } from "../../datasets/types.js";
 import { withUsage } from "../../tokens/scope/index.js";
+import { askModel } from "../quote/index.js";
 import { sampleDraft, type SourceContext } from "./sources/index.js";
 import { languageShares, periodOf, topTerms } from "./terms.js";
 import { parseTopics, topicsPrompt } from "./topics.js";
@@ -28,10 +29,11 @@ export async function profileDraft(deps: Deps, datasets: DatasetContext, draft: 
   }
   const texts = set.samples.map((sample) => `${sample.title}\n${sample.text}`);
   const { prompt, table } = topicsPrompt(set.samples);
-  const answer = await withUsage({ stage: "authoring", researcher: draft.name }, () => deps.model.chat(prompt));
+  const chat = (text: string) => withUsage({ stage: "authoring", researcher: draft.name }, () => deps.model.chat(text));
+  const topics = await askModel("profile", "topics", chat, prompt, (answer) => parseTopics(answer, table));
   return {
     source: set.source,
-    topics: parseTopics(answer, table),
+    topics,
     terms: topTerms(texts, maxTerms),
     titles: set.titles.slice(0, maxTitles),
     languages: languageShares(texts),

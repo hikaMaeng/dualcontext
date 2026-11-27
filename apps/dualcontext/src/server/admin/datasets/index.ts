@@ -3,6 +3,7 @@ import { datasetSearchDefaults } from "dualcontext_domain/common";
 import type { DatasetBuilder } from "../../datasets/build/index.js";
 import { embeddingProblem } from "../../datasets/build/index.js";
 import { probeDimensions } from "../../datasets/embedding/index.js";
+import { cleanupUpload } from "../../datasets/sources/upload/remove.js";
 import { DatasetInvalid, DatasetNameTaken, deleteDataset, getBuild, getDataset, listBuilds, listDatasets, saveDataset } from "../../datasets/model/index.js";
 import { DatasetNotReady, searchDataset } from "../../datasets/search/index.js";
 import type { DatasetContext } from "../../datasets/types.js";
@@ -82,6 +83,8 @@ export function datasetsRouter(ctx: DatasetContext, builder: DatasetBuilder) {
     }
     const result = await deleteDataset(pool, id);
     if (!result.deleted) return void response.status(409).json({ error: "dataset is used by researchers", usedBy: result.usedBy });
+    // 업로드 출처면 다른 데이터셋이 그 업로드를 가리키지 않을 때 파일도 지운다(실패는 24시간 청소에 맡긴다).
+    if (dataset.source.kind === "upload") await cleanupUpload(ctx, dataset.source.uploadId);
     response.status(204).end();
   });
 

@@ -814,7 +814,6 @@
   "datasets.upload.choose.label": "अपलोड के लिए फ़ाइलें चुनें",
   "datasets.upload.files.label": "अपलोड की गई फ़ाइलें",
   "datasets.upload.empty.message": "अभी कोई फ़ाइल अपलोड नहीं हुई।",
-  "datasets.upload.remove.button": "हटाएँ",
   "datasets.upload.uploading.status": "अपलोड हो रहा है",
   "datasets.upload.done.status": "अपलोड हुआ",
   "datasets.upload.failed.alert": "अपलोड विफल",
@@ -1376,5 +1375,9 @@
   "researchers.routing.funnel.usage.label": "मॉडल उपयोग",
   "researchers.routing.improve.queuefull.alert": "जाँच कतार भरी होने से LLM पुनर्मापन शुरू नहीं हुआ। बाद में प्रयास करें।",
   "researchers.routing.live.usage.label": "मॉडल उपयोग",
-  "datasets.errors.source.too_many_uploads.alert": "एक साथ बहुत सारे अपलोड चल रहे हैं। कुछ पूरे होने तक रुकें और फिर से कोशिश करें।"
+  "datasets.errors.source.too_many_uploads.alert": "एक साथ बहुत सारे अपलोड चल रहे हैं। कुछ पूरे होने तक रुकें और फिर से कोशिश करें।",
+  "datasets.upload.delete.button": "मिटाएँ",
+  "datasets.upload.kept.status": "एक सहेजा गया डेटासेट इस फ़ाइल का उपयोग करता है, इसलिए इसे केवल सूची से हटाया गया और सर्वर पर रखा गया।",
+  "datasets.upload.delete_failed.alert": "फ़ाइल मिटाई नहीं जा सकी।",
+  "researchers.routing.queries.new_text.label": "नई क्वेरी"
 }

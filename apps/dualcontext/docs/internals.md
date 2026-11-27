@@ -257,7 +257,7 @@ snake_case 이름은 조각과 함께 밑줄로 이은 전체(`url_for`)도 색�
 * **폴더 경로 검사는 두 번**: 글자 검사(`..` · 절대 경로 · `pgdata` 대소문자 무관) + 실제 경로 검사(링크 · 정션이 볼륨 밖이나 `pgdata` — 다른 곳으로 옮겨진 `pgdata` 포함 — 를 가리키면 거부 · 숨김 · `symlink-outside`). 같은 실제 폴더는 한 번만 들어가 링크 순환을 끊는다. 파일을 열 때 링크의 실제 경로를 다시 확인한다(목록 뒤 링크 교체 → `source-changed`). 경로 규칙은 호스트 OS 의 `path`(서버는 리눅스, 시험은 윈도우에서도 돈다).
 * **업로드 본문은 pipeline 에 넣지 않는다**: 넣으면 실패 때 요청 스트림(소켓)까지 부서 413 · 507 을 보낼 수 없다.
 * **매핑이 없는 표 행**의 본문은 `열: 값` 줄들이다(행을 버리지 않는다). 자동 추정은 열 이름 사전(id · 제목 · 본문) + 평균 길이이고, 질문 · 답 꼴이면 본문에 둘을 함께 넣는다.
-* **D(빌드)에 남긴 연결점**: `resolveRevision` · `countDocuments` 는 선택 4번째 인자로 데이터셋 `limits` 를 받는다(안 주면 출발값, 폴더 파일 20,000). `ensureFreeSpace(dir, bytes)` 를 빌드 전 디스크 검사에 쓸 수 있다.
+* **D(빌드)에 남긴 연결점**: `resolveRevision` · `countDocuments` 는 선택 4번째 인자로 데이터셋 `limits` 를 받는다(안 주면 출발값, 폴더 파일 20,000). `countDocuments` 의 선택 5번째 인자 revision(파일 revision)을 주면 폴더를 다시 탐색하지 않고 그 목록으로 센다. `readDocuments` 도 파일 revision 이 있으면 폴더를 탐색하지 않는다(`sources/folder#pinnedFolderFiles`). `ensureFreeSpace(dir, bytes)` 를 빌드 전 디스크 검사에 쓸 수 있다.
 
 ## 데이터셋 빌드 · 검색 · 이전 결정
 
