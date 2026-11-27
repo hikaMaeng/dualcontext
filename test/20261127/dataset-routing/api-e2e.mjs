@@ -225,25 +225,29 @@ async function phaseFolder() {
       restart = { ms: Date.now() - t0, afterRestart: (await api(`/datasets/${datasetId}/builds/${buildId}`)).json };
     }
   }
-  const first = await waitBuild(datasetId, buildId, { timeoutMs: 3_600_000 });
+  // 20MB 대 폴더는 실제 임베딩 서버에서 1시간을 넘는다(2026-11-27 실측 1시간 18분): 상한을 넉넉히 둔다.
+  const first = await waitBuild(datasetId, buildId, { timeoutMs: 4 * 3_600_000 });
   check("폴더 빌드 ready(재시작 뒤 같은 빌드가 이어서 완료)", first?.status === "ready" && first.id === buildId && restart !== null, { status: first?.status, restartMs: restart?.ms, beforeRestart: atRestart, afterRestart: restart?.afterRestart, final: first });
   const table = psql(`select table_name from dataset_builds where id = ${buildId}`);
   const audit = await tokenAudit(table, chunk.maxTokens);
   check("폴더: (doc_id, chunk_index) 중복 없음(재개가 두 번 넣지 않음)", audit.distinctDocChunk === audit.rows, audit);
   check("폴더: 모든 청크 ≤ 최대 토큰", audit.dbOver === 0 && audit.recountOver === 0, audit);
-  const docs = Number(psql(`select count(distinct doc_id) from "${table}"`));
-  check("폴더: 파일 1,000개 이상 적재", docs >= 1000, { docsInTable: docs, documentsRead: first.documentsRead ?? first.counts?.documentsRead });
+  // 큰 파일은 부분(`경로#n`)으로 나뉘므로 파일 수는 # 앞 경로로 센다.
+  const docs = Number(psql(`select count(distinct regexp_replace(doc_id, '#.*$', '')) from "${table}"`));
+  check("폴더: 파일 1,000개 이상 적재", docs >= 1000, { filesInTable: docs, documentsRead: first.documentsRead ?? first.counts?.documentsRead });
 
   // 다시 동기화 1: 바뀐 것 없음 → 모든 벡터 복사.
   const resync1 = await api(`/datasets/${datasetId}/builds`, { method: "POST", body: { resync: true } });
-  const second = await waitBuild(datasetId, resync1.json.id, { timeoutMs: 3_600_000 });
+  const second = await waitBuild(datasetId, resync1.json.id, { timeoutMs: 4 * 3_600_000 });
+  check("동기화(변경 없음): 새 빌드이고 모든 벡터를 복사", second?.id !== buildId && second?.status === "ready" && second.counts?.vectorsCopied === second.counts?.chunksMade, second?.counts);
   // 다시 동기화 2: 처음 뺀 파일 하나를 출처에 다시 넣는다(사용자 파일은 고치지 않는다) → 그 파일의 청크만 새로 임베딩.
   const updated = await api(`/datasets/${datasetId}`, { method: "PUT", body: { name: "zz-verify-folder", description: "zz-verify 폴더 출처", source: source(true), mapping: null, chunking: chunk, embedding } });
   check("폴더 데이터셋 출처 수정", updated.status === 200, { status: updated.status, error: updated.json?.error });
   const resync2 = await api(`/datasets/${datasetId}/builds`, { method: "POST", body: { resync: true } });
-  const third = await waitBuild(datasetId, resync2.json.id, { timeoutMs: 3_600_000 });
+  const third = await waitBuild(datasetId, resync2.json.id, { timeoutMs: 4 * 3_600_000 });
   const table3 = psql(`select table_name from dataset_builds where id = ${third.id}`);
   const holdChunks = Number(psql(`select count(*) from "${table3}" where doc_id = '${hold.replace(/'/g, "''")}'`));
+  check("동기화(파일 하나 추가): 새로 임베딩한 수 = 그 파일의 청크 수", third?.status === "ready" && third.counts.chunksMade - third.counts.vectorsCopied === holdChunks, { counts: third?.counts, holdChunks });
   state.folder = { datasetId, builds: [buildId, second?.id, third?.id], tables: [table, table3] };
   saveState();
   return { path, hold, preview: { totalFiles: preview.json?.totalFiles }, first, restart, atRestart, audit, docs, second, third, holdChunks };

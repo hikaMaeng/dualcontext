@@ -209,6 +209,12 @@ try {
 
   // 3. 라우팅 카드: 질의 → 임베딩 깔때기 → 점검(LLM 1회 반복) → 개선 제안
   await step("라우팅 카드", async () => {
+    // dataset 절을 건너뛰고 다시 돌릴 때: BROWSER_RESEARCHER_ID 로 이미 저장한 zz-verify 조사원을 연다.
+    if (!researcherId && process.env.BROWSER_RESEARCHER_ID) {
+      researcherId = Number(process.env.BROWSER_RESEARCHER_ID);
+      await page.goto(`${origin}/#researchers/${researcherId}`);
+      await page.getByTestId("researcher-routing-card").waitFor();
+    }
     if (!researcherId) throw new Error("no researcher saved");
     const rowHash = () => execFileSync("docker", ["exec", "dualcontext", "psql", "-U", "postgres", "-d", "dualcontext", "-At", "-c", `select md5(r::text) from researchers r where id = ${researcherId}`], { encoding: "utf8" }).trim();
     const allHash = () => execFileSync("docker", ["exec", "dualcontext", "psql", "-U", "postgres", "-d", "dualcontext", "-At", "-c", "select md5(string_agg(r::text, '|' order by id)) from researchers r"], { encoding: "utf8" }).trim();
@@ -222,8 +228,9 @@ try {
     await card.scrollIntoViewIfNeeded();
     const queries = card.getByRole("region", { name: "점검 질의" });
     const add = async (text, expect) => {
-      await queries.getByLabel("질의", { exact: true }).fill(text);
-      await queries.getByLabel("기대", { exact: true }).selectOption({ label: expect });
+      // 목록 항목 입력란도 이름이 「질의」라 새 질의 입력은 test id 로 고른다.
+      await queries.getByTestId("routing-query-new-text").fill(text);
+      await queries.getByTestId("routing-query-new-expect").selectOption({ label: expect });
       const posted = page.waitForResponse((r) => r.url().endsWith("/routing-queries") && r.request().method() === "POST", { timeout: 15_000 }).catch(() => null);
       await queries.getByRole("button", { name: "질의 추가" }).click();
       const response = await posted;
@@ -233,7 +240,7 @@ try {
     await add("파이썬 리스트를 역순으로 정렬하는 방법", "고르지 말아야 함");
     check("점검 질의 2개 표시", (await card.getByTestId("routing-query").count()) === 2, await card.getByTestId("routing-queries-summary").innerText().catch(() => ""));
     const live = card.getByRole("region", { name: "임베딩 단계(자동)" });
-    await live.getByTestId("routing-scores").first().waitFor({ timeout: 60_000 });
+    await live.getByRole("table", { name: "질의별 깔때기" }).getByRole("row").nth(2).waitFor({ timeout: 60_000 });
     const funnel = await live.innerText();
     check("임베딩 깔때기(점수 · 순위 · 기준값) 표시", /\d\.\d{2,}/.test(funnel), funnel.slice(0, 500));
     await live.screenshot({ path: shot("10-routing-funnel") });
@@ -263,7 +270,7 @@ try {
     const suggested = page.waitForResponse((r) => r.url().endsWith("/authoring/suggest") && r.request().method() === "POST", { timeout: 600_000 });
     await card.getByTestId("routing-draft-suggest-button").click();
     const suggestJson = await (await suggested).json().catch(() => null);
-    const suggestions = suggestJson?.suggestions ?? suggestJson?.items ?? (Array.isArray(suggestJson) ? suggestJson : []);
+    const suggestions = suggestJson?.drafts ?? []; // SuggestResponse = { drafts, improvements }
     const noEvidence = suggestions.filter((s) => !(s.evidence?.length > 0));
     check("R2: 설명 · 키워드 제안마다 근거가 있다", suggestions.length > 0 && noEvidence.length === 0, { count: suggestions.length, noEvidence: noEvidence.length, sample: JSON.stringify(suggestions[0] ?? suggestJson).slice(0, 500) });
     await card.getByRole("region", { name: "초안" }).screenshot({ path: shot("12b-routing-draft-suggest") });
@@ -272,7 +279,7 @@ try {
     const generated = page.waitForResponse((r) => r.url().endsWith("/authoring/queries/generate") && r.request().method() === "POST", { timeout: 600_000 });
     await card.getByTestId("routing-generate-button").click();
     const generateJson = await (await generated).json().catch(() => null);
-    const items = generateJson?.queries ?? generateJson?.items ?? (Array.isArray(generateJson) ? generateJson : []);
+    const items = generateJson?.queries ?? []; // GenerateQueriesResponse = { queries }
     const bare = items.filter((q) => !(q.source?.evidence?.length > 0 || q.evidence?.length > 0));
     check("R2: 생성 질의마다 근거가 있다", items.length > 0 && bare.length === 0, { count: items.length, bare: bare.length, sample: JSON.stringify(items[0] ?? generateJson).slice(0, 500) });
     await card.getByTestId("routing-generate").screenshot({ path: shot("12c-routing-generated") });

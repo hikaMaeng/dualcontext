@@ -1,0 +1,15 @@
+import { createRequire } from "node:module";
+const require = createRequire(`${process.env.PWROOT}/package.json`);
+const { chromium } = require(process.env.PWROOT);
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1500, height: 1200 }, locale: "ko-KR" });
+const log = [];
+page.on("response", async (r) => { if (r.url().includes("/authoring/")) log.push(`${r.request().method()} ${r.url().split("/api/admin")[1]} ${r.status()} ${(await r.text().catch(()=>"")).slice(0,300)}`); });
+await page.goto(`${process.argv[2]}/#researchers/64`);
+const live = page.getByTestId("researcher-routing-card").getByRole("region", { name: "임베딩 단계(자동)" });
+await live.waitFor(); await page.waitForTimeout(8000);
+console.log("--- before click\n" + await live.ariaSnapshot());
+await live.getByRole("button", { name: "지금 다시 계산" }).click(); await page.waitForTimeout(15000);
+console.log("--- after click\n" + (await live.ariaSnapshot()).slice(0, 3000));
+console.log(log.join("\n"));
+await browser.close();

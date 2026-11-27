@@ -1,8 +1,8 @@
 {
   "phase": "counts",
   "origin": "http://127.0.0.1:18081",
-  "startedAt": "2026-11-27T06:54:26.666Z",
-  "finishedAt": "2026-11-27T06:54:27.518Z",
+  "startedAt": "2026-11-27T08:52:35.332Z",
+  "finishedAt": "2026-11-27T08:52:36.271Z",
   "checks": [],
   "result": {
     "counts": {
@@ -22,8 +22,8 @@
     "openBuilds": 0,
     "hfSettings": {
       "hasToken": false,
-      "updatedAt": null
+      "updatedAt": "2026-11-27T07:20:07.638Z"
     },
-    "at": "2026-11-27T06:54:27.518Z"
+    "at": "2026-11-27T08:52:36.271Z"
   }
 }

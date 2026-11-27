@@ -1,0 +1,123 @@
+{
+  "sections": [
+    "routing"
+  ],
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T08:45:49.950Z",
+  "finishedAt": "2026-11-27T08:49:16.294Z",
+  "checks": [
+    {
+      "name": "점검 질의 2개 표시",
+      "ok": true,
+      "detail": "질의: 2 · 조정용 2 · 확인용 0 · 직접 2"
+    },
+    {
+      "name": "임베딩 깔때기(점수 · 순위 · 기준값) 표시",
+      "ok": true,
+      "detail": "임베딩 단계(자동)\n\n입력이 멈추면 다시 계산하고 이전 계산은 취소합니다. 저장 값과 임베딩 캐시는 바뀌지 않습니다.\n\n소요(ms): 409\n지금 다시 계산\n\t전체\t조정용\t확인용\n질의 수\t2\t2\t0\n양성 선택률\t100%\t100%\t-\n이웃 오선택률\t-\t-\t-\n무관 오선택률\t0%\t0%\t-\n자료 도달률\t-\t-\t-\n다른 조사원이 잃은 질의\t0\t0\t0\n\n괄호 안은 초안 없이 저장된 상태의 값입니다.\n\n보기\n전체 질의\n틀린 것만\nLLM 판정이 갈린 것\n조정용\n확인용\n질의 · 그룹 · 라우터 · 후보\t기대 · 목적\t임베딩(점수 순위 / 기준값 · 마진 · topK)\tLLM(선택/반복)\t수집(자료 수 · 최고 점수)\t결과\t함께 선택된 조사원\n\n오르테가 정비소 도킹 포트 3번은 무슨 용도로 써?\n전역 · 전역 라우터 · 27\t골라야 함 · 조정용\t\n0.763 #2 / 0.67 · 0.05 · 3\n통과\n1위와 격차: 0.0032\nzz-verify-오르테가 정비소 0.766, 환경 과학·공학 문제은행 "
+    },
+    {
+      "name": "정적 검사 결과 표시",
+      "ok": true,
+      "detail": "정적 검사\n\n경고만 하며 저장을 막지 않습니다. 입력하는 동안 다시 계산합니다.\n\n이웃 조사원과 지나치게 비슷합니다.(zz-verify-오르테가 정비소 0.953)"
+    },
+    {
+      "name": "예상 호출 수 표시 · 그 뒤 점검 시작 가능",
+      "ok": true,
+      "detail": "예상 호출: 임베딩 3 · 채팅 0"
+    },
+    {
+      "name": "점검 완료 · 결과 표 표시",
+      "ok": true,
+      "detail": "점검(LLM · 수집)\n\n저장하지 않은 초안으로 그룹의 실제 라우터를 돌립니다. LLM 판정은 비결정적이라 반복 횟수를 정하고 갈린 질의를 표시합니다. 시작 전에 예상 호출 수를 확인하세요.\n\n단계\n임베딩\nLLM\n수집\nLLM 반복\n저장된 상태와 비교(빼앗긴 질의)\n예상 호출 수\n점검 시작\n\n완료\n\n기록된 설정\n\t전체\t조정용\t확인용\n질의 수\t2\t2\t0\n양성 선택률\t100%\t100%\t-\n이웃 오선택률\t-\t-\t-\n무관 오선택률\t0%\t0%\t-\n자료 도달률\t-\t-\t-\n다른 조사원이 잃은 질의\t0\t0\t0\n\n괄호 안은 초안 없이 저장된 상태의 값입니다.\n\n보기\n전체 질의\n틀린 것만\nLLM 판정이 갈린 것\n조정용\n확인용\n질의 · 그룹 · 라우터 · 후보\t기대 · 목적\t임베딩(점수 순위 / 기준값 · 마진 · topK)\tLLM(선택/반복)\t수집(자료 수 · 최고 점수)\t결과\t함께 선택된 조사원\n\n오르테가 정비소 도킹 포트 3번은 무슨 용도로 써?\n전역 · 전역 라우터 · 27\t골라야 함 · 조정용\t\n0.763 #2 / 0.67 · 0.05 · 3\n통과\n1위와 격차: 0.0032\nzz-verify-오르테가 정비소 0.766, 환경 과학·공학 문제은행 0.594, 여행·여가 Q"
+    },
+    {
+      "name": "개선 제안(또는 제안 없음) 표시",
+      "ok": true,
+      "detail": "개선\n\n제안은 조정용 질의만 봅니다. 재측정으로 전 · 후를 비교하고, 확인용 질의가 나빠지면 경고합니다. 라우터 설정 변경은 제안만 합니다.\n\n개선 제안 받기\n\n제안된 개선이 없습니다."
+    },
+    {
+      "name": "R2: 설명 · 키워드 제안마다 근거가 있다",
+      "ok": false,
+      "detail": {
+        "count": 0,
+        "noEvidence": 0,
+        "sample": "{\"error\":\"suggest: 모델 응답에서 기대한 JSON 을 찾지 못했다\",\"code\":\"model-format\",\"preview\":\"{\\\"drafts\\\":[{\\\"description\\\":\\\"가상의 오르테가 궤도 정비소(ZZV-ORTEGA) 운영 지침 UI 검증 담당. 도킹 절차(자이로 안정화 점검표 K-17 완료, 포트 3번 화물선 전용, 접근 속도 초속 0.4미터 이내), 1차 냉각\\n{\\\"description\\\":\\\"가상의 오르테가 궤도 정비소(ZZV-ORTEGA) 운영 지침 UI 검증 담당. 도킹\"}"
+      }
+    },
+    {
+      "name": "R2: 생성 질의마다 근거가 있다",
+      "ok": true,
+      "detail": {
+        "count": 3,
+        "bare": 0,
+        "sample": "{\"researcherId\":64,\"text\":\"도킹 절차 관련해서 여쭤볼게요. 접근 속도가 초속 몇 미터를 넘으면 안 되는지, 그리고 3번 도킹 포트는 화물선 전용인지 승무원 이송에도 쓸 수 있는지 알려주세요.\",\"kind\":\"positive\",\"purpose\":\"tune\",\"expect\":\"select\",\"expectedOthers\":[],\"source\":{\"generator\":\"llm\",\"evidence\":[{\"kind\":\"chunk\",\"ref\":\"1\",\"excerpt\":\"도킹 절차 — 정비선은 도킹 전 반드시 자이로 안정화 점검표 K-17 을 완료한다. 도킹 포트 3번은 화물선 전용이며 승무원 이송에는 쓰지 않는다. 접근 속도는 초속 0.4미터를 넘지 않는다.\"},{\"kind\":\"chunk\",\"ref\":\"8\",\"excerpt\":\"zz-verify 오르테가 궤도 정비소 운영 지침 — # zz-verify 오르테가 궤도 정비소 운영 지침 ## 도킹 절차 정비선은 도킹 전 반드시 "
+      }
+    },
+    {
+      "name": "R1: 카드 사용 전후 조사원 행(설명 · 키워드 · 임베딩 캐시) 불변",
+      "ok": true,
+      "detail": {
+        "before": {
+          "row": "9b3cd69b460e4d84c4d0f053d3d5963d",
+          "all": "cc5452069dc74540c96e35e225247238"
+        },
+        "after": {
+          "row": "9b3cd69b460e4d84c4d0f053d3d5963d",
+          "all": "cc5452069dc74540c96e35e225247238"
+        }
+      }
+    },
+    {
+      "name": "R1: 카드 사용 전후 전체 조사원 행 불변",
+      "ok": true,
+      "detail": {
+        "before": "cc5452069dc74540c96e35e225247238",
+        "after": "cc5452069dc74540c96e35e225247238"
+      }
+    },
+    {
+      "name": "R1: 임베딩 단계 점수 = 실제 라우팅 점수(같은 질의)",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "name": "zz-verify-ui 오르테가",
+          "score": 0.7632,
+          "selected": true
+        },
+        "embeddingCheckSample": "{\"rows\":[{\"query\":{\"text\":\"오르테가 정비소 도킹 포트 3번은 무슨 용도로 써?\",\"kind\":\"manual\",\"purpose\":\"tune\",\"expect\":\"select\"},\"group\":\"전역\",\"router\":\"전역 라우터\",\"funnel\":{\"candidates\":27,\"embedding\":{\"score\":0.7632293588806527,\"rank\":2,\"topScore\":0.7664439844433084,\"minScore\":0.67,\"margin\":0.05,\"topK\":3,\"passed\":true,\"reason\":null,\"competitors\":[{\"name\":\"zz-verify-오르테가 정비소\",\"score\":0.7664439844433084},{\"name\":\"환경 과학·공학 문제은행\",\"score\":0.593727728311452},{\"name\":\"여행·여가 Q&A\",\"score\":0.593609061006607},{\"name\":\"부동산·공인중개 문제은행\",\"score\":0.5918283272775975},{\"name\":\"농업·작물 문제은행\",\"score\":0.5863236719693238}]},\"llm\":null,\"col"
+      }
+    },
+    {
+      "name": "어떤 관리 API 응답에도 가짜 토큰이 없다",
+      "ok": true,
+      "detail": {
+        "responses": 22,
+        "leaks": []
+      }
+    },
+    {
+      "name": "컨테이너 로그에 가짜 토큰이 없다",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "번역 키 노출 없음",
+      "ok": true,
+      "detail": {
+        "routing": []
+      }
+    },
+    {
+      "name": "브라우저 콘솔 · 페이지 오류 없음",
+      "ok": false,
+      "detail": [
+        "console: Failed to load resource: the server responded with a status of 502 (Bad Gateway) @ http://127.0.0.1:18081/#researchers/64"
+      ]
+    }
+  ],
+  "errors": [
+    "console: Failed to load resource: the server responded with a status of 502 (Bad Gateway) @ http://127.0.0.1:18081/#researchers/64"
+  ],
+  "responsesSeen": 22
+}

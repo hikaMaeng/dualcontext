@@ -1,0 +1,260 @@
+{
+  "phase": "hf",
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T08:52:00.949Z",
+  "finishedAt": "2026-11-27T08:52:14.294Z",
+  "checks": [
+    {
+      "name": "HF 토큰 없음(공개 적재는 토큰 없이)",
+      "ok": true,
+      "detail": {
+        "hasToken": false,
+        "updatedAt": "2026-11-27T07:20:07.638Z"
+      }
+    },
+    {
+      "name": "HF 분할 조회",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "body": "{\"dataset\":\"cornell-movie-review-data/rotten_tomatoes\",\"revision\":\"aa13bc287fa6fcab6daf52f0dfb9994269ffea28\",\"access\":\"public\",\"gated\":false,\"license\":\"unknown\",\"parquet\":true,\"configs\":[{\"config\":\"default\",\"splits\":[{\"split\":\"train\",\"rows\":8530},{\"split\":\"validation\",\"rows\":1066},{\"split\":\"test\",\"r"
+      }
+    },
+    {
+      "name": "HF 미리보기",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "columns": [
+          "text",
+          "label"
+        ],
+        "suggested": {
+          "title": "",
+          "body": "{text}",
+          "embedText": "",
+          "sourceId": ""
+        }
+      }
+    },
+    {
+      "name": "임베딩 차원 측정(실제 임베딩 서버)",
+      "ok": true,
+      "detail": {
+        "model": "embeddinggemma2:mp",
+        "dimensions": 768,
+        "ms": 74
+      }
+    },
+    {
+      "name": "HF 데이터셋 저장",
+      "ok": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "name": "HF 공개 데이터셋 빌드 ready",
+      "ok": true,
+      "detail": {
+        "id": 33,
+        "datasetId": 31,
+        "status": "ready",
+        "counts": {
+          "documentsRead": 40,
+          "chunksMade": 40,
+          "vectorsStored": 40,
+          "vectorsCopied": 0,
+          "documentsSkipped": 0
+        },
+        "expectedDocuments": 40,
+        "error": null,
+        "snapshot": {
+          "limits": {
+            "maxChunks": 200000,
+            "maxFileBytes": 104857600,
+            "maxFolderFiles": 20000
+          },
+          "source": {
+            "kind": "huggingface",
+            "repo": "cornell-movie-review-data/rotten_tomatoes",
+            "split": "validation",
+            "config": "default",
+            "maxRows": 40
+          },
+          "mapping": {
+            "body": "{text}",
+            "title": "label {label}",
+            "sourceId": "",
+            "embedText": ""
+          },
+          "chunking": {
+            "method": "recursive",
+            "maxTokens": 256,
+            "minTokens": 0,
+            "tokenizer": {
+              "kind": "builtin"
+            },
+            "headingPrefix": true,
+            "overlapTokens": 32,
+            "stripFrontMatter": true
+          },
+          "embedding": {
+            "model": "embeddinggemma2:mp",
+            "dimensions": 768,
+            "inputLimit": null,
+            "queryPrefix": "",
+            "mrlDimensions": 256,
+            "documentPrefix": ""
+          },
+          "tokenizer": "qwen3.5"
+        },
+        "revision": {
+          "sha": "a2b32381b51e711ccca777c4b295adf3212c4a2f",
+          "kind": "huggingface",
+          "files": [
+            "default/validation/0000.parquet"
+          ],
+          "parquet": true
+        },
+        "table": "ds_u31_b33",
+        "createdAt": "2026-11-27T08:52:04.254Z",
+        "startedAt": "2026-11-27T08:52:04.280Z",
+        "finishedAt": "2026-11-27T08:52:12.693Z"
+      }
+    },
+    {
+      "name": "HF revision(commit sha) 기록",
+      "ok": true,
+      "detail": "{\"sha\": \"a2b32381b51e711ccca777c4b295adf3212c4a2f\", \"kind\": \"huggingface\", \"files\": [\"default/validation/0000.parquet\"], \"parquet\": true}"
+    },
+    {
+      "name": "행 상한 이하로 적재",
+      "ok": true,
+      "detail": {
+        "rows": 40,
+        "maxRows": 40
+      }
+    }
+  ],
+  "result": {
+    "repo": "cornell-movie-review-data/rotten_tomatoes",
+    "config": "default",
+    "split": "validation",
+    "maxRows": 40,
+    "splits": {
+      "dataset": "cornell-movie-review-data/rotten_tomatoes",
+      "revision": "aa13bc287fa6fcab6daf52f0dfb9994269ffea28",
+      "access": "public",
+      "gated": false,
+      "license": "unknown",
+      "parquet": true,
+      "configs": [
+        {
+          "config": "default",
+          "splits": [
+            {
+              "split": "train",
+              "rows": 8530
+            },
+            {
+              "split": "validation",
+              "rows": 1066
+            },
+            {
+              "split": "test",
+              "rows": 1066
+            }
+          ]
+        }
+      ]
+    },
+    "preview": {
+      "columns": [
+        "text",
+        "label"
+      ],
+      "suggestedMapping": {
+        "title": "",
+        "body": "{text}",
+        "embedText": "",
+        "sourceId": ""
+      }
+    },
+    "build": {
+      "id": 33,
+      "datasetId": 31,
+      "status": "ready",
+      "counts": {
+        "documentsRead": 40,
+        "chunksMade": 40,
+        "vectorsStored": 40,
+        "vectorsCopied": 0,
+        "documentsSkipped": 0
+      },
+      "expectedDocuments": 40,
+      "error": null,
+      "snapshot": {
+        "limits": {
+          "maxChunks": 200000,
+          "maxFileBytes": 104857600,
+          "maxFolderFiles": 20000
+        },
+        "source": {
+          "kind": "huggingface",
+          "repo": "cornell-movie-review-data/rotten_tomatoes",
+          "split": "validation",
+          "config": "default",
+          "maxRows": 40
+        },
+        "mapping": {
+          "body": "{text}",
+          "title": "label {label}",
+          "sourceId": "",
+          "embedText": ""
+        },
+        "chunking": {
+          "method": "recursive",
+          "maxTokens": 256,
+          "minTokens": 0,
+          "tokenizer": {
+            "kind": "builtin"
+          },
+          "headingPrefix": true,
+          "overlapTokens": 32,
+          "stripFrontMatter": true
+        },
+        "embedding": {
+          "model": "embeddinggemma2:mp",
+          "dimensions": 768,
+          "inputLimit": null,
+          "queryPrefix": "",
+          "mrlDimensions": 256,
+          "documentPrefix": ""
+        },
+        "tokenizer": "qwen3.5"
+      },
+      "revision": {
+        "sha": "a2b32381b51e711ccca777c4b295adf3212c4a2f",
+        "kind": "huggingface",
+        "files": [
+          "default/validation/0000.parquet"
+        ],
+        "parquet": true
+      },
+      "table": "ds_u31_b33",
+      "createdAt": "2026-11-27T08:52:04.254Z",
+      "startedAt": "2026-11-27T08:52:04.280Z",
+      "finishedAt": "2026-11-27T08:52:12.693Z"
+    },
+    "revision": {
+      "sha": "a2b32381b51e711ccca777c4b295adf3212c4a2f",
+      "kind": "huggingface",
+      "files": [
+        "default/validation/0000.parquet"
+      ],
+      "parquet": true
+    },
+    "rows": 40
+  }
+}

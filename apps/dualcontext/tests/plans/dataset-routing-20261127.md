@@ -38,6 +38,8 @@ node test/20261127/dataset-routing/api-e2e.mjs $B run         # 실제 실행 1�
 DATASET_FOLDER=workspace/p4system/.deploy/integrated-release-20261118/raw-source-04437 DATASET_FOLDER_HOLD=UPSTREAM-HOLD.md \
   node test/20261127/dataset-routing/api-e2e.mjs $B folder    # 폴더 · 재시작 · 동기화 2회
 HEADLESS_BROWSER_PLAYWRIGHT_ROOT="$(npm root -g)/playwright" node test/20261127/dataset-routing/browser.mjs $B
+#   절 선택: BROWSER_SECTIONS=settings,dataset,routing,label,r4(기본 전부). 폴더 빌드가 도는 동안 dataset 절의 빌드는 큐에서 기다리므로
+#   settings,label,r4 를 먼저, dataset,routing 은 폴더 단계 뒤에 돌린다. routing 만 다시: BROWSER_RESEARCHER_ID=<조사원 id>
 HF_REPO=cornell-movie-review-data/rotten_tomatoes HF_SPLIT=validation HF_ROWS=40 HF_TITLE='label {label}' HF_BODY='{text}' \
   node test/20261127/dataset-routing/api-e2e.mjs $B hf
 node test/20261127/dataset-routing/api-e2e.mjs $B cleanup

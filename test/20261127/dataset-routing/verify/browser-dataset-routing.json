@@ -1,0 +1,141 @@
+{
+  "sections": [
+    "dataset",
+    "routing"
+  ],
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T08:39:04.700Z",
+  "finishedAt": "2026-11-27T08:39:47.014Z",
+  "checks": [
+    {
+      "name": "업로드 목록에 MD · CSV",
+      "ok": true,
+      "detail": "zz-verify-ortega.md\nzz-verify-ortega.csv"
+    },
+    {
+      "name": "미리보기에 표본이 보인다",
+      "ok": true,
+      "detail": "미리보기\n파일\n2\n행\n모름\nid\ttitle\tbody\n1\t도킹 절차\t정비선은 도킹 전 반드시 자이로 안정화 점검표 K-17 을 완료한다. 도킹 포트 3번은 화물선 전용이며 승무원 이송에는 쓰지 않는다. 접근 속도는 초속 0.4미터를 넘지 않는다.\n2\t냉각수 교체 주기\t1차 냉각 루프의 냉각수는 412 운용시간마다 교체한다. 교체 때는 질소 퍼지를 두 번 반복하고, 잔류 산소가 0.8퍼센트 이하인지 확인한다. 교체 기록은 정비 원장 ORT-LOG 에 남긴다.\n3\t비상 감압 대응\t선체 압력이 분당 3킬로파스칼 이상 떨어지면 주황 경보를 "
+    },
+    {
+      "name": "청킹 결과(청크 수 · 토큰 분포) 표시",
+      "ok": true,
+      "detail": "쓴 토크나이저\nqwen3.5\n근사치\n\n표본 문서\n7\n표본 청크\n31\n예상 전체 청크\n31\n한도 초과 청크\n0\n토큰(최소 / 평균 / 중앙 / p95 / 최대)\n41 / 100 / 113 / 126 / 126\n토크나이저가 임베딩 모델과 달라 토큰 수는 근사치입니다.\n토큰 분포\n0–13: 0\n13–26: 0\n26–39: 0\n39–52: 3\n52–65: 4\n65–78: 0\n78–91: 0\n91–104: 2\n104–117: 15\n117–130: 7\n0\n130\nzz-verify-ortega.csv#0 #0\n58 토큰\n정비선은 도킹 전 반드시"
+    },
+    {
+      "name": "내장 토크나이저 근사치 표시",
+      "ok": true
+    },
+    {
+      "name": "차원 측정 768",
+      "ok": true,
+      "detail": "768"
+    },
+    {
+      "name": "MRL 옵션 제시",
+      "ok": true,
+      "detail": [
+        "사용 안 함",
+        "64",
+        "128",
+        "256",
+        "384",
+        "512"
+      ]
+    },
+    {
+      "name": "예상 청크 수 표시",
+      "ok": true,
+      "detail": "31"
+    },
+    {
+      "name": "데이터셋 저장(화면)",
+      "ok": true,
+      "detail": {
+        "id": 30,
+        "name": "zz-verify-ui-ds"
+      }
+    },
+    {
+      "name": "진행률 막대(progressbar) 표시",
+      "ok": true,
+      "detail": "적재 진행률\n대기\n읽은 문서\n0\n만든 청크\n0\n저장한 벡터\n0\n복사한 벡터(다시 동기화)\n0\n건너뛴 문서\n0"
+    },
+    {
+      "name": "적재 완료 100%",
+      "ok": true
+    },
+    {
+      "name": "시험 검색: 412 청크와 점수 표시",
+      "ok": true,
+      "detail": [
+        "점수\n0.796",
+        "점수\n0.789",
+        "점수\n0.789"
+      ]
+    },
+    {
+      "name": "새 데이터셋이 조사원에 선택됨",
+      "ok": true,
+      "detail": {
+        "selected": "30",
+        "id": 30
+      }
+    },
+    {
+      "name": "조사원 저장(화면) 201",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "id": 64,
+        "config": {
+          "topK": 3,
+          "datasetId": 30
+        }
+      }
+    },
+    {
+      "name": "저장 뒤 조사원 뷰로 이동",
+      "ok": true,
+      "detail": "http://127.0.0.1:18081/#researchers/64"
+    },
+    {
+      "name": "참조 중 데이터셋은 삭제 막힘 · 참조 조사원 이름 표시",
+      "ok": true,
+      "detail": "이 데이터셋을 쓰는 조사원이 있어 지울 수 없습니다: zz-verify-ui 오르테가"
+    },
+    {
+      "name": "라우팅 카드: 예외 없이 끝난다",
+      "ok": false,
+      "detail": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('researcher-routing-card').getByRole('region', { name: '점검 질의' }).getByLabel('기대', { exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "어떤 관리 API 응답에도 가짜 토큰이 없다",
+      "ok": true,
+      "detail": {
+        "responses": 36,
+        "leaks": []
+      }
+    },
+    {
+      "name": "컨테이너 로그에 가짜 토큰이 없다",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "번역 키 노출 없음",
+      "ok": true,
+      "detail": {
+        "dataset": []
+      }
+    },
+    {
+      "name": "브라우저 콘솔 · 페이지 오류 없음",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "mapping": "2\n필드 매핑\n\n표 형태 데이터에서 어느 열을 제목 · 본문 · 임베딩 글 · 원본 ID 로 쓸지 정합니다. {열} 템플릿으로 섞어 쓸 수 있습니다.\n\n제목\n\n비우면 원본 ID 또는 문서 경로\n\n열 넣기\nid\ntitle\nbody\n본문\n\n꼭 채웁니다\n\n열 넣기\nid\ntitle\nbody\n임베딩 글\n\n비우면 본문과 같음\n\n열 넣기\nid\ntitle\nbody\n원본 ID\n\n비우면 행 번호\n\n열 넣기\nid\ntitle\nbody\n도킹 절차\n정비선은 도킹 전 반드시 자이로 안정화 점검표 K-17 을 완료한다. 도킹 포트 3번은 화물선 전용이며 승무원 이송에는 쓰지 않는다. 접근 속도는 초속 0.4미터를 넘지 않는다.\n냉각수 교체 주기\n1차 냉각 루프의 냉각수는 412 운용시간마다 교체한다. 교체 때는 질소 퍼지를 두 번 반복",
+  "responsesSeen": 36
+}

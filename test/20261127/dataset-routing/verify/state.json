@@ -2,23 +2,28 @@
   "datasets": [
     27,
     28,
-    29
+    29,
+    30,
+    31
   ],
   "researchers": [
-    63
+    63,
+    64
   ],
   "uploads": [
     "8b641cf5f1e667db1fad60d8c1863033",
-    "877a498d89478e870e799ba993346fea"
+    "877a498d89478e870e799ba993346fea",
+    "2dc7a808f3d6494a3ba67f7026825d0e"
   ],
   "runs": [
     359
   ],
-  "queries": [
-    1
-  ],
+  "queries": [],
   "findings": [],
-  "checks": [],
+  "checks": [
+    1,
+    2
+  ],
   "md": {
     "uploadId": "877a498d89478e870e799ba993346fea",
     "datasetId": 27,
@@ -27,5 +32,187 @@
     "researcherId": 63,
     "dimensions": 768
   },
-  "runId": 359
+  "runId": 359,
+  "folder": {
+    "datasetId": 29,
+    "builds": [
+      29,
+      29,
+      30
+    ],
+    "tables": [
+      "ds_u29_b29",
+      "ds_u29_b30"
+    ]
+  },
+  "routingCheckRaw": {
+    "rows": [
+      {
+        "query": {
+          "text": "오르테가 정비소 도킹 포트 3번은 무슨 용도로 써?",
+          "kind": "manual",
+          "purpose": "tune",
+          "expect": "select"
+        },
+        "group": "전역",
+        "router": "전역 라우터",
+        "funnel": {
+          "candidates": 27,
+          "embedding": {
+            "score": 0.7632293588806527,
+            "rank": 2,
+            "topScore": 0.7664439844433084,
+            "minScore": 0.67,
+            "margin": 0.05,
+            "topK": 3,
+            "passed": true,
+            "reason": null,
+            "competitors": [
+              {
+                "name": "zz-verify-오르테가 정비소",
+                "score": 0.7664439844433084
+              },
+              {
+                "name": "환경 과학·공학 문제은행",
+                "score": 0.593727728311452
+              },
+              {
+                "name": "여행·여가 Q&A",
+                "score": 0.593609061006607
+              },
+              {
+                "name": "부동산·공인중개 문제은행",
+                "score": 0.5918283272775975
+              },
+              {
+                "name": "농업·작물 문제은행",
+                "score": 0.5863236719693238
+              }
+            ]
+          },
+          "llm": null,
+          "collect": null
+        },
+        "selected": true,
+        "correct": true,
+        "selectedOthers": [
+          "zz-verify-오르테가 정비소"
+        ]
+      },
+      {
+        "query": {
+          "text": "파이썬 리스트를 역순으로 정렬하는 방법",
+          "kind": "manual",
+          "purpose": "tune",
+          "expect": "avoid"
+        },
+        "group": "전역",
+        "router": "전역 라우터",
+        "funnel": {
+          "candidates": 27,
+          "embedding": {
+            "score": 0.5657903308467191,
+            "rank": 3,
+            "topScore": 0.598273559931303,
+            "minScore": 0.67,
+            "margin": 0.05,
+            "topK": 3,
+            "passed": false,
+            "reason": "below-min-score",
+            "competitors": [
+              {
+                "name": "PC·스마트폰 사용법 Q&A",
+                "score": 0.598273559931303
+              },
+              {
+                "name": "CVE 취약점과 영향 정보",
+                "score": 0.5774865567358234
+              },
+              {
+                "name": "zz-verify-오르테가 정비소",
+                "score": 0.5620052633669333
+              },
+              {
+                "name": "판례·법령 질의응답",
+                "score": 0.5600863198239979
+              },
+              {
+                "name": "여행·여가 Q&A",
+                "score": 0.5559674826070266
+              }
+            ]
+          },
+          "llm": null,
+          "collect": null
+        },
+        "selected": false,
+        "correct": true,
+        "selectedOthers": []
+      }
+    ],
+    "metrics": {
+      "all": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "tune": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "verify": {
+        "queries": 0,
+        "positiveSelectRate": null,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      }
+    },
+    "baseline": {
+      "all": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "tune": {
+        "queries": 2,
+        "positiveSelectRate": 1,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": 0,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      },
+      "verify": {
+        "queries": 0,
+        "positiveSelectRate": null,
+        "neighborFalseRate": null,
+        "unrelatedFalseRate": null,
+        "materialReachRate": null,
+        "stolen": [],
+        "generatedOnly": false
+      }
+    },
+    "ms": 409
+  },
+  "hf": {
+    "datasetId": 31,
+    "buildId": 33,
+    "table": "ds_u31_b33"
+  }
 }
