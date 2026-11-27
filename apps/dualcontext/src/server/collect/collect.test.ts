@@ -1,17 +1,30 @@
 import assert from "node:assert/strict";
+import { mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
-import { resolveVolumeFolder } from "./folder/index.js";
+import { SourceError } from "../datasets/sources/errors/index.js";
+import { openVolumeFolder } from "./folder/index.js";
 import { assertIdentifier, mergeIdentifierRows, reduceMrl, toMaterials } from "./pgvector/index.js";
 import { extractIdentifiers, likePattern } from "./pgvector/identifiers.js";
 import { excerpt } from "./pgvector/excerpt.js";
 
-test("폴더 조사원은 볼륨 안의 경로만 허용하고 볼륨 밖과 pgdata 는 거부한다", () => {
-  assert.equal(resolveVolumeFolder("/data", "manuals/ko"), "/data/manuals/ko");
-  assert.throws(() => resolveVolumeFolder("/data", "../etc"), /inside the volume/);
-  assert.throws(() => resolveVolumeFolder("/data", "/etc"), /inside the volume/);
-  assert.throws(() => resolveVolumeFolder("/data", "."), /inside the volume/);
-  assert.throws(() => resolveVolumeFolder("/data", "pgdata/base"), /pgdata/);
-  assert.throws(() => resolveVolumeFolder("/data", "  "), /empty/);
+test("폴더 조사원은 볼륨 안의 경로만 허용하고 볼륨 밖 · 절대 경로 · 빈 경로 · pgdata 는 거부한다(데이터셋 폴더 관문과 같은 규칙)", async () => {
+  const data = await mkdtemp(path.join(os.tmpdir(), "dc-vol-"));
+  try {
+    await mkdir(path.join(data, "manuals", "ko"), { recursive: true });
+    await mkdir(path.join(data, "pgdata", "base"), { recursive: true });
+    const real = await realpath(data);
+    assert.equal((await openVolumeFolder(data, "manuals/ko")).root, path.join(real, "manuals", "ko"));
+    await assert.rejects(openVolumeFolder(data, "../etc"), /inside the volume/);
+    await assert.rejects(openVolumeFolder(data, "/etc"), /relative to the data volume/);
+    await assert.rejects(openVolumeFolder(data, "."), /empty/);
+    await assert.rejects(openVolumeFolder(data, "pgdata/base"), /pgdata/);
+    await assert.rejects(openVolumeFolder(data, "  "), /empty/);
+    await assert.rejects(openVolumeFolder(data, "missing"), (error: unknown) => error instanceof SourceError && error.code === "not-found");
+  } finally {
+    await rm(data, { recursive: true, force: true });
+  }
 });
 
 test("MRL 축소는 앞 차원을 자르고 길이 1로 다시 정규화한다", () => {

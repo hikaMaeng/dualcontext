@@ -1,5 +1,6 @@
 // 데이터셋: 출처 + 필드 매핑 + 청킹 + 임베딩 + 활성 빌드. 설계: apps/dualcontext/docs/dataset-design.md
 // 조사원(pgvector 타입)은 config.datasetId 로 데이터셋을 가리킨다. 테이블 · 컬럼 이름은 서버가 만들고 화면에 보이지 않는다.
+import type { RunUsage } from "../usage/index.js";
 
 /** 파서가 읽는 형식. 업로드 · 폴더 파일은 확장자로, HF 는 변환본(parquet) 또는 원본 파일 확장자로 정한다. */
 export type DatasetFormat = "csv" | "jsonl" | "json" | "markdown" | "text" | "parquet" | "pdf" | "docx";
@@ -77,6 +78,17 @@ export type DatasetLimits = { maxFileBytes: number; maxChunks: number; maxFolder
  */
 export type DatasetReadiness = "ready" | "building" | "failed" | "empty";
 
+/**
+ * 빌드 실패 코드. 출처 오류(서버 datasets/sources 의 SourceErrorCode)는 그 코드를 그대로 쓴다.
+ * chunk-limit: 청크 상한 초과 · embedding: 임베딩 서버 호출 실패 · embedding-dimensions: 응답 차원이 데이터셋과 다름 ·
+ * model-not-configured: 임베딩 서버 · 모델 미설정 · invalid-embedding: 차원 설정이 HNSW 한도 등에 맞지 않음 · tokenizer: 토크나이저를 받거나 만들 수 없음 ·
+ * crash-loop: 같은 위치에서 프로세스가 거듭 죽어(메모리 부족 등) 재개를 멈춤 · dataset-deleted: 빌드 중 데이터셋이 지워짐 · internal: 그 밖(DB 오류 등).
+ */
+export type DatasetBuildErrorCode =
+  | "invalid-request" | "invalid-path" | "not-found" | "not-a-directory" | "pgdata" | "outside-volume" | "invalid-name" | "unsupported-format"
+  | "too-large" | "too-many-files" | "insufficient-storage" | "invalid-upload" | "not-fixed-shape" | "source-changed" | "no-documents"
+  | "chunk-limit" | "embedding" | "embedding-dimensions" | "model-not-configured" | "invalid-embedding" | "tokenizer" | "crash-loop" | "dataset-deleted" | "internal";
+
 export type DatasetBuildStatus = "queued" | "fetching" | "parsing" | "chunking" | "embedding" | "indexing" | "ready" | "failed" | "cancelled";
 
 /** 빌드 단계별 개수. 「읽은 문서」 · 「만든 청크」 · 「저장한 벡터」를 따로 센다(받아들인 수가 아니라 실제로 끝난 수). */
@@ -114,7 +126,12 @@ export type DatasetBuild = {
   counts: DatasetBuildCounts;
   /** 예상 총 문서 수(모르면 null). 진행률 표시용. */
   expectedDocuments: number | null;
+  /** 운영자용 설명(영어 자유 문장, 화면 문구가 아니다). 화면은 errorCode 를 리소스 키로 바꾼다. */
   error: string | null;
+  /** 실패 원인 코드(failed 일 때). 취소 · 성공이면 null. */
+  errorCode: DatasetBuildErrorCode | null;
+  /** 이 빌드의 모델 호출 사용량(임베딩 · 차원 측정, 단계 꼬리표 dataset-build). 재개한 실행까지 합친다. 모델을 부르지 않았으면 null. */
+  usage: RunUsage | null;
   snapshot: DatasetBuildSnapshot;
   revision: SourceRevision | null;
   /** 빌드 테이블 이름(`ds_u<데이터셋>_b<빌드>`). 테이블이 지워졌으면 null. */

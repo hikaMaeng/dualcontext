@@ -366,3 +366,166 @@ test("데이터셋 삭제: 조사원이 참조하면 막고, 아니면 빌드 �
   assert.equal(await tableExists(build.table as string), false);
   assert.equal(await getDataset(pool, dataset.id), null);
 });
+
+test("사용량: 빌드의 임베딩 호출이 usage(단계 dataset-build)로 남고 재개한 실행까지 합친다", { skip: skipWithoutDatabase }, async () => {
+  const { model, calls } = mockModel({ defaultModel: "ai-default", dims: { "mock-12": 12, "ai-default": 6 } });
+  const documents = corpus(9);
+  const dataset = await saveDataset(pool, null, input());
+  let closing: Promise<void> | null = null;
+  const first: ReturnType<typeof createDatasetBuilder> = createDatasetBuilder(context(model), {
+    ports: ports(documents, (index) => {
+      if (index === 6 && !closing) closing = first.close();
+    }),
+    batchChunks: 6,
+    embedBatch: 3
+  });
+  const started = await first.start(dataset.id, {});
+  await waitFor(async () => closing !== null);
+  await closing;
+  const partial = (await getBuild(pool, dataset.id, started.id))!;
+  assert.equal(partial.usage?.entries[0]?.calls, calls.requests);
+  const second = createDatasetBuilder(context(model), { ports: ports(documents), batchChunks: 6, embedBatch: 3 });
+  await second.resume();
+  const build = await waitFinal(dataset.id, started.id);
+  await second.close();
+  assert.equal(build.status, "ready", build.error ?? "");
+  assert.equal(build.errorCode, null);
+  const entries = build.usage?.entries ?? [];
+  assert.deepEqual(entries.map((entry) => [entry.stage, entry.kind, entry.model]), [["dataset-build", "embedding", "mock-12"]]);
+  // 두 실행의 요청이 모두 들어 있다(앞 실행 + 재개 실행).
+  assert.equal(entries[0]!.calls, calls.requests);
+  assert.ok(calls.requests > (partial.usage?.entries[0]?.calls ?? 0));
+  assert.equal(build.usage?.requests.length, calls.requests);
+});
+
+test("오류 코드: 임베딩 · 차원 불일치 · 토크나이저 · 청크 상한 · 테이블 형태 실패마다 errorCode 를 남긴다", { skip: skipWithoutDatabase }, async () => {
+  const run = async (over: Partial<DatasetInput>, portsOver: Partial<BuildPorts> = {}, fail = false) => {
+    const { model } = mockModel({ defaultModel: "ai-default", dims: { "mock-12": 12, "ai-default": 6 }, fail: () => fail });
+    const dataset = await saveDataset(pool, null, input(over));
+    const builder = createDatasetBuilder(context(model), { ports: { ...ports(corpus(4)), ...portsOver }, batchChunks: 3 });
+    const build = await waitFinal(dataset.id, (await builder.start(dataset.id, {})).id);
+    await builder.close();
+    assert.equal(build.status, "failed");
+    return build;
+  };
+  assert.equal((await run({}, {}, true)).errorCode, "embedding");
+  assert.equal((await run({ embedding: embedding({ dimensions: 10, mrlDimensions: null }) })).errorCode, "embedding-dimensions");
+  assert.equal(
+    (
+      await run({}, {
+        counterFor: async () => {
+          throw new Error("tokenizer.json not found");
+        }
+      })
+    ).errorCode,
+    "tokenizer"
+  );
+  assert.equal((await run({ limits: { maxChunks: 4 } })).errorCode, "chunk-limit");
+  const failed = await run({ embedding: embedding({ model: "unknown-model", dimensions: 12 }) });
+  assert.equal(failed.errorCode, "embedding");
+  assert.match(failed.error ?? "", /unknown/);
+
+  const { model } = mockModel({ defaultModel: "ai-default", dims: { "ai-default": 6 } });
+  await pool.query("create table ds_shape_changes (id serial primary key, source_id text, title text not null, body text not null, embedding vector(6))");
+  const dataset = await saveDataset(pool, null, input({ source: { kind: "table", table: "ds_shape_changes" } }));
+  await pool.query("alter table ds_shape_changes drop column embedding");
+  const builder = createDatasetBuilder(context(model), { ports: {} });
+  const build = await waitFinal(dataset.id, (await builder.start(dataset.id, {})).id);
+  await builder.close();
+  assert.deepEqual([build.status, build.errorCode], ["failed", "not-fixed-shape"]);
+});
+
+test("재개 한도: 같은 위치에서 3번 죽으면(토크나이저 단계 포함) 다음 시작은 crash-loop 로 실패하고, 정상 종료는 세지 않는다", { skip: skipWithoutDatabase }, async () => {
+  const { model } = mockModel({ defaultModel: "ai-default", dims: { "mock-12": 12, "ai-default": 6 } });
+  const documents = corpus(3);
+  const dataset = await saveDataset(pool, null, input());
+  const attempts = async (buildId: number) => (await pool.query("select attempts from dataset_builds where id = $1", [buildId])).rows[0].attempts as number;
+  // 프로세스가 죽는 것을 흉내: 토크나이저 내려받기에서 영영 돌아오지 않는 빌더를 버리고 새 빌더로 resume 한다.
+  const hang: Partial<BuildPorts> = { ...ports(documents), counterFor: () => new Promise<never>(() => undefined) };
+  const crashed = createDatasetBuilder(context(model), { ports: hang });
+  const build = await crashed.start(dataset.id, {});
+  await waitFor(async () => (await attempts(build.id)) === 1);
+  for (const expected of [2, 3]) {
+    await createDatasetBuilder(context(model), { ports: hang }).resume();
+    await waitFor(async () => (await attempts(build.id)) === expected);
+  }
+  const last = createDatasetBuilder(context(model), { ports: ports(documents) });
+  await last.resume();
+  const final = await waitFinal(dataset.id, build.id);
+  assert.deepEqual([final.status, final.errorCode], ["failed", "crash-loop"]);
+  assert.match(final.error ?? "", /3 times at the same position \(start\)/);
+  assert.equal(await tableExists(`ds_u${dataset.id}_b${build.id}`), false);
+  await last.close();
+
+  // 정상 종료(배포 · 재시작)는 시도를 되돌린다: 같은 위치에서 네 번 멈췄다가 다섯 번째에 끝까지 간다.
+  const other = await saveDataset(pool, null, input());
+  const waiting: Partial<BuildPorts> = {
+    ...ports(documents),
+    counterFor: (_hf, _tokenizer, signal) => new Promise<never>((_resolve, reject) => signal?.addEventListener("abort", () => reject(signal.reason)))
+  };
+  const opener = createDatasetBuilder(context(model), { ports: waiting });
+  const opened = await opener.start(other.id, {});
+  await waitFor(async () => (await attempts(opened.id)) === 1);
+  await opener.close();
+  assert.equal(await attempts(opened.id), 0);
+  for (let round = 0; round < 3; round += 1) {
+    const builder = createDatasetBuilder(context(model), { ports: waiting });
+    await builder.resume();
+    await waitFor(async () => (await attempts(opened.id)) === 1);
+    await builder.close();
+    assert.equal(await attempts(opened.id), 0);
+  }
+  const finisher = createDatasetBuilder(context(model), { ports: ports(documents) });
+  await finisher.resume();
+  assert.equal((await waitFinal(other.id, opened.id)).status, "ready");
+  await finisher.close();
+});
+
+test("취소와 활성화의 틈: 적재가 끝나기 직전 취소 요청이 들어오면 활성화하지 않고 cancelled 로 닫는다", { skip: skipWithoutDatabase }, async () => {
+  const { model } = mockModel({ defaultModel: "ai-default", dims: { "mock-12": 12, "ai-default": 6 } });
+  const dataset = await saveDataset(pool, null, input());
+  const ok = createDatasetBuilder(context(model), { ports: ports(corpus(2)) });
+  const b1 = await waitFinal(dataset.id, (await ok.start(dataset.id, {})).id);
+  await ok.close();
+  const documents = corpus(4);
+  let buildId = 0;
+  // 마지막 문서 직전에 다른 요청이 취소를 기록한다(빌더의 cancel 을 거치지 않아 진행 중인 실행은 신호를 받지 못한다).
+  const builder = createDatasetBuilder(context(model), {
+    ports: ports(documents, async (index) => {
+      if (index === documents.length - 1) await pool.query("update dataset_builds set cancel_requested = true where id = $1", [buildId]);
+    })
+  });
+  buildId = (await builder.start(dataset.id, {})).id;
+  const build = await waitFinal(dataset.id, buildId);
+  await builder.close();
+  assert.equal(build.status, "cancelled");
+  assert.equal(build.table, null);
+  const saved = (await getDataset(pool, dataset.id))!;
+  assert.equal(saved.activeBuildId, b1.id);
+  assert.equal(await tableExists(b1.table as string), true);
+});
+
+test("보존: 같은 데이터셋을 거듭 빌드해도 활성 테이블은 지워지지 않고 직전 1개만 남으며, 실패한 빌드도 둘을 건드리지 않는다", { skip: skipWithoutDatabase }, async () => {
+  const { model } = mockModel({ defaultModel: "ai-default", dims: { "mock-12": 12, "ai-default": 6 } });
+  const dataset = await saveDataset(pool, null, input());
+  const builds: DatasetBuild[] = [];
+  for (let round = 0; round < 4; round += 1) {
+    const builder = createDatasetBuilder(context(model), { ports: ports(corpus(2 + round)) });
+    builds.push(await waitFinal(dataset.id, (await builder.start(dataset.id, {})).id));
+    await builder.close();
+    const saved = (await getDataset(pool, dataset.id))!;
+    const active = builds[builds.length - 1]!;
+    assert.equal(saved.activeBuildId, active.id);
+    assert.equal(await tableExists(active.table as string), true);
+    assert.equal(await rowCount(active.table as string), (2 + round) * 3);
+    // 끝난(활성) 빌드는 취소할 수 없다.
+    assert.equal(await builder.cancel(dataset.id, active.id), null);
+  }
+  const live = await Promise.all(builds.map((build) => tableExists(`ds_u${dataset.id}_b${build.id}`)));
+  assert.deepEqual(live, [false, false, true, true]);
+  const { model: failing } = mockModel({ defaultModel: "ai-default", dims: { "mock-12": 12 }, fail: () => true });
+  const bad = createDatasetBuilder(context(failing), { ports: ports(corpus(2)) });
+  assert.equal((await waitFinal(dataset.id, (await bad.start(dataset.id, { resync: false })).id)).status, "failed");
+  await bad.close();
+  assert.deepEqual(await Promise.all(builds.slice(2).map((build) => tableExists(build.table as string))), [true, true]);
+});

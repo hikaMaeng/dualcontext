@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import type { Dataset, DatasetBuild, DatasetBuildStatus } from "dualcontext_domain/common";
+import type { Dataset, DatasetBuild } from "dualcontext_domain/common";
 import { Button } from "../../../components/ui/button";
 import type { Texts } from "../../../i18n";
 import { ApiFailure, datasetsApi } from "../client";
@@ -8,6 +8,9 @@ import { readinessKeys } from "../labels";
 import type { DraftProblem } from "../model";
 import { DraftProblems } from "../problems";
 import { RSC as SECTION } from "../resource";
+import { buildErrorKey } from "../errors";
+import { BuildHistory } from "./history";
+import { statusKeys } from "./labels";
 import { buildProgress, canCancel, isActiveBuild, percent, pollDelay } from "./model";
 import { RSC } from "./resource";
 import { TestSearch } from "./search";
@@ -30,17 +33,6 @@ type Props = {
   children?: ReactNode;
 };
 
-const statusKeys: Record<DatasetBuildStatus, RSC> = {
-  queued: RSC.DATASETS_BUILD_STATUS_QUEUED_STATUS,
-  fetching: RSC.DATASETS_BUILD_STATUS_FETCHING_STATUS,
-  parsing: RSC.DATASETS_BUILD_STATUS_PARSING_STATUS,
-  chunking: RSC.DATASETS_BUILD_STATUS_CHUNKING_STATUS,
-  embedding: RSC.DATASETS_BUILD_STATUS_EMBEDDING_STATUS,
-  indexing: RSC.DATASETS_BUILD_STATUS_INDEXING_STATUS,
-  ready: RSC.DATASETS_BUILD_STATUS_READY_STATUS,
-  failed: RSC.DATASETS_BUILD_STATUS_FAILED_STATUS,
-  cancelled: RSC.DATASETS_BUILD_STATUS_CANCELLED_STATUS
-};
 
 type Notice = { kind: "saved" } | { kind: "error"; key: RSC | SECTION } | null;
 
@@ -90,7 +82,7 @@ export function BuildCard({ dataset, editing, dirty, problems, estimatedChunks, 
   const start = async (id: number) => {
     setBusy("starting");
     try {
-      onBuild(await datasetsApi.startBuild(id, {}));
+      onBuild(await datasetsApi.startBuild(id, { resync: false }));
       setNotice(null);
     } catch {
       setNotice({ kind: "error", key: RSC.DATASETS_BUILD_START_FAILED_ALERT });
@@ -221,15 +213,19 @@ export function BuildCard({ dataset, editing, dirty, problems, estimatedChunks, 
             <dt className="text-muted">{t[RSC.DATASETS_BUILD_DOCUMENTS_SKIPPED_LABEL]}</dt>
             <dd>{build.counts.documentsSkipped.toLocaleString()}</dd>
           </dl>
-          {build.error !== null && (
-            <p role="alert" className="text-sm text-danger">
-              {t[RSC.DATASETS_BUILD_ERROR_ALERT]} <span className="font-mono text-xs">{build.error}</span>
+          {(build.errorCode !== null || build.error !== null) && (
+            <p role="alert" data-error-code={build.errorCode ?? undefined} className="grid gap-0.5 text-sm text-danger">
+              <span>
+                {t[RSC.DATASETS_BUILD_ERROR_ALERT]} {build.errorCode !== null && t[buildErrorKey(build.errorCode)]}
+              </span>
+              {build.error !== null && <span className="font-mono text-xs text-muted">{build.error}</span>}
             </p>
           )}
           {pollFailed && <p role="alert" className="text-sm text-danger">{t[RSC.DATASETS_BUILD_POLL_FAILED_ALERT]}</p>}
         </div>
       )}
       {dataset !== null && dataset.activeBuildId !== null && <TestSearch datasetId={dataset.id} t={t} />}
+      {dataset !== null && <BuildHistory dataset={dataset} t={t} />}
     </DatasetCard>
   );
 }

@@ -42,6 +42,14 @@ CREATE TABLE IF NOT EXISTS dataset_builds (
   started_at         timestamptz,
   finished_at        timestamptz
 );
+-- error_code: failure code for the UI (DatasetBuildErrorCode); error stays the operator's free text.
+-- usage: model calls of the build (RunUsage, stage dataset-build), merged across resumed runs.
+-- attempts / attempt_cursor: crash-loop guard. A run start at the same cursor as the previous start counts one more attempt
+-- (a graceful shutdown gives it back); past the limit the build fails with error_code 'crash-loop' instead of restarting forever.
+ALTER TABLE dataset_builds ADD COLUMN IF NOT EXISTS error_code text;
+ALTER TABLE dataset_builds ADD COLUMN IF NOT EXISTS usage jsonb;
+ALTER TABLE dataset_builds ADD COLUMN IF NOT EXISTS attempts integer NOT NULL DEFAULT 0;
+ALTER TABLE dataset_builds ADD COLUMN IF NOT EXISTS attempt_cursor text;
 CREATE INDEX IF NOT EXISTS dataset_builds_dataset ON dataset_builds (dataset_id, id DESC);
 -- At most one build runs at a time; the queue is the oldest non-final build.
 CREATE INDEX IF NOT EXISTS dataset_builds_open ON dataset_builds (id) WHERE status NOT IN ('ready', 'failed', 'cancelled');

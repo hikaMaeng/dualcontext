@@ -1,5 +1,6 @@
 // 개선 제안의 순수 로직: 제안 → 초안 · 폼 패치, 전/후 지표 비교, 확인용 악화 판정.
-import type { ImprovementSuggestion, ResearcherDraft, RoutingCheckMetrics, RoutingCheckResult } from "dualcontext_domain/common";
+import type { ImprovementDiagnosis, ImprovementSuggestion, ResearcherDraft, RoutingCheckMetrics, RoutingCheckResult, RoutingCheckRow } from "dualcontext_domain/common";
+import { countUndecided } from "../funnel/model";
 
 export type MetricsSet = Pick<RoutingCheckResult, "metrics">["metrics"];
 export type Proposal = ImprovementSuggestion["proposal"];
@@ -56,4 +57,12 @@ export function verifyWorsened(before: MetricsSet, after: MetricsSet): MetricKey
 export function formatMetric(key: MetricKey, value: number | null): string {
   if (value === null) return "-";
   return key === "stolen" ? String(value) : `${Math.round(value * 1000) / 10}%`;
+}
+
+/**
+ * 재측정에 LLM 단계가 필요한가: 진단이 LLM 거절이거나, 임베딩 단계 측정에 LLM 없이 판정할 수 없는 행(undecided)이 있으면
+ * 임베딩 수치만으로는 전 · 후를 말할 수 없다.
+ */
+export function needsLlm(diagnosis: ImprovementDiagnosis, rowSets: RoutingCheckRow[][]): boolean {
+  return diagnosis === "llm-rejected" || rowSets.some((rows) => countUndecided(rows) > 0);
 }

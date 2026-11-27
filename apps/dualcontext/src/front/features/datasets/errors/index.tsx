@@ -1,3 +1,4 @@
+import type { DatasetBuildErrorCode } from "dualcontext_domain/common";
 import type { Texts } from "../../../i18n";
 import { cn } from "../../../lib/utils";
 import { errorCodeOf, type ApiErrorCode, type HfErrorCode, type SourceErrorCode } from "./model";
@@ -40,8 +41,31 @@ const hfKeys: Record<HfErrorCode, RSC> = {
   "invalid-query": RSC.DATASETS_ERRORS_HF_INVALID_QUERY_ALERT
 };
 
+/**
+ * 빌드 실패 코드(DatasetBuild.errorCode, 정본은 도메인 DatasetBuildErrorCode) → 리소스 키. 출처 오류는 출처 표를 그대로 쓴다.
+ * 도메인 코드가 늘면 이 Record 가 컴파일 오류로 알린다.
+ */
+const buildKeys: Record<DatasetBuildErrorCode, RSC> = {
+  ...sourceKeys,
+  "chunk-limit": RSC.DATASETS_ERRORS_BUILD_CHUNK_LIMIT_ALERT,
+  embedding: RSC.DATASETS_ERRORS_BUILD_EMBEDDING_ALERT,
+  "embedding-dimensions": RSC.DATASETS_ERRORS_BUILD_EMBEDDING_DIMENSIONS_ALERT,
+  "model-not-configured": RSC.DATASETS_ERRORS_BUILD_MODEL_NOT_CONFIGURED_ALERT,
+  "invalid-embedding": RSC.DATASETS_ERRORS_BUILD_INVALID_EMBEDDING_ALERT,
+  tokenizer: RSC.DATASETS_ERRORS_BUILD_TOKENIZER_ALERT,
+  "crash-loop": RSC.DATASETS_ERRORS_BUILD_CRASH_LOOP_ALERT,
+  "dataset-deleted": RSC.DATASETS_ERRORS_BUILD_DATASET_DELETED_ALERT,
+  internal: RSC.DATASETS_ERRORS_BUILD_INTERNAL_ALERT
+};
+
+/** 빌드 실패 코드의 리소스 키. */
+export function buildErrorKey(code: DatasetBuildErrorCode): RSC {
+  return buildKeys[code];
+}
+
 /** 오류 코드의 리소스 키. */
 export function errorKey(code: ApiErrorCode): RSC {
+  if (code.kind === "upload") return RSC.DATASETS_ERRORS_SOURCE_TOO_MANY_UPLOADS_ALERT;
   return code.kind === "source" ? sourceKeys[code.code] : hfKeys[code.code];
 }
 

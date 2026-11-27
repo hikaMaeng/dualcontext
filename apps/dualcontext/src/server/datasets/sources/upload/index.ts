@@ -14,6 +14,7 @@ import { ensureFreeSpace, minFreeBytes } from "../disk/index.js";
 import { SourceError } from "../errors/index.js";
 import { localFile } from "../local/index.js";
 import { isSanitized, sanitizeFileName } from "./name.js";
+import { outstandingBytes, releaseUpload, reserveUpload, type Reservation } from "./reservations.js";
 
 /** 업로드 하나에 넣을 수 있는 파일 수(출발값). */
 export const maxUploadFiles = 2_000;
@@ -85,16 +86,32 @@ export async function sweepUploads(ctx: DatasetContext, now: number = Date.now()
 /**
  * 본문 스트림을 저장한다. uploadId 가 없으면 새로 만든다. 상한(maxBytes)을 넘으면 지우고 오류(라우터가 413).
  * expectedBytes(Content-Length)를 주면 쓰기 전에 상한과 남은 디스크(expectedBytes + reserveBytes)를 확인한다. 같은 이름은 덮어쓴다.
- * 형식을 모르는 이름은 415, 디스크 부족은 507, 없는 uploadId 는 404.
+ * 형식을 모르는 이름은 415, 디스크 부족은 507, 없는 uploadId 는 404, 동시 업로드 상한(기본 4, reservations.ts)이면 429.
  */
 export async function saveUpload(
   ctx: DatasetContext,
-  input: { uploadId?: string; name: string; body: Readable; maxBytes: number; expectedBytes?: number; reserveBytes?: number }
+  input: { uploadId?: string; name: string; body: Readable; maxBytes: number; expectedBytes?: number; reserveBytes?: number; maxConcurrent?: number }
 ): Promise<DatasetUploadResponse> {
   const name = sanitizeFileName(input.name);
   const format = formatOf(name);
   if (format === null) throw new SourceError("unsupported-format", 415, `unsupported file type: ${name}`);
   if (input.expectedBytes !== undefined && input.expectedBytes > input.maxBytes) throw new SourceError("too-large", 413, `file is larger than ${input.maxBytes} bytes`);
+  // 동시 업로드 자리 + 디스크 예약(reservations.ts). Content-Length 가 없으면 파일 상한만큼 잡는다.
+  const slot = reserveUpload(input.expectedBytes ?? input.maxBytes, input.maxConcurrent);
+  try {
+    return await saveReserved(ctx, input, name, format, slot);
+  } finally {
+    releaseUpload(slot);
+  }
+}
+
+async function saveReserved(
+  ctx: DatasetContext,
+  input: Parameters<typeof saveUpload>[1],
+  name: string,
+  format: NonNullable<ReturnType<typeof formatOf>>,
+  slot: Reservation
+): Promise<DatasetUploadResponse> {
 
   const root = uploadsRoot(ctx.dataDir);
   await mkdir(root, { recursive: true });
@@ -113,10 +130,12 @@ export async function saveUpload(
   const hash = createHash("sha256");
   let size = 0;
   try {
-    await ensureFreeSpace(root, input.expectedBytes ?? 0, input.reserveBytes ?? minFreeBytes);
+    // 내 예약 + 다른 진행 중 업로드가 아직 쓰지 않은 예약을 함께 본다(동시 업로드가 합쳐 볼륨을 채우지 않게).
+    await ensureFreeSpace(root, slot.reserved + outstandingBytes(slot), input.reserveBytes ?? minFreeBytes);
     const meter = new Transform({
       transform(chunk: Buffer, _encoding, done) {
         size += chunk.length;
+        slot.written = size;
         if (size > input.maxBytes) return done(new SourceError("too-large", 413, `file is larger than ${input.maxBytes} bytes`));
         hash.update(chunk);
         done(null, chunk);

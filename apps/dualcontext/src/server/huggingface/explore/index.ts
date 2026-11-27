@@ -58,9 +58,46 @@ function fallbackConfigs(info: HubRepoInfo): HfSplitsResponse["configs"] {
   return [{ config: "default", splits: detectSplits(info.files).map((split) => ({ split, rows: null })) }];
 }
 
-export async function splits(ctx: FilesContext, dataset: string): Promise<HfSplitsResponse> {
+/**
+ * 고정 revision 의 파일 경로가 Parquet 변환본 모양(`<config>/<split>/*.parquet`, `partial-<split>` 포함)이면 그 하위 집합 · 분할.
+ * 아니면 null(원본 파일 저장소의 commit 이다).
+ */
+function convertedConfigs(files: string[]): HfSplitsResponse["configs"] | null {
+  const configs: HfSplitsResponse["configs"] = [];
+  for (const path of files) {
+    const match = /^([^/]+)\/(?:partial-)?([^/]+)\/[^/]+\.parquet$/i.exec(path);
+    if (!match) continue;
+    const [, config, split] = match;
+    let entry = configs.find((item) => item.config === config);
+    if (!entry) configs.push((entry = { config, splits: [] }));
+    if (!entry.splits.some((item) => item.split === split)) entry.splits.push({ split, rows: null });
+  }
+  return configs.length > 0 ? configs : null;
+}
+
+/**
+ * 분할 목록. revision 을 주고 그것이 지금 main 과 다르면 그 revision 기준으로 답한다: datasets-server 는 지금 main 만 알므로 쓰지 않고,
+ * 그 commit 의 파일이 변환본 모양이면 변환본 분할(parquet=true), 아니면 README configs · 파일 이름 폴백(parquet=false, 행 수 모름).
+ * 접근 상태 · gated 는 저장소 단위라 main 정보로 판단한다. 응답 revision 은 고정한 commit sha.
+ */
+export async function splits(ctx: FilesContext, dataset: string, revision?: string): Promise<HfSplitsResponse> {
   const info = await repoInfo(ctx, dataset);
   const access = await accessOf(ctx, dataset, info);
+  if (revision && revision !== info.sha) {
+    const pinned = await repoInfo(ctx, dataset, revision);
+    if (pinned.sha !== info.sha) {
+      const converted = convertedConfigs(pinned.files);
+      return {
+        dataset,
+        revision: pinned.sha,
+        access,
+        gated: info.gated,
+        license: pinned.license ?? info.license,
+        parquet: converted !== null,
+        configs: converted ?? fallbackConfigs(pinned)
+      };
+    }
+  }
   let configs: HfSplitsResponse["configs"];
   try {
     configs = await viewerConfigs(ctx, dataset);

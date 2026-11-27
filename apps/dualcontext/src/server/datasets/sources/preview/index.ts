@@ -111,7 +111,7 @@ async function previewFiles(ctx: DatasetContext, source: FileSource, mappingInpu
 /** HF: datasets-server 표본(빠르고 파일을 받지 않는다). 실패하면 파일을 직접 읽는다. */
 async function previewHuggingFace(ctx: DatasetContext, source: HuggingFaceSource, mappingInput: DatasetMapping | null | undefined, limit: number, signal?: AbortSignal) {
   const config = source.config || "default";
-  const splits = await ctx.hf.splits(source.repo).catch(() => null);
+  const splits = await ctx.hf.splits(source.repo, source.revision).catch(() => null);
   const notes: Warning[] = [];
   if (splits?.gated) notes.push({ code: "gated-dataset", detail: splits.access });
   if (splits !== null && !splits.parquet) notes.push({ code: "no-parquet" });

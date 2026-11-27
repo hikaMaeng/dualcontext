@@ -1,3 +1,4 @@
+import { TokenBadges } from "../../../../components/token-usage/badge";
 import { Button } from "../../../../components/ui/button";
 import type { Texts } from "../../../../i18n";
 import { MetricsView } from "../funnel/metrics/index";
@@ -26,6 +27,12 @@ export function LiveSection({ store, t }: { store: RoutingStore; t: Texts }) {
         {live.status === "running" && <p role="status" data-testid="routing-live-running" className="text-sm text-muted">{t[RSC.RESEARCHERS_ROUTING_LIVE_RUNNING_STATUS]}</p>}
         {outdated && live.status !== "running" && <p role="status" data-testid="routing-live-outdated" className="text-sm text-muted">{t[RSC.RESEARCHERS_ROUTING_LIVE_OUTDATED_STATUS]}</p>}
         {result && <span className="text-sm text-muted">{t[RSC.RESEARCHERS_ROUTING_LIVE_MS_LABEL]}: <span className="font-mono">{result.ms}</span></span>}
+        {result?.usage && (
+          <span className="text-sm">
+            <span className="text-muted">{t[RSC.RESEARCHERS_ROUTING_LIVE_USAGE_LABEL]}: </span>
+            <TokenBadges entries={result.usage.entries} requests={result.usage.requests} testId="routing-live-usage" t={t} />
+          </span>
+        )}
         <Button type="button" variant="outline" size="sm" data-testid="routing-live-refresh" disabled={live.status === "running"} onClick={() => void store.live.refresh(key)}>
           {t[RSC.RESEARCHERS_ROUTING_LIVE_REFRESH_BUTTON]}
         </Button>

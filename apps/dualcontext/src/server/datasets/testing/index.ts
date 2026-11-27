@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import pg from "pg";
 import type { AiServer, ModelClient } from "../../model/index.js";
+import { recordAttempt } from "../../tokens/measure/index.js";
+import { usageScope } from "../../tokens/scope/index.js";
 import type { DatasetChunk, DatasetDocument } from "../types.js";
 
 export const testDatabaseUrl = process.env.DUALCONTEXT_TEST_DATABASE_URL;
@@ -111,6 +113,8 @@ export function mockModel(options: { defaultModel: string; dims: Record<string, 
           if (signal?.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
           if (options.fail?.()) throw new Error("mock embedding failure");
           calls.requests += 1;
+          // 진짜 모델 클라이언트처럼 접수 때의 꼬리표(장부)에 요청 하나를 적는다(토큰 수는 세지 않는다).
+          recordAttempt(usageScope(), { kind: "embedding", server: "mock.invalid", model, ok: true, ms: 0 });
           calls.texts.push(...texts);
           calls.models.push(model);
           return texts.map((text) => vectorOf(text, dims));

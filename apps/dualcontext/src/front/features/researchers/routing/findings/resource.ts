@@ -12,5 +12,14 @@ export enum RSC {
   RESEARCHERS_ROUTING_FINDINGS_EVIDENCE_LABEL = "researchers.routing.findings.evidence.label",
   RESEARCHERS_ROUTING_FINDINGS_NEW_LABEL = "researchers.routing.findings.new.label",
   RESEARCHERS_ROUTING_FINDINGS_ADD_BUTTON = "researchers.routing.findings.add.button",
-  RESEARCHERS_ROUTING_FINDINGS_WRITE_FAILED_ALERT = "researchers.routing.findings.write.failed.alert"
+  RESEARCHERS_ROUTING_FINDINGS_WRITE_FAILED_ALERT = "researchers.routing.findings.write.failed.alert",
+  RESEARCHERS_ROUTING_FINDINGS_RELOAD_BUTTON = "researchers.routing.findings.reload.button",
+  RESEARCHERS_ROUTING_FINDINGS_DELETE_BUTTON = "researchers.routing.findings.delete.button",
+  RESEARCHERS_ROUTING_FINDINGS_TARGET_LABEL = "researchers.routing.findings.target.label",
+  RESEARCHERS_ROUTING_FINDINGS_TARGET_RESEARCHER_TEXT = "researchers.routing.findings.target.researcher.text",
+  RESEARCHERS_ROUTING_FINDINGS_TARGET_GROUP_TEXT = "researchers.routing.findings.target.group.text",
+  RESEARCHERS_ROUTING_FINDINGS_TARGET_ROUTER_TEXT = "researchers.routing.findings.target.router.text",
+  RESEARCHERS_ROUTING_FINDINGS_OPEN_BEFORE_BUTTON = "researchers.routing.findings.open.before.button",
+  RESEARCHERS_ROUTING_FINDINGS_OPEN_AFTER_BUTTON = "researchers.routing.findings.open.after.button",
+  RESEARCHERS_ROUTING_FINDINGS_MEASURE_WORSENED_TEXT = "researchers.routing.findings.measure.worsened.text"
 }

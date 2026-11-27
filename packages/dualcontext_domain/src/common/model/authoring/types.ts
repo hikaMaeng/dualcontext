@@ -1,5 +1,6 @@
 // 라우팅 작성 지원: 초안 → 점검 → 개선 → 저장 → 운영 피드백. 설계: apps/dualcontext/docs/routing-authoring-design.md
-import type { ResearcherRoutingProfile, ResearcherType, StageConfig } from "../index.js";
+import type { ResearcherRoutingProfile, ResearcherType, SplitConfig, StageConfig } from "../index.js";
+import type { RunUsage } from "../usage/index.js";
 
 /**
  * 저장하지 않은 조사원 초안(폼 상태 그대로). id 가 있으면 그 조사원을 대신해 점검하고, null 이면 새 조사원으로 그룹 후보에 더한다.
@@ -97,6 +98,13 @@ export type RoutingFunnel = {
   /** 반복 runs 번 중 선택된 횟수. 1 ≤ selected < runs 이면 판정이 갈린 것(split). */
   llm: { runs: number; selected: number; split: boolean; note?: string } | null;
   collect: { materials: number; topScore: number | null; error?: string } | null;
+  /**
+   * 하위 질문(질의 분해, 실제 라우팅과 같은 split 설정). 통째 질의 판정과 합집합으로 최종 선택을 정한다. 나눌 곳이 없으면 없다.
+   * embedding 은 그 하위 질문에서 대상 조사원의 임베딩 판정(part 규칙: parts 단계만, partTopK 로 자름).
+   */
+  parts?: { asked: string; selected: boolean; embedding: { score: number | null; rank: number | null; passed: boolean; reason: EmbeddingDropReason | null } | null }[];
+  /** LLM 질의 분해(split.method llm)인데 LLM 을 돌리지 않는 점검(임베딩만)이라 하위 질문을 판정하지 않았다. 통째 질의만의 결과다. */
+  partsSkipped?: "llm-split";
 };
 
 export type RoutingCheckRow = {
@@ -111,6 +119,11 @@ export type RoutingCheckRow = {
   correct: boolean;
   /** 같은 질의에서 선택된 다른 조사원. */
   selectedOthers: string[];
+  /**
+   * 판정 불가: 갈래의 첫 단계가 LLM 인데 LLM 단계를 돌리지 않는 점검(임베딩만)이다. selected · correct 는 false 로 두고 지표 분모에서 뺀다.
+   * 화면은 「LLM 단계가 필요」로 표시한다.
+   */
+  undecided?: "llm-required";
 };
 
 /** 지표. 비율의 분모는 해당 종류 질의 수이고, 분모가 0 이면 null. */
@@ -125,6 +138,8 @@ export type RoutingCheckMetrics = {
   stolen: { query: string; from: string }[];
   /** 모든 양성 질의가 생성 질의뿐이면 true(화면에 「생성 질의 기준」). */
   generatedOnly: boolean;
+  /** 판정 불가(undecided)로 분모에서 뺀 질의 수. queries 는 판정한 질의 수다. */
+  undecided?: number;
 };
 
 /** 점검 기록에 남기는 설정: 같은 설정으로 다시 돌리고, 바뀌면 「오래됨」을 판정한다. */
@@ -139,6 +154,8 @@ export type RoutingCheckSnapshot = {
   queries: RoutingCheckRow["query"][];
   /** 비교한 조사원(같은 그룹 후보) 이름. */
   compared: string[];
+  /** 질의 분해 설정(실제 라우팅과 같은 것). 옛 기록에는 없다. */
+  split?: SplitConfig;
   /** 「오래됨」 판정 키: 조사원 · 라우터 · 모델 설정의 해시. */
   fingerprint: string;
 };
@@ -151,6 +168,10 @@ export type RoutingCheckResult = {
   metrics: { all: RoutingCheckMetrics; tune: RoutingCheckMetrics; verify: RoutingCheckMetrics };
   /** compareBaseline: 초안 없이(저장된 상태로) 같은 세트를 돌린 지표. */
   baseline: { all: RoutingCheckMetrics; tune: RoutingCheckMetrics; verify: RoutingCheckMetrics } | null;
+  /** 판정 불가 행이 하나라도 있으면 그 이유(행의 undecided 와 같다). 화면은 「LLM 단계가 필요」로 표시하고 LLM 단계 점검을 권한다. */
+  undecided?: "llm-required";
+  /** 이 점검의 모델 사용량(토큰 장부, 단계 꼬리표 authoring). */
+  usage?: RunUsage;
 };
 
 export type RoutingCheck = {

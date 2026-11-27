@@ -219,3 +219,21 @@ test("폴더 파일 상한: maxFiles 를 넘으면 413 too-many-files, truncate 
     await v.done();
   }
 });
+
+test("숨김 경로(L4): 목록 · 탐색(미리보기 포함)에서 기본 제외, 포함 glob 이 점 조각을 적으면 그 탐색에서만 들어간다", async () => {
+  const v = await volume({
+    "workspace/docs/a.md": "# 보임",
+    "workspace/docs/.env.md": "TOKEN=x",
+    "workspace/docs/.git/notes.md": "# 숨김 폴더",
+    "workspace/docs/.github/guide.md": "# 안내"
+  });
+  try {
+    const listed = await listFolder(v.ctx, "workspace/docs");
+    assert.deepEqual(listed.entries.map((entry) => entry.name), ["a.md"]);
+    assert.deepEqual((await folderFiles(v.ctx, folder("workspace/docs"), 100)).map((file) => file.path), ["a.md"]);
+    assert.deepEqual((await folderFiles(v.ctx, folder("workspace/docs"), 100, undefined, { truncate: true })).map((file) => file.path), ["a.md"], "미리보기(truncate)도 같다");
+    assert.deepEqual((await folderFiles(v.ctx, folder("workspace/docs", [".github/**"]), 100)).map((file) => file.path), [".github/guide.md"]);
+  } finally {
+    await v.done();
+  }
+});

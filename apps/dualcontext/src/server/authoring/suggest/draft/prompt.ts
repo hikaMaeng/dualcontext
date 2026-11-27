@@ -34,7 +34,8 @@ export function draftPrompt(inputs: DraftInputs): { prompt: string; table: Evide
     findings.map((finding) => ({ kind: "finding" as const, ref: String(finding.id), excerpt: finding.observation.slice(0, 300) })),
     table
   ).labels;
-  const stages = [router, draft.router ? { name: "개별 라우터", stage: draft.router } : null].filter((entry): entry is { name: string; stage: StageConfig } => entry !== null);
+  // router 는 호출자가 고른 「이 조사원을 판정하는 라우터」 하나다(개별 라우터가 있으면 그것).
+  const stages = router ? [router] : [];
   // R4 범위 옵션(llm scope)을 켠 라우터만 범위 · 제외 조건을 읽는다. 그때만 묻는다.
   const scoped = stages.some((entry) => entry.stage.steps.some((step) => step.type === "llm" && step.scope === true));
   const prompt = [

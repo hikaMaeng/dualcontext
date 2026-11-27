@@ -4,6 +4,7 @@
 import { extractText, getDocumentProxy, getMeta } from "unpdf";
 import type { Parser } from "../index.js";
 import { readBytes, wholeFileMaxBytes } from "../stream/index.js";
+import { checkPdfStreams } from "./scan.js";
 
 /** 쪽 글 정리: 줄 끝 공백과 3줄 이상 빈 줄을 줄인다. */
 export function tidyPageText(text: string): string {
@@ -16,6 +17,8 @@ export function tidyPageText(text: string): string {
 export const parsePdf: Parser = async function* (file, signal, options) {
   if ((options?.startIndex ?? 0) > 0) return;
   const bytes = await readBytes(file, wholeFileMaxBytes, signal);
+  // 압축 폭탄 검사(scan.ts): 스트림을 실제로 풀어 본 합이 상한(128MB)을 넘으면 pdf.js 에 넘기지 않는다(형식 오류로 건너뜀).
+  await checkPdfStreams(bytes);
   const pdf = await getDocumentProxy(bytes);
   try {
     const { text } = await extractText(pdf, { mergePages: false });

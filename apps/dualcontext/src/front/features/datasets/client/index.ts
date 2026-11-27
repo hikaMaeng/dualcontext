@@ -61,6 +61,7 @@ export const datasetsApi = {
   probe: (request: DatasetProbeRequest) => call<DatasetProbeResponse>("/datasets/probe", { method: "POST", body: request }),
   preview: (request: DatasetPreviewRequest, signal?: AbortSignal) => call<DatasetPreviewResponse>("/datasets/preview", { method: "POST", body: request, signal }),
   startBuild: (id: number, request: DatasetBuildRequest) => call<DatasetBuild>(`/datasets/${id}/builds`, { method: "POST", body: request }),
+  listBuilds: (id: number, limit = 10) => call<DatasetBuild[]>(`/datasets/${id}/builds?${query({ limit })}`),
   getBuild: (id: number, buildId: number) => call<DatasetBuild>(`/datasets/${id}/builds/${buildId}`),
   cancelBuild: (id: number, buildId: number) => call<DatasetBuild>(`/datasets/${id}/builds/${buildId}/cancel`, { method: "POST" }),
   search: (id: number, request: DatasetSearchRequest) => call<DatasetSearchResponse>(`/datasets/${id}/search`, { method: "POST", body: request }),
@@ -69,7 +70,8 @@ export const datasetsApi = {
   /** 파일 하나를 원시 본문으로 올린다. uploadId 가 있으면 같은 업로드에 더한다. */
   upload: (file: Blob, name: string, uploadId?: string) => call<DatasetUploadResponse>(`/dataset-uploads?${query({ name, uploadId })}`, { method: "PUT", raw: file }),
   hfSearch: (q: string, signal?: AbortSignal) => call<HfSearchResponse>(`/hf/search?${query({ q, limit: 20 })}`, { signal }),
-  hfSplits: (dataset: string) => call<HfSplitsResponse>(`/hf/splits?${query({ dataset })}`),
+  /** revision 을 주면 그 commit 기준의 분할(데이터셋에 고정한 revision). */
+  hfSplits: (dataset: string, revision?: string) => call<HfSplitsResponse>(`/hf/splits?${query({ dataset, revision })}`),
   embeddingModels: () => call<{ models: string[] }>("/ai-server/models?kind=embedding")
 };
 

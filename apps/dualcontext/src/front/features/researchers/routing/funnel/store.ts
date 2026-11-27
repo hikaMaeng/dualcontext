@@ -1,4 +1,5 @@
 import { maxCheckRepeats, type RoutingCheck, type RoutingCheckEstimate, type RoutingCheckRequest, type RoutingCheckStage } from "dualcontext_domain/common";
+import { isQueueFull } from "../api/index";
 import { SliceModel } from "../kit/slice";
 import type { Status, StoreContext } from "../store/context";
 import { isTerminal } from "../store/model";
@@ -20,6 +21,8 @@ export type CheckState = {
   /** 이 조사원의 최근 점검 기록(서버가 조사원당 최근 N개만 남긴다). */
   history: RoutingCheck[];
   status: Status;
+  /** 마지막 시작 · 다시 돌리기가 서버 점검 대기열이 차서(429 check-queue-full) 거절됐다. 다음 시작 시도에서 지운다. */
+  queueFull: boolean;
 };
 
 /**
@@ -32,7 +35,7 @@ export class CheckModel extends SliceModel<CheckState> {
   private failures = 0;
 
   constructor(private readonly ctx: StoreContext) {
-    super({ stages: ["embedding", "llm"], repeats: 1, compareBaseline: true, estimate: null, estimateStatus: "idle", current: null, history: [], status: "idle" });
+    super({ stages: ["embedding", "llm"], repeats: 1, compareBaseline: true, estimate: null, estimateStatus: "idle", current: null, history: [], status: "idle", queueFull: false });
   }
 
   request(): RoutingCheckRequest {
@@ -86,12 +89,23 @@ export class CheckModel extends SliceModel<CheckState> {
   }
 
   async start(): Promise<void> {
-    this.mutate((s) => void (s.status = "running"));
+    await this.launch(() => this.ctx.api.startCheck(this.request()));
+  }
+
+  /** 시작 · 다시 돌리기 공통: 대기열이 차면(429) 실패가 아니라 queueFull 로 알린다. */
+  private async launch(call: () => Promise<RoutingCheck>): Promise<void> {
+    this.mutate((s) => {
+      s.status = "running";
+      s.queueFull = false;
+    });
     try {
-      const check = await this.ctx.api.startCheck(this.request());
-      this.track(check);
-    } catch {
-      this.mutate((s) => void (s.status = "failed"));
+      this.track(await call());
+    } catch (error) {
+      const full = isQueueFull(error);
+      this.mutate((s) => {
+        s.status = full ? "idle" : "failed";
+        s.queueFull = full;
+      });
     }
   }
 
@@ -107,12 +121,7 @@ export class CheckModel extends SliceModel<CheckState> {
   }
 
   async rerun(id: number): Promise<void> {
-    this.mutate((s) => void (s.status = "running"));
-    try {
-      this.track(await this.ctx.api.rerunCheck(id));
-    } catch {
-      this.mutate((s) => void (s.status = "failed"));
-    }
+    await this.launch(() => this.ctx.api.rerunCheck(id));
   }
 
   async loadHistory(): Promise<void> {
@@ -128,6 +137,15 @@ export class CheckModel extends SliceModel<CheckState> {
       if (current && !isTerminal(current.status)) this.schedulePoll(current.id);
     } catch {
       // 기록 목록은 보조 정보다. 실패해도 점검은 쓸 수 있다.
+    }
+  }
+
+  /** id 로 점검 하나를 읽어 본다(개선 재측정 기록의 전 · 후 점검 다시 열기). 기록 목록 맨 앞에 둔다. */
+  async open(id: number): Promise<void> {
+    try {
+      this.track(await this.ctx.api.getCheck(id));
+    } catch {
+      this.mutate((s) => void (s.status = "failed"));
     }
   }
 

@@ -1,8 +1,9 @@
 // Hub API 호출(huggingface.co). 응답 모양 근거는 parse.ts 머리말.
 import type { HfSearchResponse, HfVerifyResult } from "dualcontext_domain/common";
 import { HfError } from "../errors/index.js";
+import { modelJsonMaxBytes, readJsonCapped } from "../http/body.js";
 import type { HfHttp } from "../http/index.js";
-import { encodePath, isRepoId, toRepoInfo, toSearchItem, toTreeFiles, toVerifyResult, type HubRepoInfo, type HubTreeFile } from "./parse.js";
+import { encodePath, encodeSegment, isRepoId, toRepoInfo, toSearchItem, toTreeFiles, toVerifyResult, type HubRepoInfo, type HubTreeFile } from "./parse.js";
 
 export type HubContext = { http: HfHttp; hubUrl: string };
 
@@ -16,7 +17,7 @@ export function assertRepoId(repo: string): void {
 /** 데이터셋 정보. revision 을 주면 그 revision(브랜치 · 태그 · sha)의 정보와 sha. */
 export async function repoInfo(ctx: HubContext, repo: string, revision?: string, signal?: AbortSignal): Promise<HubRepoInfo> {
   assertRepoId(repo);
-  const path = revision ? `/api/datasets/${encodePath(repo)}/revision/${encodeURIComponent(revision)}` : `/api/datasets/${encodePath(repo)}`;
+  const path = revision ? `/api/datasets/${encodePath(repo)}/revision/${encodeSegment(revision)}` : `/api/datasets/${encodePath(repo)}`;
   const info = toRepoInfo(await ctx.http.json(`${ctx.hubUrl}${path}`, "hub", { signal }));
   if (!info.sha) throw new HfError("upstream", "repository info without sha");
   return info;
@@ -26,13 +27,13 @@ export async function repoInfo(ctx: HubContext, repo: string, revision?: string,
 export async function treeFiles(ctx: HubContext, repo: string, revision: string, path: string, signal?: AbortSignal): Promise<HubTreeFile[]> {
   assertRepoId(repo);
   const sub = path ? `/${encodePath(path)}` : "";
-  const entries = await ctx.http.pages<unknown>(`${ctx.hubUrl}/api/datasets/${encodePath(repo)}/tree/${encodeURIComponent(revision)}${sub}?recursive=true`, "hub", treeLimit, signal);
+  const entries = await ctx.http.pages<unknown>(`${ctx.hubUrl}/api/datasets/${encodePath(repo)}/tree/${encodeSegment(revision)}${sub}?recursive=true`, "hub", treeLimit, signal);
   return toTreeFiles(entries);
 }
 
 /** 저장소 파일의 내려받기 주소(revision 고정). */
 export const resolveUrl = (ctx: HubContext, repo: string, revision: string, path: string): string =>
-  `${ctx.hubUrl}/datasets/${encodePath(repo)}/resolve/${encodeURIComponent(revision)}/${encodePath(path)}`;
+  `${ctx.hubUrl}/datasets/${encodePath(repo)}/resolve/${encodeSegment(revision)}/${encodePath(path)}`;
 
 export async function whoami(ctx: HubContext): Promise<HfVerifyResult> {
   if ((await ctx.http.token()) === "") return { ok: false, error: "no-token" };
@@ -64,7 +65,8 @@ export async function modelJson(ctx: HubContext, model: string, file: string, si
   if (!file || file.split("/").some((part) => part === ".." || part === "")) throw new HfError("bad-request", "invalid file path");
   try {
     const response = await ctx.http.request(`${ctx.hubUrl}/${encodePath(model)}/resolve/main/${encodePath(file)}`, "hub", { signal });
-    return await response.json();
+    // 크기 상한(body.ts): Content-Length 와 실제로 읽은 바이트 둘 다 본다. tokenizer.json 은 수 MB ~ 수십 MB 다.
+    return await readJsonCapped(response, modelJsonMaxBytes);
   } catch (error) {
     if (error instanceof HfError && error.code === "entry-not-found") return null;
     if (error instanceof SyntaxError) throw new HfError("upstream", "file is not json");

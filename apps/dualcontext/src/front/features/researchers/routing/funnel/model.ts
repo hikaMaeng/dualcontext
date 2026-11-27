@@ -1,13 +1,33 @@
 // 깔때기 표의 순수 로직: 행 거르기, 단계별 글, 비율 글, 진행률.
-import type { RoutingCheck, RoutingCheckRow, RoutingFunnel } from "dualcontext_domain/common";
+import type { RoutingCheck, RoutingCheckResult, RoutingCheckRow, RoutingFunnel } from "dualcontext_domain/common";
 
-export type RowFilter = "all" | "wrong" | "split" | "tune" | "verify";
+export type RowFilter = "all" | "wrong" | "split" | "undecided" | "tune" | "verify";
 
-/** 표에 보일 행. wrong = 기대와 다름, split = LLM 반복 판정이 갈림. */
+/** 하위 질문 하나(질의 분해): 선택 여부와 그 하위 질문에서의 임베딩 판정. */
+export type SubQuestion = NonNullable<RoutingCheckRow["funnel"]["parts"]>[number];
+
+/** 판정할 수 없는 행인가(갈래 첫 단계가 LLM 인데 LLM 없이 점검). 서버는 이 행을 지표 분모에서 뺀다. */
+export function isUndecided(row: RoutingCheckRow): boolean {
+  return row.undecided === "llm-required";
+}
+
+/** 하위 질문 목록(나눌 곳이 없으면 빈 배열). */
+export function subQuestions(row: RoutingCheckRow): SubQuestion[] {
+  return row.funnel.parts ?? [];
+}
+
+/** 판정할 수 없는 행 수(지표에서 선택으로 세지 않은 질의). */
+export function countUndecided(rows: RoutingCheckRow[]): number {
+  return rows.filter(isUndecided).length;
+}
+
+/** 표에 보일 행. wrong = 기대와 다름(판정 불가 행은 빼고), split = LLM 반복 판정이 갈림, undecided = LLM 단계가 필요. */
 export function filterRows(rows: RoutingCheckRow[], filter: RowFilter): RoutingCheckRow[] {
   switch (filter) {
     case "wrong":
-      return rows.filter((row) => !row.correct);
+      return rows.filter((row) => !row.correct && !isUndecided(row));
+    case "undecided":
+      return rows.filter(isUndecided);
     case "split":
       return rows.filter((row) => row.funnel.llm?.split === true);
     case "tune":
@@ -59,4 +79,9 @@ export function progressPercent(check: Pick<RoutingCheck, "progress">): number {
 /** 행 키(같은 글이 다른 목적으로 두 번 들어갈 수 있다). */
 export function rowKey(row: RoutingCheckRow, index: number): string {
   return `${row.query.id ?? "q"}-${index}`;
+}
+
+/** 지표(전체 · 조정용 · 확인용) 중 판정 불가로 뺀 질의가 하나라도 있는가. */
+export function scopesHaveUndecided(metrics: Pick<RoutingCheckResult, "metrics">["metrics"]): boolean {
+  return Object.values(metrics).some((m) => (m.undecided ?? 0) > 0);
 }

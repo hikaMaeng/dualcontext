@@ -1,7 +1,8 @@
 // R1 인수 기준: 「저장 없이 점검되고 저장 값 · 임베딩 캐시가 불변. 결과가 같은 설정의 실제 라우팅과 임베딩 단계에서 일치」.
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { Researcher, ResearcherDraft, RouterStep, StageConfig } from "dualcontext_domain/common";
+import type { Researcher, ResearcherDraft, RouterConfig, RouterStep, StageConfig } from "dualcontext_domain/common";
+import { selectForQuery } from "dualcontext_domain/server";
 import type { Deps } from "../../../augment/index.js";
 import type { ModelClient } from "../../../model/index.js";
 import { defaultRouterConfig } from "../../../routing/config/index.js";
@@ -51,7 +52,7 @@ function fakeDeps() {
   return { deps, statements, embedded };
 }
 
-const portsOf = (deps: Deps, stage: StageConfig): CheckPorts => ({ ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routingOf(stage) });
+const portsOf = (deps: Deps, stage: StageConfig, config: RouterConfig = defaultRouterConfig()): CheckPorts => ({ ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routingOf(stage), config: async () => config });
 const queries = ["오늘 날씨 기온", "판례 해설", "요리 레시피 추천", "주식 환율 전망", "날씨 소송 판례", "여행 코드"].map((text) => ({ researcherId: 2, text, kind: "manual" as const, purpose: "tune" as const, expect: "select" as const, expectedOthers: [], source: {} }));
 
 test("초안 점검은 DB 에 쓰지 않는다: 조사원 행 · 임베딩 캐시(embedding · embedding_key) 불변", async () => {
@@ -121,4 +122,68 @@ test("빼앗기 검사: 저장된 상태에서 선택되던 다른 조사원이 
   assert.equal(result.metrics.all.neighborFalseRate, 1);
   assert.equal(result.baseline?.all.neighborFalseRate, 0, "초안 전에는 선택되지 않았다");
   assert.deepEqual(result.baseline?.all.stolen, []);
+});
+
+const llmFirst: StageConfig = { steps: [{ type: "llm", topK: 2, prompt: "{{candidates}}", showScores: false, allowNone: true, parts: false, onError: "none" }, embeddingStep()] };
+
+test("라우터 첫 단계가 LLM 이면 임베딩만의 점검은 판정 불가(undecided llm-required): 선택하지 않고 지표 분모에서 뺀다", async () => {
+  const { deps } = fakeDeps();
+  const result = await runEmbeddingCheck(deps, { draft: draftOf(), queries }, portsOf(deps, llmFirst));
+  assert.equal(result.undecided, "llm-required");
+  assert.ok(result.rows.every((row) => row.undecided === "llm-required" && row.selected === false && row.correct === false && row.selectedOthers.length === 0));
+  assert.deepEqual([result.metrics.all.queries, result.metrics.all.undecided, result.metrics.all.positiveSelectRate, result.metrics.all.stolen], [0, queries.length, null, []]);
+  // 판정할 수 있는 라우터면 undecided 가 없다.
+  const decided = await runEmbeddingCheck(deps, { draft: draftOf(), queries }, portsOf(deps, { steps: [embeddingStep()] }));
+  assert.equal(decided.undecided, undefined);
+  assert.equal(decided.metrics.all.undecided, undefined);
+  assert.equal(decided.metrics.all.queries, queries.length);
+});
+
+test("질의 분해: 실제 selectForQuery(통째 + 하위 질문 part topK 합집합)와 선택 · 다른 선택이 같고 하위 질문 판정이 깔때기에 남는다", async () => {
+  const split: RouterConfig = { ...defaultRouterConfig(), split: { ...defaultRouterConfig().split, method: "heuristic", minChars: 2, partTopK: 1 } };
+  const stages: StageConfig[] = [
+    { steps: [embeddingStep({ topK: 1, minScore: 0.1, margin: 1 })] },
+    { steps: [embeddingStep({ topK: 2, minScore: 0.4, margin: 0.2 })] },
+    // 하위 질문에는 parts 단계만: 둘째 임베딩 단계는 통째 질의에만 쓴다.
+    { steps: [embeddingStep({ topK: 3, minScore: 0.2, margin: 1 }), embeddingStep({ topK: 1, minScore: 0.2, margin: 1, parts: false })] }
+  ];
+  const composite = ["오늘 날씨 기온은 어때? 요리 레시피도 알려줘.", "판례 해설해 줘. 주식 환율 전망은?", "날씨 소송 판례가 있나요? 여행 코드는 뭐야?"].map((text) => ({ ...queries[0], text }));
+  let partsSeen = 0;
+  let unionMattered = 0;
+  for (const draft of [draftOf(), draftOf({ id: null, name: "새 요리", description: "요리 레시피", keywords: [] })]) {
+    for (const stage of stages) {
+      const { deps } = fakeDeps();
+      const result = await runEmbeddingCheck(deps, { draft, queries: composite }, portsOf(deps, stage, split));
+      const actual = fakeDeps();
+      const selectors = createSelectors(actual.deps.pool, actual.deps.model, { config: async () => split, routing: async () => routingOf(stage) });
+      const targetId = draft.id ?? -1;
+      for (const [index, query] of composite.entries()) {
+        const real = await selectForQuery(query.text, withDraft(saved, draft), { split: selectors.split, selectResearchers: selectors.selectResearchers });
+        const row = result.rows[index];
+        const realSelected = real.merged.selected.some((entry) => entry.id === targetId);
+        assert.equal(row.selected, realSelected, `${query.text}: 선택 일치`);
+        assert.deepEqual([...row.selectedOthers].sort(), real.merged.selected.filter((entry) => entry.id !== targetId).map((entry) => entry.name).sort(), `${query.text}: 다른 선택 일치`);
+        assert.deepEqual(row.funnel.parts?.map((part) => part.asked), real.parts, `${query.text}: 하위 질문 기록`);
+        real.asked.slice(1).forEach((entry, part) => assert.equal(row.funnel.parts?.[part]?.selected, entry.selection.selected.some((item) => item.id === targetId), `${entry.asked}: 하위 질문 선택`));
+        partsSeen += real.parts.length;
+        if (realSelected && !real.asked[0].selection.selected.some((entry) => entry.id === targetId)) unionMattered += 1;
+      }
+    }
+  }
+  assert.ok(partsSeen > 0, "하위 질문이 실제로 생겼다");
+  assert.ok(unionMattered > 0, "통째 질의에서는 떨어지고 하위 질문으로 선택된 경우가 있다(합집합이 결과를 바꿈)");
+});
+
+test("LLM 질의 분해는 임베딩만의 점검에서 하지 않는다: 채팅 호출 없이 통째 질의만 판정하고 partsSkipped 를 남긴다", async () => {
+  const { deps } = fakeDeps();
+  let chats = 0;
+  (deps.model as unknown as { chat: () => Promise<string> }).chat = async () => {
+    chats += 1;
+    return "[]";
+  };
+  const llmSplit: RouterConfig = { ...defaultRouterConfig(), split: { ...defaultRouterConfig().split, method: "llm" } };
+  const result = await runEmbeddingCheck(deps, { draft: draftOf(), queries: [{ ...queries[0], text: "오늘 날씨 기온은 어때? 요리 레시피도 알려줘." }] }, portsOf(deps, { steps: [embeddingStep()] }, llmSplit));
+  assert.equal(chats, 0);
+  assert.equal(result.rows[0].funnel.partsSkipped, "llm-split");
+  assert.equal(result.rows[0].funnel.parts, undefined);
 });

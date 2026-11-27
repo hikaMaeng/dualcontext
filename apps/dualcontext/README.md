@@ -19,5 +19,5 @@ MCP 서버(`augment_context`) + 관리자 사이트. 질의에 답할 때 쓸 �
 | Token usage measurement | docs/token-usage.md |
 | Context budget and final condensing | docs/context-budget.md |
 | Token composition (shares by stage, node, router) | docs/token-composition.md |
-| Data-based researcher design (proposal) | docs/dataset-design.md |
-| Routing-aware researcher authoring (proposal) | docs/routing-authoring-design.md |
+| Data-based researcher design | docs/dataset-design.md |
+| Routing-aware researcher authoring | docs/routing-authoring-design.md |

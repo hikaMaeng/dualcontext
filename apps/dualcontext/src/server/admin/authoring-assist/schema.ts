@@ -1,24 +1,11 @@
 // 작성 지원 요청 본문 검증. 초안은 폼 상태 그대로라 config 는 느슨하게(객체) 받고, 라우터 단계는 저장 스키마(stageSchema)와 같게 본다.
 import { z } from "zod";
-import { stageSchema } from "../../routing/config/schema.js";
+import { draftSchema } from "../../authoring/draft/index.js";
 
 const evidence = z.object({ kind: z.enum(["chunk", "title", "symbol", "readme", "finding", "run"]), ref: z.string().max(2000), excerpt: z.string().max(2000) });
 
-export const draftSchema = z.object({
-  id: z.number().int().nullable(),
-  name: z.string().trim().min(1).max(200),
-  description: z.string().max(20_000).default(""),
-  keywords: z.array(z.string().trim().min(1).max(200)).max(200).default([]),
-  type: z.enum(["duckduckgo", "pgvector", "folder", "codebase", "crawler"]),
-  config: z.record(z.string(), z.unknown()).default({}),
-  groupId: z.number().int().min(1),
-  enabled: z.boolean().default(true),
-  router: stageSchema.nullable().default(null),
-  routing: z
-    .object({ embeddingText: z.string().optional(), scope: z.string().optional(), exclude: z.string().optional(), examples: z.array(z.string()).max(50).optional() })
-    .nullable()
-    .optional()
-});
+// 초안 스키마는 점검 · 미리보기와 하나다(authoring/draft/schema.ts): 이름이 빈 새 초안도 받는다.
+export { draftSchema };
 
 /** 클라이언트가 이전 /authoring/profile 응답을 그대로 돌려보낸 것. 근거 표본은 이 안의 것만 쓸 수 있다. */
 export const profileSchema = z.object({

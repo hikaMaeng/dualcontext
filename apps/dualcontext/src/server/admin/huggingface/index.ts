@@ -63,8 +63,11 @@ export function huggingfaceRouter(pool: pg.Pool, hf: HfClient) {
   router.get("/hf/splits", async (request, response) => {
     const dataset = datasetParam(request.query.dataset);
     if (!dataset) return void response.status(400).json({ error: "invalid-query" });
+    // revision(선택): 데이터셋에 고정한 commit · 브랜치 · 태그. 주면 그 기준의 분할을 돌려준다(빈 값은 지금 main).
+    const revision = request.query.revision === undefined || request.query.revision === "" ? undefined : nameParam(request.query.revision);
+    if (revision === null) return void response.status(400).json({ error: "invalid-query" });
     try {
-      response.json(await hf.splits(dataset));
+      response.json(await hf.splits(dataset, revision));
     } catch (error) {
       sendError(response, error);
     }

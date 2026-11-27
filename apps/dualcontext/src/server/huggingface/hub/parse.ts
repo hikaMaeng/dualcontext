@@ -4,14 +4,24 @@
 //   GET /api/datasets/<repo>/tree/<rev>[/<path>]?recursive=true  [{ type:"file"|"directory", path, size, lfs?{size} }] (Link rel="next" 로 페이지)
 //   GET /api/whoami-v2  { name, orgs[{name}], auth{ accessToken{ role } } } — huggingface.js packages/hub/src/lib/who-am-i.ts 의 타입
 import type { HfSearchItem, HfVerifyResult } from "dualcontext_domain/common";
+import { HfError } from "../errors/index.js";
 
 /** 저장소 id: `owner/name` 또는 옛 정식 이름 `name`. 경로 이탈(`..`) · 빈 조각 · 특수문자를 막는다(URL 경로에 넣기 때문). */
 export function isRepoId(value: string): boolean {
   return /^[A-Za-z0-9][\w.-]{0,95}(\/[A-Za-z0-9][\w.-]{0,95})?$/.test(value) && !value.split("/").some((part) => part.includes(".."));
 }
 
-/** URL 경로용: 조각마다 인코딩(슬래시는 유지). */
-export const encodePath = (path: string): string => path.split("/").map(encodeURIComponent).join("/");
+/**
+ * URL 경로 조각 하나. `.` · `..` 는 encodeURIComponent 를 지나도 그대로라 URL 이 정규화하며 경로를 올라간다
+ * (config 「..」 → `/tree/<sha>/../<split>` 가 다른 API 경로가 된다). 그래서 거부한다(HfError bad-request → 400).
+ */
+export function encodeSegment(segment: string): string {
+  if (segment === "." || segment === "..") throw new HfError("bad-request", "path segments '.' and '..' are not allowed");
+  return encodeURIComponent(segment);
+}
+
+/** URL 경로용: 조각마다 인코딩(슬래시는 유지). 점 조각은 거부(encodeSegment). config · split · 파일 경로 · revision 이 모두 이것을 지난다. */
+export const encodePath = (path: string): string => path.split("/").map(encodeSegment).join("/");
 
 export type CardConfig ={ name: string; dataFiles: { split: string; patterns: string[] }[] };
 

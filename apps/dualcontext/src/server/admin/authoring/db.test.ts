@@ -15,6 +15,7 @@ import { ensureRoutingDefaults } from "../../routing/groups/index.js";
 import { createSelectors } from "../../routing/index.js";
 import { listResearchers } from "../researchers/index.js";
 import { routerRouter } from "../router/index.js";
+import { authoringAssistRouter } from "../authoring-assist/index.js";
 import { authoringRouter } from "./index.js";
 
 const url = process.env.DUALCONTEXT_TEST_DATABASE_URL;
@@ -60,7 +61,7 @@ before(async () => {
   }
   const deps = { pool, model, dataDir: "" } as unknown as Deps;
   const checks = createCheckRunner(deps);
-  const app = express().use(express.json()).use("/api/admin", authoringRouter(deps, checks)).use("/api/admin", routerRouter(deps));
+  const app = express().use(express.json()).use("/api/admin", authoringRouter(deps, checks)).use("/api/admin", routerRouter(deps)).use("/api/admin", authoringAssistRouter(deps, {} as never, checks));
   const server = app.listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/admin`;
@@ -168,4 +169,21 @@ test("질의 가져오기(route-eval-set 형식) · 로그 라벨 · 분석 기�
   assert.equal((await call("DELETE", `/routing-findings/${finding.body.id}`)).status, 404);
   const lint = await call("POST", "/authoring/lint", { draft: draft({ description: "무엇이든", keywords: ["세법"] }) });
   assert.deepEqual(lint.body.warnings.map((warning: { code: string }) => warning.code), ["short-description", "catch-all", "keyword-only-term"]);
+});
+
+test("후보 범위(excludeUnready): 준비 안 된 데이터셋 조사원은 정적 검사의 이웃 · 이웃 대조에서 빠진다", { skip }, async () => {
+  // 없는 데이터셋(9999)을 가리키는 벡터 데이터 조사원 = 준비 안 됨(empty). 글은 초안과 같다.
+  await pool.query(`insert into researchers (name, description, keywords, enabled, type, config) values ('데이터 묶음', '기온 판례 요리', '{}', true, 'pgvector', '{"datasetId": 9999, "topK": 3}')`);
+  const fresh = draft({ id: null, name: "", description: "기온 판례 요리" });
+  const lint = await call("POST", "/authoring/lint", { draft: fresh });
+  assert.equal(lint.status, 200, JSON.stringify(lint.body));
+  assert.ok(!lint.body.warnings.some((warning: { code: string }) => warning.code === "neighbor-too-similar"), JSON.stringify(lint.body.warnings));
+  const neighbors = await call("POST", "/authoring/neighbors", { draft: fresh, limit: 5 });
+  assert.equal(neighbors.status, 200, JSON.stringify(neighbors.body));
+  assert.ok(!neighbors.body.neighbors.some((neighbor: { name: string }) => neighbor.name === "데이터 묶음"), "이웃 대조 후보에도 없다");
+  assert.deepEqual(neighbors.body.neighbors.map((neighbor: { name: string }) => neighbor.name).sort(), ["기상", "법률", "요리"]);
+  // 반증 확인: 같은 조사원이 후보 규칙을 통과하는 종류(folder)면 바로 그 조사원이 「이웃과 과도한 유사」로 잡힌다.
+  await pool.query(`update researchers set type = 'folder', config = '{}' where name = '데이터 묶음'`);
+  const after = await call("POST", "/authoring/lint", { draft: fresh });
+  assert.equal(after.body.warnings.find((warning: { code: string }) => warning.code === "neighbor-too-similar")?.neighbor?.name, "데이터 묶음");
 });

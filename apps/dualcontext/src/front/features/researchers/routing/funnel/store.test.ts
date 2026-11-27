@@ -100,3 +100,25 @@ test("기록을 읽으면 가장 최근 것을 보고, 다시 돌리기는 새 �
   model.select(1);
   assert.equal(model.value.current?.id, 1);
 });
+
+test("점검 대기열이 차면(429 check-queue-full) 실패가 아니라 queueFull 로 알리고, 다음 시도에서 지운다", async () => {
+  let full = true;
+  const api = fakeApi({
+    startCheck: async () => {
+      if (full) throw new Error('429 {"error":"check-queue-full","message":"busy"}');
+      return check(4, "done");
+    },
+    rerunCheck: async () => Promise.reject(new Error("500 boom"))
+  });
+  const model = new CheckModel(context(api, manualTimers()));
+  await model.start();
+  assert.equal(model.value.queueFull, true);
+  assert.equal(model.value.status, "idle");
+  full = false;
+  await model.start();
+  assert.equal(model.value.queueFull, false);
+  assert.equal(model.value.current?.id, 4);
+  await model.rerun(4);
+  assert.equal(model.value.status, "failed");
+  assert.equal(model.value.queueFull, false);
+});

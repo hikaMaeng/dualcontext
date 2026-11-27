@@ -1,5 +1,6 @@
 import type { Procedure, Researcher } from "dualcontext_domain/common";
 import type { Texts } from "../../../../i18n";
+import { ReadinessBadge } from "../../../datasets/readiness-badge";
 import { RSC as PARENT } from "../../resource";
 import { viewHash } from "../../route";
 import { summarizeSource, type SourceKind } from "../../summary";
@@ -50,6 +51,7 @@ export function ResearcherItem({ item, procedures, selected, t }: Props) {
         <span className="flex min-w-0 items-baseline gap-2 text-sm">
           <span data-testid="researcher-item-name" title={item.name} className="min-w-0 flex-1 truncate whitespace-nowrap font-medium">{item.name}</span>
           {item.router && <span data-testid="researcher-item-router" className="shrink-0 rounded border border-accent px-1.5 text-xs text-accent">{t[RSC.RESEARCHERS_ITEM_ROUTER_TEXT]}</span>}
+          <ReadinessBadge item={item} testId="researcher-item-readiness" t={t} />
           {!item.enabled && <span data-testid="researcher-item-disabled" className="shrink-0 rounded border border-danger px-1.5 text-xs text-danger">{t[RSC.RESEARCHERS_ITEM_DISABLED_TEXT]}</span>}
           <span data-testid="researcher-item-type" className="shrink-0 text-xs text-muted">{t[typeLabel[item.type]]}</span>
         </span>

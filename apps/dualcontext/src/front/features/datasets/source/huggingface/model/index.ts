@@ -31,6 +31,11 @@ export function sourceForRepo(previous: HuggingFaceSource | null, repo: string):
   return { kind: "huggingface", repo, config: "", split: "", maxRows: previous?.maxRows ?? null };
 }
 
+/** 분할 목록 캐시 키: 저장소 + 고정 revision(없으면 지금 main). 둘 중 하나가 바뀌면 다시 읽는다. */
+export function splitsKey(repo: string, revision: string | undefined): string {
+  return `${repo}@${revision ?? ""}`;
+}
+
 /** 적재가 막힐 접근 상태인가(승인 대기 · 권한 없음). */
 export function accessBlocked(access: HfAccess): boolean {
   return access === "pending" || access === "none";

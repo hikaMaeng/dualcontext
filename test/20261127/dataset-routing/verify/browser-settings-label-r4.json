@@ -1,0 +1,132 @@
+{
+  "sections": [
+    "settings",
+    "label",
+    "r4"
+  ],
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T07:20:06.257Z",
+  "finishedAt": "2026-11-27T07:20:08.595Z",
+  "checks": [
+    {
+      "name": "#aiserver → #settings/ai-server",
+      "ok": true,
+      "detail": "http://127.0.0.1:18081/#settings/ai-server"
+    },
+    {
+      "name": "AI 서버 탭 선택됨",
+      "ok": true
+    },
+    {
+      "name": "허깅페이스 탭 주소",
+      "ok": true,
+      "detail": "http://127.0.0.1:18081/#settings/huggingface"
+    },
+    {
+      "name": "가짜 토큰 저장 → 저장됨 표시",
+      "ok": true
+    },
+    {
+      "name": "저장 뒤 입력란이 비어 있다",
+      "ok": true
+    },
+    {
+      "name": "GET /settings/huggingface 에 토큰 값 없음",
+      "ok": true,
+      "detail": {
+        "hasToken": true,
+        "updatedAt": "2026-11-27T07:20:07.041Z"
+      }
+    },
+    {
+      "name": "연결 확인: 가짜 토큰은 실패로 표시",
+      "ok": true,
+      "detail": {
+        "verifyKind": "invalid-token",
+        "text": "허깅페이스가 토큰을 거부했습니다(만료 · 철회 · 오타). 새 토큰을 저장하세요."
+      }
+    },
+    {
+      "name": "새로 읽어도 입력란에 토큰 없음",
+      "ok": true
+    },
+    {
+      "name": "토큰 지우기 → 없음 표시",
+      "ok": true
+    },
+    {
+      "name": "지운 뒤 API hasToken=false",
+      "ok": true,
+      "detail": {
+        "hasToken": false,
+        "updatedAt": "2026-11-27T07:20:07.638Z"
+      }
+    },
+    {
+      "name": "로그 라벨이 그 조사원의 질의 세트에 들어간다",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "body": {
+          "id": 1,
+          "researcherId": 63,
+          "text": "오르테가 궤도 정비소에서 1차 냉각 루프의 냉각수는 몇 운용시간마다 교체해야 해?",
+          "kind": "log",
+          "purpose": "tune",
+          "expect": "select",
+          "expectedOthers": [],
+          "source": {
+            "runId": 359,
+            "planItem": false,
+            "generator": "log"
+          },
+          "createdAt": "2026-11-27T07:20:07.937Z"
+        },
+        "count": 1
+      }
+    },
+    {
+      "name": "R4 옵션이 단계마다 있고 기본 꺼짐",
+      "ok": true,
+      "detail": [
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "R4 옵션 내용(임베딩 글 · 예시 질의)",
+      "ok": true,
+      "detail": "R4 실험 옵션(기본 꺼짐)\n\n아직 측정 중인 가설입니다. 채택 전에 같은 확인용 세트로 현재 방식과 비교하세요. 켜면 조사원마다의 라우팅 프로필을 읽습니다.\n\n후보 글\n이름 + 설명 + 키워드(현재)\n조사원의 임베딩용 글(비면 현재 글)\n예시 질의 벡터로 점수(설명과 예시 중 최댓값)\n\n점수 분포가 바뀌어 minScore · margin 재보정이 필요하고, 예시가 많은 조사원이 유리해질 수 있습니다."
+    },
+    {
+      "name": "어떤 관리 API 응답에도 가짜 토큰이 없다",
+      "ok": true,
+      "detail": {
+        "responses": 17,
+        "leaks": []
+      }
+    },
+    {
+      "name": "컨테이너 로그에 가짜 토큰이 없다",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "번역 키 노출 없음",
+      "ok": true,
+      "detail": {
+        "settingsAi": [],
+        "settingsHf": [],
+        "runs": [],
+        "router": []
+      }
+    },
+    {
+      "name": "브라우저 콘솔 · 페이지 오류 없음",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "responsesSeen": 17
+}

@@ -70,3 +70,13 @@ test("오류 코드 읽기: 본문 code → 본문 error(허깅페이스) → �
 test("본문 code 가 상태 코드보다 앞선다(413 이어도 too-many-files)", () => {
   assert.deepEqual(errorCodeOf(new ApiFailure(413, { error: "x", code: "too-many-files" })), { kind: "source", code: "too-many-files" });
 });
+
+test("빌드 실패 코드: 도메인 DatasetBuildErrorCode 는 출처 오류 코드를 모두 포함하고, 나머지는 빌드 고유 코드 표에 있다", () => {
+  const types = read(path.join(repo, "packages/dualcontext_domain/src/common/model/dataset/types.ts"));
+  const build = unionOf(types, "DatasetBuildErrorCode");
+  for (const code of sourceErrorCodes) assert.ok(build.includes(code), `build codes miss source code ${code}`);
+  const table = read(path.join(src, "front/features/datasets/errors/index.tsx"));
+  for (const code of build.filter((item) => !(sourceErrorCodes as readonly string[]).includes(item))) {
+    assert.ok(table.includes(`"${code}":`) || table.includes(`  ${code}:`), `missing build error key ${code}`);
+  }
+});

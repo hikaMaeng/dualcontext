@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { Researcher } from "dualcontext_domain/common";
 import { codebaseConfigSchema } from "../../collect/codebase/index.js";
 import { getDataset, withReadiness } from "../../datasets/model/index.js";
+import { legacyTableProblem } from "../../datasets/sources/table/guard.js";
 import { crawlerConfigSchema } from "../../collect/crawler/config/index.js";
 import { stageSchema } from "../../routing/config/schema.js";
 import { defaultProcedureProblem } from "./default-procedure/index.js";
@@ -61,6 +62,10 @@ const pgvectorTableConfig = z.object({
   idColumn: z.string().optional(),
   identifierSearch: z.boolean().optional(),
   topK: topK.default(3)
+}).superRefine((config, context) => {
+  // 수집 · 프로필과 같은 관문(글자 규칙): 서비스 자체 테이블 · 빌드 테이블 · 고정 형태 밖 컬럼은 저장하지 않는다. 고정 형태 자체는 읽을 때 DB 로 확인한다.
+  const problem = legacyTableProblem(config);
+  if (problem) context.addIssue({ code: "custom", path: ["table"], message: problem });
 });
 
 const body = z.discriminatedUnion("type", [

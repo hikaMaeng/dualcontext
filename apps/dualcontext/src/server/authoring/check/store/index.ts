@@ -64,6 +64,15 @@ export async function listChecks(pool: pg.Pool, researcherId: number | null): Pr
   return rows.map(toCheck);
 }
 
+/** 조사원(null 포함)마다 최근 retainedChecksPerResearcher 개만 남긴다(대기 · 진행 중은 지우지 않는다). 재시작 정리(recover)가 부른다. */
+export async function pruneChecks(pool: pg.Pool): Promise<void> {
+  await pool.query(
+    `delete from routing_checks where status not in ('queued', 'running')
+       and id in (select id from (select id, row_number() over (partition by researcher_id order by id desc) as n from routing_checks) ranked where n > $1)`,
+    [retainedChecksPerResearcher]
+  );
+}
+
 /** 서버가 다시 뜨면 이전 프로세스의 대기 · 진행 중 점검은 이어 갈 수 없다: 실패(interrupted)로 닫는다. */
 export async function closeInterrupted(pool: pg.Pool): Promise<void> {
   await pool.query(`update routing_checks set status = 'failed', error = 'interrupted', finished_at = now() where status in ('queued', 'running')`);

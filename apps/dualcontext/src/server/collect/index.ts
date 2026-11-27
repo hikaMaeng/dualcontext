@@ -7,7 +7,7 @@ import { collectCrawler } from "./crawler/index.js";
 import { collectDuckDuckGo } from "./duckduckgo/index.js";
 import { webSearchQuery } from "./duckduckgo/rewrite/index.js";
 import { collectFolder } from "./folder/index.js";
-import { datasetQueryVector } from "../datasets/search/index.js";
+import { datasetQueryVector, type QueryVectorCache } from "../datasets/search/index.js";
 import { collectDataset } from "./pgvector/dataset.js";
 import { collectPgvector } from "./pgvector/index.js";
 import type { CollectKind, CollectQueues } from "./queues/index.js";
@@ -23,6 +23,8 @@ export type CollectOptions = {
   queues?: CollectQueues;
   /** 큐의 공정성 단위(실행). */
   runKey?: string;
+  /** 이 실행의 데이터셋 질의 벡터 공유(runAugment 가 실행마다 만든다). 없으면 조사원마다 임베딩한다. */
+  queryVectors?: QueryVectorCache;
 };
 
 export function collect(pool: pg.Pool, model: ModelClient, dataDir: string, researcher: Researcher, query: string, options: CollectOptions = {}): Promise<Material[]> {
@@ -40,7 +42,7 @@ export function collect(pool: pg.Pool, model: ModelClient, dataDir: string, rese
       // 데이터셋 조사원(config.datasetId)은 활성 빌드에 적재한 모델 · 질의 접두로 임베딩한다. 옛 테이블 조사원(config.table)은 AI 서버 설정 모델 그대로.
       if (researcher.config.datasetId !== undefined) {
         const datasetId = Number(researcher.config.datasetId);
-        return raceAbort(datasetQueryVector({ pool, model }, datasetId, query), options.signal).then((vector) =>
+        return raceAbort(datasetQueryVector({ pool, model }, datasetId, query, options.queryVectors), options.signal).then((vector) =>
           queued("store", (signal) => collectDataset({ pool, model }, researcher.config, query, signal, vector))
         );
       }

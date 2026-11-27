@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { HfSplitsResponse } from "dualcontext_domain/common";
-import { accessBlocked, isRepoId, pickSplit, sourceForRepo, splitRows } from "./index";
+import { accessBlocked, isRepoId, pickSplit, sourceForRepo, splitRows, splitsKey } from "./index";
 
 const splits: HfSplitsResponse = {
   dataset: "o/n",
@@ -49,4 +49,9 @@ test("승인 대기 · 권한 없음은 적재가 막힌다", () => {
   assert.equal(accessBlocked("granted"), false);
   assert.equal(accessBlocked("pending"), true);
   assert.equal(accessBlocked("none"), true);
+});
+
+test("분할 목록 키는 저장소와 고정 revision 을 함께 쓴다", () => {
+  assert.equal(splitsKey("a/b", undefined), "a/b@");
+  assert.notEqual(splitsKey("a/b", "sha1"), splitsKey("a/b", undefined));
 });

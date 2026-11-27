@@ -31,10 +31,39 @@ async function activeTarget(pool: pg.Pool, datasetId: number): Promise<Target> {
   return { buildId: row.id, table: row.table_name, embedding: row.embedding };
 }
 
-/** 수집 경로가 store 큐 밖에서 질의 임베딩을 먼저 만들 때 쓴다(옛 경로와 같은 분업). */
-export async function datasetQueryVector(ctx: SearchContext, datasetId: number, query: string): Promise<number[]> {
+/** 실행 하나 안에서 기억하는 질의 벡터 수. 넘으면 더 기억하지 않고 매번 임베딩한다(출발값). */
+export const maxQueryVectors = 256;
+
+/**
+ * 같은 실행에서 같은 모델 · 질의 접두 · 차원 · 질의를 쓰는 데이터셋 조사원끼리 질의 벡터를 나눈다(진행 중인 임베딩도 함께 기다린다).
+ * 키 = JSON [실제 모델 이름(빈 값이면 AI 서버 설정 모델), 질의 접두, 차원, 질의]. 범위 · 수명 = 실행 하나(runAugment 가 만들어 Deps.queryVectors 로 넘기고,
+ * 실행이 끝나면 참조와 함께 사라진다). 상한 = maxQueryVectors 개. 비우는 쪽 = 실패한 임베딩은 이 캐시가 바로 지운다(다음 조사원이 다시 시도한다).
+ */
+export type QueryVectorCache = { get: (key: string, make: () => Promise<number[]>) => Promise<number[]>; size: () => number };
+
+export function createQueryVectorCache(limit: number = maxQueryVectors): QueryVectorCache {
+  const vectors = new Map<string, Promise<number[]>>();
+  return {
+    get(key, make) {
+      const found = vectors.get(key);
+      if (found) return found;
+      const made = make();
+      if (vectors.size >= limit) return made;
+      vectors.set(key, made);
+      made.catch(() => vectors.delete(key));
+      return made;
+    },
+    size: () => vectors.size
+  };
+}
+
+/** 수집 경로가 store 큐 밖에서 질의 임베딩을 먼저 만들 때 쓴다(옛 경로와 같은 분업). cache 를 주면 같은 실행의 다른 데이터셋 조사원과 나눈다. */
+export async function datasetQueryVector(ctx: SearchContext, datasetId: number, query: string, cache?: QueryVectorCache): Promise<number[]> {
   const { embedding } = await activeTarget(ctx.pool, datasetId);
-  return embedQuery(await datasetModel(ctx.model, embedding, { background: false }), query, embedding);
+  const make = async () => embedQuery(await datasetModel(ctx.model, embedding, { background: false }), query, embedding);
+  if (!cache) return make();
+  const key = JSON.stringify([await resolvedModelName(ctx.model, embedding), embedding.queryPrefix, embedding.dimensions, query]);
+  return cache.get(key, make);
 }
 
 const columnsOf = (table: string) =>

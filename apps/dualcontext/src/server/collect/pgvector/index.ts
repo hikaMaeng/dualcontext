@@ -1,5 +1,6 @@
 import type pg from "pg";
 import type { Material } from "dualcontext_domain/common";
+import { assertFixedShapeTable, legacyTableConfig } from "../../datasets/sources/table/guard.js";
 import type { ModelClient } from "../../model/index.js";
 import { raceAbort, throwIfAborted } from "../abort/index.js";
 import { excerpt } from "./excerpt.js";
@@ -100,11 +101,10 @@ export function mergeIdentifierRows(exact: Material[], vector: Material[], topK:
  * 질의 임베딩은 AI 서버 설정의 임베딩 모델로 만든다(테이블의 벡터와 같은 모델이어야 한다).
  */
 export async function collectPgvector(pool: pg.Pool, model: ModelClient, config: Record<string, unknown>, query: string, signal?: AbortSignal, precomputed?: number[]): Promise<Material[]> {
-  const table = assertIdentifier(config.table, "table");
-  const vectorColumn = assertIdentifier(config.vectorColumn, "vectorColumn");
-  const textColumn = assertIdentifier(config.textColumn, "textColumn");
-  const titleColumn = config.titleColumn ? assertIdentifier(config.titleColumn, "titleColumn") : null;
-  const reducedColumn = config.reducedColumn ? assertIdentifier(config.reducedColumn, "reducedColumn") : null;
+  // 관문(datasets/sources/table/guard): 서비스 자체 테이블 · 고정 형태가 아닌 테이블 · 고정 형태 밖의 컬럼은 읽지 않는다.
+  const guarded = legacyTableConfig(config, { needVector: true });
+  const { table, textColumn, titleColumn, reducedColumn, idColumn } = guarded;
+  const vectorColumn = guarded.vectorColumn as string;
   const topK = Number(config.topK ?? 3);
   // 컨텍스트에 싣는 자료 길이. 600자로 자르면 검색은 맞았는데 정답 문장이 잘려 사라지는 일이 있었다(실험 F1·F3).
   const snippetChars = Number(config.snippetChars ?? defaultSnippetChars);
@@ -112,8 +112,8 @@ export async function collectPgvector(pool: pg.Pool, model: ModelClient, config:
   const minScore = Number(config.minScore ?? defaultMinScore);
   if (!Number.isFinite(minScore) || minScore < 0 || minScore > 1) throw new Error("minScore must be a number from 0 to 1");
 
-  const idColumn = config.idColumn ? assertIdentifier(config.idColumn, "idColumn") : null;
   const identifierSearch = config.identifierSearch !== false;
+  if ((await raceAbort(assertFixedShapeTable(pool, table), signal)) === "missing") throw new Error(`table ${table} does not exist`);
 
   // 임베딩 호출은 모델 층(큐 · 신호)이 취소를 다룬다. 이 아래의 DB 쿼리는 취소할 수 없으므로 `raceAbort` 로 기다림만 끝낸다.
   // 호출자가 질의 임베딩을 미리 만들어 주면(수집 큐 밖에서) 그것을 쓴다: 이 함수는 DB 조회만 한다.

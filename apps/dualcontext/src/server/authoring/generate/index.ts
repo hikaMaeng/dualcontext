@@ -2,9 +2,9 @@
 // 저장하지 않는다(작성자가 고른 뒤 POST /routing-queries). verifyShare 만큼 종류별로 확인용(verify)으로 뗀다.
 // 표본: 요청의 profile.samples 가 있으면 그것(근거 = 프로필 표본), 없으면 출처에서 바로 뽑는다(주제 모델 호출 없이).
 import type { GenerateQueriesRequest, GenerateQueriesResponse, Researcher, RoutingQueryInput } from "dualcontext_domain/common";
-import { listResearchers } from "../../admin/researchers/index.js";
 import type { Deps } from "../../augment/index.js";
 import { sampleChunks } from "../../datasets/search/index.js";
+import { routableResearchers } from "../draft/index.js";
 import type { DatasetContext } from "../../datasets/types.js";
 import { withUsage } from "../../tokens/scope/index.js";
 import { compareNeighbors, defaultSampleSize, type NeighborPorts } from "../profile/index.js";
@@ -44,7 +44,7 @@ export async function generateQueries(deps: Deps, datasets: DatasetContext, requ
   }
 
   if (neighbor > 0) {
-    const researchers: Researcher[] = await (ports.neighbors?.researchers ?? (() => listResearchers(deps.pool)))();
+    const researchers: Researcher[] = await (ports.neighbors?.researchers ?? (() => routableResearchers(deps.pool)))();
     const comparison = await compareNeighbors(deps, draft, neighborLimit, { ...ports.neighbors, researchers: async () => researchers });
     const close = neighborResearchers(comparison, researchers);
     if (close.length > 0) {

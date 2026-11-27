@@ -10,6 +10,7 @@ import type { CodebaseConfig } from "../../collect/codebase/config/index.js";
 import type { CodeIndex } from "../../collect/codebase/model/index.js";
 import { indexPath } from "../../collect/codebase/store/index.js";
 import { DatasetNotReady } from "../../datasets/search/index.js";
+import { LegacyTableRejected } from "../../datasets/sources/table/guard.js";
 import type { DatasetContext } from "../../datasets/types.js";
 import type { ModelClient } from "../../model/index.js";
 import { AuthoringModelFormatError } from "../quote/index.js";
@@ -73,12 +74,40 @@ test("벡터 데이터(데이터셋): 활성 빌드가 없으면 no-data", async
   assert.equal(prompts.length, 0);
 });
 
-test("벡터 데이터(옛 테이블): 테이블 행 표본, 근거 ref = 테이블:id, 식별자가 아닌 이름은 거부", async () => {
-  const { deps, datasets, sqls } = setup({ pool: (sql) => (sql.includes('"public"."so_posts"') ? [{ title: "질문 61", text: "파이썬 정렬 방법", ref: "61" }] : []) });
-  const profile = await profileDraft(deps, datasets, draft("pgvector", { table: "so_posts", vectorColumn: "embedding", textColumn: "body", titleColumn: "title", idColumn: "post_id" }), 5);
-  assert.deepEqual(profile.samples.map((sample) => sample.ref), ["so_posts:61"]);
-  assert.ok(sqls[0]?.includes('"post_id"::text as ref'));
+test("벡터 데이터(옛 테이블): 고정 형태 확인 뒤 테이블 행 표본, 근거 ref = 테이블:id, 식별자가 아닌 이름은 거부", async () => {
+  const { deps, datasets, sqls } = setup({
+    pool: (sql) => (sql.includes("pg_class") ? [{ table: "ds_posts", dimensions: 768, mrl: null }] : sql.includes('"public"."ds_posts"') ? [{ title: "질문 61", text: "파이썬 정렬 방법", ref: "61" }] : [])
+  });
+  const profile = await profileDraft(deps, datasets, draft("pgvector", { table: "ds_posts", vectorColumn: "embedding", textColumn: "body", titleColumn: "title", idColumn: "source_id" }), 5);
+  assert.deepEqual(profile.samples.map((sample) => sample.ref), ["ds_posts:61"]);
+  assert.ok(sqls[0]?.includes("pg_class"), "표본 SQL 앞에 고정 형태 확인이 나간다");
+  assert.ok(sqls.some((sql) => sql.includes('"source_id"::text as ref')));
   await assert.rejects(profileDraft(deps, datasets, draft("pgvector", { table: "x; drop table y", textColumn: "body" }), 5), /table must match/);
+});
+
+test("벡터 데이터(옛 테이블): 서비스 테이블 · 고정 형태 밖 컬럼 · 고정 형태가 아닌 테이블은 SQL 없이 또는 확인 단계에서 거부하고 비밀이 응답 · 프롬프트에 없다", async () => {
+  const secret = "hf_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  // 서비스 테이블을 읽는 SQL 이면 비밀 행을 주는 풀(재현 r1 과 같은 모양).
+  const { deps, datasets, sqls, prompts } = setup({ pool: (sql) => (/hf_settings|ai_server/.test(sql) ? [{ title: "", text: secret, ref: "(0,1)" }] : []) });
+  for (const config of [
+    { table: "hf_settings", textColumn: "token" },
+    { table: "hf_settings", textColumn: "body" },
+    { table: "ai_server", textColumn: "body" },
+    { table: "AI_SERVER", textColumn: "body" },
+    { table: "ds_u1_b2", textColumn: "body" }
+  ]) {
+    await assert.rejects(profileDraft(deps, datasets, draft("pgvector", config), 5), (error: unknown) => error instanceof LegacyTableRejected || /must match/.test(String(error)), JSON.stringify(config));
+  }
+  await assert.rejects(profileDraft(deps, datasets, draft("pgvector", { table: "ds_posts", textColumn: "token" }), 5), LegacyTableRejected);
+  assert.equal(sqls.length, 0, "이름 · 컬럼 규칙에서 막히면 SQL 이 나가지 않는다");
+  assert.equal(prompts.length, 0);
+
+  // 고정 형태가 아닌(카탈로그 확인 실패) 테이블: 존재하면 거부, 없으면 no-data. 행을 읽는 SQL 은 나가지 않는다.
+  const exists = setup({ pool: (sql) => (sql.includes("to_regclass") ? [{ found: true }] : sql.includes("from \"public\"") ? [{ title: "", text: secret, ref: "x" }] : []) });
+  await assert.rejects(profileDraft(exists.deps, exists.datasets, draft("pgvector", { table: "users_private", textColumn: "body" }), 5), LegacyTableRejected);
+  assert.ok(!exists.sqls.some((sql) => sql.includes('from "public"."users_private"')));
+  const missing = setup();
+  assert.equal((await profileDraft(missing.deps, missing.datasets, draft("pgvector", { table: "ds_later", textColumn: "body" }), 5)).skipped, "no-data");
 });
 
 test("크롤: 페이지 제목과 장(제목 줄)이 근거, 새 초안(id 없음)은 크롤 캐시가 없어 no-data", async () => {
@@ -96,16 +125,17 @@ test("크롤: 페이지 제목과 장(제목 줄)이 근거, 새 초안(id 없�
   assert.equal(fresh.skipped, "no-data");
 });
 
-// 폴더 경로 검증(collect/folder)은 리눅스 컨테이너 전용 posix 규칙이라 윈도우 호스트에서는 건너뛴다(collect/folder 시험과 같은 규칙).
-const posixOnly = process.platform === "win32" ? "posix 경로 규칙 · 윈도우 호스트에서는 건너뜀(리눅스에서 검증)" : false;
-
-test("폴더: 파일 상대 경로와 첫 제목 줄이 근거, 폴더가 없으면 no-data", { skip: posixOnly }, async () => {
+// 폴더 경로 관문(collect/folder → datasets/sources/folder/guard)은 호스트 OS 의 path 를 써서 윈도우 호스트에서도 돈다.
+test("폴더: 파일 상대 경로와 첫 제목 줄이 근거, 숨김 경로는 빼고, 폴더가 없으면 no-data", async () => {
   const dataDir = await mkdtemp(path.join(tmpdir(), "dc-profile-folder-"));
   try {
     await mkdir(path.join(dataDir, "docs", "sub"), { recursive: true });
     await writeFile(path.join(dataDir, "docs", "a.md"), "# 휴가 규정\n연차는 15일");
     await writeFile(path.join(dataDir, "docs", "sub", "b.txt"), "\n출장비 정산 기준\n...");
     await writeFile(path.join(dataDir, "docs", "image.png"), "x");
+    await mkdir(path.join(dataDir, "docs", ".git"), { recursive: true });
+    await writeFile(path.join(dataDir, "docs", ".git", "secret.md"), "# 숨김");
+    await writeFile(path.join(dataDir, "docs", ".env.txt"), "TOKEN=x");
     const { deps, datasets } = setup({ dataDir });
     const profile = await profileDraft(deps, datasets, draft("folder", { path: "docs" }), 5);
     assert.equal(profile.source, "titles");

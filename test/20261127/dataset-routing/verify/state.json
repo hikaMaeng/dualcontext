@@ -1,0 +1,31 @@
+{
+  "datasets": [
+    27,
+    28,
+    29
+  ],
+  "researchers": [
+    63
+  ],
+  "uploads": [
+    "8b641cf5f1e667db1fad60d8c1863033",
+    "877a498d89478e870e799ba993346fea"
+  ],
+  "runs": [
+    359
+  ],
+  "queries": [
+    1
+  ],
+  "findings": [],
+  "checks": [],
+  "md": {
+    "uploadId": "877a498d89478e870e799ba993346fea",
+    "datasetId": 27,
+    "buildId": 27,
+    "table": "ds_u27_b27",
+    "researcherId": 63,
+    "dimensions": 768
+  },
+  "runId": 359
+}

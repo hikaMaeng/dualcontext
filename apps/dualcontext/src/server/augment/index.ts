@@ -1,3 +1,4 @@
+import { createQueryVectorCache } from "../datasets/search/index.js";
 import { sizeTokens, type Answer, type AugmentPair, type AugmentResult, type ContextMode, type ContextPlanConfig, type PlanTrace, type WriterMode } from "dualcontext_domain/common";
 import { createSourceLabeler, planContext, type PlanOptions, type PlanProgress } from "dualcontext_domain/server";
 import { runNodeKey } from "dualcontext_domain/common";
@@ -68,7 +69,8 @@ export function planResult(context: string, trace: PlanTrace, builds: Map<string
  */
 export async function runAugment(deps: Deps, query: string, options: RunAugmentOptions = {}, engine: RunAugmentEngine = realEngine): Promise<RunAugmentOutcome> {
   // 출처 번호표는 실행마다 하나다: 모든 아이템 · 보강 라운드의 라이터가 함께 써야 최종 컨텍스트에서 번호가 겹치지 않는다.
-  const run: Deps = { ...deps, sources: createSourceLabeler() };
+  // 데이터셋 질의 벡터도 실행마다 하나: 아이템 · 조사원이 같은 모델 · 접두 · 질의면 한 번만 임베딩한다.
+  const run: Deps = { ...deps, sources: createSourceLabeler(), queryVectors: createQueryVectorCache() };
   return fitFinal(run, query, await augmentOnce(run, query, options, engine), options.onNode);
 }
 

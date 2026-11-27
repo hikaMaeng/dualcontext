@@ -1,6 +1,7 @@
 // 허깅페이스 HTTP 계층: 토큰 부착 범위, 리다이렉트 직접 추적, 429 · 5xx · 네트워크 오류 재시도, 오류 분류.
 // 토큰은 요청마다 token() 으로 읽고(저장 · 삭제가 바로 반영된다) 이 모듈 밖으로 내보내지 않는다. 로그를 쓰지 않는다.
 import { classifyResponse, HfError, redact, type HfService } from "../errors/index.js";
+import { errorBodyMaxBytes, jsonMaxBytes, readCapped, readJsonCapped } from "./body.js";
 import { nextLink, redirectStatuses, resolveRedirect, retryDelay, retryStatuses, shouldAuthorize } from "./policy.js";
 
 export type HfHttpConfig = {
@@ -21,6 +22,8 @@ export type HfRequestInit = {
   signal?: AbortSignal;
   /** false 면 리다이렉트 응답을 그대로 돌려준다(접근 확인용). 기본 true. */
   followRedirects?: boolean;
+  /** json() 이 읽는 본문 상한(바이트). 기본 jsonMaxBytes(body.ts). */
+  maxBytes?: number;
 };
 
 export type HfHttp = {
@@ -102,7 +105,9 @@ export function createHfHttp(config: HfHttpConfig, readToken: () => Promise<stri
   const fail = async (response: Response, service: HfService, token: string): Promise<never> => {
     let message = response.headers.get("x-error-message") ?? "";
     if (!message) {
-      const text = await response.text().catch(() => "");
+      const text = await readCapped(response, errorBodyMaxBytes, { truncate: true })
+        .then((bytes) => new TextDecoder().decode(bytes))
+        .catch(() => "");
       try {
         message = String((JSON.parse(text) as { error?: unknown }).error ?? "");
       } catch {
@@ -124,8 +129,9 @@ export function createHfHttp(config: HfHttpConfig, readToken: () => Promise<stri
   const json = async <T>(url: string, service: HfService, init: HfRequestInit = {}): Promise<T> => {
     const response = await request(url, service, { ...init, headers: { accept: "application/json", ...init.headers } });
     try {
-      return (await response.json()) as T;
-    } catch {
+      return await readJsonCapped<T>(response, init.maxBytes ?? jsonMaxBytes);
+    } catch (error) {
+      if (error instanceof HfError) throw error;
       throw new HfError("upstream", "invalid json response", response.status);
     }
   };
@@ -135,7 +141,10 @@ export function createHfHttp(config: HfHttpConfig, readToken: () => Promise<stri
     let next: string | null = url;
     while (next && items.length < limit) {
       const response = await request(next, service, { signal, headers: { accept: "application/json" } });
-      const page = (await response.json().catch(() => null)) as T[] | null;
+      const page = await readJsonCapped<T[]>(response, jsonMaxBytes).catch((error: unknown) => {
+        if (error instanceof HfError) throw error;
+        return null;
+      });
       if (!Array.isArray(page)) throw new HfError("upstream", "invalid list response", response.status);
       items.push(...page);
       const link = nextLink(response.headers.get("link"));

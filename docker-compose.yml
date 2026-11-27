@@ -18,6 +18,11 @@ services:
       # carries its own defaults, so a missing file is not fatal.
       - path: apps/dualcontext/docker/.env
         required: false
+    environment:
+      # The published host port, from the same value as `ports:` below. The admin
+      # API accepts only Host headers naming loopback with this port or PORT
+      # (DNS-rebinding guard, apps/dualcontext/docs/constraints.md).
+      DUALCONTEXT_HOST_PORT: ${DUALCONTEXT_HOST_PORT:-18081}
     # The embedded crawler's Chromium needs more shared memory than Docker's 64 MB
     # default. The memory limit bounds a runaway browser; the crawler processes
     # are marked to be OOM-killed before the database.

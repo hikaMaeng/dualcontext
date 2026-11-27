@@ -157,6 +157,8 @@ const build = (status: "queued" | "embedding" | "ready" | "failed" | "cancelled"
   counts: { documentsRead: 0, chunksMade: 0, vectorsStored: 0, vectorsCopied: 0, documentsSkipped: 0 },
   expectedDocuments: null,
   error: null,
+  errorCode: null,
+  usage: null,
   snapshot: { source: dataset.source, mapping: null, chunking: datasetChunkingDefaults, embedding: dataset.embedding, limits: datasetLimitDefaults, tokenizer: "qwen" },
   revision: null,
   table: null,

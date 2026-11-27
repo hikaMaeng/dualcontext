@@ -19,5 +19,13 @@ export enum RSC {
   RESEARCHERS_ROUTING_IMPROVE_BEFORE_TEXT = "researchers.routing.improve.before.text",
   RESEARCHERS_ROUTING_IMPROVE_AFTER_TEXT = "researchers.routing.improve.after.text",
   RESEARCHERS_ROUTING_IMPROVE_WORSENED_ALERT = "researchers.routing.improve.worsened.alert",
-  RESEARCHERS_ROUTING_IMPROVE_MEASURE_NOTE_MESSAGE = "researchers.routing.improve.measure.note.message"
+  RESEARCHERS_ROUTING_IMPROVE_MEASURE_NOTE_MESSAGE = "researchers.routing.improve.measure.note.message",
+  RESEARCHERS_ROUTING_IMPROVE_MEASURE_CHECK_MESSAGE = "researchers.routing.improve.measure.check.message",
+  RESEARCHERS_ROUTING_IMPROVE_PROGRESS_LABEL = "researchers.routing.improve.progress.label",
+  RESEARCHERS_ROUTING_IMPROVE_OPEN_BEFORE_BUTTON = "researchers.routing.improve.open.before.button",
+  RESEARCHERS_ROUTING_IMPROVE_OPEN_AFTER_BUTTON = "researchers.routing.improve.open.after.button",
+  RESEARCHERS_ROUTING_IMPROVE_RECORDED_STATUS = "researchers.routing.improve.recorded.status",
+  RESEARCHERS_ROUTING_IMPROVE_RECORD_FAILED_ALERT = "researchers.routing.improve.record.failed.alert",
+  RESEARCHERS_ROUTING_IMPROVE_UNRECORDED_MESSAGE = "researchers.routing.improve.unrecorded.message",
+  RESEARCHERS_ROUTING_IMPROVE_QUEUEFULL_ALERT = "researchers.routing.improve.queuefull.alert"
 }

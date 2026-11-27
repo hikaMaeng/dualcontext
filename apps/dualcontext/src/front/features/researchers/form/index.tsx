@@ -8,6 +8,7 @@ import type { Texts } from "../../../i18n";
 import { RSC as SHARED } from "../../../resource";
 import { StageEditor } from "../../router/stage/index";
 import { DatasetSection } from "../../datasets/index";
+import { ReadinessBadge } from "../../datasets/readiness-badge";
 import { DatasetSearchOptions } from "../../datasets/search-options";
 import { searchOptionProblems } from "../../datasets/search-options/model";
 import { CrawlerFields } from "../crawler/index";
@@ -70,6 +71,11 @@ export function ResearcherForm({ item, procedures, groups, individualPrompt, onS
 
   return (
     <form onSubmit={submit} className="grid gap-3" aria-labelledby="researcher-heading">
+      {item !== null && (
+        <div className="flex">
+          <ReadinessBadge item={item} testId="researcher-readiness" t={t} />
+        </div>
+      )}
       <Field label={t[SHARED.COMMON_NAME_LABEL]}><Input required value={form.name} onChange={(e) => set("name", e.target.value)} /></Field>
       <Field label={t[SHARED.COMMON_DESCRIPTION_LABEL]}><Input value={form.description} onChange={(e) => set("description", e.target.value)} /></Field>
       <Field label={t[RSC.RESEARCHERS_KEYWORDS_LABEL]}><Input value={form.keywords} onChange={(e) => set("keywords", e.target.value)} /></Field>

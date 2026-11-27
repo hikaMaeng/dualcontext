@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { Material, Researcher, ResearcherDraft, RoutingCheck, StageConfig } from "dualcontext_domain/common";
+import { retainedChecksPerResearcher, type Material, type Researcher, type ResearcherDraft, type RoutingCheck, type StageConfig } from "dualcontext_domain/common";
 import type { Deps } from "../../../augment/index.js";
 import type { ModelClient } from "../../../model/index.js";
+import { defaultRouterConfig } from "../../../routing/config/index.js";
 import type { Routing } from "../../../routing/groups/index.js";
-import { createCheckRunner, defaultCheckPorts, type CheckPorts } from "../index.js";
+import { CheckQueueFull, createCheckRunner, defaultCheckPorts, maxQueuedChecks, type CheckPorts } from "../index.js";
 
 const vocab = ["날씨", "법", "판례", "요리"];
 const vectorOf = (text: string) => [...vocab.map((word) => (text.includes(word) ? 1 : 0)), 0.2];
@@ -13,8 +14,7 @@ const researcher = (id: number, name: string, description: string): Researcher =
 type CheckRow = { id: number; researcher_id: number | null; status: string; progress_done: number; progress_total: number; snapshot: unknown; result: unknown; error: string | null; created_at: Date; finished_at: Date | null };
 
 /** routing_checks 를 메모리로 흉내 내는 가짜 DB. 조사원 목록은 saved 를 돌려준다(바꿔 가며 「오래됨」을 본다). */
-function fakeDeps(state: { saved: Researcher[]; chat: (prompt: string, call: number) => string; embedModel?: string }) {
-  const checks: CheckRow[] = [];
+function fakeDeps(state: { saved: Researcher[]; chat: (prompt: string, call: number) => string; embedModel?: string }, checks: CheckRow[] = []) {
   let chatCalls = 0;
   const bound: { runKey: string }[] = [];
   const model = {
@@ -54,6 +54,18 @@ function fakeDeps(state: { saved: Researcher[]; chat: (prompt: string, call: num
       if (/^update routing_checks set status = \$2/.test(text)) {
         const row = checks.find((entry) => entry.id === values[0] && (entry.status === "queued" || entry.status === "running"));
         if (row) Object.assign(row, { status: values[1], result: values[2] === null ? null : JSON.parse(values[2] as string), error: values[3], finished_at: new Date() });
+        return { rows: [] };
+      }
+      if (/error = 'interrupted'/.test(text)) {
+        for (const row of checks) if (row.status === "queued" || row.status === "running") Object.assign(row, { status: "failed", error: "interrupted", finished_at: new Date() });
+        return { rows: [] };
+      }
+      if (/row_number\(\) over \(partition by researcher_id/.test(text)) {
+        const keep = new Set<number>();
+        const byResearcher = new Map<number | null, CheckRow[]>();
+        for (const row of checks) byResearcher.set(row.researcher_id, [...(byResearcher.get(row.researcher_id) ?? []), row]);
+        for (const rows of byResearcher.values()) for (const row of [...rows].sort((a, b) => b.id - a.id).slice(0, values[0] as number)) keep.add(row.id);
+        for (let index = checks.length - 1; index >= 0; index -= 1) if (!keep.has(checks[index].id) && !["queued", "running"].includes(checks[index].status)) checks.splice(index, 1);
         return { rows: [] };
       }
       if (/from routing_checks where id = \$1/.test(text)) return { rows: checks.filter((entry) => entry.id === values[0]) };
@@ -99,6 +111,7 @@ test("LLM 반복: 반복마다 판정이 갈리면 split, 과반이면 선택. �
     ...defaultCheckPorts(deps),
     routable: async (list) => list,
     routing: async () => routing,
+    config: async () => defaultRouterConfig(),
     collect: async (_deps, target, text): Promise<Material[]> => {
       collected.push(`${target.id}:${text}`);
       return text === "법 조문" ? [{ title: "a", text: "x", score: 0.81 }, { title: "b", text: "y", score: 0.77 }] : [];
@@ -129,13 +142,17 @@ test("LLM 반복: 반복마다 판정이 갈리면 split, 과반이면 선택. �
   assert.deepEqual(snapshot.queries.map((entry) => entry.text), ["판례 해석", "법 조문"]);
   assert.deepEqual(snapshot.router.stage, stage, "라우터 단계 · 프롬프트가 기록된다");
   assert.equal(check.stale, false, "초안이 저장된 조사원과 같고 설정이 바뀌지 않았다");
+  assert.ok(check.result?.usage, "점검 하나의 토큰 장부가 결과에 남는다");
+  // 가짜 모델은 HTTP 계측(model/)을 지나지 않아 요청 기록은 비고, 갈래 판정(route)이 이 장부에 적힌 것으로 장부가 연결됐음을 본다.
+  assert.ok((check.result?.usage?.routes?.length ?? 0) > 0, "갈래 판정이 점검의 장부에 적혔다");
+  assert.deepEqual(snapshot.split, defaultRouterConfig().split, "질의 분해 설정이 스냅샷에 남는다");
 });
 
 test("오래됨: 저장된 조사원 · 비교 조사원 · 모델이 바뀌면 stale, 같으면 아님. rerun 은 같은 세트로 새 기록", async () => {
   const saved = [researcher(1, "기상", "날씨"), researcher(2, "법률", "법 판례")];
   const state = { saved, chat: () => "[2]", embedModel: "e1" };
   const { deps } = fakeDeps(state);
-  const runner = createCheckRunner(deps, { ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routing });
+  const runner = createCheckRunner(deps, { ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routing, config: async () => defaultRouterConfig() });
   const first = await runner.start({ draft: draft(), queries: [query("판례")], stages: ["embedding", "llm"] });
   await waitFor(runner, first.id, (entry) => entry.status === "done");
   assert.equal((await runner.get(first.id))?.stale, false, "초안 = 저장된 상태");
@@ -156,7 +173,7 @@ test("오래됨: 저장된 조사원 · 비교 조사원 · 모델이 바뀌면 
 test("취소: 진행 중 점검은 cancelled 로 끝나고, close 는 대기 중 점검도 닫는다", async () => {
   const saved = [researcher(1, "기상", "날씨"), researcher(2, "법률", "법 판례")];
   const { deps } = fakeDeps({ saved, chat: () => "[2]" });
-  const runner = createCheckRunner(deps, { ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routing });
+  const runner = createCheckRunner(deps, { ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routing, config: async () => defaultRouterConfig() });
   const many = Array.from({ length: 40 }, (_value, index) => query(`판례 ${index}`));
   const running = await runner.start({ draft: draft(), queries: many, stages: ["embedding", "llm"], repeats: 5 });
   const second = await runner.start({ draft: draft(), queries: many, stages: ["embedding", "llm"], repeats: 5 });
@@ -169,4 +186,36 @@ test("취소: 진행 중 점검은 cancelled 로 끝나고, close 는 대기 중
   await runner.close();
   assert.equal((await runner.get(second.id))?.status, "cancelled");
   assert.ok(["cancelled", "done"].includes((await runner.get(third.id))?.status as string));
+});
+
+test("대기열 상한: 기다리는 점검이 maxQueuedChecks 개면 다음 시작은 CheckQueueFull, DB 의 queued 행도 그 수를 넘지 않는다", async () => {
+  const saved = [researcher(1, "기상", "날씨"), researcher(2, "법률", "법 판례")];
+  const { deps, checks } = fakeDeps({ saved, chat: () => "[2]" });
+  // 모델 호출이 끝나지 않게 막아 진행 중 2개 + 대기를 채운다.
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  const slow = { ...deps, model: { ...deps.model, forRun: () => ({ ...deps.model, chat: async () => (await gate, "[2]") }) } } as unknown as Deps;
+  const runner = createCheckRunner(slow, { ...defaultCheckPorts(slow), routable: async (list) => list, routing: async () => routing, config: async () => defaultRouterConfig() });
+  const request = { draft: draft(), queries: [query("판례")], stages: ["embedding" as const, "llm" as const] };
+  for (let index = 0; index < 2 + maxQueuedChecks; index += 1) await runner.start(request);
+  await assert.rejects(runner.start(request), CheckQueueFull);
+  await assert.rejects(runner.rerun(1), CheckQueueFull, "다시 돌리기도 같은 상한");
+  assert.equal(checks.filter((row) => row.status === "queued").length, maxQueuedChecks);
+  assert.equal(checks.length, 2 + maxQueuedChecks, "거절된 요청은 행을 만들지 않는다");
+  release();
+  await runner.close();
+});
+
+test("재시작: 이전 프로세스가 남긴 queued · running 행은 첫 사용 때 failed(interrupted)로 닫히고 조사원별 보존 상한으로 정리된다", async () => {
+  const saved = [researcher(1, "기상", "날씨"), researcher(2, "법률", "법 판례")];
+  const left = Array.from({ length: retainedChecksPerResearcher + 5 }, (_value, index) => ({
+    id: index + 1, researcher_id: 2, status: index % 2 === 0 ? "queued" : "running", progress_done: 0, progress_total: 1, snapshot: { draft: draft(), fingerprint: "old" }, result: null, error: null, created_at: new Date(), finished_at: null
+  }));
+  const { deps, checks } = fakeDeps({ saved, chat: () => "[2]" }, left);
+  const runner = createCheckRunner(deps, { ...defaultCheckPorts(deps), routable: async (list) => list, routing: async () => routing, config: async () => defaultRouterConfig() });
+  const listed = await runner.list(2);
+  assert.ok(checks.every((row) => row.status === "failed" && row.error === "interrupted"));
+  assert.equal(checks.length, retainedChecksPerResearcher, "남은 행은 보존 상한까지만");
+  assert.equal(listed.length, retainedChecksPerResearcher);
+  await runner.close();
 });

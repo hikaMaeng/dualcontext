@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { baseDraft, metrics } from "../store/fake";
-import { applyProposal, compareMetrics, formatMetric, proposalPatch, verifyWorsened } from "./model";
+import { applyProposal, compareMetrics, formatMetric, needsLlm, proposalPatch, verifyWorsened } from "./model";
 
 test("제안 → 패치: note 만 있으면 null(라우터 설정 제안은 폼에 넣지 않는다)", () => {
   assert.equal(proposalPatch({ note: "그룹 분리 검토" }), null);
@@ -36,4 +36,11 @@ test("지표 글", () => {
   assert.equal(formatMetric("positiveSelectRate", 10 / 12), "83.3%");
   assert.equal(formatMetric("stolen", 2), "2");
   assert.equal(formatMetric("neighborFalseRate", null), "-");
+});
+
+test("LLM 단계 재측정 판정: LLM 거절 진단이거나 판정 불가 행이 있을 때", () => {
+  const plain = { query: { text: "q", kind: "manual" as const, purpose: "tune" as const, expect: "select" as const }, group: "g", router: "r", funnel: { candidates: 1, embedding: null, llm: null, collect: null }, selected: false, correct: false, selectedOthers: [] };
+  assert.equal(needsLlm("llm-rejected", [[]]), true);
+  assert.equal(needsLlm("below-min-score", [[plain]]), false);
+  assert.equal(needsLlm("below-min-score", [[plain], [{ ...plain, undecided: "llm-required" as const }]]), true);
 });

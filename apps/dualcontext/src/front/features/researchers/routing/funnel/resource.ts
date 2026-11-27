@@ -53,5 +53,15 @@ export enum RSC {
   RESEARCHERS_ROUTING_FUNNEL_METRICS_LABEL = "researchers.routing.funnel.metrics.label",
   RESEARCHERS_ROUTING_FUNNEL_BASELINE_TEXT = "researchers.routing.funnel.baseline.text",
   RESEARCHERS_ROUTING_FUNNEL_GENERATEDONLY_ALERT = "researchers.routing.funnel.generatedonly.alert",
-  RESEARCHERS_ROUTING_FUNNEL_STOLEN_LABEL = "researchers.routing.funnel.stolen.label"
+  RESEARCHERS_ROUTING_FUNNEL_STOLEN_LABEL = "researchers.routing.funnel.stolen.label",
+  RESEARCHERS_ROUTING_FUNNEL_FILTER_UNDECIDED_TEXT = "researchers.routing.funnel.filter.undecided.text",
+  RESEARCHERS_ROUTING_FUNNEL_UNDECIDED_TEXT = "researchers.routing.funnel.undecided.text",
+  RESEARCHERS_ROUTING_FUNNEL_UNDECIDED_COUNT_ALERT = "researchers.routing.funnel.undecided.count.alert",
+  RESEARCHERS_ROUTING_FUNNEL_PARTS_LABEL = "researchers.routing.funnel.parts.label",
+  RESEARCHERS_ROUTING_FUNNEL_PARTS_SKIPPED_MESSAGE = "researchers.routing.funnel.parts.skipped.message",
+  RESEARCHERS_ROUTING_FUNNEL_PART_SELECTED_TEXT = "researchers.routing.funnel.part.selected.text",
+  RESEARCHERS_ROUTING_FUNNEL_PART_EXCLUDED_TEXT = "researchers.routing.funnel.part.excluded.text",
+  RESEARCHERS_ROUTING_FUNNEL_UNDECIDED_HEAD_ALERT = "researchers.routing.funnel.undecided.head.alert",
+  RESEARCHERS_ROUTING_FUNNEL_QUEUEFULL_ALERT = "researchers.routing.funnel.queuefull.alert",
+  RESEARCHERS_ROUTING_FUNNEL_USAGE_LABEL = "researchers.routing.funnel.usage.label"
 }

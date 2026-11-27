@@ -61,12 +61,14 @@ function Compare({ before, after, testId, t }: { before: MetricsSet; after: Metr
 }
 
 /**
- * 4단계 개선: 최근 끝난 점검의 조정용 질의로 진단별 제안을 받고, 재측정(임베딩 단계)으로 전/후를 본 뒤 받아들인 것만 폼에 반영한다.
+ * 4단계 개선: 최근 끝난 점검의 조정용 질의로 진단별 제안을 받고, 재측정으로 전/후를 본 뒤 받아들인 것만 폼에 반영한다.
+ * 재측정은 임베딩 단계로 하고, 진단이 LLM 단계에 걸리면 임베딩 + LLM 점검 두 개(전 · 후)로 다시 재 그 점검 id 쌍을 분석 기록에 남긴다.
  * 확인용 질의에서 나빠진 제안은 경고한다. 라우터 설정 변경은 note 로 제안만 한다.
  */
 export function ImproveSection({ store, onApply, t }: { store: RoutingStore; onApply: (patch: DraftPatch) => void; t: Texts }) {
   const state = useModel(store.improve).value;
   const current = useModel(store.check).value.current;
+  const draftId = useModel(store.draft).value.id;
   const checkId = current && current.status === "done" ? current.id : null;
   return (
     <Section name="improve" title={t[RSC.RESEARCHERS_ROUTING_IMPROVE_HEADING_TEXT]} hint={t[RSC.RESEARCHERS_ROUTING_IMPROVE_HINT_MESSAGE]}>
@@ -99,7 +101,7 @@ export function ImproveSection({ store, onApply, t }: { store: RoutingStore; onA
                 <EvidenceList evidence={suggestion.evidence} testId="routing-improvement-evidence" t={t} />
                 {patch && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button type="button" variant="outline" size="sm" data-testid="routing-improvement-measure" disabled={measure?.status === "running"} onClick={() => void store.improve.measure(index)}>
+                    <Button type="button" variant="outline" size="sm" data-testid="routing-improvement-measure" disabled={measure?.status === "running"} onClick={() => void store.improve.measure(index, store.check.value.repeats)}>
                       {t[RSC.RESEARCHERS_ROUTING_IMPROVE_MEASURE_BUTTON]}
                     </Button>
                     <Button
@@ -116,11 +118,28 @@ export function ImproveSection({ store, onApply, t }: { store: RoutingStore; onA
                     {state.applied.includes(index) && <span role="status" className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_APPLIED_STATUS]}</span>}
                   </div>
                 )}
-                {measure && <StatusLine status={measure.status} testId="routing-improvement-measure" t={t} />}
+                {measure && (measure.queueFull ? <p role="alert" data-testid="routing-improvement-queue-full" className="text-danger">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_QUEUEFULL_ALERT]}</p> : <StatusLine status={measure.status} testId="routing-improvement-measure" t={t} />)}
+                {measure?.mode === "check" && (
+                  <div className="flex flex-wrap items-center gap-2" data-testid="routing-improvement-checks" data-before={measure.checks?.before ?? ""} data-after={measure.checks?.after ?? ""}>
+                    <span className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_MEASURE_CHECK_MESSAGE]}</span>
+                    {measure.progress && measure.status === "running" && (
+                      <progress data-testid="routing-improvement-progress" aria-label={t[RSC.RESEARCHERS_ROUTING_IMPROVE_PROGRESS_LABEL]} max={Math.max(1, measure.progress.total)} value={measure.progress.done} className="w-40" />
+                    )}
+                    {measure.checks && (
+                      <>
+                        <Button type="button" variant="outline" size="sm" data-testid="routing-improvement-open-before" onClick={() => void store.check.open(measure.checks!.before)}>{t[RSC.RESEARCHERS_ROUTING_IMPROVE_OPEN_BEFORE_BUTTON]} #{measure.checks.before}</Button>
+                        <Button type="button" variant="outline" size="sm" data-testid="routing-improvement-open-after" onClick={() => void store.check.open(measure.checks!.after)}>{t[RSC.RESEARCHERS_ROUTING_IMPROVE_OPEN_AFTER_BUTTON]} #{measure.checks.after}</Button>
+                      </>
+                    )}
+                    {measure.findingId !== null && <span role="status" data-testid="routing-improvement-recorded" data-finding-id={measure.findingId} className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_RECORDED_STATUS]}</span>}
+                    {measure.recordFailed && <span role="alert" className="text-danger">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_RECORD_FAILED_ALERT]}</span>}
+                    {measure.status === "done" && draftId === null && <span className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_UNRECORDED_MESSAGE]}</span>}
+                  </div>
+                )}
                 {measure?.before && measure.after && (
                   <>
                     <Compare before={measure.before} after={measure.after} testId="routing-improvement-compare" t={t} />
-                    <p className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_MEASURE_NOTE_MESSAGE]}</p>
+                    {measure.mode === "embedding" && <p className="text-muted">{t[RSC.RESEARCHERS_ROUTING_IMPROVE_MEASURE_NOTE_MESSAGE]}</p>}
                     {measure.worsened.length > 0 && (
                       <p role="alert" data-testid="routing-improvement-worsened" data-metrics={measure.worsened.join(",")} className="text-danger">
                         {t[RSC.RESEARCHERS_ROUTING_IMPROVE_WORSENED_ALERT]}: {measure.worsened.map((key) => t[metricText[key]]).join(", ")}

@@ -1,0 +1,50 @@
+{
+  "phase": "run",
+  "origin": "http://127.0.0.1:18081",
+  "startedAt": "2026-11-27T06:55:08.022Z",
+  "finishedAt": "2026-11-27T06:55:48.025Z",
+  "checks": [
+    {
+      "name": "실제 실행이 끝난다",
+      "ok": true,
+      "detail": {
+        "ms": 39389,
+        "isError": false,
+        "runId": 359
+      }
+    },
+    {
+      "name": "실행이 zz-verify 조사원을 고른다",
+      "ok": true,
+      "detail": {
+        "runId": 359
+      }
+    },
+    {
+      "name": "실행 자료에 해당 청크(412 운용시간)가 들어 있다",
+      "ok": true,
+      "detail": {
+        "runId": 359
+      }
+    },
+    {
+      "name": "응답 글에 412 가 있다",
+      "ok": true,
+      "detail": "[dualcontext] effort=light coverage=ok sources=2 elapsed=39s context_tokens=1063 input_tokens=3155 output_tokens=546 embedding_tokens=116\nnext: -\n---\n# 참고 자료\n\n질의: 오르테가 궤도 정비소에서 1차 냉각 루프의 냉각수는 몇 운용시간마다 교체해야 해?\n\n조사원들이 질의와 관련해 모은 자료다. 답을 정하는 근거가 아니라 참고용이다. 질문과 관련 없는 자료는 쓰지 않아도 된다.\n\n## 조사원: zz-verify-오르"
+    }
+  ],
+  "result": {
+    "query": "오르테가 궤도 정비소에서 1차 냉각 루프의 냉각수는 몇 운용시간마다 교체해야 해?",
+    "ms": 39389,
+    "result": {
+      "type": "result",
+      "isError": false,
+      "text": "[dualcontext] effort=light coverage=ok sources=2 elapsed=39s context_tokens=1063 input_tokens=3155 output_tokens=546 embedding_tokens=116\nnext: -\n---\n# 참고 자료\n\n질의: 오르테가 궤도 정비소에서 1차 냉각 루프의 냉각수는 몇 운용시간마다 교체해야 해?\n\n조사원들이 질의와 관련해 모은 자료다. 답을 정하는 근거가 아니라 참고용이다. 질문과 관련 없는 자료는 쓰지 않아도 된다.\n\n## 조사원: zz-verify-오르테가 정비소\n\n[R63-1] zz-verify 오르테가 궤도 정비소 운영 지침 (질의와의 유사도 0.89)\n# zz-verify 오르테가 궤도 정비소 운영 지침\n\n## 냉각수 교체 주기\r\n\r\n1차 냉각 루프의 냉각수는 412 운용시간마다 교체한다. 교체 때는 질소 퍼지를 두 번 반복하고, 잔류 산소가 0.8퍼센트 이하인지 확인한다. 교체 기록은 정비 원장 ORT-LOG 에 남긴다. (항목 2-1) 이 규정은 오르테가 정비소의 모든 교대 근무자에게 적용되며, 위반 시 정비 위원회가 경위를 조사한다.\n\n## 웹 검색 결과(검증되지 않은 보조 자료)\n\n공개 웹 검색에서 가져온 조각이다. 출처의 신뢰도와 최신성이 균일하지 않다. 위 조사원 자료와 어긋나면 조사원 자료를 우선하고, 질문과 관련 없으면 쓰지 않는다.\n\n### 조사원: 웹 검색(덕덕고)\n\n[R7-1] Pc Coolant Change Frequency Guide for Custom Water Cooling (https://drivequip.com/pc-coolant-change-frequency-custom-water-cooling/)\n(검색어: primary cooling loop coolant replacement interval) What Influences Coolant Change Frequency The ideal replacement interval hinges on coolant chemistry, loop components, and usage. Key factors include the coolant type (premixed glycol-water vs. concentrate mixed with distilled water), biocide or corrosion inhibitors, loop temperature, filtration quality, and maintenance habit. High-usage systems, aggressive overclocking, or loops with multiple ...\n\n[R7-2] How often should you change your coolant | CORSAIR (https://www.corsair.com/ca/en/explorer/diy-builder/custom-cooling/how-often-should-i-change-coolant-in-a-custom-cooled-system/)\nLearn when to replace coolant in your custom-cooled PC. Discover signs of degradation, maintenance tips, and best practices to ensure optimal performance and longevity of your liquid cooling system.\n\n[R7-3] PC Coolant Replacement Guide: AIO vs Custom Loop Maintenance Intervals (https://windowsforum.com/news/pc-coolant-replacement-guide-aio-vs-custom-loop-maintenance-intervals.448030/)\nAIO coolers are sealed and need no coolant changes, while custom-loop intervals vary from about 6-12 months for Corsair Hydro X to 2-3 years for Koolance 702.\n\n[R7-4] How often should you chance coolant in your loop? | CORSAIR (https://www.corsair.com/us/en/explorer/diy-builder/custom-cooling/how-often-should-i-change-the-coolant-in-my-custom-cooling-loop/)\nBLOG How often should I change the coolant in my custom cooling loop? As with many things in life, It depends. There is nothing too magic about coolant for custom cooling loops, and it is often external factors that will decide how long coolant can run without breaking down.\n\n[R7-5] How Often Should You Change Coolant? Miles, Years & Signs (https://coolant.com/how-often-to-change-coolant/)\nYour owner's manual interval rules. Typical long-life vs conventional coolant intervals, signs coolant is due early, and what to buy for the change.\n\n자료를 읽을 때 쓸 수 있는 분석 관점(질문에 맞지 않으면 쓰지 않는다):\n- [웹] 기술 문제 해결·사용법 — 볼 순서: 증상·환경(제품·버전·운영체제)·오류 문구를 뽑는다 → 원인 후보와 해결 방법을 자료별로 모아 우선순위를 매긴다 → 버전·환경이 질의와 다른 해결책은 적용 조건을 표시한다 → 공식 문서와 커뮤니티 답변을 구분한다; 뽑아 볼 것: 가능성이 높은 원인과 해결 순서 / 버전·환경별 적용 조건; 정리 형식 제안: 원인 후보 / 해결 방법 / 적용 조건 / 출처 유형 표\n- [웹] 실시간 현황·날씨 확인 — 볼 순서: 묻는 지역·대상과 기준 시각(오늘·내일·이번 주)을 확정한다 → 자료에서 현재 값과 예보 값을 구분해 원문 그대로 적는다 → 자료마다 발표·갱신 시각을 적고 오래된 값은 표시한다 → 상태가 빠르게 바뀔 수 있어 확인 시점이 지나면 달라질 수 있음을 명시한다; 뽑아 볼 것: 질의 시점의 현재 상태와 예보 / 자료의 갱신 시각과 불확실성; 정리 형식 제안: 지역·대상 / 현재 / 예보 / 갱신 시각 / 출처 표"
+    },
+    "runId": 359,
+    "progress": [
+      "working",
+      "working"
+    ]
+  }
+}

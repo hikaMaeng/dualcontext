@@ -5,6 +5,7 @@ import { efforts } from "../mcp/tools/augment/effort/index.js";
 import { buildError } from "../mcp/tools/augment/envelope/index.js";
 import type { ToolRunner } from "../mcp/tools/augment/run/index.js";
 import type { McpEffort } from "dualcontext_domain/common";
+import { requestGuard, type GuardPolicy } from "../http-guard/index.js";
 
 /** 진행이 없어도 이 간격마다 줄을 보낸다(중계 · 클라이언트의 진행 알림이 끊기지 않게 한다). */
 export const heartbeatMs = 15_000;
@@ -16,8 +17,10 @@ export const heartbeatMs = 15_000;
  * **연결 이탈 판정**: 응답의 `close` 이면서 아직 끝나지 않았을 때(`!writableEnded`). 요청 `close` 는 정상 완료에도 발생하므로 쓰지 않는다.
  * 이탈 감시는 본문 파서보다 앞에서 건다(본문 수신 중 끊겨도 놓치지 않는다).
  */
-export function createInternalApp(runner: ToolRunner, intervalMs = heartbeatMs) {
+export function createInternalApp(runner: ToolRunner, intervalMs = heartbeatMs, guard?: GuardPolicy) {
   const app = express();
+  // 관문을 주면(서버 진입점은 루프백 이름 + 내부 포트) Host 를 본다: 컨테이너 안 브라우저(크롤러)가 rebinding 으로 닿지 못하게.
+  if (guard) app.use(requestGuard(guard));
   app.post(
     "/internal/augment",
     (request, response, next) => {

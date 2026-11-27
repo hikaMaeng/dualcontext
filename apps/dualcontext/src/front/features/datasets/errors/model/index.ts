@@ -43,7 +43,7 @@ export const hfErrorCodes = [
 ] as const;
 export type HfErrorCode = (typeof hfErrorCodes)[number];
 
-export type ApiErrorCode = { kind: "source"; code: SourceErrorCode } | { kind: "hf"; code: HfErrorCode };
+export type ApiErrorCode = { kind: "source"; code: SourceErrorCode } | { kind: "hf"; code: HfErrorCode } | { kind: "upload"; code: "too-many-uploads" };
 
 /** 상태 코드만으로 뜻이 정해지는 업로드 거부(본문이 없을 때). */
 const statusCodes: Partial<Record<number, SourceErrorCode>> = { 413: "too-large", 415: "unsupported-format", 507: "insufficient-storage" };
@@ -58,6 +58,8 @@ const isHf = (value: unknown): value is HfErrorCode => typeof value === "string"
 export function errorCodeOf(error: unknown): ApiErrorCode | null {
   if (!(error instanceof ApiFailure)) return null;
   const body = error.body !== null && typeof error.body === "object" ? (error.body as { code?: unknown; error?: unknown }) : {};
+  // 동시 업로드 상한은 업로드 경로에서만 나고 빌드 오류 코드가 아니다.
+  if (body.code === "too-many-uploads") return { kind: "upload", code: "too-many-uploads" };
   if (isSource(body.code)) return { kind: "source", code: body.code };
   if (isHf(body.error)) return { kind: "hf", code: body.error };
   const byStatus = statusCodes[error.status];

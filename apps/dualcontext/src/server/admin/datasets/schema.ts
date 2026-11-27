@@ -4,16 +4,19 @@ import { maxIndexedDimensions } from "dualcontext_domain/common";
 
 const identifier = z.string().regex(/^[a-z_][a-z0-9_]*$/);
 const relativePath = z.string().trim().min(1).max(1024).refine((value) => !value.split(/[\\/]/).includes(".."), "path must not contain ..");
+/** 허깅페이스 URL 경로에 들어가는 값: `/` 로 나눈 조각에 `.` · `..` 가 있으면 URL 정규화로 다른 API 경로가 된다(L2). HF 클라이언트(encodePath)도 같은 것을 막는다. */
+const noDotSegments = (value: string) => !value.split("/").some((part) => part === "." || part === "..");
+const hfPathValue = z.string().trim().min(1).refine(noDotSegments, "must not contain . or .. path segments");
 
 const source = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("upload"), uploadId: z.string().regex(/^[a-f0-9]{32}$/), files: z.array(z.string().min(1).max(512)).min(1).max(20_000) }),
   z.object({
     kind: z.literal("huggingface"),
-    repo: z.string().regex(/^[A-Za-z0-9][\w.-]*\/[\w.-]+$/),
-    config: z.string().trim().min(1).default("default"),
-    split: z.string().trim().min(1),
+    repo: z.string().regex(/^[A-Za-z0-9][\w.-]*\/[\w.-]+$/).refine(noDotSegments, "must not contain . or .. path segments"),
+    config: hfPathValue.default("default"),
+    split: hfPathValue,
     maxRows: z.number().int().min(1).nullable(),
-    revision: z.string().trim().min(1).max(100).optional()
+    revision: z.string().trim().min(1).max(100).refine((value) => value !== "." && value !== "..", "revision must not be . or ..").optional()
   }),
   z.object({ kind: z.literal("folder"), path: relativePath, include: z.array(z.string().min(1)).default([]), exclude: z.array(z.string().min(1)).default([]) }),
   z.object({ kind: z.literal("table"), table: identifier })

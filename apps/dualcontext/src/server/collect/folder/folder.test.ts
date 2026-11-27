@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { isAbort } from "../abort/index.js";
 import { budgetFor, defaultRunBudgetBytes } from "./budget.js";
+import { SourceError } from "../../datasets/sources/errors/index.js";
 import { collectFolder } from "./index.js";
 
 type Recorded = { texts: string[]; names: string[][]; bodies: string[][] };
@@ -28,7 +29,7 @@ function fakePool() {
   return { pool: { connect: async () => client } as never, recorded };
 }
 
-const skip = process.platform === "win32" ? "폴더 조사원은 리눅스 컨테이너 전용 posix 경로 규칙이라 윈도우 호스트에서는 건너뜀(컨테이너에서 검증)" : false;
+// 경로 규칙은 호스트 OS 의 path(데이터셋 폴더 관문과 같다)라 윈도우 호스트에서도 돈다.
 
 async function folderWith(files: Record<string, string>) {
   const data = await mkdtemp(path.join(os.tmpdir(), "fo-"));
@@ -49,7 +50,7 @@ test("폴더 예산: 기본 20MB, 환경 변수로 바꾸고, 같은 실행 신�
   assert.equal(budgetFor(undefined, 100).remaining, 100);
 });
 
-test("폴더 조사원: 실행 단위 총 바이트 예산 안에서만 읽고, 예산보다 큰 파일은 건너뛰되 작은 파일은 계속 읽는다", { skip }, async () => {
+test("폴더 조사원: 실행 단위 총 바이트 예산 안에서만 읽고, 예산보다 큰 파일은 건너뛰되 작은 파일은 계속 읽는다", async () => {
   const kilo = (n: number) => "가".repeat(Math.floor((n * 1024) / 3));
   const { data, done } = await folderWith({ "a.md": kilo(600), "b.md": kilo(600), "c.md": "작은 파일" });
   try {
@@ -72,7 +73,7 @@ test("폴더 조사원: 실행 단위 총 바이트 예산 안에서만 읽고, 
   }
 });
 
-test("폴더 조사원: 검색 쿼리는 begin → set local statement_timeout 뒤 같은 연결에서 나가고 연결을 돌려준다", { skip }, async () => {
+test("폴더 조사원: 검색 쿼리는 begin → set local statement_timeout 뒤 같은 연결에서 나가고 연결을 돌려준다", async () => {
   const { data, done } = await folderWith({ "a.md": "내용이 있는 파일" });
   try {
     const { pool, recorded } = fakePool();
@@ -84,7 +85,7 @@ test("폴더 조사원: 검색 쿼리는 begin → set local statement_timeout �
   }
 });
 
-test("폴더 조사원: 파일 사이에서 취소를 확인한다(이미 취소됐으면 읽지 않고 취소 오류)", { skip }, async () => {
+test("폴더 조사원: 파일 사이에서 취소를 확인한다(이미 취소됐으면 읽지 않고 취소 오류)", async () => {
   const { data, done } = await folderWith({ "a.md": "x", "b.md": "y" });
   try {
     const controller = new AbortController();
@@ -94,5 +95,46 @@ test("폴더 조사원: 파일 사이에서 취소를 확인한다(이미 취소
     assert.deepEqual(recorded.texts, [], "DB 에는 아무것도 보내지 않았다");
   } finally {
     await done();
+  }
+});
+
+/** 디렉터리 링크(윈도우는 관리자 권한 없이 만들 수 있는 정션). */
+const linkDir = (target: string, at: string) => symlink(target, at, process.platform === "win32" ? "junction" : "dir");
+
+test("폴더 조사원(L1): 폴더 경로가 볼륨 밖이나 pgdata 를 가리키는 링크면 거부하고 읽지 않는다", async () => {
+  const { data, done } = await folderWith({ "a.md": "볼륨 안" });
+  const outside = await mkdtemp(path.join(os.tmpdir(), "fo-out-"));
+  try {
+    await writeFile(path.join(outside, "secret.md"), "볼륨 밖 비밀");
+    await mkdir(path.join(data, "pgdata"), { recursive: true });
+    await writeFile(path.join(data, "pgdata", "pg.md"), "db");
+    await linkDir(outside, path.join(data, "out"));
+    await linkDir(path.join(data, "pgdata"), path.join(data, "db"));
+    for (const [where, code] of [["out", "outside-volume"], ["db", "pgdata"]] as const) {
+      const { pool, recorded } = fakePool();
+      await assert.rejects(collectFolder(pool, data, { path: where }, "질의"), (error: unknown) => error instanceof SourceError && error.code === code, where);
+      assert.deepEqual(recorded.texts, [], "DB 에 아무것도 보내지 않았다");
+    }
+  } finally {
+    await done();
+    await rm(outside, { recursive: true, force: true });
+  }
+});
+
+test("폴더 조사원(L1 · L4): 폴더 안의 링크는 따라가지 않고, 숨김 경로(.git · .env 등)는 탐색하지 않는다", async () => {
+  const { data, done } = await folderWith({ "a.md": "보이는 파일" });
+  const outside = await mkdtemp(path.join(os.tmpdir(), "fo-out-"));
+  try {
+    await writeFile(path.join(outside, "secret.md"), "볼륨 밖 비밀");
+    await linkDir(outside, path.join(data, "docs", "linked"));
+    await mkdir(path.join(data, "docs", ".git"), { recursive: true });
+    await writeFile(path.join(data, "docs", ".git", "notes.md"), "숨김 폴더");
+    await writeFile(path.join(data, "docs", ".secret.txt"), "숨김 파일");
+    const { pool, recorded } = fakePool();
+    await collectFolder(pool, data, { path: "docs" }, "질의");
+    assert.deepEqual(recorded.names[0], ["a.md"]);
+  } finally {
+    await done();
+    await rm(outside, { recursive: true, force: true });
   }
 });

@@ -12,6 +12,8 @@ const build = (over: Partial<DatasetBuild>): DatasetBuild => ({
   counts: { documentsRead: 0, chunksMade: 0, vectorsStored: 0, vectorsCopied: 0, documentsSkipped: 0 },
   expectedDocuments: null,
   error: null,
+  errorCode: null,
+  usage: null,
   snapshot: { source: { kind: "table", table: "t" }, mapping: null, chunking: datasetChunkingDefaults, embedding: datasetEmbeddingDefaults, limits: datasetLimitDefaults, tokenizer: "qwen" },
   revision: null,
   table: null,

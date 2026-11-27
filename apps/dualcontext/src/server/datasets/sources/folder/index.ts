@@ -1,6 +1,7 @@
 // 폴더 출처(담당 C): 볼륨 안 경로(`workspace/<project>/docs`)와 포함 · 제외 glob. 읽기 전용 bind mount 를 재사용한다.
 // 심볼릭 링크는 실제 경로를 다시 검사해 볼륨 밖 · pgdata 를 막는다. 경로 검증은 collect/folder 의 resolveVolumeFolder 와 같은 규칙.
 // 순서: 폴더마다 이름(UTF-16 코드 단위) 순으로 깊이 우선 — 같은 트리면 언제나 같은 순서다(빌드 재개 기준). 같은 실제 폴더는 한 번만 들어간다(링크 순환 차단).
+// 숨김 경로(점으로 시작하는 이름: .git · .env · .ssh …)는 기본으로 목록 · 탐색 · 미리보기에서 뺀다. 포함 glob 이 점 조각을 직접 적으면(`.github/**`) 그 탐색에서만 들어간다.
 import { readdir, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import type { DatasetFolderEntry, DatasetFolderListing, FolderSource } from "dualcontext_domain/common";
@@ -20,6 +21,12 @@ const maxDepth = 64;
 const maxScannedEntries = 1_000_000;
 
 const byName = (a: { name: string }, b: { name: string }) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+
+/** 숨김 이름(점으로 시작). */
+export const isHiddenName = (name: string): boolean => name.startsWith(".");
+/** 포함 glob 중 점으로 시작하는 조각(`.`/`..` 제외)을 직접 적은 것이 있으면 숨김 경로도 탐색한다. */
+export const includesHidden = (include: string[]): boolean =>
+  include.some((pattern) => pattern.replace(/^(\.\/)+/, "").split("/").some((part) => part.startsWith(".") && part !== "." && part !== ".."));
 
 /** 항목이 가리키는 실제 대상(링크면 따라가 검사). 막히거나 깨진 링크면 null. */
 async function targetOf(guard: VolumeGuard, full: string, link: boolean): Promise<{ real: string; dir: boolean; file: boolean; size: number } | null | "outside"> {
@@ -44,6 +51,7 @@ export async function listFolder(ctx: DatasetContext, relative: string): Promise
   const dirs: DatasetFolderEntry[] = [];
   const files: DatasetFolderEntry[] = [];
   for (const entry of (await readdir(real, { withFileTypes: true })).sort(byName)) {
+    if (isHiddenName(entry.name)) continue;
     const full = path.join(real, entry.name);
     if (!allowedReal(guard, full)) continue;
     const target = await targetOf(guard, full, entry.isSymbolicLink());
@@ -74,6 +82,7 @@ export async function folderFiles(
   if (!(await stat(rootReal)).isDirectory()) throw new SourceError("not-a-directory", 400, "path is not a folder");
   const include = source.include.filter((pattern) => pattern.trim() !== "").map(globMatcher);
   const exclude = source.exclude.filter((pattern) => pattern.trim() !== "").map(globMatcher);
+  const allowHidden = includesHidden(source.include);
   const visited = new Set<string>([rootReal]);
   const out: SourceFile[] = [];
   let scanned = 0;
@@ -89,6 +98,7 @@ export async function folderFiles(
     for (const entry of (await readdir(dirReal, { withFileTypes: true })).sort(byName)) {
       if (full) return;
       throwIfAborted(signal);
+      if (!allowHidden && isHiddenName(entry.name)) continue;
       scanned += 1;
       if (scanned > maxScannedEntries) throw new SourceError("too-many-files", 413, `folder has more than ${maxScannedEntries} entries`);
       const relative = prefix === "" ? entry.name : `${prefix}/${entry.name}`;

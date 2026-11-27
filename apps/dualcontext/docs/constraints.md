@@ -31,7 +31,18 @@
 
 * **API 키는 쓰기 전용**이다. 조회 API 는 `hasApiKey` 만 돌려준다. 다만 DB(볼륨)에 평문으로 저장된다. 볼륨 접근 권한이 곧 키 접근 권한이다.
 * 관리자가 입력하는 테이블 · 컬럼 이름은 SQL 에 직접 들어가므로 식별자 형태(`^[a-z_][a-z0-9_]*$`)만 허용하고 큰따옴표로 감싼다. 값은 모두 바인딩한다.
-* 폴더 조사원은 볼륨 밖 경로와 `pgdata` 를 거부한다(`..` · 절대 경로 포함).
+* **서비스 자체 테이블은 어떤 설정으로도 읽히지 않는다.** 옛 테이블 조사원(`pgvector` + `config.table`)의 수집 · 점검의 수집 단계 · 프로필 표본 · 저장 스키마, 기존 테이블 데이터셋 출처(목록 · 등록 · 미리보기)가 같은 관문을 지난다(`datasets/sources/table/guard.ts`, 목록 `db/service-tables.ts`): `hf_settings` · `ai_server` 등 initdb 가 만드는 서비스 테이블과 빌드 테이블(`ds_u*_b*`) 거부, 컬럼은 고정 형태의 것만(글 · 제목 `title|body|source_id`, 번호 `id|source_id`, 벡터 `embedding`, 축소 `embedding_mrl`), 읽기 직전 DB 카탈로그로 고정 형태(`id, source_id, title, body, embedding vector(N)`)를 확인한다(통과 결과는 풀마다 60초 · 256개 캐시). 거부는 작성 지원 API 400 `code: "table-not-allowed"`, 조사원 저장 400, 수집은 그 조사원의 실패. initdb 에 테이블을 더하면 목록에도 더한다(시험 `service-tables.test.ts` 가 대조한다).
+* 폴더 조사원 · 프로필 폴더 표본 · 데이터셋 폴더 출처는 같은 경로 관문(`datasets/sources/folder/guard.ts`)을 쓴다: 볼륨 밖 경로 · 절대 경로 · `..` · `pgdata` 를 글자로 거부하고, 실제 경로(realpath)가 볼륨 밖이거나 `pgdata` 면(심볼릭 링크 · 정션) 거부한다. 폴더 안의 링크 항목은 따라가지 않고, 파일은 열기 직전 실제 경로를 다시 확인한다(리눅스는 `O_NOFOLLOW`).
+* **숨김 경로(점으로 시작하는 이름: `.git` · `.env` · `.ssh` …)는 기본으로 읽지 않는다.** 폴더 조사원 · 프로필 표본은 늘, 데이터셋 폴더 출처의 목록 · 탐색 · 미리보기는 포함 glob 이 점 조각을 직접 적었을 때(`.github/**`)만 그 탐색에 넣는다.
+* **관리 API 요청 관문**(`http-guard/`, `/api/admin` 전체 · 원시 본문 업로드 포함, 내부 listener 도 Host 만): Host 가 `127.0.0.1` · `localhost` · `[::1]` × (`PORT` · `DUALCONTEXT_HOST_PORT` · `DUALCONTEXT_PORT`) 가 아니면 421 `host-not-allowed`(DNS rebinding 차단). 다른 이름은 `DUALCONTEXT_ALLOWED_HOSTS=이름[:포트],…` 로 더한다. compose 는 게시 포트를 `DUALCONTEXT_HOST_PORT` 로 컨테이너에 넘긴다(게시 포트를 바꾸면 그 값도 같이 바뀐다). 상태를 바꾸는 메서드(GET · HEAD · OPTIONS 외)는 `Sec-Fetch-Site` 가 `same-origin` · `none` 이 아니거나 `Origin` 이 `null` · 허용 Host 밖이면 403 `cross-origin`(Content-Type · 본문 유무와 무관, 본문을 읽기 전에 판정). 브라우저가 아닌 클라이언트(적재 · 시험 스크립트, 헬스 확인, MCP 중계)는 두 헤더를 보내지 않아 Host 만 본다. `/health` · `/api/health` 와 화면 파일은 관문 밖이다.
+* **압축 해제 상한(형식 오류로 그 파일만 건너뛴다).** 괄호 안 수치는 2026-11-27 재현의 수정 전 측정이다(각 모듈 머리말에 같은 근거).
+  * DOCX: mammoth 앞에서 zip 중앙 디렉터리를 읽고 항목마다 실제로 풀어 센다(선언값을 믿지 않는다). 항목 1만 개, 전체 512MB, 내용이 XML 로 보이는 항목 합 8MB(72KB 파일의 XML 20MB 가 maxRSS 2,009MB 를 썼다), zip64 · 저장/deflate 외 방식 거부.
+  * PDF: pdf.js 앞에서 모든 `stream` 을 FlateDecode 로 풀어 본 합 128MB(196KB 파일의 내용 64MB 가 12.0초 · 914MB). **검사가 보지 못하는 것**: 암호화된 PDF, Flate 앞에 다른 필터를 겹친 스트림(ASCII85 · ASCIIHex), LZWDecode. Flate 그림이 많은 PDF 는 상한에 걸릴 수 있다.
+  * Parquet: 페이지 하나의 선언 비압축 크기 64MB, 행 구간 한 덩어리의 해제 합 512MB, ZSTD 는 선언 길이 버퍼에만 푼다(1.2MB GZIP 파일의 페이지 256MB 가 maxRSS 776MB).
+  * gzip(`.gz` 순차 형식): 해제 바이트가 압축본의 100배(64MB 이상 2GB 이하, 크기를 모르면 2GB)를 넘으면 중단(1MB 파일이 55초 동안 레코드 5,368만 개를 냈다).
+  * 줄 나누기(`parse/stream` 의 `splitLines`)는 줄 길이에 선형이다(줄바꿈 없는 32M 글자: 예전 4,239ms → 9ms).
+* 허깅페이스 JSON 응답(API · `tokenizer.json` 등 모델 파일)은 `Content-Length` 와 실제로 읽은 바이트 둘 다 상한(API 32MB, 모델 JSON 64MB, 오류 본문 64KB)을 본다. Range 응답(206)도 요청한 길이까지만 읽는다. URL 경로에 들어가는 config · split · 파일 경로 · revision 의 `.` · `..` 조각은 거부한다(400, URL 정규화로 다른 API 경로가 되지 않게).
+* 업로드는 동시 4개(`DUALCONTEXT_UPLOAD_CONCURRENCY`, 1~64)까지, 넘으면 429 `too-many-uploads`. 남은 디스크 검사는 내 예상 크기(Content-Length, 없으면 파일 상한)에 다른 진행 중 업로드가 아직 쓰지 않은 예약 바이트를 더해 본다.
 * **코드베이스 조사원(클론한 코드는 데이터일 뿐 실행하지 않는다).**
   * 클론: https 만, URL 의 계정 정보 · 포트 · 쿼리 거부, 점 없는 호스트 · `localhost` · `.local` `.internal` 류 거부, 호스트를 풀어 **모든** 주소가 내부 · 루프백 · 링크로컬(169.254.169.254 메타데이터 포함) · 예약 · IPv4 매핑 · NAT64 · 6to4 대역이 아님을 확인한 뒤 그 IP 를 git 에 고정(`http.curloptResolve`)해 DNS 재바인딩을 막는다. 리다이렉트는 따르지 않는다(`http.followRedirects=false`). `GIT_ALLOW_PROTOCOL=https`.
   * git 은 셸 없이 argv 로 띄우고 `--` 뒤에 URL, 훅 · fsmonitor 끔, 서브모듈 안 받음, `core.symlinks=false`, 부모 프로세스 환경(`DUALCONTEXT_LLM_API_KEY` 포함)을 물려주지 않는다. 브랜치 · 태그 이름은 `^[A-Za-z0-9][A-Za-z0-9._/-]*$`(앞 하이픈 · `..` 거부)만 받는다.

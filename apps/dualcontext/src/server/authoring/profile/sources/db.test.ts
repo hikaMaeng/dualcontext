@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test, { after, before } from "node:test";
 import pg from "pg";
 import type { DatasetContext } from "../../../datasets/types.js";
+import { LegacyTableRejected } from "../../../datasets/sources/table/guard.js";
 import { sampleCrawler } from "./crawler/index.js";
 import { sampleTable } from "./table/index.js";
 import type { SourceContext } from "./types.js";
@@ -23,9 +24,12 @@ before(async () => {
   await pool.query(`create table ${schema}.crawl_chunks (researcher_id int, url text, idx int, text text not null, primary key (researcher_id, url, idx))`);
   await pool.query(`insert into ${schema}.crawl_pages values (3, 'https://a/1', '설치'), (3, 'https://a/2', ''), (4, 'https://b/1', '다른 조사원')`);
   await pool.query(`insert into ${schema}.crawl_chunks values (3, 'https://a/1', 0, '# 설치\n본문'), (3, 'https://a/1', 1, '## 설정\n본문'), (3, 'https://a/2', 0, '내용'), (4, 'https://b/1', 0, '남의 것')`);
-  await pool.query(`create table public.${table} (post_id int, title text, body text)`);
-  await pool.query(`insert into public.${table} select g, '질문 ' || g, '본문 ' || g from generate_series(1, 30) g`);
-  await pool.query(`insert into public.${table} values (99, '빈 본문', '')`);
+  // 옛 테이블 관문은 고정 형태(id, source_id, title, body, embedding vector(N))만 읽는다.
+  await pool.query("create extension if not exists vector");
+  await pool.query(`create table public.${table} (id serial primary key, source_id text, title text, body text, embedding vector(3))`);
+  await pool.query(`insert into public.${table} (source_id, title, body) select g::text, '질문 ' || g, '본문 ' || g from generate_series(1, 30) g`);
+  await pool.query(`insert into public.${table} (source_id, title, body) values ('99', '빈 본문', '')`);
+  await pool.query(`create table public.${table}_plain (post_id int, title text, body text)`);
   const scoped = new pg.Pool({ connectionString: url, max: 2, options: `-c search_path=${schema},public` });
   ctx = { datasets: { pool: scoped, model: undefined, dataDir: "/x", hf: undefined } as unknown as DatasetContext, sampleChunks: async () => [] };
 });
@@ -35,6 +39,7 @@ after(async () => {
   await ctx.datasets.pool.end();
   await pool.query(`drop schema ${schema} cascade`);
   await pool.query(`drop table public.${table}`);
+  await pool.query(`drop table public.${table}_plain`);
   await pool.end();
 });
 
@@ -47,10 +52,11 @@ test("DB: 크롤 표본은 그 조사원의 청크만, 제목 목록은 페이�
 });
 
 test("DB: 옛 테이블 표본은 n 개 이하 · 빈 본문 제외 · ref = 테이블:id, id 열이 없으면 ctid", { skip }, async () => {
-  const withId = await sampleTable(ctx, { table, textColumn: "body", titleColumn: "title", idColumn: "post_id" }, 5);
+  const withId = await sampleTable(ctx, { table, textColumn: "body", titleColumn: "title", idColumn: "source_id" }, 5);
   assert.ok(withId.samples.length >= 4 && withId.samples.length <= 5);
   assert.ok(withId.samples.every((sample) => /^dc_authoring_rows_\d+:\d+$/.test(sample.evidence.ref) && sample.text !== ""));
   const withCtid = await sampleTable(ctx, { table, textColumn: "body" }, 3);
   assert.ok(withCtid.samples.every((sample) => /:\(\d+,\d+\)$/.test(sample.evidence.ref)));
   assert.equal((await sampleTable(ctx, { table: "dc_missing_table", textColumn: "body" }, 3)).skipped, "no-data");
+  await assert.rejects(sampleTable(ctx, { table: `${table}_plain`, textColumn: "body" }, 3), LegacyTableRejected, "고정 형태가 아닌 테이블은 읽지 않는다");
 });

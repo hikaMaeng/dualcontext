@@ -3,12 +3,13 @@
 // 폴더: evaluate(갈래 실행 · 탈락 이유) · metrics(지표) · snapshot(설정 스냅샷 · 오래됨 키) · store(routing_checks) · runner(작업 대기열).
 import type { EmbeddingCheckRequest, RoutingCheckResult } from "dualcontext_domain/common";
 import type { Deps } from "../../augment/index.js";
+import { createLedger } from "../../tokens/ledger/index.js";
 import { withUsage } from "../../tokens/scope/index.js";
 import { defaultCheckPorts, evaluateQueries, planCheck, type CheckPorts } from "./evaluate/index.js";
 import { checkResult } from "./metrics/index.js";
 import { createCheckRunner as createRunner, resolveQueries, type CheckRunner } from "./runner/index.js";
 
-export type { CheckRunner } from "./runner/index.js";
+export { CheckQueueFull, maxQueuedChecks, type CheckRunner } from "./runner/index.js";
 export { defaultCheckPorts, type CheckPorts } from "./evaluate/index.js";
 
 /**
@@ -16,11 +17,15 @@ export { defaultCheckPorts, type CheckPorts } from "./evaluate/index.js";
  * 저장된 상태의 같은 판정(baseline)도 함께 계산한다(임베딩만이라 싸다): 「다른 조사원이 잃은 질의」가 글을 고칠 때마다 보인다.
  */
 export async function runEmbeddingCheck(deps: Deps, request: EmbeddingCheckRequest, ports: CheckPorts = defaultCheckPorts(deps)): Promise<RoutingCheckResult> {
-  return withUsage({ stage: "authoring" }, async () => {
+  // 요청 하나의 토큰 장부(응답 usage).
+  const ledger = createLedger();
+  return withUsage({ ledger, stage: "authoring" }, async () => {
     const plan = await planCheck(ports, request.draft);
     const queries = await resolveQueries(deps, plan.saved ? request.draft.id : null, request.queries);
     const evaluation = await evaluateQueries(deps, ports, { plan, queries, stages: ["embedding"], repeats: 1, baseline: true });
-    return checkResult(evaluation.rows, evaluation.baselineRows);
+    const usage = ledger.snapshot();
+    ledger.close();
+    return checkResult(evaluation.rows, evaluation.baselineRows, usage);
   });
 }
 

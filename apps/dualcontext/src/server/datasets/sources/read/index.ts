@@ -146,7 +146,7 @@ async function estimateFile(file: SourceFile, signal?: AbortSignal): Promise<num
 export async function countDocuments(ctx: DatasetContext, source: DatasetSource, signal?: AbortSignal, limits: DatasetLimits = datasetLimitDefaults): Promise<number | null> {
   if (source.kind === "table") return (await describeTable(ctx, source.table)).rows;
   if (source.kind === "huggingface") {
-    const splits = await ctx.hf.splits(source.repo);
+    const splits = await ctx.hf.splits(source.repo, source.revision);
     const rows = splits.configs.find((c) => c.config === (source.config || "default"))?.splits.find((s) => s.split === source.split)?.rows ?? null;
     if (rows === null) return null;
     return source.maxRows === null ? rows : Math.min(rows, source.maxRows);

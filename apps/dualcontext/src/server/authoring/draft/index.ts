@@ -1,10 +1,21 @@
 // 초안 → 라우팅 후보(담당 E). 저장하지 않은 조사원 초안을 Researcher 로 바꾸고, 라우팅 임베딩을 **메모리에서만** 계산한다.
 // 조사원 행의 embedding · embedding_key 캐시를 읽기만 하고 쓰지 않는다(R1 인수 기준: 저장 값 · 임베딩 캐시 불변).
+import type pg from "pg";
 import type { Researcher, ResearcherDraft } from "dualcontext_domain/common";
+import { listResearchers } from "../../admin/researchers/index.js";
 import type { Deps } from "../../augment/index.js";
+import { excludeUnready } from "../../datasets/model/index.js";
 import { createTextVectorCache, embeddingKey } from "../../routing/vectors/index.js";
 
 export { draftSchema } from "./schema.js";
+
+/**
+ * 라우팅 후보가 되는 저장된 조사원: 증강 경로(augment/base)와 같은 규칙(데이터셋 준비 안 된 조사원 제외).
+ * 작성 지원의 이웃 · 정적 검사 · 질의 생성이 후보 범위로 쓴다. 초안 자신은 거르지 않는다(호출자가 withDraft 로 끼운다).
+ */
+export async function routableResearchers(pool: pg.Pool): Promise<Researcher[]> {
+  return excludeUnready(pool, await listResearchers(pool));
+}
 
 /** 새 초안(id null)에 붙이는 임시 id. 실제 조사원 id(양수)와 겹치지 않는다. */
 export const draftResearcherId = -1;

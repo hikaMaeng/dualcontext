@@ -1,4 +1,4 @@
-// 초안 제안의 순수 로직: 제안 → 폼 패치, 키워드 차이, 근거 묶기.
+// 초안 제안의 순수 로직: 제안 → 폼 패치, 키워드 차이, 근거 유무.
 import type { DraftSuggestion, Evidence, ResearcherDraft } from "dualcontext_domain/common";
 
 export type ApplyPart = "all" | "description" | "keywords";
@@ -23,11 +23,6 @@ export function keywordDiff(current: string[], proposed: string[]): { added: str
   };
 }
 
-/** 근거를 종류별로 묶는다(화면에서 청크 · 제목 · 심볼 · 기록 순으로 보인다). */
-export function groupEvidence(evidence: Evidence[]): { kind: Evidence["kind"]; items: Evidence[] }[] {
-  const order: Evidence["kind"][] = ["chunk", "title", "symbol", "readme", "finding", "run"];
-  return order.map((kind) => ({ kind, items: evidence.filter((entry) => entry.kind === kind) })).filter((group) => group.items.length > 0);
-}
 
 /** 근거 없는 제안은 받아들일 수 없다(R2 인수 기준: 모든 제안에 근거가 있다). */
 export function hasEvidence(suggestion: { evidence: Evidence[] }): boolean {

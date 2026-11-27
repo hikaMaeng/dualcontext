@@ -97,15 +97,16 @@ test("DB 조회형 pgvector 조사원의 DB 조회는 store 소비자 수만큼�
     }
   };
   const pool = {
-    query: async () => {
+    query: async (sql: string) => {
       queries += 1;
       peakQueries = Math.max(peakQueries, queries);
       await sleep(15);
       queries -= 1;
-      return { rows: [] };
+      // 옛 테이블 관문의 고정 형태 확인(카탈로그 조회)에는 통과 행을 준다.
+      return { rows: sql.includes("pg_class") ? [{ table: "ds_t", dimensions: 3, mrl: null }] : [] };
     }
   };
-  const researcher = { id: 1, type: "pgvector", config: { table: "t", vectorColumn: "v", textColumn: "x", identifierSearch: false } } as unknown as Researcher;
+  const researcher = { id: 1, type: "pgvector", config: { table: "ds_t", vectorColumn: "embedding", textColumn: "body", identifierSearch: false } } as unknown as Researcher;
   const results = await Promise.all(Array.from({ length: 6 }, () => collect(pool as never, model as never, "/x", researcher, "질의", { queues, runKey: "1" })));
   assert.equal(results.length, 6);
   assert.equal(peakQueries, 2);

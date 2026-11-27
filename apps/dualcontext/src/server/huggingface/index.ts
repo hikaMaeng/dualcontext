@@ -29,7 +29,8 @@ export type HfClient = {
   fetch: (url: string, init?: { method?: string; headers?: Record<string, string>; signal?: AbortSignal }) => Promise<Response>;
   whoami: () => Promise<HfVerifyResult>;
   search: (query: string, limit: number) => Promise<HfSearchResponse>;
-  splits: (dataset: string) => Promise<HfSplitsResponse>;
+  /** revision 을 주면 그 commit 기준의 분할(데이터셋에 고정한 revision 과 맞춘다). */
+  splits: (dataset: string, revision?: string) => Promise<HfSplitsResponse>;
   preview: (request: { dataset: string; config: string; split: string; offset: number; length: number }) => Promise<HfPreviewResponse>;
   /** 적재할 파일 목록. revision 이 없으면 지금 시점(변환본 커밋 또는 main)의 sha 로 고정한다. */
   datasetFiles: (source: { repo: string; config: string; split: string; revision?: string }, signal?: AbortSignal) => Promise<HfDatasetFiles>;
@@ -95,16 +96,14 @@ export function createHfClient(pool: pg.Pool, options: HfClientOptions = {}): Hf
     fetch: (url, init) => http.fetch(url, init),
     whoami: () => whoami(ctx),
     search: (query, limit) => search(ctx, query, limit),
-    splits: (dataset) => splits(ctx, dataset),
+    splits: (dataset, revision) => splits(ctx, dataset, revision),
     preview: (request) => preview(ctx, request),
     datasetFiles: (source, signal) => datasetFiles(ctx, source, signal),
     range: async (url, start, end, signal) => {
       if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end <= start) throw new HfError("bad-request", "invalid range");
       const response = await http.request(url, "hub", { headers: { range: `bytes=${start}-${end - 1}` }, signal });
-      if (response.status === 206) {
-        const buffer = await response.arrayBuffer();
-        return buffer.byteLength > end - start ? buffer.slice(0, end - start) : buffer;
-      }
+      // 206 도 요청한 길이까지만 읽는다(서버가 더 긴 본문을 줘도 통째로 받지 않는다).
+      if (response.status === 206) return sliceBody(response.body, 0, end - start);
       return sliceBody(response.body, start, end);
     },
     stream: (url, signal) => ({

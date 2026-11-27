@@ -132,6 +132,8 @@ describe("허깅페이스 관리 API", () => {
     assert.deepEqual([gated.status, gated.json.error, gated.json.access], [403, "gated", "pending"]);
     const bad = await call("GET", "/hf/splits?dataset=../etc/passwd");
     assert.deepEqual([bad.status, bad.json], [400, { error: "invalid-query" }]);
+    const longRevision = await call("GET", `/hf/splits?dataset=owner/missing&revision=${"a".repeat(201)}`);
+    assert.deepEqual([longRevision.status, longRevision.json], [400, { error: "invalid-query" }]);
     const noSplit = await call("GET", "/hf/preview?dataset=owner/gated&config=default");
     assert.equal(noSplit.status, 400);
     const search = await call("GET", "/hf/search?q=a&limit=999");

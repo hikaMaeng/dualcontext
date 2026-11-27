@@ -16,9 +16,12 @@ export async function resolvedModelName(model: ModelClient, embedding: Pick<Data
   return embedding.model.trim() !== "" ? embedding.model : (await model.settings()).embedding.model;
 }
 
+/** 임베딩 서버가 데이터셋과 다른 차원을 돌려줬다(모델이 바뀜 등). 빌드는 embedding-dimensions 로 실패한다. */
+export class EmbeddingDimensionsMismatch extends Error {}
+
 const checkDimensions = (vectors: number[][], expected: number | null) => {
   for (const vector of vectors) {
-    if (expected !== null && vector.length !== expected) throw new Error(`embedding dimensions ${vector.length} differ from the dataset's ${expected}`);
+    if (expected !== null && vector.length !== expected) throw new EmbeddingDimensionsMismatch(`embedding dimensions ${vector.length} differ from the dataset's ${expected}`);
   }
   return vectors;
 };

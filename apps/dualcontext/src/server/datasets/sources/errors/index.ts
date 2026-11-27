@@ -28,3 +28,16 @@ export class SourceError extends Error {
     this.status = status;
   }
 }
+
+/**
+ * 동시 업로드 상한(upload/reservations.ts): 429 `too-many-uploads`. 업로드 라우터에서만 나고 빌드 오류 코드로 옮겨지지 않으므로
+ * SourceErrorCode(빌드가 그대로 쓰는 코드 집합)에 넣지 않고 따로 둔다. 응답은 admin/dataset-sources/respond.ts 가 만든다.
+ */
+export class UploadsBusy extends Error {
+  readonly status = 429;
+  readonly code = "too-many-uploads";
+  constructor(message: string) {
+    super(message);
+    this.name = "UploadsBusy";
+  }
+}

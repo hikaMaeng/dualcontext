@@ -28,8 +28,17 @@ import type {
   RunLabelResponse,
   SuggestRequest,
   SuggestResponse,
-  Researcher
+  FindingTargetKind,
+  Researcher,
+  ResearcherGroup,
+  RouterInstance,
+  RouterPreviewDraftRequest,
+  RouterPreviewDraftResponse,
+  RunUsage
 } from "dualcontext_domain/common";
+
+/** `POST /router/preview`(draft 포함) 응답 중 카드가 읽는 부분. */
+export type DraftPreview = RouterPreviewDraftResponse & { parts: string[]; mode: string; selected: string[]; ms: number; usage?: RunUsage };
 
 export type FetchInit = { method?: string; body?: unknown; signal?: AbortSignal };
 export type Fetcher = <T>(path: string, init?: FetchInit) => Promise<T>;
@@ -57,6 +66,10 @@ const post = (body: unknown, signal?: AbortSignal): FetchInit => ({ method: "POS
 export function createAuthoringApi(fetcher: Fetcher = http) {
   return {
     researchers: () => fetcher<Researcher[]>("/researchers"),
+    groups: () => fetcher<ResearcherGroup[]>("/researcher-groups"),
+    routers: () => fetcher<RouterInstance[]>("/routers"),
+    /** 단일 질의 라우팅 미리보기(초안 포함). 자료 수집 · 프로시저 라우팅은 하지 않는다. */
+    preview: (query: string, draft: ResearcherDraft) => fetcher<DraftPreview>("/router/preview", post({ query, draft, procedures: false } satisfies { query: string } & RouterPreviewDraftRequest & { procedures: boolean })),
     // E: 점검 · 질의 · 분석 기록
     lint: (draft: ResearcherDraft, signal?: AbortSignal) => fetcher<LintResponse>("/authoring/lint", post({ draft }, signal)),
     embeddingCheck: (request: EmbeddingCheckRequest, signal?: AbortSignal) => fetcher<EmbeddingCheckResponse>("/authoring/embedding-check", post(request, signal)),
@@ -73,7 +86,8 @@ export function createAuthoringApi(fetcher: Fetcher = http) {
     importQueries: (request: RoutingQueryImportRequest) => fetcher<RoutingQueryList>("/routing-queries/import", post(request)),
     candidates: (researcherId: number | null, limit: number) => fetcher<RoutingQueryCandidateList>(`/routing-queries/candidates${queryString({ researcherId: researcherId ?? undefined, limit })}`),
     labelFromRun: (request: RunLabelRequest) => fetcher<RunLabelResponse>("/routing-queries/from-run", post(request)),
-    listFindings: (targetId: number) => fetcher<RoutingFindingList>(`/routing-findings${queryString({ targetKind: "researcher", targetId })}`),
+    listFindings: (targetKind: FindingTargetKind, targetId: number) => fetcher<RoutingFindingList>(`/routing-findings${queryString({ targetKind, targetId })}`),
+    deleteFinding: (id: number) => fetcher<void>(`/routing-findings/${id}`, { method: "DELETE" }),
     createFinding: (body: RoutingFindingCreate) => fetcher<RoutingFinding>("/routing-findings", post(body)),
     updateFinding: (id: number, patch: RoutingFindingPatch) => fetcher<RoutingFinding>(`/routing-findings/${id}`, { method: "PUT", body: patch }),
     // F: 프로필 · 제안 · 생성 · 통계
@@ -90,4 +104,9 @@ export type AuthoringApi = ReturnType<typeof createAuthoringApi>;
 /** 취소로 끝난 호출인지(결과를 버린다). */
 export function isAbort(error: unknown): boolean {
   return error instanceof Error && error.name === "AbortError";
+}
+
+/** 점검 대기열이 찼다는 응답(429 {error:"check-queue-full"})인가. http 가 던지는 오류 글은 "<상태> <본문>" 이다. */
+export function isQueueFull(error: unknown): boolean {
+  return error instanceof Error && error.message.startsWith("429 ") && error.message.includes("check-queue-full");
 }

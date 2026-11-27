@@ -8,7 +8,7 @@ import { cn } from "../../../../lib/utils";
 import { datasetsApi } from "../../client";
 import { ApiErrorAlert } from "../../errors";
 import { positiveIntOrNull } from "../../embedding/model";
-import { accessBlocked, isRepoId, pickSplit, sourceForRepo, splitRows } from "./model";
+import { accessBlocked, isRepoId, pickSplit, sourceForRepo, splitRows, splitsKey } from "./model";
 import { RSC } from "./resource";
 
 type Props = {
@@ -37,8 +37,8 @@ export function HuggingFaceSourcePanel({ source, onChange, onLicense, t }: Props
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [results, setResults] = useState<{ status: "idle" | "loading" | "ready" | "failed"; items: HfSearchItem[]; error?: unknown }>({ status: "idle", items: [] });
-  /** 고른 저장소의 하위 집합 · 분할. 키: 저장소 이름 하나(바뀌면 덮어쓴다) · 범위: 이 패널 · 수명: 언마운트까지. */
-  const [splits, setSplits] = useState<{ repo: string; status: "loading" | "ready" | "failed"; data: HfSplitsResponse | null; error?: unknown } | null>(null);
+  /** 고른 저장소의 하위 집합 · 분할. 키: 저장소 이름 + 고정 revision 하나(바뀌면 덮어쓴다) · 범위: 이 패널 · 수명: 언마운트까지. */
+  const [splits, setSplits] = useState<{ key: string; status: "loading" | "ready" | "failed"; data: HfSplitsResponse | null; error?: unknown } | null>(null);
 
   // 검색어가 바뀌면 잠깐 기다렸다가 Hub 를 찾는다(고른 저장소 이름 그대로면 찾지 않는다).
   useEffect(() => {
@@ -64,28 +64,34 @@ export function HuggingFaceSourcePanel({ source, onChange, onLicense, t }: Props
   }, [text, open, source?.repo]);
 
   // 저장소가 정해지면 하위 집합 · 분할을 읽고, 비어 있는 선택을 기본값으로 채운다.
+  // 고정 revision 이 있으면 그 commit 기준으로 읽는다(datasets-server 는 지금 main 만 안다). 입력 중 연속 요청을 줄이려고 잠깐 기다린다.
   const repo = source?.repo ?? "";
+  const revision = source?.revision;
+  const key = splitsKey(repo, revision);
   useEffect(() => {
-    if (!isRepoId(repo) || splits?.repo === repo) return;
+    if (!isRepoId(repo) || splits?.key === key) return;
     let live = true;
-    setSplits({ repo, status: "loading", data: null });
-    datasetsApi
-      .hfSplits(repo)
-      .then((data) => {
-        if (!live) return;
-        setSplits({ repo, status: "ready", data });
-        onLicense(data.license);
-        if (source !== null) onChange({ ...source, ...pickSplit(data, source.config || undefined, source.split || undefined) });
-      })
-      .catch((error: unknown) => {
-        if (live) setSplits({ repo, status: "failed", data: null, error });
-      });
+    const timer = setTimeout(() => {
+      setSplits({ key, status: "loading", data: null });
+      datasetsApi
+        .hfSplits(repo, revision)
+        .then((data) => {
+          if (!live) return;
+          setSplits({ key, status: "ready", data });
+          onLicense(data.license);
+          if (source !== null) onChange({ ...source, ...pickSplit(data, source.config || undefined, source.split || undefined) });
+        })
+        .catch((error: unknown) => {
+          if (live) setSplits({ key, status: "failed", data: null, error });
+        });
+    }, revision === undefined ? 0 : 400);
     return () => {
       live = false;
+      clearTimeout(timer);
     };
     // source 전체를 의존성에 넣으면 분할을 고를 때마다 다시 읽는다: 저장소가 바뀔 때만 읽는다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [repo]);
+  }, [key]);
 
   const choose = (name: string) => {
     setText(name);
@@ -111,7 +117,7 @@ export function HuggingFaceSourcePanel({ source, onChange, onLicense, t }: Props
     }
   };
 
-  const data = splits?.repo === repo ? splits.data : null;
+  const data = splits?.key === key ? splits.data : null;
   const config = data?.configs.find((item) => item.config === source?.config);
   const rows = data !== null && source !== null ? splitRows(data, source.config, source.split) : null;
 

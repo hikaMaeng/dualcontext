@@ -6,6 +6,7 @@ import { CheckModel } from "../funnel/store";
 import { ImproveModel } from "../improve/store";
 import { SliceModel } from "../kit/slice";
 import { LiveModel } from "../live/store";
+import { PreviewModel } from "../preview/store";
 import { QueriesModel } from "../queries/store";
 import { StatsModel } from "../stats/store";
 import { realTimers, type StoreContext, type Timers } from "./context";
@@ -26,6 +27,7 @@ export class RoutingStore {
   readonly improve: ImproveModel;
   readonly stats: StatsModel;
   readonly findings: FindingsModel;
+  readonly preview: PreviewModel;
   private readonly unsubscribe: () => void;
   private draftKey: string;
   private queriesKey = "";
@@ -41,9 +43,10 @@ export class RoutingStore {
     this.live = new LiveModel(ctx);
     this.check = new CheckModel(ctx);
     this.assist = new DraftModel(ctx);
-    this.improve = new ImproveModel(ctx);
     this.stats = new StatsModel(ctx);
     this.findings = new FindingsModel(ctx);
+    this.improve = new ImproveModel(ctx, (input) => this.findings.create(input));
+    this.preview = new PreviewModel(ctx);
     this.queriesKey = queriesFingerprint(this.queries.inputs());
     this.unsubscribe = this.queries.subscribe(() => {
       const key = queriesFingerprint(this.queries.inputs());
@@ -67,9 +70,12 @@ export class RoutingStore {
   setDraft(draft: ResearcherDraft): void {
     const key = draftFingerprint(draft);
     if (key === this.draftKey) return;
+    const groupChanged = draft.groupId !== this.draft.value.groupId;
     this.draftKey = key;
     this.draft.set(draft);
     this.inputsChanged();
+    // 분석 기록은 소속 그룹 · 그 라우터 기록도 읽으므로 그룹이 바뀌면 다시 읽는다.
+    if (groupChanged && this.loaded) void this.findings.load();
   }
 
   private inputsChanged(): void {
@@ -98,6 +104,7 @@ export class RoutingStore {
     this.unsubscribe();
     this.live.dispose();
     this.check.dispose();
+    this.improve.dispose();
   }
 }
 

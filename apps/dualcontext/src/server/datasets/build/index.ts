@@ -5,6 +5,9 @@
 // 상태: 진행 중인 빌드 하나의 AbortController(current). 키 = buildId, 범위 · 수명 = 프로세스 · 빌드 하나, 상한 = 1, 비우는 쪽 = 빌드 종료 시 이 모듈.
 // 개수(dataset_builds): documents_read · chunks_made 는 cursor 와 한 문장에서 함께 늘려 재개 때 두 번 세지 않는다.
 // vectors_stored 는 실제로 넣은 행 수(insert 의 rowCount, 끝나면 테이블 행 수로 맞춘다), vectors_copied 는 그중 이전 빌드에서 복사한 수.
+// 사용량: 실행(runOne)마다 장부 하나(키 · 범위 · 수명 = 그 실행, 상한 = 장부의 maxRequests, 비우는 쪽 = 실행이 끝나면 close). 배치마다 앞 실행들의 사용량과 합쳐 usage 에 쓴다.
+// 재개 한도: 실행을 시작할 때 cursor 위치가 직전 시작과 같으면 attempts 를 하나 올린다(정상 종료는 되돌린다). maxAttempts 를 넘으면 crash-loop 로 실패한다:
+// 문서 하나가 프로세스를 죽이는(메모리 부족) 경우 · 토크나이저를 받다 죽는 경우에도 재시작이 끝없이 반복되지 않게.
 import type pg from "pg";
 import {
   maxIndexedDimensions,
@@ -13,9 +16,11 @@ import {
   type DatasetBuildSnapshot,
   type DatasetBuildStatus,
   type DatasetEmbedding,
+  type RunUsage,
   type SourceRevision
 } from "dualcontext_domain/common";
-import { throwIfAborted } from "../../collect/abort/index.js";
+import { isAbort, throwIfAborted } from "../../collect/abort/index.js";
+import { createLedger } from "../../tokens/ledger/index.js";
 import { reduceMrl } from "../../collect/pgvector/index.js";
 import { withUsage } from "../../tokens/scope/index.js";
 import { chunkDocument } from "../chunk/index.js";
@@ -37,6 +42,11 @@ import {
 } from "../store/index.js";
 import { counterFor } from "../tokenizer/index.js";
 import type { DatasetChunk, DatasetContext, DatasetDocument } from "../types.js";
+import { BuildError, embeddingFailure, errorCodeOf } from "./errors.js";
+import { mergeUsage } from "./usage.js";
+
+/** 같은 cursor 위치에서 실행을 시작할 수 있는 횟수(출발값, 측정값 아님). 넘으면 crash-loop 로 실패한다. */
+export const maxResumeAttempts = 3;
 
 export type DatasetBuilder = {
   /** 새 빌드를 큐에 넣고 바로 돌려준다(queued). 빈 자리가 있으면 시작한다. 그 데이터셋에 열린 빌드가 이미 있으면 그것을 돌려준다. */
@@ -64,6 +74,8 @@ export type BuilderOptions = {
   batchChunks?: number;
   /** 임베딩 요청 하나에 보내는 글 수. 기본 32. */
   embedBatch?: number;
+  /** 같은 위치에서의 실행 시작 한도. 기본 maxResumeAttempts. */
+  maxAttempts?: number;
 };
 
 /** 빌드 행의 재개 정보. afterDocId = 마지막으로 커밋한 문서, reuseFrom = 벡터를 복사할 이전 빌드 테이블(처음 실행 때 정한다). */
@@ -80,9 +92,10 @@ type BuildRow = {
   expected_documents: number | null;
   cancel_requested: boolean;
   chunks_made: number;
+  usage: RunUsage | null;
 };
 
-const buildRowColumns = "id, dataset_id, status, snapshot, revision, cursor, table_name, expected_documents, cancel_requested, chunks_made";
+const buildRowColumns = "id, dataset_id, status, snapshot, revision, cursor, table_name, expected_documents, cancel_requested, chunks_made, usage";
 
 /** 빌드가 멈춘 이유(취소 · 종료). 그 밖의 오류는 실패다. */
 class Stopped extends Error {}
@@ -108,6 +121,7 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
   const ports: BuildPorts = { readDocuments, resolveRevision, countDocuments, counterFor, chunkDocument, ...options.ports };
   const batchChunks = options.batchChunks ?? 64;
   const embedBatch = options.embedBatch ?? 32;
+  const maxAttempts = options.maxAttempts ?? maxResumeAttempts;
   const { pool } = ctx;
 
   let current: { buildId: number; controller: AbortController; reason: "cancel" | "shutdown" | null; done: Promise<void> } | null = null;
@@ -133,18 +147,26 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     }
   }
 
-  /** 성공: 한 트랜잭션에서 활성 빌드를 바꾸고(이전 활성 → 직전) 빌드를 ready 로. 그 뒤 보존 정리. */
-  async function activate(row: BuildRow) {
+  /**
+   * 성공: 한 트랜잭션에서 빌드를 ready 로 닫고 활성 빌드를 바꾼다(이전 활성 → 직전). 빌드가 그 사이 취소 요청 · 최종 상태가 됐으면(큐에서 꺼낸 뒤의 취소)
+   * 바뀐 행이 없으므로 활성화하지 않고 멈춘다. 보존 정리의 실패는 기록만 한다(활성이 된 빌드를 실패로 되돌려 그 테이블을 지우지 않게).
+   */
+  async function activate(row: BuildRow, usage: RunUsage | null) {
     const client = await pool.connect();
     try {
       await client.query("begin");
       const dataset = await client.query("select id from datasets where id = $1 for update", [row.dataset_id]);
-      if (dataset.rowCount === 0) throw new Error("dataset was deleted during the build");
+      if (dataset.rowCount === 0) throw new BuildError("dataset-deleted", "dataset was deleted during the build");
+      const closed = await client.query(
+        `update dataset_builds set status = 'ready', error = null, error_code = null, finished_at = now(), usage = coalesce($2, usage)
+          where id = $1 and status not in ('ready', 'failed', 'cancelled') and not cancel_requested`,
+        [row.id, usage === null ? null : JSON.stringify(usage)]
+      );
+      if (closed.rowCount !== 1) throw new Stopped("build was cancelled or closed before activation");
       await client.query(
         `update datasets set previous_build_id = case when active_build_id = $2 then previous_build_id else active_build_id end, active_build_id = $2, updated_at = now() where id = $1`,
         [row.dataset_id, row.id]
       );
-      await client.query("update dataset_builds set status = 'ready', error = null, finished_at = now() where id = $1", [row.id]);
       await client.query("commit");
     } catch (error) {
       await client.query("rollback").catch(() => undefined);
@@ -152,44 +174,57 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     } finally {
       client.release();
     }
-    await retain(row.dataset_id);
+    await retain(row.dataset_id).catch((error: unknown) => console.error(`dataset ${row.dataset_id} table retention failed: ${error instanceof Error ? error.message : String(error)}`));
   }
 
   /** 실패 · 취소: 최종 상태로 닫고 이 빌드의 테이블(빌드 테이블만)을 지운다. */
   // 테이블을 먼저 지우고 상태 · table_name 을 한 문장으로 닫는다(최종 상태를 본 쪽이 지워질 테이블을 보지 않게). 테이블 이름이 기록되기 전에 실패했어도 만들어졌을 수 있는 이름을 지운다.
   // 데이터셋이 그 사이 지워져 빌드 행이 없어도 이 빌드의 테이블 이름은 지운다.
-  async function finish(buildId: number, datasetId: number, status: "failed" | "cancelled", error: string | null) {
-    const { rows } = await pool.query<{ table_name: string | null }>("select table_name from dataset_builds where id = $1", [buildId]);
+  // 활성 · 직전 빌드는 닫지도 지우지도 않는다(이미 활성이 된 뒤의 오류가 활성 테이블을 지우지 않게).
+  async function finish(buildId: number, datasetId: number, status: "failed" | "cancelled", error: string | null, code: string | null = null, usage: RunUsage | null = null) {
+    const { rows } = await pool.query<{ table_name: string | null; protected: boolean }>(
+      `select table_name, exists (select 1 from datasets d where d.active_build_id = $1 or d.previous_build_id = $1) as protected from dataset_builds where id = $1`,
+      [buildId]
+    );
+    if (rows[0]?.protected) return;
     const dropped = await dropBuildTable(pool, rows[0]?.table_name ?? buildTableName(datasetId, buildId));
     await pool.query(
-      `update dataset_builds set status = $2, error = $3, finished_at = now(), cancel_requested = cancel_requested or $2 = 'cancelled',
+      `update dataset_builds set status = $2, error = $3, error_code = $5, usage = coalesce($6, usage), finished_at = now(), cancel_requested = cancel_requested or $2 = 'cancelled',
          table_name = case when $4 then null else table_name end where id = $1`,
-      [buildId, status, error, dropped]
+      [buildId, status, error, dropped, code, usage === null ? null : JSON.stringify(usage)]
     );
   }
 
   /** 기존 테이블 출처: 형태 · 차원을 확인하고 그 테이블을 활성 빌드로 등록한다. */
-  async function registerTable(row: BuildRow, table: string) {
+  async function registerTable(row: BuildRow, table: string, usage: () => RunUsage | null) {
     const shape = await describeVectorTable(pool, table);
-    if (!shape || isBuildTable(table)) throw new Error(`table ${table} does not have the fixed column shape`);
+    if (!shape || isBuildTable(table)) throw new BuildError("not-fixed-shape", `table ${table} does not have the fixed column shape`);
     const embedding = { ...row.snapshot.embedding, dimensions: shape.dimensions, mrlDimensions: shape.mrlDimensions };
     const stored = Number((await pool.query<{ count: string }>(`select count(embedding) as count from "${table}"`)).rows[0]?.count ?? 0);
     await pool.query(
       `update dataset_builds set status = 'indexing', table_name = $2, revision = $3, snapshot = $4, documents_read = $5, chunks_made = $5, vectors_stored = $6, expected_documents = $5 where id = $1`,
       [row.id, table, JSON.stringify({ kind: "table", rows: shape.rows } satisfies SourceRevision), JSON.stringify({ ...row.snapshot, embedding }), shape.rows, stored]
     );
-    await activate(row);
+    await activate(row, usage());
   }
 
-  async function execute(row: BuildRow, signal: AbortSignal) {
+  async function execute(row: BuildRow, signal: AbortSignal, usage: () => RunUsage | null) {
     // 큐에서 꺼낸 사이에 취소 · 삭제됐으면 시작하지 않는다(최종 상태를 되돌리지 않는다).
     const started = await pool.query(
       "update dataset_builds set status = case when status = 'queued' then 'fetching' else status end, started_at = coalesce(started_at, now()) where id = $1 and status not in ('ready', 'failed', 'cancelled')",
       [row.id]
     );
     if (started.rowCount === 0) throw new Stopped("build is no longer open");
+    // 재개 한도: 직전 시작과 같은 위치에서 다시 시작하면 한 번 더 센다.
+    const position = row.cursor?.afterDocId ?? "";
+    const attempt = await pool.query<{ attempts: number }>(
+      `update dataset_builds set attempts = case when attempt_cursor is not distinct from $2 then attempts + 1 else 1 end, attempt_cursor = $2 where id = $1 returning attempts`,
+      [row.id, position]
+    );
+    const attempts = attempt.rows[0]?.attempts ?? 1;
+    if (attempts > maxAttempts) throw new BuildError("crash-loop", `build restarted ${attempts - 1} times at the same position (${position === "" ? "start" : `after ${position}`}) without progress`);
     const source = row.snapshot.source;
-    if (source.kind === "table") return registerTable(row, source.table);
+    if (source.kind === "table") return registerTable(row, source.table, usage);
 
     let snapshot = row.snapshot;
     const cursor: Cursor = row.cursor ?? { resync: true };
@@ -201,16 +236,20 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     await pool.query("update dataset_builds set revision = $2, expected_documents = $3 where id = $1", [row.id, JSON.stringify(revision), expected]);
     throwIfAborted(signal);
 
-    const counter = await ports.counterFor(ctx.hf, snapshot.chunking.tokenizer, signal);
+    const counter = await ports.counterFor(ctx.hf, snapshot.chunking.tokenizer, signal).catch((error: unknown) => {
+      throw isAbort(error) || signal.aborted ? error : new BuildError("tokenizer", error instanceof Error ? error.message : String(error));
+    });
     // 차원을 아직 재지 않았으면 여기서 잰다(데이터셋에도 기록해 화면이 보이게 한다).
     let embedding = snapshot.embedding;
     if (embedding.dimensions === null) {
-      const probed = await withUsage({ stage: "dataset-build" }, () => probeDimensions(ctx.model.background(), embedding.model, embedding.documentPrefix));
+      const probed = await withUsage({ stage: "dataset-build" }, () => probeDimensions(ctx.model.background(), embedding.model, embedding.documentPrefix)).catch((error: unknown) => {
+        throw embeddingFailure(error);
+      });
       embedding = { ...embedding, dimensions: probed.dimensions };
       await pool.query(`update datasets set embedding = jsonb_set(embedding, '{dimensions}', to_jsonb($2::int)) where id = $1 and embedding ->> 'dimensions' is null`, [row.dataset_id, probed.dimensions]);
     }
     const problem = embeddingProblem(embedding);
-    if (problem) throw new Error(problem);
+    if (problem) throw new BuildError("invalid-embedding", problem);
     snapshot = { ...snapshot, embedding, tokenizer: counter.name };
     const dimensions = embedding.dimensions as number;
     const mrl = embedding.mrlDimensions;
@@ -242,7 +281,7 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
 
     const flush = async () => {
       if (docs.length === 0) return;
-      if (chunksMade + chunks.length > snapshot.limits.maxChunks) throw new Error(`chunk limit ${snapshot.limits.maxChunks} exceeded`);
+      if (chunksMade + chunks.length > snapshot.limits.maxChunks) throw new BuildError("chunk-limit", `chunk limit ${snapshot.limits.maxChunks} exceeded`);
       const reuse = cursor.reuseFrom ? await reusableVectors(pool, cursor.reuseFrom, chunks) : new Map<string, { embedding: number[]; mrl: number[] | null }>();
       const pending = chunks.filter((chunk) => !reuse.has(reuseKey(chunk.docId, chunk.chunkIndex)));
       const fresh = new Map<DatasetChunk, number[]>();
@@ -250,7 +289,9 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
       for (let start = 0; start < pending.length; start += embedBatch) {
         throwIfAborted(signal);
         const part = pending.slice(start, start + embedBatch);
-        const vectors = await withUsage({ stage: "dataset-build" }, () => embedDocuments(model, part.map((chunk) => chunk.embedText), embedding));
+        const vectors = await withUsage({ stage: "dataset-build" }, () => embedDocuments(model, part.map((chunk) => chunk.embedText), embedding)).catch((error: unknown) => {
+          throw embeddingFailure(error);
+        });
         part.forEach((chunk, index) => fresh.set(chunk, vectors[index] as number[]));
       }
       throwIfAborted(signal);
@@ -259,6 +300,9 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
         const full = copied?.embedding ?? (fresh.get(chunk) as number[]);
         return { chunk, embedding: full, mrl: mrl === null ? null : (copied?.mrl ?? reduceMrl(full, mrl)) };
       });
+      // 적재 중에도 배치마다 남은 디스크를 본다: 이 배치의 대략 크기(본문 + 벡터 4바이트 × 차원, 인덱스 몫으로 두 배)를 쓰고도 예비분이 남아야 한다.
+      const vectorBytes = (dimensions + (mrl ?? 0)) * 4;
+      await ensureFreeSpace(ctx.dataDir, 2 * rows.reduce((sum, item) => sum + Buffer.byteLength(item.chunk.body) + Buffer.byteLength(item.chunk.title) + vectorBytes, 0));
       const inserted = await insertChunks(pool, table, rows);
       // 같은 배치를 다시 넣는 재개(이미 커밋됨)는 0 행이 들어간다: 복사 수도 세지 않는다.
       const copied = inserted > 0 ? chunks.length - pending.length : 0;
@@ -266,8 +310,8 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
       cursor.afterDocId = last.docId;
       await pool.query(
         `update dataset_builds set documents_read = documents_read + $2, chunks_made = chunks_made + $3, vectors_stored = vectors_stored + $4,
-           vectors_copied = vectors_copied + $5, documents_skipped = documents_skipped + $6, cursor = $7 where id = $1`,
-        [row.id, docs.length, chunks.length, inserted, copied, skipped, JSON.stringify(cursor)]
+           vectors_copied = vectors_copied + $5, documents_skipped = documents_skipped + $6, cursor = $7, usage = coalesce($8, usage) where id = $1`,
+        [row.id, docs.length, chunks.length, inserted, copied, skipped, JSON.stringify(cursor), JSON.stringify(usage())]
       );
       chunksMade += chunks.length;
       skipped = 0;
@@ -296,7 +340,7 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     await createVectorIndex(pool, table, mrl === null ? "embedding" : "embedding_mrl");
     // 저장한 벡터 = 테이블에 실제로 있는 행 수.
     await pool.query("update dataset_builds set vectors_stored = $2 where id = $1", [row.id, await countRows(pool, table)]);
-    await activate(row);
+    await activate(row, usage());
   }
 
   async function runOne(row: BuildRow) {
@@ -304,21 +348,33 @@ export function createDatasetBuilder(ctx: DatasetContext, options: BuilderOption
     let resolveDone: () => void = () => undefined;
     const done = new Promise<void>((resolve) => (resolveDone = resolve));
     current = { buildId: row.id, controller, reason: null, done };
+    const ledger = createLedger();
+    // 이번 실행의 장부 + 앞 실행들의 사용량. 모델을 한 번도 부르지 않았으면 앞 것 그대로(없으면 null).
+    const usage = (): RunUsage | null => {
+      const snapshot = ledger.snapshot();
+      return snapshot.entries.length === 0 ? row.usage : mergeUsage(row.usage, snapshot);
+    };
     try {
       if (row.cancel_requested) throw new Stopped("cancelled");
-      await execute(row, controller.signal);
+      await withUsage({ ledger, stage: "dataset-build" }, () => execute(row, controller.signal, usage));
     } catch (error) {
       const reason = current.reason ?? (row.cancel_requested ? "cancel" : null);
       if (reason === "shutdown") {
-        // 다음 시작 때 이어 간다: 상태 · cursor 를 그대로 둔다.
+        // 다음 시작 때 이어 간다: 상태 · cursor 를 그대로 두고, 정상 종료이므로 재개 시도 하나를 되돌린다(죽은 것만 센다).
+        await pool
+          .query("update dataset_builds set attempts = greatest(attempts - 1, 0), usage = coalesce($2, usage) where id = $1", [row.id, JSON.stringify(usage())])
+          .catch((saveError: unknown) => console.error(`dataset build ${row.id} shutdown bookkeeping failed`, saveError));
       } else if (reason === "cancel" || (await loadRow(row.id))?.cancel_requested) {
-        await finish(row.id, row.dataset_id, "cancelled", null);
+        await finish(row.id, row.dataset_id, "cancelled", null, null, usage());
       } else {
         const message = error instanceof Error ? error.message : String(error);
         console.error(`dataset build ${row.id} failed: ${message}`);
-        await finish(row.id, row.dataset_id, "failed", message.slice(0, 2000)).catch((finishError: unknown) => console.error(`dataset build ${row.id} cleanup failed`, finishError));
+        await finish(row.id, row.dataset_id, "failed", message.slice(0, 2000), errorCodeOf(error), usage()).catch((finishError: unknown) =>
+          console.error(`dataset build ${row.id} cleanup failed`, finishError)
+        );
       }
     } finally {
+      ledger.close();
       current = null;
       resolveDone();
     }

@@ -4,6 +4,7 @@ import { abandonRunningRuns, backfillInBackground, startupBackfillLimit } from "
 import { createApp } from "./app.js";
 import { createHealthPool, createPool, pingDatabase } from "./db/index.js";
 import { readEnv, readInternalPort } from "./env.js";
+import { buildPolicy, readGuardPolicy } from "./http-guard/index.js";
 import { createInternalApp, listenInternal } from "./internal/index.js";
 import { createMcpServer } from "./mcp/index.js";
 import { createRelayRunner } from "./mcp/relay/index.js";
@@ -55,12 +56,12 @@ if (stdio) {
   const services = createAdminServices(deps);
   void services.datasetBuilder.resume().catch((error: unknown) => console.error(`dataset build resume failed: ${error instanceof Error ? error.message : String(error)}`));
   const healthPool = createHealthPool(env.databaseUrl);
-  const app = createApp({ checkDatabase: () => pingDatabase(healthPool), admin: adminRouter(deps, services) });
+  const app = createApp({ checkDatabase: () => pingDatabase(healthPool), admin: adminRouter(deps, services), guard: readGuardPolicy() });
   const server = app.listen(env.port, () => {
     console.log(`dualcontext listening on ${env.port}`);
   });
   // 내부 전용 listener: MCP stdio 프로세스의 중계 요청을 받는다(loopback, 게시하지 않는다).
-  const internal = await listenInternal(createInternalApp(createLocalRunner(deps)), readInternalPort());
+  const internal = await listenInternal(createInternalApp(createLocalRunner(deps), undefined, buildPolicy([readInternalPort()])), readInternalPort());
   console.log(`dualcontext internal listener on 127.0.0.1:${readInternalPort()}`);
 
   // The container stops by signal. Without this the process ignores SIGTERM and

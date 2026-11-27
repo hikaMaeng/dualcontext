@@ -1,4 +1,5 @@
 import { maxCheckRepeats, type RoutingCheckStage, type RoutingCheckStatus } from "dualcontext_domain/common";
+import { TokenBadges } from "../../../../components/token-usage/badge";
 import { Button } from "../../../../components/ui/button";
 import { Checkbox, Input, Select } from "../../../../components/ui/input";
 import type { Texts } from "../../../../i18n";
@@ -75,6 +76,7 @@ export function CheckSection({ store, t }: { store: RoutingStore; t: Texts }) {
         )}
       </div>
       <StatusLine status={check.estimateStatus === "failed" ? "failed" : check.status === "failed" ? "failed" : "idle"} testId="routing-check" t={t} />
+      {check.queueFull && <p role="alert" data-testid="routing-check-queue-full" className="text-sm text-danger">{t[RSC.RESEARCHERS_ROUTING_FUNNEL_QUEUEFULL_ALERT]}</p>}
       {current && (
         <div className="grid gap-2" data-testid="routing-check-current" data-status={current.status} data-check-id={current.id}>
           <p role="status" className="text-sm">{t[checkStatusText[current.status]]}{current.error ? ` · ${current.error}` : ""}</p>
@@ -106,6 +108,12 @@ export function CheckSection({ store, t }: { store: RoutingStore; t: Texts }) {
           </details>
           {current.result && (
             <>
+              {current.result.usage && (
+                <p className="text-sm">
+                  <span className="text-muted">{t[RSC.RESEARCHERS_ROUTING_FUNNEL_USAGE_LABEL]}: </span>
+                  <TokenBadges entries={current.result.usage.entries} requests={current.result.usage.requests} testId="routing-check-usage" t={t} />
+                </p>
+              )}
               <MetricsView result={current.result} testId="routing-check-metrics" t={t} />
               <FunnelTable rows={current.result.rows} testId="routing-check-table" t={t} />
             </>

@@ -129,3 +129,14 @@ test("진단: LLM 거절 · 오선택 · 구조 탈락(후보 아님)은 각각 
   assert.equal(diagnoseRow({ ...row("q", "tune"), query: { text: "q", kind: "neighbor", purpose: "tune", expect: "avoid" }, selected: true }), "false-select");
   assert.equal(diagnoseRow(row("q", "tune", { funnel: { candidates: 2, embedding: { score: null, rank: null, topScore: null, minScore: 0.6, margin: 0.1, topK: 3, passed: false, reason: "not-candidate", competitors: [] }, llm: null, collect: null } })), null);
 });
+
+test("초안 제안: 개별 라우터가 있으면 그것을 읽고 그룹 라우터는 읽지 않는다(정적 검사와 같은 규칙)", async () => {
+  const { deps, datasets, prompts } = setup(JSON.stringify({ drafts: [] }));
+  const individual = { steps: [{ type: "llm" as const, topK: 1, prompt: "이 조사원 하나를 쓸지 판정 {{candidates}}", showScores: false, allowNone: true, parts: false, onError: "none" as const }] };
+  const seen: (number | null)[] = [];
+  await suggest(deps, noChecks, { mode: "draft", draft: { ...draft, router: individual }, profile }, datasets, { ...ports, findings: async (_draft, routerId) => (seen.push(routerId), []) });
+  const prompt = prompts[0] as string;
+  assert.ok(prompt.includes("개별 라우터 단계 1 (llm"), "개별 라우터 단계를 읽힌다");
+  assert.ok(!prompt.includes("보안 라우터"), "그룹 라우터는 이 조사원을 후보로 보지 않으므로 읽히지 않는다");
+  assert.deepEqual(seen, [null], "라우터 대상 분석 기록은 그룹 라우터 id 로 찾지 않는다");
+});

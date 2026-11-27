@@ -5,6 +5,7 @@ import { listResearchers } from "../../admin/researchers/index.js";
 import { collect } from "../../collect/index.js";
 import { excludeUnready } from "../../datasets/model/index.js";
 import type { CollectQueues } from "../../collect/queues/index.js";
+import type { QueryVectorCache } from "../../datasets/search/index.js";
 import type { ModelClient } from "../../model/index.js";
 import { createSelectors } from "../../routing/index.js";
 import { countTokens } from "../../tokens/counter/index.js";
@@ -27,6 +28,8 @@ export type Deps = {
   budget?: RunBudget;
   /** 이 실행의 출처 번호표(`runAugment` 가 채운다). 아이템마다 라이터를 불러도 번호가 겹치지 않는다. 없으면 호출마다 1부터다. */
   sources?: SourceLabeler;
+  /** 이 실행의 데이터셋 질의 벡터 공유(`runAugment` 가 채운다). 같은 모델 · 접두를 쓰는 데이터셋 조사원이 한 번만 임베딩한다. 없으면 조사원마다 임베딩한다. */
+  queryVectors?: QueryVectorCache;
 };
 
 /**
@@ -50,7 +53,8 @@ export async function augment(deps: Deps, query: string, writerId?: number, prov
         collect(deps.pool, deps.model, deps.dataDir, researcher, text, {
           ...(deps.signal ? { signal: deps.signal } : {}),
           ...(deps.collectors ? { queues: deps.collectors } : {}),
-          ...(deps.runKey !== undefined ? { runKey: deps.runKey } : {})
+          ...(deps.runKey !== undefined ? { runKey: deps.runKey } : {}),
+          ...(deps.queryVectors ? { queryVectors: deps.queryVectors } : {})
         })
       ),
     writer: {

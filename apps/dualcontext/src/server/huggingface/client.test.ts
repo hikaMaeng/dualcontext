@@ -53,6 +53,9 @@ function hubHandler({ url, headers }: { url: URL; headers: Record<string, unknow
     if (repo === "owner/public" && rev === "refs/convert/parquet") return { status: 200, body: { ...infos[repo], sha: "convsha1" } };
     if (repo === "owner/public" && (rev === "convsha1" || rev === "mainsha1")) return { status: 200, body: { ...infos[repo], sha: rev } };
     if (repo === "owner/raw" && rev === "rawsha1") return { status: 200, body: infos[repo] };
+    // 분할 목록 revision 고정 시험: 옛 원본 commit(train 만) · 변환본 모양 commit.
+    if (repo === "owner/raw" && rev === "rawold") return { status: 200, body: { ...infos[repo], sha: "rawold", siblings: [{ rfilename: "README.md" }, { rfilename: "data/train.jsonl" }] } };
+    if (repo === "owner/public" && rev === "convpin") return { status: 200, body: { ...infos[repo], sha: "convpin", siblings: [{ rfilename: "default/train/0000.parquet" }, { rfilename: "default/partial-test/0000.parquet" }] } };
     if (infos[repo]) return err(404, "RevisionNotFound", `Invalid rev id: ${rev}`);
   }
   const info = path.match(/^\/api\/datasets\/(owner\/[a-z]+)$/);
@@ -319,6 +322,16 @@ describe("탐색 · 적재 파일", () => {
     assert.equal(text, '{"a":1}\n{"a":2}\n');
     const splits = await hf.splits("owner/raw");
     assert.deepEqual([splits.parquet, splits.configs], [false, [{ config: "default", splits: [{ split: "train", rows: null }, { split: "test", rows: null }] }]]);
+  });
+
+  it("분할 목록은 고정 revision 을 따른다: 옛 원본 commit 은 그 파일 기준, 변환본 commit 은 변환본 분할, main 과 같으면 평소와 같다", async () => {
+    const hf = client("");
+    const old = await hf.splits("owner/raw", "rawold");
+    assert.deepEqual([old.revision, old.parquet, old.configs], ["rawold", false, [{ config: "default", splits: [{ split: "train", rows: null }] }]]);
+    const converted = await hf.splits("owner/public", "convpin");
+    assert.deepEqual([converted.revision, converted.parquet, converted.license, converted.configs], ["convpin", true, "mit", [{ config: "default", splits: [{ split: "train", rows: null }, { split: "test", rows: null }] }]]);
+    assert.deepEqual(await hf.splits("owner/public", "mainsha1"), await hf.splits("owner/public"));
+    assert.equal((await codeOf(hf.splits("owner/public", "nosuch"))).code, "revision-not-found");
   });
 
   it("없는 revision 은 revision-not-found", async () => {

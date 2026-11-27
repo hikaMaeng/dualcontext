@@ -4,6 +4,7 @@ import {
   datasetLimitDefaults,
   type Dataset,
   type DatasetBuild,
+  type DatasetBuildErrorCode,
   type DatasetBuildStatus,
   type DatasetInput,
   type DatasetReadiness,
@@ -29,6 +30,8 @@ type BuildRow = {
   documents_skipped: number;
   expected_documents: number | null;
   error: string | null;
+  error_code: DatasetBuildErrorCode | null;
+  usage: DatasetBuild["usage"];
   snapshot: DatasetBuild["snapshot"];
   revision: DatasetBuild["revision"];
   table_name: string | null;
@@ -53,6 +56,8 @@ export function toBuild(row: BuildRow): DatasetBuild {
     },
     expectedDocuments: row.expected_documents,
     error: row.error,
+    errorCode: row.error_code ?? null,
+    usage: row.usage ?? null,
     snapshot: row.snapshot,
     revision: row.revision,
     table: row.table_name,
@@ -63,7 +68,7 @@ export function toBuild(row: BuildRow): DatasetBuild {
 }
 
 export const buildColumns = `b.id, b.dataset_id, b.status, b.documents_read, b.chunks_made, b.vectors_stored, b.vectors_copied, b.documents_skipped,
-  b.expected_documents, b.error, b.snapshot, b.revision, b.table_name, b.created_at, b.started_at, b.finished_at`;
+  b.expected_documents, b.error, b.error_code, b.usage, b.snapshot, b.revision, b.table_name, b.created_at, b.started_at, b.finished_at`;
 
 /** 준비 상태: 활성 빌드가 있으면 ready(재빌드 중이어도), 없으면 열린 빌드 → building, 마지막 빌드 실패 → failed, 그 밖(빌드 없음 · 취소) → empty. */
 export function readinessFrom(activeBuildId: number | null, latestStatus: DatasetBuildStatus | null, hasOpenBuild: boolean): DatasetReadiness {

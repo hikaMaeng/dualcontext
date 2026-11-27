@@ -6,6 +6,7 @@
 // 기존 테이블 출처(ds_legal_terms 같은 옛 테이블)는 데이터셋을 지워도 · 빌드가 밀려나도 절대 지우지 않는다.
 import type pg from "pg";
 import { maxIndexedDimensions } from "dualcontext_domain/common";
+import { isServiceTable } from "../../db/service-tables.js";
 import type { DatasetChunk } from "../types.js";
 
 /** 서버가 만든 빌드 테이블 이름. 이 형태가 아닌 테이블은 지우지 않는다. */
@@ -130,7 +131,8 @@ export async function dropBuildTable(pool: pg.Pool, table: string): Promise<bool
  * 형태가 아니면 null. 빌드 테이블(ds_u*_b*)도 같은 컬럼을 가지므로 호출자가 이름으로 거른다.
  */
 export async function describeVectorTable(pool: pg.Pool, table: string): Promise<{ table: string; rows: number; dimensions: number; mrlDimensions: number | null } | null> {
-  if (!identifier.test(table)) return null;
+  // 서비스 자체 테이블(설정 · 비밀)은 형태와 무관하게 출처가 될 수 없다.
+  if (!identifier.test(table) || isServiceTable(table)) return null;
   const { rows } = await pool.query<{ name: string; type: string }>(
     `select a.attname as name, format_type(a.atttypid, a.atttypmod) as type
        from pg_attribute a join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace

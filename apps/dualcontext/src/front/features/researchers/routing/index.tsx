@@ -7,6 +7,7 @@ import { CheckSection } from "./funnel/index";
 import { ImproveSection } from "./improve/index";
 import { LintSection } from "./lint/index";
 import { LiveSection } from "./live/index";
+import { PreviewSection } from "./preview/index";
 import { ProfileSection } from "./profile/index";
 import { QueriesSection } from "./queries/index";
 import { RSC } from "./resource";
@@ -15,7 +16,7 @@ import { storeFor, storeKey } from "./store/index";
 
 /**
  * 조사원 폼의 「라우팅」 카드. 순서: 정적 검사 → 초안(draft) → 라우팅 프로필 → 점검 질의(queries) → 임베딩 자동 재계산(live)
- * → 점검 작업(funnel) → 개선(improve) → 운영 통계(stats) · 분석 기록(findings).
+ * → 단일 질의 미리보기(preview) → 점검 작업(funnel) → 개선(improve) → 운영 통계(stats, 저장된 조사원) · 분석 기록(findings: 조사원 · 그룹 · 라우터).
  * 폼의 저장하지 않은 상태를 draft 로 받아 점검하고, 작성자가 받아들인 제안만 onApply 로 폼에 반영한다(자동 저장 없음).
  * 상태는 조사원별 상점(store/)에 있어 화면을 떠났다 와도 진행 중인 점검과 결과가 남는다.
  * API: dualcontext_domain 의 authoring/api.ts 계약(/authoring/*, /routing-queries*, /routing-findings*).
@@ -42,10 +43,11 @@ export function RoutingCard({ draft, onApply, t }: RoutingCardProps) {
       <ProfileSection routing={draft.routing} onApply={(routing) => onApply({ routing })} t={t} />
       <QueriesSection store={store} t={t} />
       <LiveSection store={store} t={t} />
+      <PreviewSection store={store} t={t} />
       <CheckSection store={store} t={t} />
       <ImproveSection store={store} onApply={onApply} t={t} />
       {draft.id !== null && <StatsSection store={store} t={t} />}
-      {draft.id !== null && <FindingsSection store={store} t={t} />}
+      <FindingsSection store={store} t={t} />
     </fieldset>
   );
 }

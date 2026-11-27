@@ -1,7 +1,7 @@
 import express from "express";
 import type { RoutingCheckRequest, RoutingQueryImportRequest } from "dualcontext_domain/common";
 import type { Deps } from "../../augment/index.js";
-import { runEmbeddingCheck, type CheckRunner } from "../../authoring/check/index.js";
+import { CheckQueueFull, runEmbeddingCheck, type CheckRunner } from "../../authoring/check/index.js";
 import { createFinding, deleteFinding, listFindings, updateFinding } from "../../authoring/findings/index.js";
 import { lintDraft } from "../../authoring/lint/index.js";
 import { createQueries, deleteQuery, fromRouteEvalSet, importQueries, labelFromRun, listQueries, queryCandidates, updateQuery } from "../../authoring/queries/index.js";
@@ -54,7 +54,12 @@ export function authoringRouter(deps: Deps, checks: CheckRunner) {
   router.post("/authoring/checks", async (request, response) => {
     const parsed = checkRequest.safeParse(request.body);
     if (!parsed.success) return void response.status(400).json({ error: parsed.error.message });
-    response.status(202).json(await checks.start(parsed.data as RoutingCheckRequest));
+    try {
+      response.status(202).json(await checks.start(parsed.data as RoutingCheckRequest));
+    } catch (error) {
+      if (error instanceof CheckQueueFull) return void response.status(429).json({ error: "check-queue-full", message: error.message });
+      throw error;
+    }
   });
 
   // researcherId 가 없으면 새 초안 기록(researcher_id null).
@@ -81,7 +86,13 @@ export function authoringRouter(deps: Deps, checks: CheckRunner) {
 
   router.post("/authoring/checks/:id/rerun", async (request, response) => {
     const id = idOf(request.params.id);
-    const check = id === null ? null : await checks.rerun(id);
+    let check;
+    try {
+      check = id === null ? null : await checks.rerun(id);
+    } catch (error) {
+      if (error instanceof CheckQueueFull) return void response.status(429).json({ error: "check-queue-full", message: error.message });
+      throw error;
+    }
     if (!check) return void response.status(404).json({ error: "not found" });
     response.status(202).json(check);
   });
