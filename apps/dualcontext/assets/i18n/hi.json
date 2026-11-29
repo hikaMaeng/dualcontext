@@ -2,6 +2,7 @@
   "app.brand.name.text": "dualcontext",
   "app.shell.nav.primary.label": "मुख्य मेनू",
   "app.shell.health.button": "स्थिति",
+  "app.shell.project.text": "प्रोजेक्ट",
   "app.runtime.ready.status": "डेटाबेस जुड़ा है। कोरियाई खोज विश्लेषण का नमूना:",
   "app.runtime.error.alert": "डेटाबेस या कोरियाई खोज सेटअप की पुष्टि नहीं हो सकी।",
   "app.nav.researchers.button": "अन्वेषक",

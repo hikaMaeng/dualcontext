@@ -96,15 +96,14 @@ about what was deployed.
 Settled facts about this repository, not general rules. You cannot derive these,
 so do not guess at them.
 
-* Host ports are assigned by the scaffold installer from the port range defined
-  in `monorepo-architecture-guard`, skipping live listeners and ports already
-  reserved by another scaffold.
-* Compose project name is the target folder project name, even when it is one
-  character. The root package name may append `-root` only to avoid a workspace
-  name collision; do not reuse that package name as the Compose project name.
-* Container name is the app service name from `apps/<service>` without a
-  repository prefix. Docker Compose rejects one-character explicit
-  `container_name` values, so one-character services use `<service>-app`.
+* The project CLI assigns host ports from the range in
+  `monorepo-architecture-guard` and skips reserved ports and live listeners.
+* DualContext uses one Compose project and app container per registered project.
+  Both names are `dualcontext-<id>`. The default project keeps `dualcontext`
+  for its existing volume, URL, and MCP configuration. The maintenance profile
+  runs a temporary PostgreSQL-only container.
+* Promote a verified image by immutable ID through the deploy entrypoint. The
+  promotion keeps the image tested in the source project.
 * Change dependencies with npm commands and commit `package-lock.json` when
   dependency work is requested. Do not introduce a second package manager.
 * Every user-visible string is a resource key. There is no exception for "just

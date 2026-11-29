@@ -2,6 +2,7 @@
   "app.brand.name.text": "dualcontext",
   "app.shell.nav.primary.label": "主导航",
   "app.shell.health.button": "状态",
+  "app.shell.project.text": "项目",
   "app.runtime.ready.status": "数据库已连接。韩语检索分词示例:",
   "app.runtime.error.alert": "无法确认数据库或韩语检索设置。",
   "app.nav.researchers.button": "调查员",

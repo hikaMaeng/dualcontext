@@ -39,6 +39,9 @@ FROM node:26-bookworm-slim AS node
 
 # ------------------------------------------------------------------ runtime ---
 FROM unclecode/crawl4ai:${CRAWL4AI_VERSION}
+
+ARG INITDB_SHA256
+LABEL io.dualcontext.initdb="${INITDB_SHA256}"
 USER root
 
 # 1. Verify the upstream image still has the shape this service relies on, then

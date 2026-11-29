@@ -2,6 +2,7 @@
   "app.brand.name.text": "dualcontext",
   "app.shell.nav.primary.label": "주 메뉴",
   "app.shell.health.button": "상태",
+  "app.shell.project.text": "프로젝트",
   "app.runtime.ready.status": "데이터베이스 연결됨. 한국어 검색 분석 예시:",
   "app.runtime.error.alert": "데이터베이스 또는 한국어 검색 설정을 확인하지 못했습니다.",
   "app.nav.researchers.button": "조사원",

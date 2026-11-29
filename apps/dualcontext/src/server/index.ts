@@ -13,6 +13,7 @@ import { createCancelAwareTransport } from "./mcp/transport/index.js";
 import { createCollectQueues } from "./collect/queues/index.js";
 import { createModelClient } from "./model/index.js";
 import { ensurePlanConfig } from "./plan/config/index.js";
+import { readProjectIdentity } from "./project/index.js";
 import { runRegistry } from "./run/index.js";
 import { ensureDefaults } from "./seed/index.js";
 import { tokenCounter } from "./tokens/counter/index.js";
@@ -56,7 +57,11 @@ if (stdio) {
   const services = createAdminServices(deps);
   void services.datasetBuilder.resume().catch((error: unknown) => console.error(`dataset build resume failed: ${error instanceof Error ? error.message : String(error)}`));
   const healthPool = createHealthPool(env.databaseUrl);
-  const app = createApp({ checkDatabase: () => pingDatabase(healthPool), admin: adminRouter(deps, services), guard: readGuardPolicy() });
+  const app = createApp({
+    checkDatabase: () => pingDatabase(healthPool),
+    admin: adminRouter(deps, services, readProjectIdentity()),
+    guard: readGuardPolicy()
+  });
   const server = app.listen(env.port, () => {
     console.log(`dualcontext listening on ${env.port}`);
   });

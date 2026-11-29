@@ -11,7 +11,7 @@ npm run deploy dualcontext
 
 ## 관리자 사이트
 
-`http://127.0.0.1:18081/` (호스트 포트는 `DUALCONTEXT_HOST_PORT`). 인증이 없어 호스트 **루프백으로만** 게시한다.
+기본 프로젝트 URL은 `http://127.0.0.1:18081/`이다. 다른 프로젝트 URL은 `npm run project -- list`에서 확인한다. 인증이 없어 호스트 **루프백으로만** 게시한다.
 
 ## MCP 연결(stdio)
 

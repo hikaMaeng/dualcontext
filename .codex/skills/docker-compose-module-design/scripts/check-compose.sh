@@ -88,11 +88,21 @@ fi
 dockerfiles=()
 while IFS= read -r dockerfile; do
   dockerfiles+=("$dockerfile")
-done < <(grep -E '^[[:space:]]*dockerfile:' docker-compose.yml \
+done < <(grep -E '^[[:space:]]*dockerfile:' docker-compose.yml | tr -d '\r' \
   | sed -E 's/^[[:space:]]*dockerfile:[[:space:]]*//; s/["'\'']//g' | sort -u)
 
 if [[ ${#dockerfiles[@]} -eq 0 ]]; then
   emit compose-dockerfiles warn detail=no-build-services-declared
+fi
+
+if grep -qE '^[[:space:]]+io\.dualcontext\.project:' docker-compose.yml; then
+  if grep -qF 'container_name: ${DUALCONTEXT_CONTAINER:?}' docker-compose.yml \
+    && grep -qF 'function stackName(id)' scripts/projects/state/index.mjs \
+    && grep -qF 'return id === defaultId ? defaultId : `dualcontext-${id}`;' scripts/projects/state/index.mjs; then
+    emit project-container-name ok
+  else
+    emit project-container-name violation detail=container-name-not-project-scoped
+  fi
 fi
 
 build_cmd_re='npm[[:space:]]+(install|ci)|turbo[[:space:]]+run|vite[[:space:]]+build|tsc([[:space:]]|$)|npm[[:space:]]+run[[:space:]]+build'

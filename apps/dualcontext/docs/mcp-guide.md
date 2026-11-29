@@ -32,7 +32,7 @@
 
 ## 연결 (현재)
 
-서버는 Docker 컨테이너 `dualcontext` 하나다. 클라이언트가 컨테이너 안에서 stdio 프로세스를 띄우고, 그 프로세스는 같은 컨테이너의 서버(내부 listener)로 중계한다. 서버가 떠 있지 않으면 호출이 `dualcontext server is not reachable` 오류가 된다.
+`npm run --silent project -- mcp research`가 출력한 설정을 `mcp.json`에 등록한다. 실행 인자 `--project research`가 연결 대상을 고른다. 도구의 입력은 기존과 같이 `query`, 선택 `effort`, 선택 `size`다. 다음 설정은 기본 프로젝트에 직접 연결하는 기존 방식이다. [프로젝트 관리](projects.md)
 
 ```json
 {

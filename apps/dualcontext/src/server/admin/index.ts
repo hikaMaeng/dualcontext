@@ -26,6 +26,7 @@ import { datasetSourcesRouter } from "./dataset-sources/index.js";
 import { datasetUploadsRouter } from "./dataset-sources/uploads/index.js";
 import { datasetsRouter } from "./datasets/index.js";
 import { huggingfaceRouter, jsonBodyErrorHandler } from "./huggingface/index.js";
+import type { ProjectIdentity } from "../project/index.js";
 
 /**
  * 서버에 하나씩 있는 장기 객체(만들 때는 아무것도 시작하지 않는다). 서버 진입점(index.ts)이 만들어 시작 · 종료를 맡고,
@@ -40,7 +41,7 @@ export function createAdminServices(deps: Deps): AdminServices {
 }
 
 /** 관리자 API. /api/admin 아래에 붙는다. 인증이 없으므로 게시 포트는 루프백으로만 연다. */
-export function adminRouter(deps: Deps, services: AdminServices = createAdminServices(deps)) {
+export function adminRouter(deps: Deps, services: AdminServices = createAdminServices(deps), project?: ProjectIdentity) {
   const router = express.Router();
   // 원시 본문 업로드는 JSON 파서보다 먼저 붙인다(.json 파일을 application/json 으로 보내도 스트림이 그대로 남게).
   router.use(datasetUploadsRouter(services.datasets));
@@ -67,7 +68,7 @@ export function adminRouter(deps: Deps, services: AdminServices = createAdminSer
   // 데이터베이스 상태 + 실행 계측: 추론 큐(소비자 수 · 진행 중 · 대기 · 지연 재투입 · 발행 · 재시도), 조사원 수집 큐(종류별 같은 지표, 없으면 null),
   // 진행 중 실행 수, 이벤트 루프 지연(읽으면 비워진다).
   router.get("/status", async (_request, response) => {
-    response.json({ ...(await readDatabaseStatus(deps.pool)), queues: deps.model.stats(), collect: deps.collectors?.stats() ?? null, activeRuns: runRegistry.size(), eventLoop: eventLoopSnapshot() });
+    response.json({ ...(await readDatabaseStatus(deps.pool)), project, queues: deps.model.stats(), collect: deps.collectors?.stats() ?? null, activeRuns: runRegistry.size(), eventLoop: eventLoopSnapshot() });
   });
 
   // 시험 실행: MCP 도구와 같은 증강 경로 + 증강 전 · 후 최종 답변. writerId 를 주면 그 라이터로 돌려 본다.

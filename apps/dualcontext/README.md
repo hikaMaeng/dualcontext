@@ -11,6 +11,7 @@ MCP 서버(`augment_context`) + 관리자 사이트. 질의에 답할 때 쓸 �
 | Constraints | docs/constraints.md |
 | Internals | docs/internals.md |
 | Testing | docs/testing.md |
+| Project instances | docs/projects.md |
 | Embedded crawler (single container, version updates, isolation) | docs/crawler.md |
 | MCP guide (zero-context) | docs/mcp-guide.md |
 | MCP design (proposal) | docs/mcp-design.md |

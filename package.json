@@ -14,8 +14,9 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "turbo run lint",
-    "deploy": "bash scripts/deploy.sh",
-    "deploy:all": "bash scripts/deploy.sh --all",
+    "deploy": "node scripts/projects/index.mjs deploy",
+    "deploy:all": "node scripts/projects/index.mjs deploy --all",
+    "project": "node scripts/projects/index.mjs",
     "crawler:check": "bash apps/dualcontext/scripts/crawler-check/check.sh"
   },
   "devDependencies": {

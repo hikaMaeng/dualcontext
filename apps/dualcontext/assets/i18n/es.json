@@ -2,6 +2,7 @@
   "app.brand.name.text": "dualcontext",
   "app.shell.nav.primary.label": "Principal",
   "app.shell.health.button": "Estado",
+  "app.shell.project.text": "Proyecto",
   "app.runtime.ready.status": "Base de datos conectada. Ejemplo de análisis de búsqueda en coreano:",
   "app.runtime.error.alert": "No se pudo verificar la base de datos ni la búsqueda en coreano.",
   "app.nav.researchers.button": "Investigadores",

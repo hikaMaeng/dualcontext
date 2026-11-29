@@ -59,6 +59,8 @@ npm run lint --workspaces
 
 ## 배포된 서비스
 
+프로젝트별 관리자 화면의 `project-identity`는 이름과 ID를 함께 표시한다. 두 배포본의 데이터·실행·MCP 분리는 [프로젝트 인수 시험](../tests/plans/projects-20261129.md)에서 확인한다.
+
 ```sh
 npm run deploy dualcontext
 ```

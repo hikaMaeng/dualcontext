@@ -23,7 +23,7 @@ document.documentElement.lang = language;
 document.documentElement.dir = direction(language);
 
 type Page = "researchers" | "procedures" | "router" | "plan" | "writers" | "settings" | "try" | "runs";
-type DatabaseStatus = { koreanConfig: boolean; koreanSample: string | null };
+type DatabaseStatus = { koreanConfig: boolean; koreanSample: string | null; project?: { id: string; name: string } };
 
 const pages: { id: Page; label: string; icon: typeof Search }[] = [
   { id: "researchers", label: t[RSC.APP_NAV_RESEARCHERS_BUTTON], icon: Search },
@@ -59,6 +59,13 @@ function App() {
     <div className="flex min-h-screen bg-canvas text-fg">
       <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-4 border-e border-line bg-sidebar p-3">
         <a className="px-2 pt-1 text-base font-semibold" href="/">{t[RSC.APP_BRAND_NAME_TEXT]}</a>
+        {status && status !== "error" && status.project && (
+          <div className="min-w-0 px-2 text-sm" data-testid="project-identity">
+            <p className="text-xs text-muted">{t[RSC.APP_SHELL_PROJECT_TEXT]}</p>
+            <p className="break-words font-medium">{status.project.name}</p>
+            <p className="break-words text-xs text-muted" dir="ltr">{status.project.id}</p>
+          </div>
+        )}
         <nav aria-label={t[RSC.APP_SHELL_NAV_PRIMARY_LABEL]} className="grid gap-1">
           {pages.map(({ id, label, icon: Icon }) => (
             <Button key={id} variant="ghost" size="sm" aria-current={page === id ? "page" : undefined} onClick={() => { window.location.hash = id; }}>

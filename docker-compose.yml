@@ -7,32 +7,42 @@ services:
     build:
       context: .
       dockerfile: apps/dualcontext/docker/Dockerfile
-    image: dualcontext-root-dualcontext:latest
-    container_name: dualcontext
+      args:
+        INITDB_SHA256: ${DUALCONTEXT_SQL_DIGEST:?}
+    image: ${DUALCONTEXT_IMAGE:?}
+    container_name: ${DUALCONTEXT_CONTAINER:?}
+    labels:
+      io.dualcontext.project: ${DUALCONTEXT_PROJECT_ID:?}
     # Reap zombies and forward signals, so stopping the stack is immediate
     # instead of waiting out the kill timeout.
     init: true
     restart: unless-stopped
     env_file:
-      # Generated from docker/env.defaults and never committed. The image
-      # carries its own defaults, so a missing file is not fatal.
-      - path: apps/dualcontext/docker/.env
+      - path: ${DUALCONTEXT_RUNTIME_ENV:?}
         required: false
+        format: raw
     environment:
-      # The published host port, from the same value as `ports:` below. The admin
-      # API accepts only Host headers naming loopback with this port or PORT
-      # (DNS-rebinding guard, apps/dualcontext/docs/constraints.md).
-      DUALCONTEXT_HOST_PORT: ${DUALCONTEXT_HOST_PORT:-18081}
+      NODE_ENV: production
+      PORT: "18081"
+      PGHOST: /var/run/postgresql
+      DUALCONTEXT_PORT: "18081"
+      DUALCONTEXT_HOST_PORT: ${DUALCONTEXT_HOST_PORT:?}
+      DUALCONTEXT_INTERNAL_PORT: "18082"
+      DUALCONTEXT_DATA_DIR: /var/lib/postgresql/data
+      DUALCONTEXT_DATABASE_URL: postgresql://postgres@localhost/dualcontext?host=/var/run/postgresql
+      DUALCONTEXT_CRAWLER_URL: http://127.0.0.1:11235
+      DUALCONTEXT_PROJECT_ID: ${DUALCONTEXT_PROJECT_ID:?}
+      DUALCONTEXT_PROJECT_NAME: ${DUALCONTEXT_PROJECT_NAME:?}
     # The embedded crawler's Chromium needs more shared memory than Docker's 64 MB
     # default. The memory limit bounds a runaway browser; the crawler processes
     # are marked to be OOM-killed before the database.
     shm_size: "1gb"
-    mem_limit: ${DUALCONTEXT_MEM_LIMIT:-4g}
+    mem_limit: ${DUALCONTEXT_MEM_LIMIT:?}
     # Time for PostgreSQL's fast shutdown while the browser is also stopping.
     stop_grace_period: 30s
     ports:
       # Loopback only: the admin site has no authentication yet.
-      - "127.0.0.1:${DUALCONTEXT_HOST_PORT:-18081}:18081"
+      - "127.0.0.1:${DUALCONTEXT_HOST_PORT:?}:18081"
     extra_hosts:
       # Lets the container reach AI servers running on the host (Docker Desktop
       # defines this name already; Linux needs the mapping).
@@ -43,16 +53,22 @@ services:
       # kept from the PostgreSQL image, so existing volumes keep working.
       - dualcontext_data:/var/lib/postgresql/data
       # Read-only view of host source trees for "codebase" researchers with a directory source
-      # (path "workspace/<project>"). A bind mount, not a volume: nothing is written to it. Set
-      # DUALCONTEXT_WORKSPACE_DIR in the git-ignored root .env; unset, it is an empty folder.
+      # (path "workspace/<project>"). The project registry supplies an existing source path.
       - type: bind
-        source: ${DUALCONTEXT_WORKSPACE_DIR:-./.docker/workspace}
+        source: ${DUALCONTEXT_WORKSPACE_DIR:?}
         target: /var/lib/postgresql/data/workspace
         read_only: true
         bind:
-          create_host_path: true
+          create_host_path: false
     networks:
       - dualcontext_internal
+  # One-off backup and restore. Never starts the application or reads runtime.env.
+  dualcontext-maintenance:
+    profiles: [maintenance]
+    image: ${DUALCONTEXT_IMAGE:?}
+    network_mode: none
+    volumes:
+      - dualcontext_data:/var/lib/postgresql/data
 
 volumes:
   dualcontext_data:
@@ -65,7 +81,7 @@ networks:
     # Fixed subnet on purpose. Docker's default pool handed this network 192.168.0.0/20, which
     # overlaps the host LAN (192.168.0.x): the container treated every LAN address (an AI server
     # on another computer) as a neighbour on its own bridge and failed with EHOSTUNREACH.
-    # 10.253.250.0/24 is unused by the other local compose projects (10.253.240-242.0/24, 172.17-31/16).
+    # The host project registry reserves a subnet after checking Docker and host routes.
     ipam:
       config:
-        - subnet: 10.253.250.0/24
+        - subnet: ${DUALCONTEXT_SUBNET:?}

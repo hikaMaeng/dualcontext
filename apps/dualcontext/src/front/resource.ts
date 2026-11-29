@@ -10,6 +10,7 @@ export enum RSC {
   APP_BRAND_NAME_TEXT = "app.brand.name.text",
   APP_SHELL_NAV_PRIMARY_LABEL = "app.shell.nav.primary.label",
   APP_SHELL_HEALTH_BUTTON = "app.shell.health.button",
+  APP_SHELL_PROJECT_TEXT = "app.shell.project.text",
   APP_RUNTIME_READY_STATUS = "app.runtime.ready.status",
   APP_RUNTIME_ERROR_ALERT = "app.runtime.error.alert",
   APP_NAV_RESEARCHERS_BUTTON = "app.nav.researchers.button",

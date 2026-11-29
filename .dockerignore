@@ -1,5 +1,9 @@
 .git
 .codex
+.docker
+.env
+**/.env
+apps/dualcontext/docker/volumes
 .turbo
 node_modules
 test

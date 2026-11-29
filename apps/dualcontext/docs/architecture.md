@@ -2,6 +2,7 @@
 
 | 경로 | 계약 | 드릴다운 |
 | --- | --- | --- |
+| `src/server/project` | 인스턴스의 프로젝트 이름과 ID 검증. 등록과 배포는 호스트 CLI가 맡는다. | [프로젝트](projects.md) |
 | `src/server/index.ts` | 진입. 기본값을 시드한 뒤 `--stdio` 면 MCP stdio, 아니면 HTTP(헬스 + 관리자 + 프런트). | `src/server/index.ts` |
 | `src/server/app.ts` | Express 앱. `/health`, `/api/admin`, 정적 서빙. | `createApp` |
 | `src/server/mcp` | MCP 서버. 도구 `augment_context` 하나. 입력 `query` + 선택 `effort`, 응답은 고정 머리 + 컨텍스트. `tools/augment`(도구 등록 · 진행 알림 · 취소 신호 결합), `tools/augment/effort`(effort → 모드 · `maxRounds`), `tools/augment/envelope`(응답 머리 · coverage · 오류 한 줄), `tools/augment/run`(엔진 소유 프로세스의 로컬 실행기), `relay`(stdio 프로세스가 서버의 내부 listener 로 중계), `transport`(SDK transport 를 감싼 취소 어댑터: 요청 수신 즉시 신호 등록 · 요청 ID 0 취소 · 응답 억제). | `mcp/index.ts`, `mcp/tools/augment`, `mcp/relay`, `mcp/transport` |
@@ -40,11 +41,10 @@
 | `docker/` | 이미지, 엔트리포인트, DB 초기화 SQL(`initdb/`, 크롤러 캐시 테이블은 `004_crawler.sql`, 실행 로그 검색 열 · 트리거 · 인덱스는 `005_runs_search.sql`, 조사원 기본 프로시저 열 · 외래키는 `006_researcher_default_procedure.sql`, 계획 설정 테이블과 실행 로그 `plan` · `plan_progress` 열은 `007_plan.sql`). | `docker/Dockerfile` |
 | `seed-data/` | 허깅페이스 데이터셋 적재 스크립트(호스트에서 실행). | `load-datasets.mjs` |
 
-## 컨테이너 하나, 프로세스 둘, 볼륨 하나
+## 프로젝트별 컨테이너와 볼륨
 
-`docker/entrypoint.sh` 가 PostgreSQL(pgvector + mecab-ko 한국어 전문 검색)을 먼저 띄우고 준비되면 Node 를 띄운다.
-어느 쪽이든 종료하면 다른 쪽도 내리고 컨테이너가 종료한다. 둘 다 비루트 `postgres` 사용자로 돈다.
-볼륨 `dualcontext_data` 하나를 `/var/lib/postgresql/data` 에 마운트하고 영속 대상은 하위 폴더로 나눈다(현재 `pgdata/`).
+프로젝트마다 Node, PostgreSQL, Crawl4AI가 컨테이너 하나에서 실행된다. `docker/entrypoint.sh`가 PostgreSQL을 준비한 뒤 크롤러와 Node를 시작한다.
+Compose가 프로젝트별 볼륨을 `/var/lib/postgresql/data`에 마운트한다. 유지보수 프로필은 백업과 복원 검사에서 PostgreSQL만 띄운다. [프로젝트 배포 구조](projects.md)
 
 ## 데이터 모델
 

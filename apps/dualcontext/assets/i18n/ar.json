@@ -2,6 +2,7 @@
   "app.brand.name.text": "dualcontext",
   "app.shell.nav.primary.label": "القائمة الرئيسية",
   "app.shell.health.button": "الحالة",
+  "app.shell.project.text": "المشروع",
   "app.runtime.ready.status": "قاعدة البيانات متصلة. مثال على تحليل البحث الكوري:",
   "app.runtime.error.alert": "تعذّر التحقق من قاعدة البيانات أو إعداد البحث الكوري.",
   "app.nav.researchers.button": "الباحثون",

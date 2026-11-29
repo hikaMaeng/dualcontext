@@ -2,6 +2,7 @@
   "app.brand.name.text": "dualcontext",
   "app.shell.nav.primary.label": "Primary",
   "app.shell.health.button": "Health",
+  "app.shell.project.text": "Project",
   "app.runtime.ready.status": "Database connected. Korean search analysis sample:",
   "app.runtime.error.alert": "Could not verify the database or the Korean search setup.",
   "app.nav.researchers.button": "Researchers",

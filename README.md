@@ -4,7 +4,7 @@
 
 호스트 모델은 질문을 받고, `dualcontext` 는 **답이 아니라 컨텍스트만** 돌려줍니다. 답은 호스트 모델이 그 컨텍스트를 읽고 직접 씁니다.
 
-> [MIT 라이선스](LICENSE) · TypeScript · npm workspaces + Turbo · Express · PostgreSQL + pgvector · MCP(stdio) · Docker 컨테이너 하나로 실행
+> [MIT 라이선스](LICENSE) · TypeScript · npm workspaces + Turbo · Express · PostgreSQL + pgvector · MCP(stdio) · 프로젝트당 Docker 컨테이너 하나
 
 ## 목차
 
@@ -63,7 +63,7 @@ npm install
 npm run deploy dualcontext
 ```
 
-로컬 빌드 후 Docker Compose 로 컨테이너 하나(PostgreSQL · 서버 · 크롤러)를 갱신하고 게시 포트와 헬스를 확인합니다. 첫 이미지 빌드는 크롤러 이미지(압축 약 2.3GB)를 받고 mecab-ko 를 컴파일하므로 오래 걸립니다.
+로컬 빌드 후 Docker Compose로 기본 프로젝트의 컨테이너(PostgreSQL · 서버 · 크롤러)를 갱신하고 게시 포트와 헬스를 확인합니다. 이미 예전 설치가 실행 중이면 `npm run project -- adopt`로 기본 프로젝트에 등록하세요. [프로젝트 추가와 배포](apps/dualcontext/docs/projects.md)
 
 1. 관리자 사이트: <http://127.0.0.1:18081/> (인증이 없어 호스트 **루프백으로만** 게시됩니다).
 2. 「AI 서버 설정」에서 임베딩 · LLM 서버의 주소 · 모델 · API 키를 정합니다. 컨테이너 안에서 닿는 주소여야 하며, 호스트의 서버는 `host.docker.internal` 입니다.
@@ -72,6 +72,8 @@ npm run deploy dualcontext
 처음 시작할 때 사전 정의 조사원 · 프로시저가 한 번 등록됩니다(허깅페이스 데이터셋 적재는 `apps/dualcontext/docs/usage.md`).
 
 ## MCP 로 쓰기
+
+`npm run --silent project -- mcp research`가 출력한 설정을 `mcp.json`에 등록합니다. 실행 인자 `--project research`가 MCP 연결 대상을 정합니다. 아래 예시는 기본 프로젝트에 직접 연결하는 기존 방식입니다.
 
 서버는 컨테이너 안에 있고, 클라이언트가 컨테이너 안에서 stdio 프로세스를 띄웁니다. 이 프로세스는 같은 컨테이너의 서버로 중계하므로 서버(컨테이너)가 떠 있어야 합니다.
 
@@ -104,11 +106,11 @@ next: -
 
 ## 설정
 
-AI 서버 · 조사원 · 라우터 · 라이터는 관리자 사이트에서 정합니다. 프로세스 설정은 환경 변수입니다(컨테이너 환경 또는 `apps/dualcontext/docker/.env`).
+AI 서버·조사원·라우터·라이터는 각 프로젝트의 관리자 사이트에서 정합니다. 프로세스 설정은 프로젝트의 `runtime.env`에 둡니다. 파일 경로는 `npm run project -- status <id>`로 확인합니다.
 
 | 변수 | 기본 | 뜻 |
 | --- | --- | --- |
-| `DUALCONTEXT_HOST_PORT` | `18081` | 호스트에 게시하는 관리자 포트(루프백) |
+| 관리자 포트 | 기본 프로젝트 `18081` | 새 프로젝트는 자동 할당합니다. 만들 때 `--port`로 지정할 수도 있습니다. |
 | `DUALCONTEXT_CHAT_WORKERS` | `9` | 채팅 호출 소비자 수 = 추론 서버로 나가는 동시 요청 상한 |
 | `DUALCONTEXT_EMBED_WORKERS` | `32` | 임베딩 호출 소비자 수 |
 | `DUALCONTEXT_COLLECT_WEB_WORKERS` | `2` | 웹 검색 조사원 동시 요청 상한 |
@@ -133,8 +135,9 @@ apps/
     docs/             이 서비스의 문서(개요 · 구조 · API · 내부 동작 · 설계 · MCP 가이드)
 packages/
   tokenizer/          토큰 수 계산 라이브러리(바이트 수준 BPE, 런타임 의존성 없음)
+  chunking/           데이터셋 문서를 임베딩할 단위로 분할
   dualcontext_domain/ 도메인 타입과 순수 로직(계획기 · 증강 · 라우팅 규칙)
-scripts/              deploy 등
+scripts/projects/     프로젝트 등록, 배포, MCP 연결, 백업과 롤백
 test/                 실서버 검증 스크립트와 결과
 ```
 
