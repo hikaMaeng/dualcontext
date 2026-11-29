@@ -67,7 +67,6 @@ try {
   check("합산: 공정 줄 = API", (await rowsOf(page.getByTestId("composition-stage-row"))).map((row) => [row.key, Number(row.input), Number(row.output)]), one.a.composition.stages.map((row) => [row.key, row.input, row.output]));
   check("합산: 노드 종류의 이름", (await rowsOf(page.getByTestId("composition-node-row"))).some((row) => row.name === "단일 증강"), true);
   check("합산: 주소에 조건이 남는다", decodeURIComponent(new URL(page.url()).hash).startsWith(`#runs/composition/${runs.plain}`), true);
-  await page.screenshot({ path: shot("combined.png"), fullPage: true });
 
   await page.getByTestId("composition-b").fill(String(runs.planned));
   await page.getByRole("button", { name: "구성 보기" }).click();
